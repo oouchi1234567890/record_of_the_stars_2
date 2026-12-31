@@ -162,13 +162,55 @@ test("battle volume defaults, saves, and stays within range", () => {
   assertClose(G.loadVolume(), 0, 0.001, "invalid volume falls back to muted");
 });
 
-test("BGM volume defaults to muted and persists independently", () => {
+test("BGM starts quietly and remembers an explicit mute", () => {
   storage.delete("hoshiNoKiroku2BgmVolume");
-  assertClose(G.loadBgmVolume(), 0, 0.001, "default BGM volume is muted");
+  assertClose(G.loadBgmVolume(), 0.2, 0.001, "default BGM volume");
+  G.saveBgmVolume(0);
+  assert(G.loadBgmVolume() === 0, "saved mute");
   G.saveBgmVolume(0.42);
   assertClose(G.loadBgmVolume(), 0.42, 0.001, "saved BGM volume");
   storage.set("hoshiNoKiroku2BgmVolume", "2");
   assertClose(G.loadBgmVolume(), 1, 0.001, "BGM volume upper bound");
+});
+
+test("pilot themes loop, follow the pilot and keep their position at launch", () => {
+  const tracks = [];
+  class MockAudio {
+    constructor() { tracks.push(this); this.paused = true; }
+    set src(url) { this.url = url; this.currentTime = 0; }
+    play() { this.paused = false; return Promise.resolve(); }
+    pause() { this.paused = true; }
+  }
+  const source = fs.readFileSync(path.join(jsDir, "audio.js"), "utf8");
+  const music = vm.runInNewContext(source + "\nBackgroundMusic", {
+    Audio: MockAudio, PILOT_IDS: G.PILOT_IDS, clamp: (v, lo, hi) => Math.min(hi, Math.max(lo, v)),
+  });
+  music.play("kakeru");
+  assert(!tracks.length, "do not download music while muted");
+  music.setVolume(0.2);
+  const [track] = tracks;
+  assertClose(track.volume, 0.04);
+  for (const pilot of G.PILOT_IDS) {
+    music.play(pilot);
+    assert(G.FAMILY[pilot].theme.length === 2 && G.FAMILY[pilot].theme.every(Boolean));
+    assert(track.url === "assets/music/" + pilot + ".mp3" && track.loop && !track.paused, pilot);
+    assert(fs.statSync(path.join(jsDir, "..", track.url)).size > 0, track.url);
+    track.currentTime = 12;
+    music.play(pilot);
+    assert(track.currentTime === 12, "launch must not restart the preview");
+  }
+  music.setVolume(0);
+  music.play("sou");
+  assert(track.paused, "pilot change must respect mute");
+  music.setVolume(0.1);
+  assert(!track.paused && track.url.endsWith("/sou.mp3"), "unmute the current pilot");
+  music.pause();
+  music.setVolume(0.3);
+  assert(track.paused, "stay paused on volume change");
+  music.play("sou");
+  music.stop();
+  music.setVolume(0.5);
+  assert(track.paused && track.currentTime === 0 && tracks.length === 1, "silent title");
 });
 
 function newGame() {

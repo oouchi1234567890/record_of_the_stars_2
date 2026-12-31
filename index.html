@@ -117,6 +117,17 @@
                 <span id="pilotRole"></span>
               </div>
               <div id="pilotChoices" role="group" aria-labelledby="pilotTitle" aria-keyshortcuts="ArrowLeft ArrowRight"></div>
+              <div class="pilot-music">
+                <span class="pilot-track">
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 14V5l10-2v10M7 8l10-2"/><ellipse cx="4.5" cy="14.5" rx="2.5" ry="2"/><ellipse cx="14.5" cy="13" rx="2.5" ry="2"/></svg>
+                  <span id="pilotTheme" aria-live="polite"></span>
+                </span>
+                <label class="title-audio">
+                  <span data-i18n="hud.bgm">BGM</span>
+                  <input id="pilotBgm" type="range" min="0" max="100" value="20"/>
+                  <output for="pilotBgm">20%</output>
+                </label>
+              </div>
             </section>
 
             <ol id="titleRoute" class="route" data-panel="mission load"></ol>
@@ -172,8 +183,8 @@
             <div data-panel="settings">
               <label class="title-audio">
                 <span data-i18n="hud.bgm">BGM</span>
-                <input id="titleBgm" type="range" min="0" max="100" value="0"/>
-                <output for="titleBgm">0%</output>
+                <input id="titleBgm" type="range" min="0" max="100" value="20"/>
+                <output for="titleBgm">20%</output>
               </label>
               <label class="title-audio">
                 <span data-i18n="hud.volume">効果音</span>
@@ -282,10 +293,10 @@
               min="0"
               max="100"
               step="1"
-              value="0"
+              value="20"
               aria-label="戦闘中のBGM音量 / Battle music volume"
             />
-            <output id="bgmVolumeValue" for="bgmVolumeSlider">0%</output>
+            <output id="bgmVolumeValue" for="bgmVolumeSlider">20%</output>
           </label>
           <label class="volume-control" for="battleVolumeSlider">
             <span data-i18n="hud.volume">効果音</span>

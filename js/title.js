@@ -178,7 +178,10 @@ function createTitleScreen({ start, resume, load }) {
     if (event.target === dialog) dialog.close();
   });
   dialog.addEventListener("close", () => {
-    if (root.classList.contains("active")) refresh();
+    // 出撃直後にも close が届く。タイトルに戻ったときだけ試聴を終了する。
+    if (!root.classList.contains("active") || dialog.open) return;
+    BackgroundMusic.stop();
+    refresh();
   });
   dialog.addEventListener("keydown", (event) => {
     if (event.key === "Enter" && event.target.id === "panelTitle" && !event.repeat) {

@@ -49,7 +49,9 @@ function createHangar() {
     }
     document.getElementById("pilotName").textContent = pilotLabel(id);
     document.getElementById("pilotRole").textContent = translated(FAMILY[id].role);
+    document.getElementById("pilotTheme").textContent = translated(FAMILY[id].theme);
     document.getElementById("launchPilot").replaceChildren(portrait(id), translated(FAMILY[id].name));
+    BackgroundMusic.play(id);
   }
 
   function select(id) {

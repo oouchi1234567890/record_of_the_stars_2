@@ -197,43 +197,78 @@ const AudioFX = (function () {
   };
 })();
 
-// 戦闘中にループ再生するBGM。効果音とは別の音量で管理する
+// パイロット選択と戦闘で同じ再生位置を引き継ぐ。選ばれた曲だけを読み込む。
 const BackgroundMusic = (function () {
-  const TRACK_URL = "assets/move/bokutachi-no-kido.mp3";
   let track = null;
+  let activePilot = null;
+  let loadedPilot = null;
   let volume = 0;
+  let gain = null;
 
-  function ensureTrack() {
-    if (track) return track;
-    if (typeof Audio === "undefined") return null;
-    track = new Audio(TRACK_URL);
-    track.loop = true;
-    track.preload = "auto";
-    track.volume = volume * volume;
-    return track;
+  function updateVolume() {
+    const level = volume * volume;
+    if (!gain) {
+      track.volume = level;
+      if (Math.abs(track.volume - level) < 0.0001) return true;
+      // 音量が固定されたブラウザでは別のゲインを使い、設定できなければ大音量で再生しない。
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      try {
+        const context = new AC();
+        const node = context.createGain();
+        context.createMediaElementSource(track).connect(node);
+        node.connect(context.destination);
+        gain = node;
+      } catch {
+        return false;
+      }
+    }
+    gain.gain.value = level;
+    if (gain.context.state === "suspended") gain.context.resume().catch(() => {});
+    return true;
   }
+
+  function sync() {
+    if (!activePilot || volume === 0 || (typeof document !== "undefined" && document.hidden)) {
+      track?.pause();
+      return;
+    }
+    if (typeof Audio === "undefined") return;
+    if (!track) {
+      track = new Audio();
+      track.loop = true;
+    }
+    if (loadedPilot !== activePilot) {
+      track.pause();
+      track.src = "assets/music/" + activePilot + ".mp3";
+      loadedPilot = activePilot;
+    }
+    if (!updateVolume()) return;
+    // 連続して別の子を選ぶと前の play() は中断される。古い曲は再開しない。
+    if (track.paused) track.play().catch(() => {});
+  }
+
+  if (typeof document !== "undefined") document.addEventListener("visibilitychange", sync);
 
   return {
     setVolume(v) {
       volume = clamp(Number(v) || 0, 0, 1);
-      const audio = ensureTrack();
-      if (audio) audio.volume = volume * volume;
+      sync();
     },
     getVolume() {
       return volume;
     },
-    play() {
-      if (volume <= 0) return;
-      const audio = ensureTrack();
-      if (audio) audio.play().catch(() => {});
+    play(pilot) {
+      activePilot = PILOT_IDS.includes(pilot) ? pilot : PILOT_IDS[0];
+      sync();
     },
     pause() {
-      if (track) track.pause();
+      activePilot = null;
+      track?.pause();
     },
     stop() {
-      if (!track) return;
-      track.pause();
-      track.currentTime = 0;
+      this.pause();
+      if (track) track.currentTime = 0;
     }
   };
 })();

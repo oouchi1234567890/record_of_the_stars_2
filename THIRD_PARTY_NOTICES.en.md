@@ -17,17 +17,29 @@ Copyright 2020 The Kiwi Maru Project Authors (https://github.com/Kiwi-KawagotoKa
 
 ## Battle music
 
-The battle theme “Our Orbit” (ぼくたちの軌道) runs at 110 BPM and loops every 52 bars. It was generated with ElevenLabs Music and adjusted for volume and looping in the game.
+The seven instrumental themes that play during pilot selection and battle were created with ElevenLabs Music. The files are in `assets/music/`.
+
+| Pilot | Theme | File |
+| --- | --- | --- |
+| Kakeru | I Hear It Again! | `kakeru.mp3` |
+| Minaho | White Crayon Orbit | `minaho.mp3` |
+| Sou | Stop and Turn! | `sou.mp3` |
+| Okyou | Jump to Eight | `okyou.mp3` |
+| Yumi | Through the Gap! | `yumi.mp3` |
+| Ayumi | Half a Biscuit Each | `ayumi.mp3` |
+| Sora | Blue Arrows, Red Way Home | `sora.mp3` |
 
 Created in collaboration with ElevenLabs. [ElevenLabs Music Terms](https://elevenlabs.io/music-terms)
 
 **For streamers and video creators**
 
-- This is the only music track that plays in the game. The game synthesizes its sound effects. To leave music out of a recording, open **Settings** on the title screen and set **BGM** to **0%**. You can adjust **SFX** independently. Check both levels before going live because the game remembers your settings.
+- The game synthesizes its sound effects. To leave music out of a recording, open **Settings** on the title screen and set **BGM** to **0%** before opening the launch screen. You can adjust **SFX** independently. Check both levels before going live because the game remembers your settings.
 - If you include the music, check the music terms above and your platform’s rules. YouTube lists AI-generated music as an example that requires disclosure. Follow [YouTube’s disclosure guidance](https://support.google.com/youtube/answer/14328491?hl=en).
-- [Permission to stream the game](LICENSE.en.md#streaming-and-gameplay-videos) does not grant the right to extract and distribute the track on its own.
+- [Permission to stream the game](LICENSE.en.md#streaming-and-gameplay-videos) does not grant the right to extract and distribute individual tracks.
 
 ## Archive film and previous soundtrack
+
+The previous battle theme “Our Orbit” (ぼくたちの軌道), created with ElevenLabs Music, remains in `assets/move/bokutachi-no-kido.mp3`. It no longer plays in the game.
 
 **Archive → Files → 03** opens the [original film](https://www.youtube.com/watch?v=xx4ktCNrGfQ) in a separate tab. Neither the film nor the former battle track plays during Hoshi no Kiroku 2 gameplay. If you include footage or audio from that video, check its terms separately.
 

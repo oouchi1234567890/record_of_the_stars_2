@@ -31,7 +31,7 @@ Use the up and down arrows and Enter, or click an item. Switch between Japanese 
 - **Boss Rush** pits you against all six bosses in a race against the clock.
 - **Training** lets you choose a formation or opponent and try different ships and weapons.
 - **Archive** lets you reread transmissions and relay records, meet the seven pilots, look up enemy tactics and replay unlocked endings.
-- **Settings** adjusts the team name, difficulty, music and effects volume. Both audio sliders start at zero. Turn up the music before launch to hear the battle theme, “Our Orbit”.
+- **Settings** adjusts the team name, difficulty, music and effects volume. Music starts at **20%** and sound effects at **0%**. The game remembers your settings, including a volume of 0%.
 - **Continue** appears when you have a save or a suspended battle. After the story ends, open **Results** to replay the ending. Returning to the title from pause also lets you resume the exact moment you suspended within the same page.
 
 ## Pilots and ships
@@ -39,6 +39,8 @@ Use the up and down arrows and Enter, or click an item. Switch between Japanese 
 Choose Kakeru (7), Minaho (6), Sou (7), Okyou (6), Yumi (7), Ayumi (6) or Sora (7) in every mode. The seven first graders fly together. Each child can pilot any ship. Ship choice determines performance.
 
 Click or tap a portrait at the top of the launch screen, or use the left and right arrow keys. A gold frame and check mark show your choice. On narrow screens the Launch button also shows the selected pilot’s face and name.
+
+In every mode, the launch screen plays the selected pilot’s theme and shows its title. The music changes when you switch pilots and keeps playing when you change ships or launch into battle. **Continue** plays the saved pilot’s theme. The **BGM** slider on the launch screen shares its setting with the battle screen and **Settings**.
 
 ![Launch screen with Sora selected from seven portraits and AQUA-01 selected as her ship](docs/screenshots/en/pilots-panel.jpg)
 
@@ -347,6 +349,8 @@ record_of_the_stars_2/
 │  ├─ fonts/
 │  │  ├─ hoshi-maru-medium.woff2
 │  │  └─ OFL.txt
+│  ├─ music/
+│  │  └─ *.mp3
 │  └─ move/
 │     ├─ 星のきろく_フル.mp4
 │     ├─ bokutachi-no-kido.mp3
@@ -381,7 +385,7 @@ The automated tests mock browser APIs such as Canvas and `localStorage` and veri
 - In-game sound effects are synthesized in real time with Web Audio API oscillators.
 - The game includes Hoshi Maru, a lightweight subset of Kiwi Maru Medium. It loads directly from the game files. See the [font license and usage notes](THIRD_PARTY_NOTICES.en.md#font).
 - The local copy of the original film, `assets/move/星のきろく_フル.mp4`, uses audio provided under the Pixabay Content License. License certificates are stored in `assets/move/*.txt`.
-- The battle theme “Our Orbit” (ぼくたちの軌道) runs at 110 BPM and loops every 52 bars. The game loads `assets/move/bokutachi-no-kido.mp3`. Created in collaboration with ElevenLabs. [ElevenLabs Music Terms](https://elevenlabs.io/music-terms)
+- The [seven pilot themes](THIRD_PARTY_NOTICES.en.md#battle-music) were created with ElevenLabs Music and are stored in `assets/music/`. Created in collaboration with ElevenLabs. [ElevenLabs Music Terms](https://elevenlabs.io/music-terms)
 - No external libraries are used. The game is implemented in Vanilla JavaScript.
 
 ## Origins of the First Game

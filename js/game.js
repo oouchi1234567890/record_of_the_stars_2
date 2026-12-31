@@ -759,7 +759,7 @@ function saveVolume(value) {
 
 function loadBgmVolume() {
   const saved = readSetting(BGM_VOLUME_KEY);
-  if (saved === null) return 0;
+  if (saved === null) return 0.2;
   const v = Number(saved);
   return Number.isFinite(v) ? clamp(v, 0, 1) : 0;
 }

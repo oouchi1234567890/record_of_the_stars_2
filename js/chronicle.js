@@ -6,30 +6,37 @@ const PILOT_IDS = Object.freeze(["kakeru", "minaho", "sou", "okyou", "yumi", "ay
 const CAT_IDS = Object.freeze(["gokuu", "rei", "rin"]);
 const FAMILY = {
   kakeru: {
+    theme: ["きこえた、もういちど！", "I Hear It Again!"],
     name: ["カケル", "Kakeru"], age: 7, role: ["声を集める子", "The sound collector"], portrait: [26, 22, 78],
     bio: ["気に入った音は、なんでも録音する。夢で聞いた声だけは録れなかった。となりのブランコの子に、勇気を出して声をかけた。", "He records every sound he likes. The one voice he couldn’t record came to him in a dream. He worked up the courage to speak to the girl on the next swing."],
   },
   minaho: {
+    theme: ["白いクレヨンの軌道", "White Crayon Orbit"],
     name: ["ミナホ", "Minaho"], age: 6, role: ["白い丸の絵描き", "The girl who drew a white circle"], portrait: [29, 22, 79],
     bio: ["白いクレヨンがいちばん短い。黒い紙に、夢で見た光を何度も描いた。校庭で下を向いていたカケルの隣に座った子。", "Her white crayon is worn to a stub from drawing the light in her dream on black paper. She sat down beside Kakeru in the schoolyard."],
   },
   sou: {
+    theme: ["ぴたっ！とターン", "Stop and Turn!"],
     name: ["ソウ", "Sou"], age: 7, role: ["曲がり角の名人", "Cornering ace"], portrait: [29, 22, 80],
     bio: ["ゲームでは、ぐんと速く飛んで、ぴたっと止まるのが得意。曲がるとき、つられて体も傾く。", "In the game, he can fly at full speed and stop on a dime. He still leans into every turn."],
   },
   okyou: {
+    theme: ["はちまで跳んだら", "Jump to Eight"],
     name: ["おキョウ", "Okyou"], age: 6, role: ["八つ数える子", "The one who counts to eight"], portrait: [27, 23, 80],
     bio: ["縄跳びの縄に入れない子がいると、隣で拍子をとる。宇宙船の中でも、みんなに聞こえるように膝をたたく。", "When someone is afraid to jump into a skipping rope, she stands beside them and taps the beat. In the ship she drums on her knees for everyone to hear."],
   },
   yumi: {
+    theme: ["すきまをぬけて！", "Through the Gap!"],
     name: ["ユミ", "Yumi"], age: 7, role: ["すきまを飛ぶ子", "Gap finder"], portrait: [18, 22, 80],
     bio: ["追いかけっこが大好き。向こうから何か来たら、その横の、何も来ていないところを見る。", "She loves playing tag. When something rushes toward her, she looks for the open space beside it."],
   },
   ayumi: {
+    theme: ["ビスケットを、はんぶんこ", "Half a Biscuit Each"],
     name: ["アユミ", "Ayumi"], age: 6, role: ["おすそわけの名人", "Always ready to share"], portrait: [18, 22, 123],
     bio: ["休み時間のおやつを、人数ぶんに分けるのが上手。欠けたビスケットも、ちゃんと一枚ぶんに数える。", "She can divide a snack so everyone gets a piece. Even a broken biscuit counts as a whole one."],
   },
   sora: {
+    theme: ["青い矢印、赤い帰り道", "Blue Arrows, Red Way Home"],
     name: ["ソラ", "Sora"], age: 7, role: ["星の地図を描く子", "Star mapper"], portrait: [29, 23, 80],
     file: "Gemini_Generated_Image_da18d775f88d6880",
     bio: ["ランドセルの中には、ゲームの道順を描いた地図がある。行きの矢印は青、みんなで帰ってくる道は赤。", "Her schoolbag holds a map she drew of the space game. Blue arrows mark the way out. Red arrows bring everyone home."],

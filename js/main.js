@@ -149,15 +149,6 @@
     const volume = bgmVolumeSlider.valueAsNumber / 100;
     BackgroundMusic.setVolume(volume);
     saveBgmVolume(volume);
-    const bgmActive =
-      game.state === GameState.PLAYING ||
-      game.state === GameState.PAUSED ||
-      game.state === GameState.WAVE_CLEAR;
-    if (bgmActive && !bgmPausedByEscape && volume > 0) {
-      BackgroundMusic.play();
-    } else if (volume <= 0) {
-      BackgroundMusic.pause();
-    }
     syncBgmVolumeControl();
   }
 
@@ -198,7 +189,7 @@
         title.show(game.highScore, suspended);
         break;
       case GameState.PLAYING:
-        if (!bgmPausedByEscape) BackgroundMusic.play();
+        if (!bgmPausedByEscape) BackgroundMusic.play(game.pilot);
         screens.game.classList.add("active");
         canvas.focus({ preventScroll: true });
         break;
@@ -380,13 +371,16 @@
     }
   }
 
-  // タイトルと戦闘画面で同じ音量を使用する。
-  for (const [id, battleSlider] of [["titleBgm", bgmVolumeSlider], ["titleSfx", volumeSlider]]) {
+  // 設定、パイロット選択、戦闘画面で同じ音量を使用する。
+  for (const [id, battleSlider] of [
+    ["titleBgm", bgmVolumeSlider], ["pilotBgm", bgmVolumeSlider], ["titleSfx", volumeSlider],
+  ]) {
     const slider = document.getElementById(id);
     const output = slider.nextElementSibling;
     const sync = () => {
       slider.value = battleSlider.value;
       output.value = slider.value + "%";
+      slider.setAttribute("aria-valuetext", output.value);
     };
     slider.addEventListener("input", () => {
       battleSlider.value = slider.value;
