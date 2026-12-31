@@ -12,7 +12,7 @@ Use the up and down arrows and Enter, or click an item. Switch between Japanese 
 
 - **New Game** opens the prologue, The Light Returns. Enter your name, select a difficulty and launch. Clear the first wave to receive a transmission.
 - **Endless** starts defense immediately with the current settings.
-- **Archive** includes a memory of the sea, a report on the signal, the film from [the original game](https://oouchi1234567890.github.io/record_of_the_stars/) and the ECHO field test log.
+- **Archive** lets you reread transmissions and memory fragments, meet the family and look up enemy tactics.
 - **Settings** adjusts the operator name, difficulty, music and effects volume.
 - **Continue** previews your story checkpoint before launch. Returning to the title from pause also lets you resume the exact moment you suspended within the same page.
 
@@ -25,6 +25,21 @@ The route travels from Earth to the Moon, Mars, Jupiter, Saturn and the Stellar 
 - One story slot lives in the current browser's `localStorage`. Use the same origin or local file path. Clearing site data removes the save. Retry failed saves from pause or the stage results screen.
 - After wave 30, Results shows the completed run. New Game requires confirmation to overwrite a save.
 - Endless leaves the story slot untouched. It only supports in-page resume. R starts Endless again from wave 1.
+
+## Family transmissions and the Archive
+
+Kakeru calls from Earth to report that he can hear the ocean through the receiver at home. Use **Previous** and **Next** to review conversations in the prologue and after clearing a wave. You can launch or choose an upgrade at any point in the conversation.
+
+Open the Archive from the title menu to explore four tabs. You can also check the collection from the pause screen during battle.
+
+- **Records** holds 18 entries, three per stage. Clear waves 1 and 5 of each Story stage to receive 12 transmissions. Destroy each stage’s special drone to recover one of six memory fragments. You can also recover missed fragments in Endless.
+- **Family** introduces Grandpa Sousuke, Grandma Kyoko, Kakeru’s parents Shin and Miho, Kakeru, the guardian Gokuu and the yokai cat Rei. The eighth profile is a memory of young Kakeru preserved in the crystal. Each profile opens the full character artwork.
+- **Enemies** shows standard drones, special drones and bosses. Select one to see its appearance, base HP and tactical tips.
+- **Files** includes the memory of the sea, the signal report, the ECHO field test log and the film from [the original game](https://oouchi1234567890.github.io/record_of_the_stars/).
+
+The collection uses its own `localStorage` key, `hoshiNoKiroku2Memory`, and carries over when you start a new game. The game restores transmissions for waves cleared in earlier story saves. Those saves lack drone kill history, so defeat the matching drones to collect their fragments.
+
+If records seem to be missing, keep your site data intact and check that you are using the same browser and origin or local file path as before. If saving fails, newly collected entries remain available while the page stays open. Check browser storage permissions and free space before reloading.
 
 ## ECHO memory replay
 
@@ -127,6 +142,8 @@ record_of_the_stars_2/
 │  ├─ style.css
 │  ├─ story.css
 │  ├─ encounter.css
+│  ├─ archive.css
+│  ├─ catalog.css
 │  └─ title.css
 ├─ js/
 │  ├─ i18n.js
@@ -144,6 +161,10 @@ record_of_the_stars_2/
 │  ├─ encounter-ui.js
 │  ├─ stage.js
 │  ├─ save.js
+│  ├─ memory.js
+│  ├─ chronicle.js
+│  ├─ archive.js
+│  ├─ catalog.js
 │  ├─ story-ui.js
 │  ├─ projectile.js
 │  ├─ collision.js
@@ -152,6 +173,15 @@ record_of_the_stars_2/
 ├─ assets/
 │  ├─ images/
 │  │  └─ orbits/
+│  │     ├─ *.png
+│  │     ├─ sousuke.jpeg
+│  │     ├─ kyouko.jpeg
+│  │     ├─ shin.jpeg
+│  │     ├─ miho.jpeg
+│  │     ├─ kake.jpeg
+│  │     ├─ gokuu.jpeg
+│  │     ├─ rei.jpeg
+│  │     └─ kakeJ.jpeg
 │  └─ move/
 │     ├─ 星のきろく_フル.mp4
 │     ├─ watermello-sport-techno-477131.mp3
@@ -159,7 +189,9 @@ record_of_the_stars_2/
 ├─ tests/
 │  ├─ logic-test.js
 │  ├─ special-enemy-test.js
-│  └─ boss-test.js
+│  ├─ boss-test.js
+│  ├─ memory-test.js
+│  └─ chronicle-test.js
 ├─ README.md
 ├─ README.en.md
 └─ UPDATE_LOG.md
@@ -171,11 +203,11 @@ record_of_the_stars_2/
 node tests/logic-test.js
 ```
 
-The automated tests mock browser APIs such as Canvas and `localStorage` and verify energy consumption, combo multipliers, special drones, boss battles, the gravity field, core HP, wave progression, ECHO playback and cooldown, and compatibility with earlier saves.
+The automated tests mock browser APIs such as Canvas and `localStorage` and verify energy consumption, combo multipliers, special drones, boss battles, the gravity field, core HP, wave progression, ECHO playback and cooldown, and compatibility with earlier saves. They also check dialogue data and how the game saves and restores the collection.
 
 ## Assets
 
-- The title and six battle backdrops in `assets/images/orbits/` use artwork generated for this game. The fighter, enemies, projectiles, core and visual effects are drawn with Canvas. Each backdrop loads upon entering its location. If an image fails to load, combat continues against a star field.
+- The title backdrop and the six battle backdrops in `assets/images/orbits/*.png` use artwork generated for this game. The fighter, enemies, projectiles, core and visual effects are drawn with Canvas. Each backdrop loads upon entering its location. If an image fails to load, combat continues against a star field.
 - In-game sound effects are synthesized in real time with Web Audio API oscillators.
 - The original film in the Archive, `assets/move/星のきろく_フル.mp4`, uses audio provided under the Pixabay Content License. License certificates are stored in `assets/move/*.txt`.
 - `assets/move/watermello-sport-techno-477131.mp3` is provided under the Pixabay Content License. It is managed as a project asset and may not be redistributed or sold as a standalone asset.

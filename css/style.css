@@ -218,7 +218,7 @@ html, body {
   min-width: 0;
 }
 
-canvas {
+#gameCanvas {
   display: block;
   width: 100%;
   height: auto;
@@ -511,13 +511,6 @@ canvas {
     flex: 1 1 auto;
     width: auto;
   }
-}
-
-#firstContact {
-  color: #ffdda4;
-  max-width: 90%;
-  text-align: center;
-  font-size: 14px;
 }
 
 .reduce-effects {

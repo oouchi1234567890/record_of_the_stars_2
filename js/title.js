@@ -10,7 +10,7 @@ function createTitleScreen({ start, resume, load }) {
   const form = document.getElementById("titleForm");
   const name = document.getElementById("operatorNameInput");
   const difficulty = document.getElementById("difficultySelect");
-  const intro = document.getElementById("previousIntro");
+  const archive = document.getElementById("archiveDialog");
   const fullscreen = document.getElementById("fullscreenButton");
   const replace = document.getElementById("replaceSave");
   const warning = document.getElementById("saveWarning");
@@ -62,6 +62,7 @@ function createTitleScreen({ start, resume, load }) {
       replace.required = !["empty", "unavailable"].includes(status);
       document.getElementById("overwriteLabel").hidden = !replace.required;
       renderRoute(document.getElementById("titleRoute"), 1);
+      renderTransmission(document.getElementById("prologueCall"), PROLOGUE_CALL);
     }
     dialog.dataset.view = panel;
     document.getElementById("panelKicker").textContent = kicker;
@@ -108,7 +109,7 @@ function createTitleScreen({ start, resume, load }) {
   });
   document.getElementById("endlessButton").addEventListener("click", () => launch(false));
   document.getElementById("archiveButton").addEventListener("click", () => {
-    openPanel("archive", "STELLAR ARCHIVE", "menu.archive");
+    openArchive();
   });
   document.getElementById("settingsButton").addEventListener("click", () => {
     openPanel("settings", "SYSTEM", "menu.settings");
@@ -126,7 +127,6 @@ function createTitleScreen({ start, resume, load }) {
     if (event.target === dialog) dialog.close();
   });
   dialog.addEventListener("close", () => {
-    intro.pause();
     if (root.classList.contains("active")) refresh();
   });
   dialog.addEventListener("keydown", (event) => {
@@ -136,13 +136,10 @@ function createTitleScreen({ start, resume, load }) {
       if (dialog.dataset.view === "load") document.getElementById("loadButton").click();
     }
   });
-  intro.closest("details").addEventListener("toggle", (event) => {
-    if (!event.target.open) intro.pause();
-  });
 
   // モーダル内のフォーム操作や日本語入力には干渉しない。
   window.addEventListener("keydown", (event) => {
-    if (!root.classList.contains("active") || dialog.open || event.isComposing) return;
+    if (!root.classList.contains("active") || dialog.open || archive.open || event.isComposing) return;
     const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
     if (step) {
       event.preventDefault();

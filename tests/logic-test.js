@@ -67,6 +67,8 @@ for (const file of [
   "boss.js",
   "stage.js",
   "save.js",
+  "chronicle.js",
+  "memory.js",
   "battle-view.js",
   "echo.js",
   "game.js"
@@ -76,7 +78,7 @@ for (const file of [
 }
 
 const G = vm.runInContext(
-  "({ I18n, Game, Enemy, Boss, BOSS_TYPES, SpecialEnemy, SPECIAL_ENEMIES, beamHits, GameState, Weapon, CORE_CONFIG, ENEMY_CONFIG, EMP_CONFIG, PLAYER_CONFIG, UPGRADE_POOL, CORE_HP_BONUS_RATE, buildWave, loadVolume, saveVolume, loadBgmVolume, saveBgmVolume, STORY_STAGES, WAVES_PER_STAGE, buildStoryWave, StorySave })",
+  "({ I18n, Game, Enemy, Boss, BOSS_TYPES, SpecialEnemy, SPECIAL_ENEMIES, beamHits, GameState, Weapon, CORE_CONFIG, ENEMY_CONFIG, EMP_CONFIG, PLAYER_CONFIG, UPGRADE_POOL, CORE_HP_BONUS_RATE, buildWave, loadVolume, saveVolume, loadBgmVolume, saveBgmVolume, STORY_STAGES, WAVES_PER_STAGE, buildStoryWave, StorySave, FAMILY, CHRONICLE, PROLOGUE_CALL, MemoryLog, chapterEntry, fragmentEntry })",
   sandbox
 );
 
@@ -104,6 +106,8 @@ function assertClose(actual, expected, epsilon = 0.001, message = "") {
     throw new Error(`${message} expected=${expected} actual=${actual}`);
   }
 }
+
+require("./chronicle-test.js")({ G, test, assert, newGame, startStory, finishWave, storage });
 
 test("UI language defaults to Japanese and switches to English", () => {
   storage.clear();
@@ -885,6 +889,8 @@ test("endless keeps ECHO cooldown across waves but discards the replay and recor
 require("./special-enemy-test.js")({ G, test, assert, newGame, assertClose });
 
 require("./boss-test.js")({ G, test, assert, newGame, assertClose });
+
+require("./memory-test.js")({ G, test, assert });
 
 test("every title and HUD text is present in both languages", () => {
   const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");

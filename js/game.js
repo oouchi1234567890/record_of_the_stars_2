@@ -9,6 +9,7 @@ class Game {
     this.ctx = canvas.getContext("2d");
 
     this.state = GameState.TITLE;
+    this.newMemories = [];
     this.difficulty = loadDifficulty();
     this.score = 0;
     this.highScore = loadHighScore();
@@ -120,6 +121,7 @@ class Game {
   }
 
   loadStory(record) {
+    MemoryLog.restore(record);
     if (record.complete) return;
     this.story = true;
     this.saved = true;
@@ -175,6 +177,7 @@ class Game {
   }
 
   resetView() {
+    this.newMemories = [];
     // エンドレスも5ウェーブごとに航路を巡る。敵の生成と難易度は独立。
     const index = (this.stageNumber - 1) % STORY_STAGES.length;
     this.view.reset(STORY_STAGES[index].id);
@@ -349,7 +352,12 @@ class Game {
 
   // ===== 敵・コア関連 =====
 
+  remember(id) {
+    if (id && MemoryLog.unlock(id)) this.newMemories.push(id);
+  }
+
   destroyEnemy(enemy, awardScore = true) {
+    this.remember(fragmentEntry(enemy.type));
     enemy.dead = true;
     this.view.burst(enemy.x, enemy.y, enemy.color);
     if (awardScore) this.registerKill(enemy);
@@ -453,6 +461,7 @@ class Game {
 
   completeWave() {
     if (this.state !== GameState.PLAYING) return;
+    if (this.story) this.remember(chapterEntry(this.stageNumber, this.waveInStage));
     // コア残存耐久ボーナス
     this.lastWaveBonus = this.coreHp * CORE_HP_BONUS_RATE;
     this.addScore(this.lastWaveBonus);

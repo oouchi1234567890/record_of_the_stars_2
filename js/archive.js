@@ -1,0 +1,265 @@
+// 星のきろく2 — 通信再生と記録図鑑
+// Copyright (c) 2026 Shinsuke Oouchi. See ../LICENSE.md.
+
+const { openArchive, renderTransmission, renderReportMemories } = (() => {
+  const dialog = document.getElementById("archiveDialog");
+  const sheet = document.getElementById("sheetDialog");
+  const intro = document.getElementById("previousIntro");
+  const tabs = dialog.querySelectorAll("[data-book]");
+  const list = dialog.querySelector(".record-list");
+  const detail = dialog.querySelector(".record-detail");
+  const people = dialog.querySelector(".people-list");
+  const profile = dialog.querySelector(".profile");
+  const t = (key, params) => I18n.t("book." + key, params);
+  const code = id => "No. " + String(id).padStart(3, "0");
+  const imagePath = id => "assets/images/orbits/" + (FAMILY[id].file || id) + ".jpeg";
+  const isFragment = id => id % 3 === 2;
+  let selectedPerson = "kake";
+  let selectedEntry = 0;
+
+  function element(tag, style, text) {
+    const el = document.createElement(tag);
+    if (style) el.className = style;
+    if (text) el.textContent = text;
+    return el;
+  }
+
+  function button(style, text, action) {
+    const el = element("button", style, text);
+    el.type = "button";
+    el.addEventListener("click", action);
+    return el;
+  }
+
+  // 設定画はそのまま保持し、会話のときだけ指定された正方形を見せる。
+  function portrait(id) {
+    const frame = element("span", "family-portrait");
+    if (id === "voice") {
+      frame.classList.add("crystal-voice");
+      return frame;
+    }
+    const [x, y, size] = FAMILY[id].portrait;
+    const img = element("img");
+    img.alt = "";
+    img.src = imagePath(id);
+    img.style.width = 300 / size * 100 + "%";
+    img.style.left = -x / size * 100 + "%";
+    img.style.top = -y / size * 100 + "%";
+    frame.append(img);
+    return frame;
+  }
+
+  function speaker(id) {
+    return id === "voice" ? t("voice") : translated(FAMILY[id].name);
+  }
+
+  // 会話を読み終えなくても、出撃や次のウェーブにはいつでも進める。
+  function renderTransmission(el, scene, id) {
+    el.hidden = !scene;
+    el.replaceChildren();
+    if (!scene) return;
+    let index = 0;
+    const body = element("div", "radio-body");
+    body.setAttribute("aria-live", "polite");
+    const heading = element("div", "radio-heading",
+      (id ? code(id) : t("call")) + "　" + translated(scene.title));
+    const controls = element("div", "radio-controls");
+    const previous = button("line-prev", "‹ " + t("previous"), () => showLine(index - 1));
+    const next = button("line-next", t("next") + " ›", () => showLine(index + 1));
+    const count = element("span");
+    controls.append(previous, count, next);
+    el.append(heading, body, controls);
+
+    function showLine(n) {
+      index = n;
+      const [who, ...words] = scene.lines[index];
+      const message = element("div");
+      message.append(element("b", "", speaker(who)), element("div", "", translated(words)));
+      body.replaceChildren(portrait(who), message);
+      count.textContent = (index + 1) + " / " + scene.lines.length;
+      previous.disabled = index === 0;
+      next.disabled = index === scene.lines.length - 1;
+    }
+    showLine(0);
+  }
+
+  function renderReportMemories(screen, game) {
+    const el = screen.querySelector(".transmission");
+    screen.scrollTop = 0;
+    const id = game.story && chapterEntry(game.stageNumber, game.waveInStage);
+    if (el) renderTransmission(el, id && CHRONICLE[id - 1], id);
+    const links = screen.querySelector(".recovered");
+    links.replaceChildren();
+    for (const key of game.newMemories.filter(isFragment)) {
+      const label = t("received") + "　" + code(key) + "　" + translated(CHRONICLE[key - 1].title);
+      links.append(button("", label + "　›", () => openArchive(key)));
+    }
+    if (game.state === GameState.STORY_CLEAR) {
+      links.append(button("", I18n.t("menu.archive") + "　›", () => openArchive(id)));
+    }
+    if (!MemoryLog.saved) {
+      links.append(button("memory-retry", t("retry") + "　›", () => openArchive()));
+    }
+    links.hidden = !links.childElementCount;
+  }
+
+  function updateProgress() {
+    const percent = Math.round(MemoryLog.count / CHRONICLE.length * 100) + "%";
+    document.getElementById("collectionCount").textContent = MemoryLog.count + " / " + CHRONICLE.length;
+    document.getElementById("collectionPercent").textContent = percent;
+    dialog.querySelector(".collection-meter div").style.width = percent;
+    document.getElementById("memoryWarning").hidden = MemoryLog.saved;
+  }
+
+  function selectEntry(id) {
+    selectedEntry = id;
+    const number = Math.ceil(id / 3) || 1;
+    const stage = STORY_STAGES[number - 1];
+    for (const row of list.querySelectorAll("button")) {
+      row.setAttribute("aria-pressed", Number(row.dataset.entry || 0) === id);
+    }
+    const location = id ? stageCode(number) + "　/　" + stageText(number, "place") : "PROLOGUE　/　2188";
+    const heading = element("header", "record-banner");
+    heading.style.backgroundImage =
+      'linear-gradient(90deg, #07172a 0%, #07172aa8 55%, #07172a30), url("assets/images/orbits/' + stage.id + '.png")';
+    heading.append(element("span", "archive-code", location));
+    detail.replaceChildren(heading);
+    detail.scrollTop = 0;
+    if (id && !MemoryLog.has(id)) {
+      const hint = isFragment(id) ? t("special", { name: catalogName(stage.special) })
+        : id % 3 === 0 ? t("last", { boss: BOSS_TYPES[stage.boss].name }) : t("first");
+      heading.append(element("h3", "", code(id) + "　" + t(isFragment(id) ? "unknown" : "locked")));
+      detail.append(element("p", "record-hint", hint));
+      const target = isFragment(id) ? stage.special : id % 3 === 0 ? stage.boss : null;
+      if (target) {
+        const link = button("record-target", "", () => {
+          switchBook("catalog", target);
+          dialog.querySelector('[data-enemy="' + target + '"]').focus();
+        });
+        link.append(catalogArt(target, true), element("b", "", catalogName(target)),
+          element("span", "", t("tactics") + "　›"));
+        detail.append(link);
+      }
+      return;
+    }
+    const scene = id ? CHRONICLE[id - 1] : PROLOGUE_CALL;
+    heading.append(element("h3", "", translated(scene.title)));
+    for (const [who, ...words] of scene.lines) {
+      const row = element("div", "log-line");
+      const text = element("div");
+      text.append(element("b", "", speaker(who)), element("div", "", translated(words)));
+      row.append(portrait(who), text);
+      detail.append(row);
+    }
+    if (!id) detail.append(element("p", "record-hint", t("help")));
+  }
+
+  function renderMemories() {
+    list.replaceChildren(button("record-row prologue", t("prologue"), () => selectEntry(0)));
+    CHRONICLE.forEach((scene, i) => {
+      const id = i + 1;
+      if (i % 3 === 0) {
+        const number = i / 3 + 1;
+        list.append(element("div", "record-group", stageCode(number) + "　" + stageText(number, "place")));
+      }
+      const row = button("record-row", "", () => selectEntry(id));
+      const unlocked = MemoryLog.has(id);
+      row.dataset.entry = id;
+      row.classList.toggle("waiting", !unlocked);
+      const kind = isFragment(id) ? "fragment" : "call";
+      row.append(element("span", "", code(id)),
+        element("span", "", unlocked ? translated(scene.title) : t(kind)));
+      if (!unlocked) {
+        const lock = element("span", "record-lock");
+        lock.setAttribute("aria-label", t(isFragment(id) ? "unknown" : "locked"));
+        row.append(lock);
+      }
+      list.append(row);
+    });
+    selectEntry(selectedEntry);
+    const active = list.querySelector('[aria-pressed="true"]');
+    list.scrollTop = active.offsetTop - (list.clientHeight - active.offsetHeight) / 2;
+  }
+
+  function showSheet() {
+    const img = sheet.querySelector("img");
+    img.alt = translated(FAMILY[selectedPerson].name);
+    img.src = imagePath(selectedPerson);
+    document.getElementById("sheetName").textContent = img.alt;
+    sheet.showModal();
+  }
+
+  function selectPerson(id) {
+    selectedPerson = id;
+    for (const item of people.children) item.setAttribute("aria-pressed", item.dataset.person === id);
+    const person = FAMILY[id];
+    const text = element("div", "profile-text");
+    text.append(element("span", "profile-role", translated(person.role)),
+      element("h3", "", translated(person.name)), element("p", "", translated(person.bio)),
+      button("show-sheet", t("sheet") + "　↗", showSheet));
+    profile.replaceChildren(portrait(id), text);
+  }
+
+  function renderPeople() {
+    people.replaceChildren();
+    for (const [id, person] of Object.entries(FAMILY)) {
+      const tile = button("family-tile", "", () => selectPerson(id));
+      tile.dataset.person = id;
+      const name = element("span", "", translated(person.name));
+      if (id === "kyoko" && I18n.language === "ja") {
+        name.replaceChildren(name.textContent.slice(0, 2), element("wbr"), name.textContent.slice(2));
+      }
+      tile.append(portrait(id), name);
+      people.append(tile);
+    }
+    selectPerson(selectedPerson);
+  }
+
+  function switchBook(book, target) {
+    intro.pause();
+    for (const tab of tabs) {
+      const active = tab.dataset.book === book;
+      tab.setAttribute("aria-pressed", active);
+      document.getElementById(tab.getAttribute("aria-controls")).hidden = !active;
+    }
+    if (book === "memories") renderMemories();
+    if (book === "people") renderPeople();
+    if (book === "catalog") renderCatalog(target);
+    dialog.scrollTop = 0;
+  }
+
+  function openArchive(id) {
+    MemoryLog.load();
+    selectedEntry = id ?? CHRONICLE.reduce((last, _, i) => MemoryLog.has(i + 1) ? i + 1 : last, 0);
+    updateProgress();
+    dialog.showModal();
+    switchBook("memories");
+  }
+
+  for (const tab of tabs) tab.addEventListener("click", () => switchBook(tab.dataset.book));
+  for (const modal of [dialog, sheet]) {
+    modal.querySelector(".close-book").addEventListener("click", () => modal.close());
+    modal.addEventListener("click", event => {
+      if (event.target !== modal) return;
+      const rect = modal.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right ||
+          event.clientY < rect.top || event.clientY > rect.bottom) modal.close();
+    });
+  }
+  document.getElementById("retryMemory").addEventListener("click", () => {
+    if (MemoryLog.retry()) {
+      for (const notice of document.querySelectorAll(".memory-retry")) {
+        const links = notice.parentElement;
+        notice.remove();
+        links.hidden = !links.childElementCount;
+      }
+    }
+    updateProgress();
+  });
+  intro.closest("details").addEventListener("toggle", event => {
+    if (!event.target.open) intro.pause();
+  });
+  dialog.addEventListener("close", () => intro.pause());
+
+  return { openArchive, renderTransmission, renderReportMemories };
+})();

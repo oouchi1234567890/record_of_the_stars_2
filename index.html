@@ -12,6 +12,8 @@
     <link rel="stylesheet" href="css/title.css" />
     <link rel="stylesheet" href="css/story.css" />
     <link rel="stylesheet" href="css/encounter.css" />
+    <link rel="stylesheet" href="css/archive.css" />
+    <link rel="stylesheet" href="css/catalog.css" />
   </head>
   <body>
     <div class="app">
@@ -116,6 +118,7 @@
               <p data-i18n="story.body1"></p>
               <blockquote data-i18n="story.signal"></blockquote>
               <p data-i18n="story.objective"></p>
+              <div id="prologueCall" class="transmission"></div>
             </div>
 
             <div data-panel="mission settings" class="pilot-options">
@@ -147,32 +150,6 @@
               </label>
               <p class="note" data-i18n="menu.settingsNote"></p>
             </div>
-            <div data-panel="archive" class="records">
-              <details open>
-                <summary data-i18n="archive.memory"></summary>
-                <p data-i18n="archive.sea"></p>
-                <p data-i18n="archive.sea2"></p>
-              </details>
-              <details>
-                <summary data-i18n="archive.signal"></summary>
-                <p data-i18n="archive.report"></p>
-                <blockquote data-i18n="story.signal"></blockquote>
-                <p data-i18n="archive.risk"></p>
-              </details>
-              <details>
-                <summary data-i18n="archive.first"></summary>
-                <p data-i18n="archive.recap"></p>
-                <video id="previousIntro" controls preload="none" playsinline>
-                  <source src="assets/move/星のきろく_フル.mp4" type="video/mp4" />
-                  <span data-i18n="intro.unsupported"></span>
-                </video>
-              </details>
-              <details>
-                <summary data-i18n="archive.echo"></summary>
-                <p data-i18n="archive.echoLog"></p>
-                <p data-i18n="archive.echoTip"></p>
-              </details>
-            </div>
             <div data-panel="controls">
               <p data-i18n="instructions.goal"></p>
               <dl class="key-list">
@@ -200,7 +177,7 @@
               <p class="note" data-i18n="save.hint"></p>
               <button class="panel-action" type="submit" id="startButton" data-i18n="action.start">出撃する</button>
             </div>
-            <button class="panel-action" type="submit" data-panel="settings archive controls" data-i18n="action.back">タイトルに戻る</button>
+            <button class="panel-action" type="submit" data-panel="settings controls" data-i18n="action.back">タイトルに戻る</button>
           </form>
         </dialog>
       </section>
@@ -306,6 +283,7 @@
               >
                 再開
               </button>
+              <button id="pauseArchive" class="btn" data-i18n="menu.archive"></button>
               <button
                 id="pauseToTitleButton"
                 class="btn"
@@ -326,7 +304,8 @@
                 <span data-i18n="waveClear.currentScore">現在の得点：</span
                 ><strong id="waveClearScore">0</strong>
               </p>
-              <p id="firstContact" data-i18n="story.contact" hidden></p>
+              <div class="transmission" hidden></div>
+              <div class="recovered" hidden></div>
               <p class="upgrade-caption" data-i18n="waveClear.caption">
                 強化を1つ選択して次のウェーブへ
               </p>
@@ -338,6 +317,8 @@
                 <span class="report-label" id="clearedNumber"></span>
                 <h2 id="clearedName"></h2>
                 <p class="report-score"></p>
+                <div class="transmission" hidden></div>
+                <div class="recovered" hidden></div>
                 <ol class="route"></ol>
                 <p id="nextLocation"></p>
                 <p id="stageMessage"></p>
@@ -356,6 +337,8 @@
                 <span class="report-label">ALL STAGES CLEAR</span>
                 <h2 data-i18n="stage.allClear"></h2>
                 <p class="report-score"></p>
+                <div class="transmission" hidden></div>
+                <div class="recovered" hidden></div>
                 <ol class="route"></ol>
                 <p data-i18n="stage.final"></p>
                 <p class="save-status" role="status"></p>
@@ -379,6 +362,7 @@
                 <span data-i18n="gameOver.highScore">ハイスコア：</span
                 ><strong id="gameOverHighScore">0</strong>
               </p>
+              <div class="recovered" hidden></div>
               <button
                 id="retryButton"
                 class="btn btn-primary"
@@ -495,6 +479,73 @@
       </section>
     </div>
 
+    <dialog id="archiveDialog" aria-labelledby="archiveHeading">
+      <header class="archive-header">
+        <div>
+          <span class="archive-code">STELLAR ARCHIVE</span>
+          <h2 id="archiveHeading" data-i18n="menu.archive"></h2>
+        </div>
+        <div class="collection">
+          <span data-i18n="book.collection"></span>
+          <b id="collectionCount"></b>
+          <span id="collectionPercent"></span>
+          <div class="collection-meter"><div></div></div>
+        </div>
+        <button id="archiveClose" class="close-book" type="button" autofocus aria-label="閉じる / Close">×</button>
+      </header>
+      <div class="book-nav">
+        <button data-book="memories" aria-controls="memoryPage" data-i18n="book.memories"></button>
+        <button data-book="people" aria-controls="peoplePage" data-i18n="book.people"></button>
+        <button data-book="catalog" aria-controls="catalogPage" data-i18n="book.catalog"></button>
+        <button data-book="files" aria-controls="filesPage" data-i18n="book.files"></button>
+      </div>
+      <div id="memoryWarning" role="status" hidden>
+        <span data-i18n="book.warning"></span>
+        <button id="retryMemory" data-i18n="save.retry"></button>
+      </div>
+      <section id="memoryPage">
+        <div class="record-list"></div>
+        <article class="record-detail"></article>
+      </section>
+      <section id="peoplePage" hidden>
+        <div class="people-list"></div>
+        <article class="profile"></article>
+      </section>
+      <section id="catalogPage" hidden></section>
+      <section id="filesPage" class="records" hidden>
+        <details open>
+          <summary data-i18n="archive.memory"></summary>
+          <p data-i18n="archive.sea"></p>
+          <p data-i18n="archive.sea2"></p>
+        </details>
+        <details>
+          <summary data-i18n="archive.signal"></summary>
+          <p data-i18n="archive.report"></p>
+          <blockquote data-i18n="story.signal"></blockquote>
+          <p data-i18n="archive.risk"></p>
+        </details>
+        <details>
+          <summary data-i18n="archive.first"></summary>
+          <p data-i18n="archive.recap"></p>
+          <video id="previousIntro" controls preload="none" playsinline>
+            <source src="assets/move/星のきろく_フル.mp4" type="video/mp4" />
+            <span data-i18n="intro.unsupported"></span>
+          </video>
+        </details>
+        <details>
+          <summary data-i18n="archive.echo"></summary>
+          <p data-i18n="archive.echoLog"></p>
+          <p data-i18n="archive.echoTip"></p>
+        </details>
+      </section>
+    </dialog>
+    <dialog id="sheetDialog" aria-labelledby="sheetName">
+      <div><span id="sheetName"></span>
+        <button class="close-book" type="button" aria-label="閉じる / Close">×</button>
+      </div>
+      <img alt="" />
+    </dialog>
+
     <script src="js/i18n.js"></script>
     <script src="js/config.js"></script>
     <script src="js/collision.js"></script>
@@ -508,10 +559,14 @@
     <script src="js/boss.js"></script>
     <script src="js/stage.js"></script>
     <script src="js/save.js"></script>
+    <script src="js/chronicle.js"></script>
+    <script src="js/memory.js"></script>
     <script src="js/battle-view.js"></script>
     <script src="js/echo.js"></script>
     <script src="js/game.js"></script>
     <script src="js/story-ui.js"></script>
+    <script src="js/catalog.js"></script>
+    <script src="js/archive.js"></script>
     <script src="js/title.js"></script>
     <script src="js/encounter-ui.js"></script>
     <script src="js/main.js"></script>

@@ -1,0 +1,130 @@
+/* 星のきろく2 — 敵機図鑑 */
+#catalogPage:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 20px;
+  color: #e3efff;
+  font-family: "Segoe UI", Meiryo, sans-serif;
+}
+#catalogPage .catalog-index {
+  display: grid;
+  grid-template-rows: repeat(3, auto 1fr);
+  align-items: center;
+  gap: 7px;
+}
+#catalogPage .catalog-group {
+  margin: 0;
+  color: #ffdda0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: .09em;
+}
+#catalogPage .catalog-index h3 { display: flex; gap: 12px; align-items: center; }
+#catalogPage .catalog-index h3::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #7297c146;
+}
+#catalogPage .catalog-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 5px;
+}
+#catalogPage .catalog-row button {
+  cursor: pointer;
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  padding: 8px 0;
+  margin: 0;
+  font: 12px/1.4 "Segoe UI", Meiryo, sans-serif;
+  color: #c3d4ee;
+  background: #091b35ad;
+  border: 1px solid #34506b;
+  border-radius: 5px;
+}
+#catalogPage .catalog-row button:hover { background: #1b3551; }
+#catalogPage .catalog-row button:focus-visible { outline: 2px solid white; outline-offset: 1px; }
+#catalogPage .catalog-row button[aria-pressed="true"] {
+  background: #f4cf8317;
+  border-color: #ffd78f;
+  color: #ffe4b0;
+}
+#catalogPage canvas {
+  display: block;
+  background: transparent;
+  width: min(50px, 90%);
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+#catalogPage .catalog-detail {
+  min-height: 390px;
+  box-sizing: border-box;
+  padding: 16px;
+  background: radial-gradient(ellipse at 50% 27%, #173754b5, transparent 65%), #07162ccb;
+  border: 1px solid #355574;
+  border-radius: 8px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  text-align: center;
+  gap: 12px;
+}
+#catalogPage .catalog-portrait {
+  width: min(175px, 100%);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px dashed #93c0ef54;
+  box-shadow: 0 0 0 6px #3d71941f, inset 0 0 35px #020a1e88;
+}
+#catalogPage .catalog-portrait canvas { width: 92%; }
+#catalogPage .catalog-info h3 {
+  margin: 4px 0;
+  color: #f3f8ff;
+  font-size: 21px;
+  line-height: 1.25;
+  letter-spacing: .06em;
+}
+#catalogPage .catalog-stats { font-size: 12px; line-height: 1.6; color: #97dbf4; }
+#catalogPage .catalog-detail p {
+  margin: 0;
+  padding-top: 10px;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.7;
+  border-top: 1px solid #7297c146;
+  width: 100%;
+}
+@media (max-width: 885px) {
+  #catalogPage:not([hidden]) { gap: 12px; }
+  #catalogPage .catalog-row button { font-size: 11px; }
+}
+@media (max-width: 780px) {
+  #catalogPage:not([hidden]) { grid-template-columns: 1fr; }
+  #catalogPage .catalog-detail {
+    grid-row: 1;
+    min-height: 210px;
+    grid-template-columns: 30% 1fr;
+    padding: 12px;
+    gap: 8px 14px;
+    text-align: left;
+    justify-items: start;
+    align-items: center;
+  }
+  #catalogPage .catalog-detail p { grid-column: 1 / -1; font-size: 13px; line-height: 1.5; }
+  #catalogPage .catalog-portrait { max-width: 100px; justify-self: center; }
+  #catalogPage .catalog-info h3 { font-size: 17px; }
+  #catalogPage .catalog-row button { padding: 4px 0; }
+}
+@media (max-width: 530px) {
+  #catalogPage .catalog-row button span { display: none; }
+  #catalogPage .catalog-index { gap: 4px; }
+  #catalogPage .catalog-portrait { width: 100%; }
+}

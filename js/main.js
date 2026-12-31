@@ -4,6 +4,8 @@
 
 (function () {
   const canvas = document.getElementById("gameCanvas");
+  MemoryLog.load();
+  MemoryLog.restore(StorySave.load().data);
   const game = new Game(canvas);
   let bgmPausedByEscape = false;
 
@@ -62,7 +64,8 @@
   const volumeSliders = new Set([bgmVolumeSlider, volumeSlider]);
   const weaponButtons = Array.from(document.querySelectorAll(".weapon-btn"));
 
-  const firstContact = document.getElementById("firstContact");
+  document.getElementById("pauseArchive").addEventListener("click", () => openArchive());
+  const archive = document.getElementById("archiveDialog");
   let suspended = false;
   const waveClearBonusEl = document.getElementById("waveClearBonus");
   const waveClearScoreEl = document.getElementById("waveClearScore");
@@ -188,7 +191,7 @@
       case GameState.WAVE_CLEAR:
         screens.game.classList.add("active");
         screens.waveClear.classList.add("active");
-        firstContact.hidden = !game.story || game.wave !== 1;
+        renderReportMemories(screens.waveClear, game);
         waveClearBonusEl.textContent = game.lastWaveBonus;
         waveClearScoreEl.textContent = game.score;
         renderUpgradeChoices();
@@ -199,13 +202,15 @@
         screens.game.classList.add("active");
         screens[state].classList.add("active");
         renderStageReport(game, screens[state]);
-        screens[state].querySelector("button:not([hidden])").focus({ preventScroll: true });
+        renderReportMemories(screens[state], game);
+        screens[state].querySelector("#nextStageButton, .report-home").focus({ preventScroll: true });
         break;
       case GameState.GAME_OVER:
         bgmPausedByEscape = false;
         BackgroundMusic.stop();
         screens.game.classList.add("active");
         screens.gameOver.classList.add("active");
+        renderReportMemories(screens.gameOver, game);
         gameOverScoreEl.textContent = game.score;
         gameOverWaveEl.textContent = game.story
           ? "STAGE " + game.stageNumber + " / WAVE " + game.waveInStage : game.wave;
@@ -363,7 +368,7 @@
   ]);
 
   window.addEventListener("keydown", (event) => {
-    if (game.state === GameState.TITLE || event.isComposing) return;
+    if (game.state === GameState.TITLE || archive.open || event.isComposing) return;
     // 音量スライダーの矢印キー操作を自機移動として扱わない
     if (volumeSliders.has(event.target) && event.code.startsWith("Arrow")) return;
 

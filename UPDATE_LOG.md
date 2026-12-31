@@ -1,5 +1,12 @@
 # Update Log
 
+## Hoshi no Kiroku 2 · Phase 6
+
+- Added family conversations to the prologue and wave results. Players can go back and forth through the dialogue or launch and choose upgrades immediately.
+- Added 18 collectible entries across six stages. Clear Story waves 1 and 5 in each stage for 12 transmissions and defeat the six special drone types in Story or Endless for memory fragments.
+- Organized the Archive into four tabs for collected records, family profiles, enemy tactics and reference material including the original film. All eight profiles open the full artwork, including the crystal’s memory of young Kakeru.
+- Saved the collection independently across runs and restored earned transmissions from earlier story checkpoints. Added tests for story content and collection persistence.
+
 ## Hoshi no Kiroku 2 · Phase 5
 
 - Added six special drones to Story and Endless, from laser Snipers to Mirrors that copy your movements.
