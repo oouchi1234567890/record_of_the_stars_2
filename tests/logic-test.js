@@ -95,9 +95,9 @@ function assertClose(actual, expected, epsilon = 0.001, message = "") {
 test("UI language defaults to Japanese and switches to English", () => {
   storage.clear();
   G.I18n.setLanguage("ja");
-  assert(G.I18n.t("title.name") === "星のきろく", "Japanese title");
+  assert(G.I18n.t("page.title") === "星のきろく2 ― 消えた星からの応答 ―", "Japanese title");
   assert(G.I18n.setLanguage("en"), "English is supported");
-  assert(G.I18n.t("title.name") === "Hoshi no Kiroku", "English title");
+  assert(G.I18n.t("page.title") === "Hoshi no Kiroku 2 — Echoes of a Lost Star", "English title");
   assert(
     G.I18n.t("status.combo", { count: 4, multiplier: "1.3" }) === "4 HITS ×1.3",
     "dynamic text is translated"
@@ -112,22 +112,22 @@ test("unsupported UI language is rejected", () => {
 });
 
 test("battle volume defaults, saves, and stays within range", () => {
-  storage.delete("hoshiNoKirokuVolumeV3");
+  storage.delete("hoshiNoKiroku2VolumeV3");
   assertClose(G.loadVolume(), 0, 0.001, "default volume is muted");
   G.saveVolume(0.73);
   assertClose(G.loadVolume(), 0.73, 0.001, "saved volume");
-  storage.set("hoshiNoKirokuVolumeV3", "2");
+  storage.set("hoshiNoKiroku2VolumeV3", "2");
   assertClose(G.loadVolume(), 1, 0.001, "volume upper bound");
-  storage.set("hoshiNoKirokuVolumeV3", "invalid");
+  storage.set("hoshiNoKiroku2VolumeV3", "invalid");
   assertClose(G.loadVolume(), 0, 0.001, "invalid volume falls back to muted");
 });
 
 test("BGM volume defaults to muted and persists independently", () => {
-  storage.delete("hoshiNoKirokuBgmVolume");
+  storage.delete("hoshiNoKiroku2BgmVolume");
   assertClose(G.loadBgmVolume(), 0, 0.001, "default BGM volume is muted");
   G.saveBgmVolume(0.42);
   assertClose(G.loadBgmVolume(), 0.42, 0.001, "saved BGM volume");
-  storage.set("hoshiNoKirokuBgmVolume", "2");
+  storage.set("hoshiNoKiroku2BgmVolume", "2");
   assertClose(G.loadBgmVolume(), 1, 0.001, "BGM volume upper bound");
 });
 
@@ -399,12 +399,13 @@ test("wave composition expands after wave 1", () => {
   assert(wave3Types.has("driller"), "wave 3 has drillers");
 });
 
-test("high score uses the Hoshi no Kiroku storage key", () => {
+test("new scores are independent from the original game", () => {
   storage.clear();
+  storage.set("hoshiNoKirokuHighScore", "8000");
   const game = newGame();
   game.addScore(1234);
-  assert(storage.get("hoshiNoKirokuHighScore") === "1234", "new key saved");
-  assert(!storage.has("invaderHighScore"), "old key is unused");
+  assert(storage.get("hoshiNoKiroku2HighScore") === "1234", "new key saved");
+  assert(storage.get("hoshiNoKirokuHighScore") === "8000", "original score untouched");
 });
 
 test("player hit resets combo and grants invincibility", () => {
@@ -415,6 +416,15 @@ test("player hit resets combo and grants invincibility", () => {
   assert(game.player.lives === G.PLAYER_CONFIG.initialLives - 1, "life decreased");
   assert(game.combo === 0, "combo reset");
   assert(game.player.isInvincible, "invincibility granted");
+});
+
+test("every title and HUD text is present in both languages", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
+  const keys = Array.from(html.matchAll(/data-i18n="([^"]+)"/g), match => match[1]);
+  const translations = fs.readFileSync(path.join(jsDir, "i18n.js"), "utf8");
+  for (const key of keys) {
+    assert(translations.split('"' + key + '":').length === 3, key + " needs ja and en");
+  }
 });
 
 console.log(`\nResult: ${passed} passed / ${failed} failed`);

@@ -1,5 +1,13 @@
 # Update Log
 
+## Hoshi no Kiroku 2 · Phase 1
+
+- Introduced the orbital title screen, bilingual prologue, signal archive and the first incoming message.
+- Added direct access to Endless, audio and pilot settings, keyboard navigation and in-page resume.
+- Separated scores and settings from the original game.
+
+# Hoshi no Kiroku · Original game
+
 ## 2026-08-30
 
 - Added a Japanese / English switch below the title and localized the title screen, game HUD, status messages, overlays, weapons, and upgrade choices.

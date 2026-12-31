@@ -31,17 +31,6 @@ Pixabay Content License and Terms of Service:
 
 These audio tracks may not be extracted from the project and redistributed or sold on a standalone basis.
 
-## Google Fonts
-
-`index.html` loads the following fonts through Google Fonts. The font files themselves are not included in this repository.
-
-- M PLUS Rounded 1c
-- Noto Sans JP
-
-Each font is subject to the license terms displayed for it on Google Fonts.
-
-- <https://fonts.google.com/>
-
 ## Original Material
 
 The source code, in-game Canvas drawings, text, story, screen layout, and independently created images are governed by [LICENSE.en.md](LICENSE.en.md).

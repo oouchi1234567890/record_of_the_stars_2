@@ -218,9 +218,9 @@ const UPGRADE_POOL = [
   },
 ];
 
-const HIGH_SCORE_KEY = "hoshiNoKirokuHighScore";
+const HIGH_SCORE_KEY = "hoshiNoKiroku2HighScore";
 // 音量仕様変更時に旧設定（既定50%）を引き継がず、初回をミュートにする
-const VOLUME_KEY = "hoshiNoKirokuVolumeV3";
-const BGM_VOLUME_KEY = "hoshiNoKirokuBgmVolume";
-const DIFFICULTY_KEY = "hoshiNoKirokuDifficulty";
-const OPERATOR_NAME_KEY = "hoshiNoKirokuOperatorName";
+const VOLUME_KEY = "hoshiNoKiroku2VolumeV3";
+const BGM_VOLUME_KEY = "hoshiNoKiroku2BgmVolume";
+const DIFFICULTY_KEY = "hoshiNoKiroku2Difficulty";
+const OPERATOR_NAME_KEY = "hoshiNoKiroku2OperatorName";

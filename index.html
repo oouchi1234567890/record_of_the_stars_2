@@ -4,155 +4,166 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>星のきろく — 軌道防衛型アクションシューティング</title>
+    <title>星のきろく2 ― 消えた星からの応答 ―</title>
     <meta name="copyright" content="Copyright (c) 2026 Shinsuke Oouchi" />
     <link rel="license" href="LICENSE.md" hreflang="ja" />
     <link rel="alternate" href="LICENSE.en.md" hreflang="en" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap"
-      rel="stylesheet"
-    />
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/title.css" />
   </head>
-  <body class="gentle-title">
-    <!-- ローディング演出：ページ表示直後にふわっと消える白い幕 -->
-    <div class="loading-screen" aria-hidden="true">
-      <span>LOADING</span>
-    </div>
-
+  <body>
     <div class="app">
-      <!-- タイトル（ログイン）画面 -->
-      <section id="titleScreen" class="screen active">
-        <!-- 背景装飾：huwattoのように、奥行きのある淡い浮遊感を作る -->
-        <div class="ambient ambient--one" data-float="18"></div>
-        <div class="ambient ambient--two" data-float="10"></div>
-        <div class="ambient ambient--three" data-float="24"></div>
+      <section id="titleScreen" class="screen active" aria-labelledby="gameTitle">
+        <div class="orbital-sky" aria-hidden="true">
+          <img src="assets/images/earth-orbit-2188.png" fetchpriority="high" alt="" />
+          <span class="crystal-glow"></span>
+          <span class="glints"></span>
+        </div>
 
-        <div class="login-panel fade-object">
-          <p class="login-kicker">ORBITAL DEFENSE COMMAND</p>
-          <h1 class="title-logo" data-i18n="title.name">星のきろく</h1>
-          <div
-            class="language-switcher"
-            role="group"
-            aria-label="表示言語 / Language"
-          >
-            <button type="button" data-language="ja" aria-pressed="true">
-              日本語
-            </button>
-            <button type="button" data-language="en" aria-pressed="false">
-              English
+        <header class="title-top">
+          <div class="location">
+            <svg viewBox="0 0 52 52" aria-hidden="true">
+              <circle cx="26" cy="26" r="17"/>
+              <ellipse cx="26" cy="26" rx="27" ry="6.5" transform="rotate(-36 26 26)"/>
+              <path fill="currentColor" stroke="none" d="M26 4 Q27 25 39 26 Q27 27 26 48 Q25 27 13 26 Q25 25 26 4"/>
+              <circle fill="currentColor" cx="11" cy="16" r="1.6"/>
+            </svg>
+            <span>A.D. 2188</span><i></i><span data-i18n="title.orbit">地球軌道</span>
+          </div>
+          <div class="utilities">
+            <div class="languages" role="group" aria-label="言語 / Language">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12H21"/>
+              </svg>
+              <button data-language="ja" lang="ja" aria-pressed="true">日本語</button>
+              <span aria-hidden="true">/</span>
+              <button data-language="en" lang="en" aria-pressed="false">English</button>
+            </div>
+            <button id="fullscreenButton" aria-label="全画面 / Full screen" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/>
+                <path d="M4 9h5V4M15 4v5h5M4 15h5v5M15 20v-5h5"/>
+              </svg>
             </button>
           </div>
-          <p class="login-copy" data-i18n-html="title.copy">
-            未知のクリスタルが軌道ステーションのコアと共鳴して、採掘ドローン群を呼び寄せている<br />
-            戦闘機を操作して、信号解析の完了までコアを守り抜け
-          </p>
+        </header>
 
-          <div class="login-status">
+        <div class="title-body">
+          <div class="wordmark">
+            <h1 id="gameTitle">
+              <span class="name" data-i18n="title.name">星のきろく</span><span class="sequel">2<svg viewBox="0 0 200 160" aria-hidden="true">
+                <path d="M25 130C-17 137 31 91 92 62S194 25 175 47Q163 61 139 75"/>
+                <path class="orbit-fine" d="M7 124C42 80 163 27 177 37"/>
+                <path class="nova" d="M152 20Q153 40 169 42Q153 43 152 64Q151 43 135 42Q151 40 152 20"/>
+                <circle cx="43" cy="91" r="2.2" fill="currentColor"/>
+              </svg></span>
+            </h1>
+            <div class="subtitle"><i></i><span data-i18n="title.subtitle">消えた星からの応答</span><i></i></div>
+          </div>
+
+          <nav class="title-menu" aria-label="メニュー / Main menu">
+            <button id="continueButton" hidden data-i18n="menu.resume">つづきから</button>
+            <button id="newGameButton" class="selected" data-i18n="menu.new">はじめから</button>
+            <button id="endlessButton" data-i18n="menu.endless">エンドレス</button>
+            <button id="archiveButton" data-i18n="menu.archive">星の記録</button>
+            <button id="settingsButton" data-i18n="menu.settings">設定</button>
+          </nav>
+        </div>
+
+        <footer class="title-bottom">
+          <div class="key-guide">
+            <span><kbd>↑</kbd><kbd>↓</kbd> <span data-i18n="menu.select">選択</span></span>
+            <span><kbd>Enter</kbd> <span data-i18n="menu.confirm">決定</span></span>
+            <button id="controlsButton">
+              <svg viewBox="0 0 28 20" aria-hidden="true"><rect x="1" y="2" width="26" height="16" rx="2"/>
+                <path d="M5 7h2m2 0h2m2 0h2m2 0h2m2 0h2M5 10h2m2 0h2m2 0h2m2 0h2m2 0h2M8 13h12"/>
+              </svg>
+              <span data-i18n="instructions.title">操作方法</span>
+            </button>
+          </div>
+          <div class="title-score">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v5a6 6 0 1 1-12 0zM6 5H2q0 7 6 7M18 5h4q0 7-6 7M12 14v4m-5 3h10M9 21l3-3 3 3"/></svg>
             <span data-i18n="title.highScore">最高スコア</span>
-            <strong id="titleHighScore">0</strong>
+            <strong id="titleHighScore">000000</strong>
           </div>
+        </footer>
 
-          <div class="form-field">
-            <label for="operatorNameInput" data-i18n="title.operatorName"
-              >オペレーター名</label
-            >
-            <input
-              id="operatorNameInput"
-              type="text"
-              maxlength="16"
-              placeholder="例：NOVA-07"
-              data-i18n-placeholder="title.operatorPlaceholder"
-              autocomplete="nickname"
-            />
-          </div>
+        <dialog id="titleDialog" aria-labelledby="panelTitle">
+          <form id="titleForm" method="dialog">
+            <button id="closePanel" type="button" aria-label="閉じる / Close">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M4 20L20 4"/></svg>
+            </button>
+            <div class="panel-kicker" id="panelKicker"></div>
+            <h2 id="panelTitle" tabindex="-1" autofocus></h2>
 
-          <div class="form-field">
-            <label for="difficultySelect" data-i18n="title.difficulty"
-              >レベル</label
-            >
-            <select id="difficultySelect">
-              <option value="easy" data-i18n="difficulty.easy">イージー</option>
-              <option value="normal" data-i18n="difficulty.normal">
-                ノーマル
-              </option>
-              <option value="hard" data-i18n="difficulty.hard">ハード</option>
-            </select>
-          </div>
+            <div data-panel="mission">
+              <p data-i18n="story.body1"></p>
+              <blockquote data-i18n="story.signal"></blockquote>
+              <p data-i18n="story.objective"></p>
+            </div>
 
-          <button
-            id="startButton"
-            class="btn btn-primary"
-            data-i18n="action.start"
-          >
-            スタート
-          </button>
-        </div>
-
-        <div class="instructions fade-object">
-          <h2 data-i18n="instructions.title">操作方法</h2>
-          <ul>
-            <li data-i18n="instructions.move">WASD／矢印キー：移動（上下左右）</li>
-            <li data-i18n="instructions.fire">Space：攻撃（長押し可）</li>
-            <li data-i18n="instructions.dash">Shift：ダッシュ（エネルギー15消費）</li>
-            <li data-i18n="instructions.weapon">
-              1／2／3：武器切替（通常弾・拡散弾・EMP）
-            </li>
-            <li data-i18n="instructions.gravity">
-              E：重力フィールド展開（敵弾の軌道を曲げる）
-            </li>
-            <li data-i18n="instructions.pause">Esc／P：一時停止・再開</li>
-            <li data-i18n="instructions.startRetry">
-              Enter：任務開始　R：やり直し
-            </li>
-          </ul>
-        </div>
-
-        <!-- スクロール誘導：下に続く要素があることをゆっくり知らせる -->
-        <div class="scroll-cue" aria-hidden="true">
-          <span>SCROLL</span>
-          <i></i>
-        </div>
-
-        <aside class="story-panel fade-object">
-          <p class="story-kicker">MISSION BRIEFING</p>
-          <h2 data-i18n="story.heading">
-            コアから出ているのは、攻撃命令ではなく帰還信号だった
-          </h2>
-          <p data-i18n-html="story.body1">
-            西暦2187年<br />
-            地球の奥深くで採掘で発見されたクリスタルが、軌道ステーション
-            星のきろく のエネルギーコアと共鳴した
-          </p>
-          <p data-i18n-html="story.body2">
-            周辺の採掘ドローンは信号を古代装置への帰還命令として受信し、
-            軌道ステーションへの突入を始める<br />
-            防衛任務の目的は破壊ではない。クリスタル解析完了までの時間を稼ぎ、未知文明への扉を開くことだ
-          </p>
-          <div class="story-objectives">
-            <span data-i18n="story.objective1">・軌道ステーションを守れ</span>
-            <span data-i18n="story.objective2">・信号解析時間を稼げ</span>
-            <span data-i18n="story.objective3">・古代のクリスタルを起動しよう</span>
-          </div>
-        </aside>
-
-        <section
-          class="video-section fade-object"
-          aria-labelledby="demoVideoTitle"
-        >
-          <h2 id="demoVideoTitle" data-i18n="intro.title">イントロ</h2>
-          <p data-i18n="intro.copy">
-            クリスタルに呼び寄せられるドローンと軌道ステーションの防衛
-          </p>
-          <video class="demo-video" controls preload="metadata" playsinline>
-            <source src="assets/move/星のきろく_フル.mp4" type="video/mp4" />
-            <span data-i18n="intro.unsupported"
-              >お使いのブラウザは動画再生に対応していません。</span
-            >
-          </video>
-        </section>
+            <div data-panel="mission settings" class="pilot-options">
+              <label><span data-i18n="title.operatorName">オペレーター名</span>
+                <input id="operatorNameInput" type="text" maxlength="16" placeholder="GUEST" autocomplete="nickname"/>
+              </label>
+              <label><span data-i18n="title.difficulty">難易度</span>
+                <select id="difficultySelect">
+                  <option value="easy" data-i18n="difficulty.easy">イージー</option>
+                  <option value="normal" data-i18n="difficulty.normal">ノーマル</option>
+                  <option value="hard" data-i18n="difficulty.hard">ハード</option>
+                </select>
+              </label>
+            </div>
+            <div data-panel="settings">
+              <label class="title-audio">
+                <span data-i18n="hud.bgm">BGM</span>
+                <input id="titleBgm" type="range" min="0" max="100" value="0"/>
+                <output for="titleBgm">0%</output>
+              </label>
+              <label class="title-audio">
+                <span data-i18n="hud.volume">効果音</span>
+                <input id="titleSfx" type="range" min="0" max="100" value="0"/>
+                <output for="titleSfx">0%</output>
+              </label>
+              <p class="note" data-i18n="menu.settingsNote"></p>
+            </div>
+            <div data-panel="archive" class="records">
+              <details open>
+                <summary data-i18n="archive.memory"></summary>
+                <p data-i18n="archive.sea"></p>
+                <p data-i18n="archive.sea2"></p>
+              </details>
+              <details>
+                <summary data-i18n="archive.signal"></summary>
+                <p data-i18n="archive.report"></p>
+                <blockquote data-i18n="story.signal"></blockquote>
+                <p data-i18n="archive.risk"></p>
+              </details>
+              <details>
+                <summary data-i18n="archive.first"></summary>
+                <p data-i18n="archive.recap"></p>
+                <video id="previousIntro" controls preload="none" playsinline>
+                  <source src="assets/move/星のきろく_フル.mp4" type="video/mp4" />
+                  <span data-i18n="intro.unsupported"></span>
+                </video>
+              </details>
+            </div>
+            <div data-panel="controls">
+              <p data-i18n="instructions.goal"></p>
+              <dl class="key-list">
+                <dt>WASD / ↑ ← ↓ →</dt><dd data-i18n="instructions.move"></dd>
+                <dt>Space</dt><dd data-i18n="instructions.fire"></dd>
+                <dt>1 / 2 / 3</dt><dd data-i18n="instructions.weapon"></dd>
+                <dt>Shift</dt><dd data-i18n="instructions.dash"></dd>
+                <dt>E</dt><dd data-i18n="instructions.gravity"></dd>
+                <dt>Esc / P</dt><dd data-i18n="instructions.pause"></dd>
+                <dt>R</dt><dd data-i18n="instructions.retry"></dd>
+              </dl>
+            </div>
+            <button class="panel-action" type="submit" id="startButton" data-panel="mission" data-i18n="action.start">出撃する</button>
+            <button class="panel-action" type="submit" data-panel="settings archive controls" data-i18n="action.back">タイトルに戻る</button>
+          </form>
+        </dialog>
       </section>
 
       <!-- ゲーム画面 -->
@@ -252,6 +263,7 @@
                 <span data-i18n="waveClear.currentScore">現在の得点：</span
                 ><strong id="waveClearScore">0</strong>
               </p>
+              <p id="firstContact" data-i18n="story.contact" hidden></p>
               <p class="upgrade-caption" data-i18n="waveClear.caption">
                 強化を1つ選択して次のウェーブへ
               </p>
@@ -376,72 +388,16 @@
       </section>
     </div>
 
-    <script src="js/i18n.js?v=20260830-9"></script>
-    <script src="js/config.js?v=20260830-9"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/config.js"></script>
     <script src="js/collision.js"></script>
-    <script src="js/audio.js?v=20260830-9"></script>
+    <script src="js/audio.js"></script>
     <script src="js/projectile.js"></script>
     <script src="js/player.js"></script>
-    <script src="js/enemy.js?v=20260830-3"></script>
+    <script src="js/enemy.js"></script>
     <script src="js/stage.js"></script>
-    <script src="js/game.js?v=20260830-9"></script>
-    <script src="js/main.js?v=20260830-11"></script>
-    <script>
-      // index.html専用演出：ローディング解除、ふわっと表示、背景の軽い追従をまとめて動かす
-      document.addEventListener("DOMContentLoaded", () => {
-        const targets = document.querySelectorAll(".fade-object");
-        const floatingLayers = document.querySelectorAll("[data-float]");
-
-        // ローディング幕を少し遅らせて消し、ページ全体がやわらかく立ち上がる印象にする
-        window.setTimeout(() => {
-          document.body.classList.add("is-loaded");
-        }, 450);
-
-        // 背景の光をマウス位置に少しだけ追従させ、奥行きを出す
-        window.addEventListener("pointermove", (event) => {
-          const rateX = (event.clientX / window.innerWidth - 0.5) * 2;
-          const rateY = (event.clientY / window.innerHeight - 0.5) * 2;
-
-          floatingLayers.forEach((layer) => {
-            const strength = Number(layer.dataset.float) || 12;
-            layer.style.setProperty(
-              "--float-x",
-              (-rateX * strength).toFixed(2),
-            );
-            layer.style.setProperty(
-              "--float-y",
-              (-rateY * strength).toFixed(2),
-            );
-          });
-        });
-
-        // Intersection Observerがない環境では最初から表示する
-        if (!("IntersectionObserver" in window)) {
-          targets.forEach((target) => target.classList.add("is-visible"));
-          return;
-        }
-
-        // 画面内に入ったパネルを一度だけふわっと表示する
-        const observer = new IntersectionObserver(
-          (entries, observerInstance) => {
-            entries.forEach((entry) => {
-              if (!entry.isIntersecting) return;
-              entry.target.classList.add("is-visible");
-              observerInstance.unobserve(entry.target);
-            });
-          },
-          {
-            root: null,
-            rootMargin: "0px 0px -80px 0px",
-            threshold: 0.15,
-          },
-        );
-
-        targets.forEach((target, index) => {
-          target.style.transitionDelay = `${index * 120}ms`;
-          observer.observe(target);
-        });
-      });
-    </script>
+    <script src="js/game.js"></script>
+    <script src="js/title.js"></script>
+    <script src="js/main.js"></script>
   </body>
 </html>

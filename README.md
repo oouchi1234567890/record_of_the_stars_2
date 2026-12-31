@@ -1,47 +1,22 @@
-﻿# 星のきろく
+# 星のきろく2 ― 消えた星からの応答 ―
 
 **日本語** | [English](README.en.md)
 
-[ゲームを遊ぶ（GitHub Pages）](https://oouchi1234567890.github.io/record_of_the_stars/)
+![地球軌道のステーションと星の記憶庫](assets/images/earth-orbit-2188.png)
 
-星のきろくは、地球軌道上のステーションを守るアクションシューティングゲームです。
+西暦2188年。軌道ステーションを守り抜いてから一年、クリスタルから波の音が聞こえた。遠い昔に消えた星の記憶だった。星の記憶庫「ステラ・アーカイブ」が地球をかつての星の姿に書き換えようとしている。記憶を消さずに復元を止める方法を探すため、もう一度コアを守り抜こう。
 
-## 制作の背景
+## タイトル画面
 
-始まりは約20年前、ネットワークの専門学校の授業で作った課題でした。当時のゲームは、地球が侵略されるという物語です。
+上下キーで選択、Enterで決定。クリックでも操作できます。右上から日本語と英語を切り替えられます。
 
-その後、著作権上の問題を指摘されたことをきっかけに、JavaScript で作り直しました。さらに ChatGPT や Claude と相談しながら機能を加え、現在の「星のきろく」になりました。制作では主に ChatGPT を相手にアイデアや実装を練りました。思いどおりに動いたり動かなかったりする過程も、面白い経験でした。
+- **はじめから**　プロローグ「再び灯る光」を読み、名前と難易度を選んで出撃します。最初のウェーブをクリアすると通信が届きます。
+- **エンドレス**　設定した名前と難易度ですぐに防衛を開始します。
+- **星の記録**　青い海の記憶、復元信号の解析報告、[前作](https://oouchi1234567890.github.io/record_of_the_stars/)の映像を収録しています。
+- **設定**　オペレーター名、難易度、BGMと効果音の音量を調整できます。
+- **つづきから**　一時停止からタイトルに戻ると表示されます。再読み込み、ページを閉じる操作、新たな出撃で中断中のプレイは失われます。
 
-デザインを担当した妻の miho、デバッグを手伝ってくれた息子の kakeru に、とても感謝しています。皆さんにも楽しんでもらえたらうれしいです。
-
-## 日本語 / English 表示
-
-タイトル「星のきろく」の下にある「日本語 / English」ボタンで、日本語版と英語版を切り替えられます。タイトル画面だけでなく、ゲーム内のHUD、ミッション情報、武器、状態メッセージおよび強化項目にも選択した言語が反映されます。選択した言語はブラウザに保存され、次回起動時にも使用されます。
-
-Use the “日本語 / English” buttons below the “Hoshi no Kiroku” title to switch between Japanese and English. The selected language applies to both the title screen and in-game text—including the HUD, mission information, weapons, status messages, and upgrades—and is saved for your next visit.
-
-## ストーリー
-
-西暦2xxx年。
-地球の衛星軌道上で、採掘ステーション「Shin」は希少鉱石の採掘を続けていた。
-ある日、地球の地下深層から発見された未知の結晶体が、ステーションのエネルギーコアと共鳴する。
-
-![共鳴](assets/images/star_1.jpg)
-
-コアは膨大な信号を放ち、周囲の採掘ドローン群はそれを古代装置への「帰還信号」として受信した。
-飛行物体は悪意を持って攻撃しているのではなく、何かに呼び戻されるようにコアへ突入しようとしている。
-
-![共鳴](assets/images/star_2.jpg)
-
-プレイヤーの任務は、防衛ドローンを操作してコアへの突入を阻止し、信号解析が完了するまでの時間を稼ぐこと。
-ウェーブを防衛するたびにコアの解析が進み、やがて地球内部に眠る巨大な人工構造体の存在が明らかになる。
-
-![共鳴](assets/images/star_3.jpg)
-
-防衛に成功することは、単にステーションを守ることではない。
-人類が未知文明との扉を開くための、最初の接触を成立させることでもある。
-
-![共鳴](assets/images/star_4.jpg)
+現在は開発の第1段階です。両モードの戦闘は前作の無限ウェーブ制で、ステージ進行と永続セーブは未実装です。前作と記録や設定を分けて保存します。
 
 ## 実行方法
 
@@ -50,8 +25,6 @@ Use the “日本語 / English” buttons below the “Hoshi no Kiroku” title 
 - `index.html` をブラウザで直接開く
 - VS Code の Live Server / Five Server 拡張機能で起動する
 - GitHub Pages に公開する
-
-![共鳴](assets/images/2026-07-03-175205.jpg)
 
 対象ブラウザ: Google Chrome / Microsoft Edge / Firefox の最新版。
 
@@ -65,7 +38,7 @@ Use the “日本語 / English” buttons below the “Hoshi no Kiroku” title 
 | 武器切替           | 1（通常弾）、2（拡散弾）、3（EMP） | -                         |
 | 重力フィールド展開 | E                                  | -（再使用まで10秒）       |
 | 一時停止・再開     | Esc または P                       | -                         |
-| 任務開始           | Enter（タイトル画面）              | -                         |
+| メニュー決定       | Enter（タイトル画面）              | -                         |
 | やり直し           | R（ゲームオーバー・一時停止中）    | -                         |
 
 ## ルール概要
@@ -76,7 +49,7 @@ Use the “日本語 / English” buttons below the “Hoshi no Kiroku” title 
 - 攻撃とダッシュは共通のエネルギーを消費します。エネルギー管理が生存の鍵です。
 - 弾は最も近い敵を自動で狙います。敵がいないときは機体の向きに発射します。
 - 重力フィールドは5秒間持続し、範囲内の敵弾の軌道を外側へ曲げます。
-- EMP は自機周囲の敵にダメージを与え、敵弾を消去し、生成した敵を短時間スタンさせます。
+- EMP は自機周囲の敵にダメージを与え、敵弾を消去し、生き残った敵を短時間スタンさせます。
 - 短時間の連続撃破でコンボ倍率が上がります。
 - ウェーブクリア時にコア残存耐久値のボーナス得点が入ります。
 - ハイスコア、難易度設定、オペレーター名は `localStorage` に保存されます。
@@ -96,16 +69,18 @@ Use the “日本語 / English” buttons below the “Hoshi no Kiroku” title 
 ## ファイル構成
 
 ```text
-record_of_the_stars/
+record_of_the_stars_2/
 ├─ LICENSE.md
 ├─ LICENSE.en.md
 ├─ THIRD_PARTY_NOTICES.md
 ├─ THIRD_PARTY_NOTICES.en.md
 ├─ index.html
 ├─ css/
-│  └─ style.css
+│  ├─ style.css
+│  └─ title.css
 ├─ js/
 │  ├─ i18n.js
+│  ├─ title.js
 │  ├─ main.js
 │  ├─ game.js
 │  ├─ player.js
@@ -121,6 +96,7 @@ record_of_the_stars/
 │     ├─ 星のきろく_フル.mp4
 │     ├─ watermello-sport-techno-477131.mp3
 │     └─ *.txt
+├─ tests/logic-test.js
 ├─ README.md
 ├─ README.en.md
 └─ UPDATE_LOG.md
@@ -136,18 +112,19 @@ node tests/logic-test.js
 
 ## 素材について
 
-- ゲーム本体の画像素材は使用していません。自機、敵、弾、背景はすべて Canvas API の図形描画で表現しています。
+- タイトル背景は新規生成した画像 `assets/images/earth-orbit-2188.png` です。戦闘中の自機、敵、弾、背景はすべて Canvas API の図形描画で表現しています。
 - ゲーム本体の効果音は、Web Audio API のオシレーターでリアルタイム合成しています。
-- タイトル画面のイントロ動画 `assets/move/星のきろく_フル.mp4` には、Pixabay Content License の音源を利用しています。ライセンス証明書は `assets/move/*.txt` に保管しています。
+- 星の記録に収録した前作の動画 `assets/move/星のきろく_フル.mp4` には、Pixabay Content License の音源を利用しています。ライセンス証明書は `assets/move/*.txt` に保管しています。
 - `assets/move/watermello-sport-techno-477131.mp3` は Pixabay Content License の音源です。単体素材として再配布・販売する用途ではなく、プロジェクト素材として管理しています。
 - 外部ライブラリは使用していません。Vanilla JavaScript で実装しています。
 
-## 権利面の確認
+## 前作の制作背景
 
-- 現行のゲーム名、画面表示、説明文は `星のきろく` に統一しています。
-- 舞台設定は地球と軌道ステーション「Shin」を中心とした独自設定です。
-- 敵、自機、コアは独自のドローン / 軌道防衛設定で、既存ゲームのキャラクター画像、ロゴ、音声、ソースコードは使用していません。
-- 旧案の名称や設定は現行仕様では使用しません。
+始まりは約20年前、ネットワークの専門学校の授業で作った課題でした。当時のゲームは、地球が侵略されるという物語です。
+
+その後、著作権上の問題を指摘されたことをきっかけに、JavaScript で作り直しました。さらに ChatGPT や Claude と相談しながら機能を加え、現在の「星のきろく」になりました。制作では主に ChatGPT を相手にアイデアや実装を練りました。思いどおりに動いたり動かなかったりする過程も、面白い経験でした。
+
+デザインを担当した妻の miho、デバッグを手伝ってくれた息子の kakeru に、とても感謝しています。皆さんにも楽しんでもらえたらうれしいです。
 
 ## ライセンス
 
@@ -166,4 +143,4 @@ Copyright (c) 2026 Shinsuke Oouchi. All rights reserved.
 
 詳しい条件は [日本語ライセンス](LICENSE.md) または [English License](LICENSE.en.md) を確認してください。両ファイルの冒頭から言語を切り替えられます。
 
-Pixabayの音楽やGoogle Fontsなどの第三者素材には、本ライセンスではなく、それぞれの権利者が定めるライセンスが適用されます。詳細は [第三者素材の表示](THIRD_PARTY_NOTICES.md)、[Third-Party Notices](THIRD_PARTY_NOTICES.en.md) および `assets/move/*.txt` を確認してください。
+Pixabayの音楽などの第三者素材には、本ライセンスではなく、それぞれの権利者が定めるライセンスが適用されます。詳細は [第三者素材の表示](THIRD_PARTY_NOTICES.md)、[Third-Party Notices](THIRD_PARTY_NOTICES.en.md) および `assets/move/*.txt` を確認してください。

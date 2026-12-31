@@ -8,7 +8,7 @@
 
 ## Pixabay 音源
 
-タイトル画面のイントロ動画およびプロジェクト内の音声素材には、Pixabay Content Licenseに基づく音源が含まれています。
+「星の記録」に収録した前作の動画およびプロジェクト内の音声素材には、Pixabay Content Licenseに基づく音源が含まれています。
 
 | 音源 | 作者 | Pixabayページ | 証明書 |
 | --- | --- | --- | --- |
@@ -30,17 +30,6 @@ Pixabay Content Licenseおよび利用条件:
 - <https://pixabay.com/service/terms/>
 
 これらの音源をプロジェクトから抽出し、単体で再配布または販売することは認められていません。
-
-## Google Fonts
-
-`index.html` は、Google Fontsを介して次のフォントを読み込みます。フォントファイル自体は、このリポジトリには収録していません。
-
-- M PLUS Rounded 1c
-- Noto Sans JP
-
-フォントの利用には、Google Fonts上で各フォントに表示されるライセンス条件が適用されます。
-
-- <https://fonts.google.com/>
 
 ## 独自制作部分
 

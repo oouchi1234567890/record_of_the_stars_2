@@ -37,16 +37,33 @@
   const volumeSliders = new Set([bgmVolumeSlider, volumeSlider]);
   const weaponButtons = Array.from(document.querySelectorAll(".weapon-btn"));
 
-  const titleHighScoreEl = document.getElementById("titleHighScore");
+  const firstContact = document.getElementById("firstContact");
+  let story = false;
+  let suspended = false;
   const waveClearBonusEl = document.getElementById("waveClearBonus");
   const waveClearScoreEl = document.getElementById("waveClearScore");
   const upgradeChoicesEl = document.getElementById("upgradeChoices");
   const gameOverScoreEl = document.getElementById("gameOverScore");
   const gameOverWaveEl = document.getElementById("gameOverWave");
   const gameOverHighScoreEl = document.getElementById("gameOverHighScore");
-  const difficultySelect = document.getElementById("difficultySelect");
-  const operatorNameInput = document.getElementById("operatorNameInput");
   const operatorNameDisplay = document.getElementById("operatorNameDisplay");
+
+  const title = createTitleScreen({
+    start(name, difficulty, isStory) {
+      suspended = false;
+      story = isStory;
+      operatorNameDisplay.textContent = name;
+      AudioFX.unlock();
+      game.setDifficulty(difficulty);
+      game.startNewGame();
+    },
+    resume() {
+      if (!suspended) return;
+      suspended = false;
+      AudioFX.unlock();
+      game.setState(GameState.PLAYING);
+    },
+  });
 
   window.addEventListener("hoshiLanguageChange", () => {
     if (game.state === GameState.WAVE_CLEAR) renderUpgradeChoices();
@@ -118,17 +135,21 @@
   }
 
   function showScreen(state) {
+    if (state !== GameState.PLAYING) {
+      for (const key of Object.keys(game.input)) game.input[key] = false;
+    }
     for (const key in screens) screens[key].classList.remove("active");
     switch (state) {
       case GameState.TITLE:
         bgmPausedByEscape = false;
         BackgroundMusic.stop();
         screens.title.classList.add("active");
-        titleHighScoreEl.textContent = game.highScore;
+        title.show(game.highScore, suspended);
         break;
       case GameState.PLAYING:
         if (!bgmPausedByEscape) BackgroundMusic.play();
         screens.game.classList.add("active");
+        canvas.focus({ preventScroll: true });
         break;
       case GameState.PAUSED:
         screens.game.classList.add("active");
@@ -137,6 +158,7 @@
       case GameState.WAVE_CLEAR:
         screens.game.classList.add("active");
         screens.waveClear.classList.add("active");
+        firstContact.hidden = !story || game.wave !== 1;
         waveClearBonusEl.textContent = game.lastWaveBonus;
         waveClearScoreEl.textContent = game.score;
         renderUpgradeChoices();
@@ -231,20 +253,23 @@
     }
   }
 
-  // 初期表示
-  titleHighScoreEl.textContent = game.highScore;
-  difficultySelect.value = game.difficulty;
-  operatorNameInput.value = localStorage.getItem(OPERATOR_NAME_KEY) || "";
-  operatorNameDisplay.textContent = operatorNameInput.value.trim() || "GUEST";
-  showScreen(GameState.TITLE);
-
-  function startWithOperatorName() {
-    const name = operatorNameInput.value.trim() || "GUEST";
-    localStorage.setItem(OPERATOR_NAME_KEY, name);
-    operatorNameDisplay.textContent = name;
-    AudioFX.unlock();
-    game.startNewGame();
+  // タイトルと戦闘画面で同じ音量を使用する。
+  for (const [id, battleSlider] of [["titleBgm", bgmVolumeSlider], ["titleSfx", volumeSlider]]) {
+    const slider = document.getElementById(id);
+    const output = slider.nextElementSibling;
+    const sync = () => {
+      slider.value = battleSlider.value;
+      output.value = slider.value + "%";
+    };
+    slider.addEventListener("input", () => {
+      battleSlider.value = slider.value;
+      battleSlider.dispatchEvent(new Event("input"));
+    });
+    battleSlider.addEventListener("input", sync);
+    battleSlider.addEventListener("change", sync);
+    sync();
   }
+  showScreen(GameState.TITLE);
 
   // --- キーボード操作 ---
   const preventScrollKeys = new Set([
@@ -256,6 +281,7 @@
   ]);
 
   window.addEventListener("keydown", (event) => {
+    if (game.state === GameState.TITLE || event.isComposing) return;
     // 音量スライダーの矢印キー操作を自機移動として扱わない
     if (volumeSliders.has(event.target) && event.code.startsWith("Arrow")) return;
 
@@ -293,10 +319,6 @@
       }
     }
 
-    if (event.code === "Enter") {
-      if (game.state === GameState.TITLE) startWithOperatorName();
-    }
-
     if (event.code === "KeyR") {
       if (
         game.state === GameState.GAME_OVER ||
@@ -323,9 +345,6 @@
 
   // --- ボタン操作 ---
   document
-    .getElementById("startButton")
-    .addEventListener("click", startWithOperatorName);
-  document
     .getElementById("pauseButton")
     .addEventListener("click", () => togglePauseWithBgm(false));
   document
@@ -333,16 +352,17 @@
     .addEventListener("click", () => togglePauseWithBgm(false));
   document
     .getElementById("pauseToTitleButton")
-    .addEventListener("click", () => game.goToTitle());
+    .addEventListener("click", () => {
+      // 同じページ内では停止時の Game をそのまま再開できる。
+      suspended = true;
+      game.goToTitle();
+    });
   document
     .getElementById("retryButton")
     .addEventListener("click", () => game.restart());
   document
     .getElementById("gameOverToTitleButton")
     .addEventListener("click", () => game.goToTitle());
-  difficultySelect.addEventListener("change", (event) => {
-    game.setDifficulty(event.target.value);
-  });
   for (const button of weaponButtons) {
     button.addEventListener("click", () => {
       game.setWeapon(button.dataset.weapon);
@@ -356,9 +376,11 @@
     const deltaTime = Math.min((timestamp - previousTime) / 1000, 0.05);
     previousTime = timestamp;
 
-    game.update(deltaTime, timestamp);
-    game.draw();
-    syncHud();
+    if (game.state !== GameState.TITLE) {
+      game.update(deltaTime, timestamp);
+      game.draw();
+      syncHud();
+    }
 
     requestAnimationFrame(gameLoop);
   }
