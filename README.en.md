@@ -4,6 +4,10 @@
 
 **[▶ Play Hoshi no Kiroku 2 in your browser](https://oouchi1234567890.github.io/record_of_the_stars_2/)**
 
+Scan the QR code with your phone and turn it sideways to play.
+
+[<img src="docs/play-qr.png" width="180" height="180" alt="QR code to play Hoshi no Kiroku 2 in your browser">](https://oouchi1234567890.github.io/record_of_the_stars_2/)
+
 ![Title screen with the seven children and their cats Gokuu, Rei and Rin above Earth](docs/screenshots/en/title.jpg)
 
 Seven first graders defend the glowing Element that keeps Earth spinning in this browser shoot ’em up. Play with a keyboard or turn your phone sideways for touch controls.

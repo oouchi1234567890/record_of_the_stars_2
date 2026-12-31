@@ -4,6 +4,10 @@
 
 **[▶ ブラウザで「星のきろく2」をプレイ](https://oouchi1234567890.github.io/record_of_the_stars_2/)**
 
+スマホでは、QRコードを読み取って横向きでプレイできます。
+
+[<img src="docs/play-qr.png" width="180" height="180" alt="「星のきろく2」をブラウザで開くQRコード">](https://oouchi1234567890.github.io/record_of_the_stars_2/)
+
 ![地球の上空を背景に、七人の子どもたちとゴクウさん、レイ、リンが並ぶタイトル画面](docs/screenshots/ja/title.jpg)
 
 七人の小学生が、地球の自転を支える白い球「エレメント」を守るブラウザシューティングゲームです。PCのキーボードと横向きスマホのタッチ操作に対応しています。
