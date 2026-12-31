@@ -1,7 +1,6 @@
 /* 星のきろく2 — 地球軌道、2188年 */
 #titleScreen {
   --gold: #ffdfa0;
-  --mincho: "Yu Mincho", YuMincho, "Hiragino Mincho ProN", "MS PMincho", serif;
   --edge: clamp(24px, 3.9vw, 96px);
   --logo: min(6.05vw, 11.4vh, 132px);
   --row: clamp(48px, 7.3vh, 86px);
@@ -126,7 +125,7 @@
   letter-spacing: .17em;
   color: #e6ecfa;
 }
-.location span:first-of-type { font: 1.23em Georgia, serif; color: var(--gold); }
+.location span:first-of-type { font: 1.23em var(--game-font); color: var(--gold); }
 #titleScreen .location svg {
   width: 3.15em;
   height: 3.15em;
@@ -176,7 +175,7 @@
 }
 .wordmark { width: fit-content; }
 #gameTitle {
-  font: 500 var(--logo)/1.25 var(--mincho);
+  font: 500 var(--logo)/1.25 var(--game-font);
   margin: 0;
   white-space: nowrap;
   display: flex;
@@ -186,7 +185,7 @@
 }
 .name { letter-spacing: .055em; }
 :lang(en) > .name {
-  font: normal .77em/1.55 Georgia, "Times New Roman", serif;
+  font: normal .77em/1.55 var(--game-font);
   letter-spacing: -.04em;
   margin-right: .28em;
 }
@@ -194,15 +193,15 @@
   display: inline-block;
   position: relative;
   color: var(--gold);
-  font: normal 1.52em/.84 "Baskerville", "Times New Roman", serif;
+  font: normal 1.52em/.84 var(--game-font);
   text-shadow: 0 0 18px #ffc47250;
 }
 #titleScreen .sequel svg {
   width: 1.56em;
   height: 1.25em;
   position: absolute;
-  top: -.18em;
-  left: -.52em;
+  top: -.11em;
+  left: -.48em;
   stroke-width: 1.15;
   filter: drop-shadow(0 0 5px #ffc15b99);
   overflow: visible;
@@ -211,7 +210,7 @@
 .sequel .orbit-fine { stroke-width: .55; }
 .subtitle {
   margin-top: .7em;
-  font: 500 calc(var(--logo) * .269)/1.6 var(--mincho);
+  font: 500 calc(var(--logo) * .269)/1.6 var(--game-font);
   color: var(--gold);
   letter-spacing: .32em;
   display: flex;
@@ -221,7 +220,7 @@
   text-shadow: 0 0 12px #ffbc7040;
 }
 .subtitle span { margin-right: -.32em; }
-.subtitle:lang(en) { font-family: Georgia, serif; letter-spacing: .19em; }
+.subtitle:lang(en) { letter-spacing: .19em; }
 .subtitle i { height: 1px; background: linear-gradient(90deg, transparent, #f8d698); flex: 1; }
 .subtitle i::after {
   content: "";
@@ -249,14 +248,13 @@
   text-align: left;
   height: var(--row);
   padding-left: 1.45em;
-  font: 500 clamp(19px, min(1.64vw, 3.1vh), 34px)/1.45 var(--mincho);
+  font: 500 clamp(19px, min(1.64vw, 3.1vh), 34px)/1.45 var(--game-font);
   letter-spacing: .19em;
   color: #eef4ff;
   text-shadow: 0 1px 5px #000;
   transition: color .18s;
 }
 #titleScreen .title-menu button:lang(en) {
-  font-family: Georgia, serif;
   letter-spacing: .09em;
 }
 #titleScreen .title-menu button::before {
@@ -296,7 +294,7 @@
 .key-guide { gap: 1.75em; color: #dbe6f8; }
 .key-guide > * { gap: .38em; }
 .key-guide kbd {
-  font: 1em/1.6 "Segoe UI", sans-serif;
+  font: 1em/1.6 var(--game-font);
   padding: 0 .48em;
   min-width: 1.8em;
   text-align: center;
@@ -315,7 +313,7 @@
 .title-score svg { color: var(--gold); }
 .title-score strong {
   color: var(--gold);
-  font: normal 1.65em Georgia, serif;
+  font: normal 1.65em var(--game-font);
   letter-spacing: .12em;
   font-variant-numeric: tabular-nums;
 }
@@ -345,7 +343,7 @@
 #titleScreen #closePanel:hover { color: var(--gold); }
 .panel-kicker { font-size: 11px; letter-spacing: .31em; color: var(--gold); }
 #titleScreen #panelTitle {
-  font: 500 clamp(24px, 4vh, 34px)/1.45 var(--mincho);
+  font: 500 clamp(24px, 4vh, 34px)/1.45 var(--game-font);
   letter-spacing: .1em;
   margin: .24em 0 .65em;
   outline: none;
@@ -353,7 +351,7 @@
 #titleDialog p { margin: .9em 0; font-size: 15px; line-height: 1.95; }
 #titleDialog blockquote {
   color: var(--gold);
-  font: 500 16px/1.8 var(--mincho);
+  font: 500 16px/1.8 var(--game-font);
   letter-spacing: .02em;
   margin: 1em 0;
   padding: .7em .8em;
@@ -396,7 +394,7 @@
   color: var(--gold);
   width: 100%;
   padding: 12px 10px;
-  font: 600 17px/1.5 var(--mincho);
+  font: 600 17px/1.5 var(--game-font);
   letter-spacing: .13em;
 }
 #titleScreen .panel-action:hover { background: #f6d897; color: #120f22; }

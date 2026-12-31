@@ -79,7 +79,7 @@ All rights reserved.
 
 ## 6. 第三者素材
 
-本リポジトリには、Pixabay Content Licenseに基づいて利用している音楽、Google Fontsから提供されるフォントその他の第三者素材が含まれます。
+本リポジトリには、Pixabay Content Licenseに基づいて利用している音楽、[SIL Open Font License 1.1](assets/fonts/OFL.txt) に基づく同梱フォント「Hoshi Maru」その他の第三者素材が含まれます。
 
 第三者素材の著作権は、それぞれの権利者に帰属します。本ライセンスは第三者素材に対する権利を許諾するものではなく、各素材にはそれぞれのライセンス条件が適用されます。
 

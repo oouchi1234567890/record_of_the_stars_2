@@ -2,6 +2,22 @@
 
 /* Copyright (c) 2026 Shinsuke Oouchi. See ../LICENSE.md. */
 
+/* Kiwi Maru Medium のゲーム用サブセット。著作権表示と SIL OFL 1.1 は assets/fonts/OFL.txt に同梱。 */
+@font-face {
+  font-family: "Hoshi Maru";
+  src: url("../assets/fonts/hoshi-maru-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+:root {
+  --game-font: "Hoshi Maru", "Hiragino Maru Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -15,7 +31,7 @@ html, body {
     radial-gradient(ellipse at top, rgba(92, 158, 212, 0.14) 0%, rgba(4, 11, 24, 0.78) 48%, #040b18 100%),
     linear-gradient(180deg, #0c1d31 0%, #040b18 58%, #0a0818 100%);
   color: #e2e8f0;
-  font-family: "Segoe UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+  font-family: var(--game-font);
 }
 
 .app {
@@ -291,6 +307,8 @@ html, body {
 }
 
 .combat-stats h3 { letter-spacing: 0; }
+.combat-stats h3:lang(en) { font-size: 11px; letter-spacing: -.02em; }
+#comboText:lang(en) { font-size: 13px; }
 #comboText { font-size: 15px; line-height: 27px; }
 .mission-panel .mission-block { margin-bottom: 11px; padding-bottom: 10px; }
 .mission-panel .enemy-guide { margin-bottom: 0; padding-bottom: 0; }
@@ -316,10 +334,10 @@ html, body {
 #echoButton:enabled { cursor: pointer; box-shadow: 0 0 14px #48efae26; }
 #echoButton:enabled:hover, #echoButton:focus-visible { border-color: white; }
 .echo-heading, .echo-readout { display: flex; align-items: center; }
-.echo-heading { font: 700 14px "Segoe UI", sans-serif; letter-spacing: .19em; gap: 6px; }
+.echo-heading { font: 700 14px var(--game-font); letter-spacing: .19em; gap: 6px; }
 .echo-heading kbd {
   margin-left: auto;
-  font: bold 12px/18px "Segoe UI", sans-serif;
+  font: bold 12px/18px var(--game-font);
   width: 22px;
   color: inherit;
   border: 1px solid currentColor;
@@ -455,7 +473,7 @@ html, body {
   outline-offset: 2px;
 }
 
-@media (max-width: 660px) {
+@media (max-width: 740px) {
   #pauseScreen .pause-actions {
     grid-template-columns: 1fr 36% 1fr;
     gap: 6px;

@@ -18,7 +18,7 @@
 .rush-next { width: min(90%, 540px); margin: 3px auto 10px; }
 .rush-next .route { margin: 5px auto 15px; }
 #rushNext { font-weight: 600; color: #94eaff; letter-spacing: .08em; }
-#rushResult { font: 600 34px/1.5 "Segoe UI", sans-serif; color: #a7f9ff; letter-spacing: .085em; }
+#rushResult { font: 600 34px/1.5 var(--game-font); color: #a7f9ff; letter-spacing: .085em; }
 #rushTimes {
   list-style: none;
   max-width: 440px;

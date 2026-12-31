@@ -344,6 +344,9 @@ record_of_the_stars_2/
 │  │     ├─ rei.jpeg
 │  │     ├─ rin.jpeg
 │  │     └─ kakeJ.jpeg
+│  ├─ fonts/
+│  │  ├─ hoshi-maru-medium.woff2
+│  │  └─ OFL.txt
 │  └─ move/
 │     ├─ 星のきろく_フル.mp4
 │     ├─ bokutachi-no-kido.mp3
@@ -376,6 +379,7 @@ The automated tests mock browser APIs such as Canvas and `localStorage` and veri
 
 - The title backdrop, the portrait of all seven children and three cats (`title-cast.png`), and the six battle backdrops in `assets/images/orbits/*.png` use artwork generated for this game. The fighter, enemies, projectiles, core and visual effects are drawn with Canvas. Each backdrop loads upon entering its location. If an image fails to load, combat continues against a star field.
 - In-game sound effects are synthesized in real time with Web Audio API oscillators.
+- The game includes Hoshi Maru, a lightweight subset of Kiwi Maru Medium. It loads directly from the game files. See the [font license and usage notes](THIRD_PARTY_NOTICES.en.md#font).
 - The local copy of the original film, `assets/move/星のきろく_フル.mp4`, uses audio provided under the Pixabay Content License. License certificates are stored in `assets/move/*.txt`.
 - The battle theme “Our Orbit” (ぼくたちの軌道) runs at 110 BPM and loops every 52 bars. The game loads `assets/move/bokutachi-no-kido.mp3`. Created in collaboration with ElevenLabs. [ElevenLabs Music Terms](https://elevenlabs.io/music-terms)
 - No external libraries are used. The game is implemented in Vanilla JavaScript.

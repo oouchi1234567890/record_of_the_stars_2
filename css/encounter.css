@@ -6,7 +6,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  font: 600 12px/1.4 "Segoe UI", sans-serif;
+  font: 600 12px/1.4 var(--game-font);
   letter-spacing: .06em;
 }
 #bossName { font-size: 15px; letter-spacing: .15em; color: #f7faff; }
@@ -40,7 +40,7 @@
 }
 #bossWarning span {
   color: #ffaa84;
-  font: 700 clamp(10px, 1.15vw, 14px)/1.6 "Segoe UI", Meiryo, sans-serif;
+  font: 700 clamp(10px, 1.15vw, 14px)/1.6 var(--game-font);
   letter-spacing: .3em;
 }
 #bossWarning span::before, #bossWarning span::after {
@@ -54,7 +54,7 @@
 #bossWarning strong {
   display: block;
   color: #fff4eb;
-  font: 600 clamp(18px, 2.5vw, 32px)/1.4 "Segoe UI", sans-serif;
+  font: 600 clamp(18px, 2.5vw, 32px)/1.4 var(--game-font);
   letter-spacing: .22em;
   text-shadow: 0 0 15px #ef774874;
 }

@@ -344,6 +344,9 @@ record_of_the_stars_2/
 │  │     ├─ rei.jpeg
 │  │     ├─ rin.jpeg
 │  │     └─ kakeJ.jpeg
+│  ├─ fonts/
+│  │  ├─ hoshi-maru-medium.woff2
+│  │  └─ OFL.txt
 │  └─ move/
 │     ├─ 星のきろく_フル.mp4
 │     ├─ bokutachi-no-kido.mp3
@@ -375,6 +378,7 @@ node tests/logic-test.js
 ## 素材について
 
 - タイトルの背景、七人と三匹の集合絵（`title-cast.png`）、`assets/images/orbits/` の戦闘背景6枚は本作向けに生成した画像です。自機、敵、弾、コア、戦闘演出はCanvas APIで描きます。各航路に入ったときにその背景だけを読み込みます。画像の読み込みに失敗しても星空で戦闘を継続できます。
+- ゲーム内の書体は「キウイ丸 Medium」を軽量化した「Hoshi Maru」です。ゲームに同梱しており、外部のフォント配信サービスには接続しません。[書体の利用条件](THIRD_PARTY_NOTICES.md#フォント)
 - ゲーム本体の効果音は、Web Audio API のオシレーターでリアルタイム合成しています。
 - リポジトリに保管している前作の動画 `assets/move/星のきろく_フル.mp4` には、Pixabay Content License の音源を利用しています。ライセンス証明書は `assets/move/*.txt` に保管しています。
 - 戦闘BGM「ぼくたちの軌道」は110 BPMのインストゥルメンタル曲です。52小節でループします。音源は `assets/move/bokutachi-no-kido.mp3` です。Created in collaboration with ElevenLabs. [ElevenLabs Music Terms](https://elevenlabs.io/music-terms)

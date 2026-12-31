@@ -81,7 +81,7 @@ Nothing in this provision restricts viewing, forking, or other functionality dir
 
 ## 6. Third-Party Material
 
-This repository includes music used under the Pixabay Content License, fonts delivered through Google Fonts, and other third-party material.
+This repository includes music used under the Pixabay Content License, the bundled Hoshi Maru font under the [SIL Open Font License 1.1](assets/fonts/OFL.txt), and other third-party material.
 
 Copyright in third-party material belongs to its respective rights holders. This License does not grant any rights in third-party material, and each such item remains subject to its own license terms.
 

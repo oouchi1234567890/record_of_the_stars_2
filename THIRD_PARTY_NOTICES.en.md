@@ -6,6 +6,15 @@ This document identifies third-party material used in "Hoshi no Kiroku 2" ("星�
 
 The project's custom [English License](LICENSE.en.md) does not apply to third-party material. Each item must be used in accordance with the terms established by its respective rights holder.
 
+## Font
+
+The title, menus, dialogue and battle interface use **Hoshi Maru**, a subset of [Kiwi Maru Medium](https://github.com/Kiwi-KawagotoKajiru/Kiwi-Maru) version 1.100. We selected characters for the game, renamed the font internally and converted it to [WOFF2](assets/fonts/hoshi-maru-medium.woff2). The browser uses a fallback font for other symbols and player input outside that set.
+
+Copyright 2020 The Kiwi Maru Project Authors (https://github.com/Kiwi-KawagotoKajiru/Kiwi-Maru)
+
+- The [SIL Open Font License 1.1](assets/fonts/OFL.txt) permits commercial game and web use. When redistributing the font file, retain its copyright notice, the full license and the same licensing terms. The font may not be sold on its own.
+- Showing the font in a YouTube stream or monetized gameplay video requires no additional font permission or attribution. See sections 1.1, 1.1.2 and 1.4 of the [official SIL FAQ](https://openfontlicense.org/ofl-faq/). The game and other assets have their own terms.
+
 ## Battle music
 
 The battle theme “Our Orbit” (ぼくたちの軌道) runs at 110 BPM and loops every 52 bars. It was generated with ElevenLabs Music and adjusted for volume and looping in the game.

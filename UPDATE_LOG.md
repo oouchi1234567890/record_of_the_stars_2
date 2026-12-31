@@ -1,5 +1,9 @@
 # Update Log
 
+## Hoshi no Kiroku 2 · Typography
+
+- Japanese and English screens now use Hoshi Maru, a bundled WOFF2 subset of Kiwi Maru Medium. The font license and streaming guidance are included in both languages.
+
 ## Hoshi no Kiroku 2 · Archive
 
 - The enemy guide now uses the same glowing outlines as combat for all 17 enemies. The Japanese and English guides include new screenshots.

@@ -6,6 +6,15 @@
 
 第三者素材には、プロジェクト独自の [LICENSE.md](LICENSE.md) は適用されません。各素材は、それぞれの権利者が定めるライセンス条件に従って利用してください。
 
+## フォント
+
+タイトル、メニュー、会話、戦闘画面には、[キウイ丸 Medium](https://github.com/Kiwi-KawagotoKajiru/Kiwi-Maru)（バージョン 1.100）をもとにした **Hoshi Maru** を使っています。ゲームで使う文字を選び、内部の書体名を変更して [WOFF2 形式](assets/fonts/hoshi-maru-medium.woff2) に変換しました。収録していない記号や入力文字には端末の代替書体を使います。
+
+Copyright 2020 The Kiwi Maru Project Authors (https://github.com/Kiwi-KawagotoKajiru/Kiwi-Maru)
+
+- 書体には [SIL Open Font License 1.1](assets/fonts/OFL.txt) が適用されます。商用ゲームへの同梱やウェブでの利用が認められています。フォントファイルを再配布する際は著作権表示とライセンス全文を添付し、同じライセンスを維持してください。フォント単体の販売はできません。
+- YouTube などで文字の映ったゲーム画面を配信したり、プレイ動画を収益化したりする際、フォントについての追加許諾やクレジット表記は不要です。[SIL 公式 FAQ](https://openfontlicense.org/ofl-faq/) の 1.1、1.1.2、1.4 を参照してください。ゲーム本体やその他の素材には、各利用条件が適用されます。
+
 ## 戦闘BGM
 
 戦闘BGM「ぼくたちの軌道」は110 BPMのインストゥルメンタル曲です。52小節でループします。ElevenLabs Musicで制作し、ゲーム用に音量とループ位置を調整しました。

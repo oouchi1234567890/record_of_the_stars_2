@@ -169,7 +169,7 @@ class BattleView {
     ctx.fillStyle = "#032a29ec";
     ctx.fillRect(left, top, 42, 16);
     ctx.fillStyle = "#b3ffda";
-    ctx.font = "bold 11px Arial, sans-serif";
+    ctx.font = 'bold 11px "Hoshi Maru", sans-serif';
     ctx.textAlign = "center";
     ctx.fillText("ECHO", left + 21, top + 11);
     ctx.fillStyle = "#5af5a8";

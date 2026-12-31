@@ -1,7 +1,6 @@
 /* 星のきろく2 — 二つの結末 */
 #endingDialog {
   --gold: #ffdea2;
-  --mincho: "Yu Mincho", YuMincho, "Hiragino Mincho ProN", Georgia, serif;
   position: fixed;
   padding: 0;
   width: min(1100px, 96vw, 164svh);
@@ -33,13 +32,13 @@
 }
 #endingDialog header div { margin-right: auto; }
 #endingKind {
-  font: 600 12px/1.6 "Segoe UI", sans-serif;
+  font: 600 12px/1.6 var(--game-font);
   letter-spacing: .28em;
   color: var(--gold);
   text-shadow: 0 1px 4px #000;
 }
 #endingDialog h2 {
-  font: 500 clamp(20px, 2.2vw, 32px)/1.45 var(--mincho);
+  font: 500 clamp(20px, 2.2vw, 32px)/1.45 var(--game-font);
   letter-spacing: .14em;
   margin: .12em 0 0;
   text-shadow: 0 2px 10px #061532;
@@ -55,7 +54,7 @@
   font-size: 14px;
 }
 #endingDialog button:disabled { cursor: default; opacity: .48; }
-#endingDialog #endingClose { padding: 0; width: 38px; font: 24px/1 sans-serif; flex: none; }
+#endingDialog #endingClose { padding: 0; width: 38px; font: 24px/1 var(--game-font); flex: none; }
 #endingDialog #endingNext, #endingDialog #endingAuto[aria-pressed="true"] {
   border-color: #f3d49ca8;
   color: var(--gold);
@@ -69,12 +68,12 @@
   background: linear-gradient(transparent, #021023ce 34%, #020c1afc 80%);
   padding: 9% 8% 77px;
 }
-#endingSpeaker { color: var(--gold); letter-spacing: .12em; font: 500 15px/1.6 var(--mincho); }
+#endingSpeaker { color: var(--gold); letter-spacing: .12em; font: 500 15px/1.6 var(--game-font); }
 #endingText {
   min-height: 3.5em;
   margin: 7px 0 0;
   text-shadow: 0 1px 5px #000;
-  font: 500 clamp(16px, min(1.62vw, 3svh), 22px)/1.75 var(--mincho);
+  font: 500 clamp(16px, min(1.62vw, 3svh), 22px)/1.75 var(--game-font);
   letter-spacing: .04em;
 }
 #endingText:lang(en) { letter-spacing: .015em; }
@@ -105,7 +104,7 @@
 #endingsPage button:disabled canvas { filter: grayscale(.8) brightness(.5); }
 #endingsPage button :is(span, strong, small, b) { padding-inline: 18px; }
 #endingsPage span { font-size: 11px; color: var(--gold); letter-spacing: .25em; }
-#endingsPage strong { margin: 5px 0; font: 500 23px/1.4 var(--mincho); letter-spacing: .06em; }
+#endingsPage strong { margin: 5px 0; font: 500 23px/1.4 var(--game-font); letter-spacing: .06em; }
 #endingsPage small { color: #bfdaff; font-size: 13px; line-height: 1.7; flex: 1; }
 #endingsPage b { margin-top: 12px; font-size: 14px; color: var(--gold); }
 @media (max-width: 830px), (max-height: 510px) {

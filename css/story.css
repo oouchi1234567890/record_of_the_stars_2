@@ -9,7 +9,7 @@
   margin: 0;
   list-style: none;
   text-align: center;
-  font: 12px/1.3 "Segoe UI", Meiryo, sans-serif;
+  font: 12px/1.3 var(--game-font);
 }
 .route li {
   position: relative;
@@ -93,7 +93,7 @@
   color: #ffdfa0;
 }
 #stageName {
-  font: 500 18px/1.4 "Yu Mincho", YuMincho, Georgia, serif;
+  font: 500 18px/1.4 var(--game-font);
   letter-spacing: .06em;
 }
 #waveLimit { font-size: 12px; color: #aac9e3; }
@@ -122,7 +122,7 @@
   width: min(100%, 610px);
   line-height: 1.6;
 }
-.report h2 { margin: 8px 0; font: 500 30px/1.4 "Yu Mincho", YuMincho, Georgia, serif; }
+.report h2 { margin: 8px 0; font: 500 30px/1.4 var(--game-font); }
 .report .route { margin: 22px 0; }
 .report p { font-size: 14px; }
 .report .save-status { margin: 14px 0; font-size: 13px; }
