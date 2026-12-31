@@ -330,21 +330,11 @@
               <h2 data-i18n="pause.heading">PAUSE（一時停止中）</h2>
               <p id="pauseStory" hidden></p>
               <button id="retrySave" class="btn retry-save" hidden data-i18n="save.retry"></button>
-              <button
-                id="resumeButton"
-                class="btn btn-primary"
-                data-i18n="action.resume"
-              >
-                再開
-              </button>
-              <button id="pauseArchive" class="btn" data-i18n="menu.archive"></button>
-              <button
-                id="pauseToTitleButton"
-                class="btn"
-                data-i18n="action.toTitle"
-              >
-                タイトルへ戻る
-              </button>
+              <div class="pause-actions">
+                <button id="pauseArchive" class="btn" data-i18n="menu.archive">星の記録</button>
+                <button id="resumeButton" class="btn btn-primary" data-i18n="action.resume">再開</button>
+                <button id="pauseToTitleButton" class="btn" data-i18n="action.toTitle">タイトルへ戻る</button>
+              </div>
             </div>
 
             <!-- ウェーブクリア（アップグレード選択）画面 -->

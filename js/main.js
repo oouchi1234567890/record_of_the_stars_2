@@ -68,6 +68,7 @@
   const weaponButtons = Array.from(document.querySelectorAll(".weapon-btn"));
   let shownArmory = -1;
 
+  const resumeButton = document.getElementById("resumeButton");
   document.getElementById("pauseArchive").addEventListener("click", () => openArchive());
   const archive = document.getElementById("archiveDialog");
   let suspended = false;
@@ -167,6 +168,7 @@
     const slider = event.currentTarget;
     // スライダーのドラッグ処理が完了してから戦闘画面へフォーカスを戻す
     window.requestAnimationFrame(() => {
+      if (game.state !== GameState.PLAYING) return;
       slider.blur();
       canvas.focus({ preventScroll: true });
     });
@@ -203,6 +205,7 @@
       case GameState.PAUSED:
         screens.game.classList.add("active");
         screens.paused.classList.add("active");
+        resumeButton.focus();
         break;
       case GameState.WAVE_CLEAR:
         screens.game.classList.add("active");
@@ -483,9 +486,16 @@
   document
     .getElementById("pauseButton")
     .addEventListener("click", () => togglePauseWithBgm(false));
-  document
-    .getElementById("resumeButton")
-    .addEventListener("click", () => togglePauseWithBgm(false));
+  resumeButton.addEventListener("click", () => togglePauseWithBgm(false));
+  screens.paused.querySelector(".pause-actions").addEventListener("keydown", (event) => {
+    // 射撃を押したまま一時停止しても、キーリピートで再開させない。
+    if (event.repeat && event.code === "Space") event.preventDefault();
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    if (event.repeat) return;
+    const next = event.key === "ArrowLeft" ? event.target.previousElementSibling : event.target.nextElementSibling;
+    next?.focus();
+  });
   document
     .getElementById("pauseToTitleButton")
     .addEventListener("click", () => {
