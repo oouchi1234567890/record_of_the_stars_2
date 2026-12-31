@@ -48,7 +48,7 @@ const { renderCatalog, catalogName, catalogArt } = (() => {
       const zoom = (id === "mini" ? 22 : 34) / drone.radius;
       ctx.scale(zoom, zoom);
       ctx.rotate(-Math.atan2(CORE_CONFIG.y, CORE_CONFIG.x) - 0.38);
-      drone.draw(ctx, true);
+      drone.drawModel(ctx, true);
     }
     return canvas;
   }

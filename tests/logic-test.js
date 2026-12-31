@@ -72,6 +72,7 @@ for (const file of [
   "save.js",
   "chronicle.js",
   "memory.js",
+  "battle-art.js",
   "battle-view.js",
   "echo.js",
   "endings.js",
@@ -163,6 +164,41 @@ function newGame() {
 }
 
 console.log("Hoshi no Kiroku logic tests\n");
+
+test("battle hulls use hollow outlines for every ship, drone, boss and ECHO", () => {
+  const game = newGame();
+  const art = vm.runInContext("BattleArt", sandbox);
+  let strokes = 0;
+  const ctx = new Proxy({}, {
+    get(_, key) {
+      if (key === "stroke") return () => { strokes++; };
+      if (key === "fill" || key === "fillRect" || key === "drawImage") {
+        return () => { throw Error("opaque hull: " + key); };
+      }
+      return () => {};
+    },
+  });
+  function outlined(id, draw) {
+    strokes = 0;
+    draw();
+    assert(strokes > 0, id + " needs a visible outline");
+  }
+  for (const ship of Object.keys(G.SHIP_TYPES)) {
+    game.player.reset(ship);
+    outlined(ship, () => game.player.draw(ctx));
+    outlined("ECHO " + ship, () => art.ship(ctx, game.player, false, true));
+  }
+  for (const id of Object.keys(G.ENEMY_CONFIG)) {
+    const Drone = G.SPECIAL_ENEMIES[id] ? G.SpecialEnemy : G.Enemy;
+    const enemy = new Drone(id, 100, 100, 1, game.getScaling());
+    outlined(id, () => enemy.draw(ctx));
+  }
+  for (const bossId of Object.keys(G.BOSS_TYPES)) {
+    const boss = new G.Boss({ bossId, x: 200, y: 80 }, game.getScaling());
+    outlined(bossId, () => boss.draw(ctx));
+  }
+  outlined("bits", () => art.bit(ctx, "#da9eff", false));
+});
 
 test("the touch pad moves diagonally at the ship's speed and never fires by itself", () => {
   const game = newGame();

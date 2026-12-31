@@ -14,7 +14,7 @@ const syncEncounter = (() => {
       const item = document.createElement("li");
       const dot = document.createElement("span");
       dot.className = "dot";
-      dot.style.backgroundColor = ENEMY_CONFIG[type].color;
+      dot.style.backgroundColor = list.id === "enemyRoster" ? BattleArt.color(type) : ENEMY_CONFIG[type].color;
       const text = document.createElement("span");
       text.dataset.i18n = "enemy." + type;
       text.textContent = I18n.t(text.dataset.i18n);

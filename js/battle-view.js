@@ -134,27 +134,14 @@ class BattleView {
       const y = bit.y - pilot.y;
       ctx.translate(x, y);
       ctx.rotate(Math.atan2(y, x));
-      if (!this.reduced) this.glow(ctx, 14, tint + "7a");
-      ctx.beginPath();
-      ctx.moveTo(9, 0);
-      ctx.lineTo(-3, -6);
-      ctx.lineTo(-6, 0);
-      ctx.lineTo(-3, 6);
-      ctx.closePath();
-      ctx.fillStyle = echo ? "#174a49" : "#442178";
-      ctx.fill();
-      ctx.strokeStyle = tint;
-      ctx.lineWidth = 1.8;
-      ctx.stroke();
-      ctx.fillStyle = "#fffaff";
-      ctx.fillRect(-2, -1.5, 5, 3);
+      BattleArt.bit(ctx, tint, this.reduced);
       ctx.restore();
     }
     ctx.restore();
   }
 
   drawEcho(ctx, echo) {
-    const { x, y, facing, thrust, shotGlow, dashing } = echo.ghost;
+    const { x, y, facing } = echo.ghost;
     const age = ECHO_CONFIG.duration - echo.remaining;
     if (echo.ghost.bitTime > 0) this.drawBits(ctx, echo.ghost, true);
     const fade = this.reduced ? 1 : Math.min(1, echo.remaining / 0.35);
@@ -169,11 +156,8 @@ class BattleView {
     }
 
     ctx.globalAlpha = fade;
-    this.glow(ctx, dashing && !this.reduced ? 34 : 24, "#26ffa749");
     ctx.rotate(Math.atan2(facing.y, facing.x) + Math.PI / 2);
-    drawShip(ctx, echo.ghost.ship, {
-      echo: true, time: age, thrust, flash: shotGlow, reduced: this.reduced,
-    });
+    BattleArt.ship(ctx, echo.ghost, this.reduced, true);
     ctx.restore();
 
     // ラベルは常に正立させ、画面端や中央コアの上に重ならない側に配置。

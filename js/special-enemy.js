@@ -133,7 +133,7 @@ class SpecialEnemy extends Enemy {
     };
   }
 
-  draw(ctx, reduced = false) {
+  drawEffects(ctx, reduced) {
     if (this.beam) drawLaser(ctx, this.beam, reduced);
     ctx.save();
     ctx.translate(this.x, this.y);
@@ -165,6 +165,12 @@ class SpecialEnemy extends Enemy {
       ctx.restore();
     }
 
+    ctx.restore();
+  }
+
+  drawModel(ctx, reduced = false) {
+    ctx.save();
+    ctx.translate(this.x, this.y);
     ctx.scale(this.radius / 12, this.radius / 12);
     ctx.lineJoin = "round";
     ctx.save();

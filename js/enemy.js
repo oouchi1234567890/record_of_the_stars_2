@@ -129,6 +129,20 @@ class Enemy {
   }
 
   draw(ctx, reducedMotion = false) {
+    this.drawEffects?.(ctx, reducedMotion);
+    ctx.save();
+    ctx.translate(this.x, this.y);
+    ctx.scale(this.radius / 12, this.radius / 12);
+    ctx.save();
+    if (this.isStunned) ctx.globalAlpha *= .55;
+    BattleArt.drone(ctx, this, reducedMotion);
+    ctx.restore();
+    if (this.isStunned) this.drawStun(ctx, reducedMotion);
+    ctx.restore();
+  }
+
+  // 図鑑の模型は以前の装甲・センサーを表示する。
+  drawModel(ctx, reducedMotion = false) {
     ctx.save();
     ctx.translate(this.x, this.y);
     // 機体は半径12のローカル座標で描き、当たり判定に合わせて拡縮する。

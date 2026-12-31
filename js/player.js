@@ -253,16 +253,12 @@ class Player {
       const pulse = reducedMotion ? 0 : Math.sin(this.flightTime * 12);
       ctx.beginPath();
       ctx.arc(0, 0, this.radius + 4 + pulse, 0, Math.PI * 2);
-      ctx.fillStyle = "#7befff24";
-      ctx.fill();
       ctx.strokeStyle = "#aeffffcc";
       ctx.lineWidth = 1.25;
       ctx.stroke();
     }
 
-    drawShip(ctx, this.ship, {
-      thrust: this.thrust, time: this.flightTime, reduced: reducedMotion, flash: this.shotGlow,
-    });
+    BattleArt.ship(ctx, this, reducedMotion);
     ctx.restore();
   }
 }

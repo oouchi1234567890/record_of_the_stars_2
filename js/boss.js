@@ -301,6 +301,6 @@ class Boss {
 
   draw(ctx, reduced) {
     drawBossEffects(ctx, this, reduced);
-    drawBossHull(ctx, this, reduced);
+    BattleArt.boss(ctx, this, reduced);
   }
 }
