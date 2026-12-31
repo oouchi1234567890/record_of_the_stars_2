@@ -407,6 +407,8 @@ You’re welcome to livestream or post your gameplay on YouTube and other platfo
 
 Copyright (c) 2026 Shinsuke Oouchi. All rights reserved.
 
+The human and feline characters in this game were designed with the help of Google Gemini and modeled on the creator’s family and beloved cats.
+
 This game is not open-source software. In addition to streams and gameplay videos, the license allows the following uses.
 
 - Personal, non-commercial use
