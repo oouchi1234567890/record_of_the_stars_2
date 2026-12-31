@@ -27,9 +27,15 @@
   border-radius: 50%;
   transform: rotate(-30deg);
 }
-.cat-pair { position: relative; width: var(--face, 72px); aspect-ratio: 1; flex: none; }
-.cat-pair .family-portrait { position: absolute; width: 67%; top: 0; left: 0; }
-.cat-pair .family-portrait:last-child { inset: auto 0 0 auto; }
+.cat-group { position: relative; width: max(56px, var(--face, 72px)); aspect-ratio: 1; flex: none; }
+.cat-group .family-portrait {
+  position: absolute;
+  width: 54%;
+  box-shadow: 0 0 0 2px #142b44;
+}
+.cat-group .family-portrait:first-child { top: 0; left: 0; }
+.cat-group .family-portrait:nth-child(2) { top: 0; right: 0; }
+.cat-group .family-portrait:last-child { bottom: 0; left: 23%; }
 .quiet-scene > div b { color: #ffd79b; }
 .transmission[hidden], .recovered[hidden], #archiveDialog [hidden] { display: none !important; }
 .transmission {
@@ -272,7 +278,7 @@
 #peoplePage { grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); }
 .people-list {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 10px;
   align-self: center;
 }
@@ -283,16 +289,18 @@
   text-align: center;
 }
 .family-tile {
+  grid-column: span 3;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 11px;
   justify-content: center;
   align-items: center;
   padding: 10px 4px;
-  min-height: calc(var(--page-height) / 2 - 5px);
+  min-height: calc((var(--page-height) - 20px) / 3);
   font: 14px/1.5 "Segoe UI", Meiryo, sans-serif;
-  --face: min(86%, 97px);
+  --face: min(86%, calc((var(--page-height) - 20px) / 3 - 58px));
 }
+.cat-tile { grid-column: span 4; }
 .family-tile:hover { border-color: #93d4ff; }
 .family-tile[aria-pressed="true"] {
   border-color: #fce1aa;

@@ -77,7 +77,7 @@ The Archive lets you reread the prologue, The Next Swing, at any time. Use **Pre
 Open the Archive from the title menu to explore five tabs. You can also check the collection from the pause screen during battle.
 
 - **Records** holds 18 entries, three per stage. Clear waves 1 and 5 of each Story stage to receive 12 transmissions. Destroy each stage’s special drone to recover one of six relay timing records. You can also recover missed records in Endless.
-- **Friends** introduces the seven first graders, the two cats Gokuu and Rei and a recording of young Kakeru kept by the Element. Open any profile to see the original character sheet.
+- **Friends** introduces the seven first graders, the three cats Gokuu, Rei and Rin, and a recording of young Kakeru kept by the Element. Open any profile to see the original character sheet.
 - **Enemies** shows standard drones, special drones and bosses. Select one to see its appearance, base HP and tactical tips.
 - **Endings** shows the requirements for both endings and lets you replay the ones you’ve unlocked.
 - **Files** includes Minaho’s picture diary, the Element’s voice, Sou’s game notebook and the film from [the original game](https://oouchi1234567890.github.io/record_of_the_stars/).
@@ -276,6 +276,7 @@ record_of_the_stars_2/
 │  │     ├─ kake.jpeg
 │  │     ├─ gokuu.jpeg
 │  │     ├─ rei.jpeg
+│  │     ├─ rin.jpeg
 │  │     └─ kakeJ.jpeg
 │  └─ move/
 │     ├─ 星のきろく_フル.mp4

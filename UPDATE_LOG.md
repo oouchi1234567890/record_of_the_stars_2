@@ -1,5 +1,9 @@
 # Update Log
 
+## Hoshi no Kiroku 2 · Rin
+
+- Added Rin alongside Gokuu and Rei in the prologue and both endings, including the seaside illustration. Rin’s portrait and full character sheet are available in the Friends tab.
+
 ## Hoshi no Kiroku 2 · Earth’s Young Defenders
 
 - Seven first graders who heard the same cry for help in their dreams now take flight together. Revised the prologue, six stages, 18 records, profiles, illustrations and both endings in Japanese and English.

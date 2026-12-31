@@ -53,8 +53,8 @@ const { openArchive, renderTransmission, renderReportMemories, portrait } = (() 
   function renderLine(row, [id, ja, en, photo]) {
     const message = element("div");
     message.append(element("b", "", speakerName(id)), element("div", "", translated([ja, en])));
-    const picture = photo === "both" ? element("span", "cat-pair") : portrait(photo || id);
-    if (photo === "both") picture.append(portrait("gokuu"), portrait("rei"));
+    const picture = photo === "cats" ? element("span", "cat-group") : portrait(photo || id);
+    if (photo === "cats") picture.append(...CAT_IDS.map(portrait));
     row.classList.toggle("quiet-scene", id === "scene");
     row.replaceChildren(picture, message);
   }
@@ -217,6 +217,7 @@ const { openArchive, renderTransmission, renderReportMemories, portrait } = (() 
     for (const [id, person] of Object.entries(FAMILY)) {
       const tile = button("family-tile", "", () => selectPerson(id));
       tile.dataset.person = id;
+      if (CAT_IDS.includes(id)) tile.classList.add("cat-tile");
       const name = element("span", "", translated(person.name));
       tile.append(portrait(id), name);
       people.append(tile);

@@ -7,16 +7,17 @@ const path = require("path");
 
 module.exports = ({ G, test, assert, newGame, startStory, finishWave, storage }) => {
   const pilots = ["kakeru", "minaho", "sou", "okyou", "yumi", "ayumi", "sora"];
-  const cats = ["gokuu", "rei"];
+  const cats = ["gokuu", "rei", "rin"];
   const cast = [...pilots, ...cats, "kakeJ"];
   function bilingual([ja, en], label) {
     assert(typeof ja === "string" && /[ぁ-んァ-ヶ一-龠]/u.test(ja), label + " (ja)");
     assert(typeof en === "string" && /[a-z]/i.test(en), label + " (en)");
   }
 
-  test("the seven young pilots, two cats and past recording have bilingual profiles and distinct portraits", () => {
+  test("the seven young pilots, three cats and past recording have bilingual profiles and distinct portraits", () => {
     const files = fs.readdirSync(path.join(__dirname, "..", "assets", "images", "orbits"));
     assert(G.PILOT_IDS.length === pilots.length && pilots.every(id => G.PILOT_IDS.includes(id)));
+    assert(G.CAT_IDS.length === cats.length && cats.every(id => G.CAT_IDS.includes(id)));
     assert(Object.keys(G.FAMILY).length === cast.length);
     for (const id of cast) {
       const member = G.FAMILY[id];
@@ -39,7 +40,7 @@ module.exports = ({ G, test, assert, newGame, startStory, finishWave, storage })
       assert(call.lines.length > 0, call.title[0]);
       for (const [id, ja, en, photo] of call.lines) {
         assert(["element", "voice", "scene"].includes(id) || cast.includes(id), "unknown speaker " + id);
-        if (id === "scene") assert(cast.includes(photo) || photo === "both", "unknown photo " + photo);
+        if (id === "scene") assert(cast.includes(photo) || photo === "cats", "unknown photo " + photo);
         bilingual([ja, en], call.title[0] + " " + id);
         speakers.add(id);
       }
@@ -72,15 +73,23 @@ module.exports = ({ G, test, assert, newGame, startStory, finishWave, storage })
     }
   });
 
-  test("Gokuu and Rei appear in the narration but never speak in any branch", () => {
-    const lines = [G.PROLOGUE_CALL, ...G.CHRONICLE].flatMap(call => call.lines);
-    const scenes = lines.filter(([id]) => id === "scene");
-    for (const ending of Object.values(G.ENDINGS)) {
-      for (const frame of ending.frames) lines.push(frame.slice(1));
-    }
-    for (const cat of cats) {
-      assert(!lines.some(([id]) => id === cat), cat + " must remain silent");
-      assert(scenes.some(line => line[3] === cat || line[3] === "both"), "missing scene with " + cat);
+  test("Gokuu, Rei and Rin stay together and never speak in either language or ending", () => {
+    const calls = [G.PROLOGUE_CALL, ...G.CHRONICLE].flatMap(call => call.lines);
+    const endings = Object.values(G.ENDINGS).map(ending => ending.frames.map(frame => frame.slice(1)));
+    const withCats = ([id, ja, en, photo]) =>
+      id === "scene" && (photo === "cats" || cats.includes(photo) ||
+        /ゴクウさん|レイ|リン/.test(ja) || /\b(Gokuu|Rei|Rin)\b/.test(en));
+    assert(G.PROLOGUE_CALL.lines.some(line => line[3] === "cats"));
+    for (const line of calls.filter(withCats)) assert(line[3] === "cats", "show all three portraits");
+    for (const lines of [calls, ...endings]) {
+      assert(!lines.some(([id]) => cats.includes(id)), "cats must remain silent");
+      assert(lines.some(withCats), "missing scene with the cats");
+      for (const [, ja, en] of lines.filter(withCats)) {
+        for (const cat of cats) {
+          const [jpName, enName] = G.FAMILY[cat].name;
+          assert(ja.includes(jpName) && en.includes(enName), "missing " + cat);
+        }
+      }
     }
   });
 
@@ -90,7 +99,7 @@ module.exports = ({ G, test, assert, newGame, startStory, finishWave, storage })
       for (const [lang, element, rotation] of [["ja", /エレメント/, /自転/], ["en", /Element/i, /spin|rotat/i]]) {
         G.I18n.setLanguage(lang);
         const scene = G.speakerName("scene");
-        assert(scene && !/book\.scene|ゴクウ|レイ|Gokuu|\bRei\b/i.test(scene), lang + " scene label");
+        assert(scene && !/book\.scene|ゴクウ|レイ|リン|Gokuu|\bRei\b|\bRin\b/i.test(scene), lang + " scene label");
         assert((lang === "ja" ? /セナ/ : /Sena/).test(G.speakerName("voice")), lang + " Lyra operator");
         assert(element.test(G.speakerName("element")), lang + " Element");
         const briefing = ["story.body1", "story.signal", "story.objective", "archive.report", "archive.risk"]

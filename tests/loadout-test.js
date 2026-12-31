@@ -194,7 +194,7 @@ module.exports = ({ G, test, assert, assertClose, newGame, storage }) => {
     const loaded = newGame();
     loaded.loadStory(record);
     assert(loaded.pilot === "sora" && loaded.player.ship === "miho");
-    for (const pilot of ["shin", "miho", "gokuu", "rei", "kakeJ", "__proto__", null, ["yumi"]]) {
+    for (const pilot of ["shin", "miho", "gokuu", "rei", "rin", "kakeJ", "__proto__", null, ["yumi"]]) {
       loaded.startNewGame({ mode: "endless", pilot });
       assert(loaded.pilot === "kakeru", "unknown pilot fallback");
       const invalid = { ...record, pilot };

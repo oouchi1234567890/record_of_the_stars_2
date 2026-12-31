@@ -3,6 +3,7 @@
 
 // 設定画は原寸のまま、幅300で表示した場合の左端・上端・一辺で顔を指定する。
 const PILOT_IDS = Object.freeze(["kakeru", "minaho", "sou", "okyou", "yumi", "ayumi", "sora"]);
+const CAT_IDS = Object.freeze(["gokuu", "rei", "rin"]);
 const FAMILY = {
   kakeru: {
     name: ["カケル", "Kakeru"], age: 7, role: ["声を集める子", "The sound collector"], portrait: [26, 22, 78],
@@ -33,17 +34,21 @@ const FAMILY = {
     file: "Gemini_Generated_Image_da18d775f88d6880",
     bio: ["ランドセルの中には、ゲームの道順を描いた地図がある。行きの矢印は青、みんなで帰ってくる道は赤。", "Her schoolbag holds a map she drew of the space game. Blue arrows mark the way out. Red arrows bring everyone home."],
   },
-  gokuu: {
-    name: ["ゴクウさん", "Gokuu"], role: ["家の守護神", "Guardian of the house"], portrait: [26, 22, 87],
-    bio: ["カケルの家の猫。みんなが「家の守護神」と呼んでいる。玄関で靴を履く子の足に、丸い背中をくっつける。", "Kakeru’s family calls him the guardian of the house. He presses his round back against the children’s ankles as they put on their shoes."],
-  },
-  rei: {
-    name: ["レイ", "Rei"], role: ["家族の猫", "Family cat"], portrait: [27, 22, 85],
-    bio: ["カケルが宿題をするあいだは机の端に座る。みんなが床に座ると、ランドセルの間を抜けて、膝の上で丸くなる。", "Rei sits at the edge of the desk during homework. When the children sit on the floor, Rei slips between their schoolbags and curls up on a lap."],
-  },
   kakeJ: {
     name: ["幼いカケル", "Young Kakeru"], role: ["エレメントに残った録音", "A recording in the Element"], portrait: [28, 21, 81],
     bio: ["まだ学校に上がる前のカケル。初めて宇宙船のゲームに挑んだ日に録った八秒間が、エレメントに残っている。", "Kakeru before he started school. The Element kept an eight-second recording from the first day he played the spaceship game."],
+  },
+  gokuu: {
+    name: ["ゴクウさん", "Gokuu"], role: ["家の守護神", "Guardian of the house"], portrait: [26, 22, 87],
+    bio: ["カケルの家の猫。みんなが「家の守護神」と呼んでいる。玄関ではリンと並び、靴を履く子の足に丸い背中をくっつける。", "Kakeru’s family calls him the guardian of the house. He sits beside Rin and presses his round back against the children’s ankles as they put on their shoes."],
+  },
+  rei: {
+    name: ["レイ", "Rei"], role: ["家族の猫", "Family cat"], portrait: [27, 22, 85],
+    bio: ["カケルが宿題をするあいだ、リンと並んで机の端に座る。みんなが床に座ると、二匹でランドセルの間を抜けて膝に乗る。", "Rei sits beside Rin at the edge of the desk during homework. When the children sit on the floor, the two cats slip between the schoolbags and curl up on their laps."],
+  },
+  rin: {
+    name: ["リン", "Rin"], role: ["家族の猫", "Family cat"], portrait: [29, 24, 80],
+    bio: ["緑の目と、茶色のしま模様の猫。ゴクウさんとレイの間にすとんと座ると、ふさふさのしっぽが子どもたちの靴にふわりとかかる。", "A brown tabby with green eyes. When Rin settles between Gokuu and Rei, a fluffy tail drapes over the children’s shoes."],
   },
 };
 
@@ -56,7 +61,7 @@ const PROLOGUE_CALL = {
     ["element", "わたしは、地球のエレメント。ほかの星の人たちが、わたしをちがう星に移そうとしているよ。", "I’m Earth’s Element. People from another planet are trying to take me away to their world."],
     ["element", "わたしがはなれたら、地球はうまく回れなくなる。どうか、たすけて。", "If I leave, Earth won’t turn the way it should. Please help me."],
     ["kakeru", "お母さん、起きて。地球がこわれちゃう。……ちがうよ。こわい夢を見ただけじゃないんだよ。", "Mom, wake up. Earth’s going to break apart. …No, it was more than a bad dream."],
-    ["scene", "朝ごはんの席で、うつむいたカケルの足に、ゴクウさんとレイがそっと身を寄せた。", "At breakfast Kakeru hung his head. Gokuu and Rei pressed gently against his feet.", "both"],
+    ["scene", "朝ごはんの席で、カケルはうつむいた。足もとにゴクウさんとレイが寄り添い、リンがふさふさのしっぽをそっと重ねた。", "At breakfast Kakeru hung his head. Gokuu and Rei nestled against his feet. Rin laid a fluffy tail across his toes.", "cats"],
     ["scene", "家でも、学校でも、カケルは大人に助けを求めた。誰も信じなかった。そのうち、返事さえしてくれなくなった。", "At home and at school, Kakeru asked grown-ups for help. Nobody believed him. Soon they stopped answering him at all.", "kakeru"],
     ["scene", "放課後。ブランコに座って、くつの先で土をけずった。となりにも、同じようにうつむいている子がいた。", "After school he sat on a swing, scraping the dirt with his shoes. The girl on the next swing had her head down too.", "minaho"],
     ["kakeru", "ねえ。……きみも、なんかあったの？", "Hey… did something happen to you too?"],

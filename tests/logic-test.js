@@ -84,7 +84,7 @@ for (const file of [
 }
 
 const G = vm.runInContext(
-  "({ I18n, Game, ENDINGS, unlockedEnding, BossRush, TrainingSession, formatRunTime, Ordnance, SHIP_TYPES, BIT_CONFIG, SUPPORT_CONFIG, ENERGY_CONFIG, armoryLevel, Enemy, Boss, BOSS_TYPES, SpecialEnemy, SPECIAL_ENEMIES, beamHits, GameState, Weapon, CORE_CONFIG, ENEMY_CONFIG, EMP_CONFIG, PLAYER_CONFIG, UPGRADE_POOL, CORE_HP_BONUS_RATE, buildWave, loadVolume, saveVolume, loadBgmVolume, saveBgmVolume, STORY_STAGES, WAVES_PER_STAGE, buildStoryWave, StorySave, PILOT_IDS, FAMILY, CHRONICLE, PROLOGUE_CALL, MemoryLog, chapterEntry, fragmentEntry, speakerName })",
+  "({ I18n, Game, ENDINGS, unlockedEnding, BossRush, TrainingSession, formatRunTime, Ordnance, SHIP_TYPES, BIT_CONFIG, SUPPORT_CONFIG, ENERGY_CONFIG, armoryLevel, Enemy, Boss, BOSS_TYPES, SpecialEnemy, SPECIAL_ENEMIES, beamHits, GameState, Weapon, CORE_CONFIG, ENEMY_CONFIG, EMP_CONFIG, PLAYER_CONFIG, UPGRADE_POOL, CORE_HP_BONUS_RATE, buildWave, loadVolume, saveVolume, loadBgmVolume, saveBgmVolume, STORY_STAGES, WAVES_PER_STAGE, buildStoryWave, StorySave, PILOT_IDS, CAT_IDS, FAMILY, CHRONICLE, PROLOGUE_CALL, MemoryLog, chapterEntry, fragmentEntry, speakerName })",
   sandbox
 );
 

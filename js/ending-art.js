@@ -483,6 +483,41 @@ const drawEndingArt = (() => {
     c.restore();
   }
 
+  // おキョウとユミの間で朝日を浴びるリン。耳と長い毛の縁を照らす。
+  function rin(c, t) {
+    c.save();
+    c.translate(383, 349);
+    const stripe = "#442436", rim = "#ffc777";
+    c.fillStyle = shade(c, -45, 1, "#a5573c", "#743842", "#52283b");
+    c.fill(new Path2D(
+      "M-13 -45 L-5 -39 Q-2 -40 1 -39 L8 -45 L7 -34 L10 -29 L7 -30 " +
+      "L10 -25 L7 -26 Q11 -22 12 -15 L10 -17 Q17 -1 8 1 Q0 4 -11 1 " +
+      "Q-17 -2 -12 -15 L-14 -14 L-10 -25 L-14 -24 L-11 -30 L-15 -29 L-12 -35 Z"
+    ));
+    c.fillStyle = stripe;
+    c.fill(new Path2D(
+      "M-7 -39 L-4 -32 L-4 -39 L-1 -35 L0 -39 L-2 -40 Z " +
+      "M-10 -21 L-1 -28 L9 -22 L-1 -25 Z M-11 -13 L0 -21 L10 -15 L0 -18 Z " +
+      "M-12 -5 L0 -14 L12 -7 L0 -10 Z"
+    ));
+    c.lineCap = "round";
+    c.lineWidth = 1.25;
+    c.strokeStyle = rim;
+    c.stroke(new Path2D("M-14 -29 L-12 -35 L-13 -45 L-6 -40 M1 -39 L8 -45 M-10 -25 L-14 -14"));
+
+    // ふさふさのしっぽだけを根元からゆっくり動かす。
+    c.rotate(Math.sin(t * 1.4) * .08);
+    c.fillStyle = "#713849";
+    c.fill(new Path2D("M-6 -4 Q17 2 24 -8 Q30 -8 27 -2 Q16 11 -6 2 Z"));
+    c.strokeStyle = stripe;
+    c.lineWidth = 3;
+    c.stroke(new Path2D("M5 -1 L4 3 M13 -1 L14 3 M20 -4 L22 0"));
+    c.strokeStyle = "#bc6d56";
+    c.lineWidth = 1;
+    c.stroke(new Path2D("M-5 -4 Q17 2 24 -8"));
+    c.restore();
+  }
+
   function element(c, t) {
     const rng = random(1123);
     const pulse = Math.sin(t * 1.4);
@@ -579,6 +614,7 @@ const drawEndingArt = (() => {
         layer(ctx, "cottage", cottage);
         layer(ctx, "classmates", classmates);
         cat(ctx, 192, 358, 1.04, true, time);
+        rin(ctx, time);
         cat(ctx, 534, 334, .96, false, time + 2);
       }
     }
