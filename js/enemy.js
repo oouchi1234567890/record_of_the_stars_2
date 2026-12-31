@@ -352,7 +352,7 @@ class EnemyManager {
         this.addEnemy(this.boss);
       } else {
         const Drone = SPECIAL_ENEMIES[ev.type] ? SpecialEnemy : Enemy;
-        this.addEnemy(new Drone(ev.type, ev.x, ev.y, this.wave, this.scaling));
+        this.addEnemy(new Drone(ev.type, ev.x, ev.y, this.wave, this.scaling, game.story));
       }
       this.spawnIndex += 1;
     }

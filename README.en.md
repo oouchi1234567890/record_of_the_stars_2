@@ -46,6 +46,7 @@ Speeds are relative to AQUA-01 before upgrades. Deploy the gravity field with **
 
 The route travels from Earth to the Moon, Mars, Jupiter, Saturn and the Stellar Archive. Each of the six stages has five waves.
 
+- Story battles, including bosses, run at 1.5× speed. ECHO and gravity field timers use in-game seconds. The six stages have a combined 302 scheduled drones before their bosses. Splitters and Carriers can generate extra Minis during combat.
 - Choose an upgrade after waves 1–4. Face a different boss on wave 5 of each stage. The next stage starts with full core HP and lives. Your ship, score, weapon and upgrades carry over.
 - Resupply on Easy brings you up to at least two lives and 40 core HP when you pick an upgrade. On Normal this happens only before a boss, with a minimum of two lives and 25 core HP. Hard has no automatic mid-stage resupply.
 - The game saves on launch, after each upgrade and on stage clear. Reloading or retrying with R while paused or after game over restarts the saved wave. Mid-wave enemy positions and shots are not stored.
@@ -197,7 +198,7 @@ Bits cost energy once per deployment. Switch to another weapon to fire alongside
 | Sniper | Pink twin rails | Locks its laser onto the dashed line. Move aside before it fires |
 | Repairer | Lime cross | Repairs one damaged drone nearby at a time |
 | Stealth | Blue-violet wedge | Slips past auto-aim while only a dashed outline is visible |
-| Carrier | Gold hangar | Releases up to three Minis in succession |
+| Carrier | Gold hangar | Releases up to two Minis in Story and up to three in other modes |
 | Jammer | Pink signal arcs | Disrupts auto-aim inside its circle. EMP interrupts the signal |
 | Mirror | Blue fighter with a red sensor | Mirrors your horizontal movement and follows your vertical movement before heading for the core |
 

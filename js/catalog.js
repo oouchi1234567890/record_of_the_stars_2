@@ -13,7 +13,7 @@ const { renderCatalog, catalogName, catalogArt } = (() => {
     sniper: ["スナイパー", "Sniper", "射線を固定し、レーザーを一度放つ。破線が見えたら線と直角に移動しよう。", "Locks its aim before firing one laser. Move perpendicular to the dashed line as soon as it appears."],
     repairer: ["リペアラー", "Repairer", "傷ついた周囲の敵を1機ずつ修復する。黄緑の十字を目印に先に倒そう。", "Repairs one damaged drone at a time. Find the green cross and destroy it first."],
     stealth: ["ステルス", "Stealth", "潜伏すると自動照準から外れる。破線の輪郭を追い、接近されたらEMPで姿を暴こう。", "Drops out of auto-aim while cloaked. Follow the dashed outline and use EMP at close range."],
-    carrier: ["キャリア", "Carrier", "小型機を最大3機放出する。格納庫の明るい印が残りの機数を示す。放出前に仕留めよう。", "Launches up to three small drones. Count the lit bays to see how many remain. Strike before launch."],
+    carrier: ["キャリア", "Carrier", "小型機はストーリーで最大2機、ほかのモードで最大3機。白い目盛りが残りの機数を示す。放出前に仕留めよう。", "Launches up to two Minis in Story and three in other modes. The white marks show how many remain. Strike before launch."],
     jammer: ["ジャマー", "Jammer", "ピンクの円内では照準が乱れ、弾は機首の方向へ飛ぶ。円外に離れるかEMPで妨害を止めよう。", "Inside its pink field your shots fire straight ahead. Leave the field or use EMP to restore auto-aim."],
     mirror: ["ミラー", "Mirror", "こちらの動きを左右反転して追い、やがてコアへ向かう。赤いセンサーが目印。", "Copies your movement with left and right reversed, then heads for the core. Look for the red sensor."],
   };

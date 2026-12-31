@@ -532,6 +532,19 @@ class Game {
 
   // ===== メインループ =====
 
+  // 実時間から戦闘時間への変換はここだけで行う。ボスラッシュの記録は実時間のまま。
+  advanceFrame(seconds) {
+    if (this.state !== GameState.PLAYING || seconds <= 0) return;
+    if (!this.story) return this.update(seconds);
+
+    const elapsed = seconds * STORY_BATTLE_SPEED;
+    // 加速中も移動・連射・当たり判定を最大1/60秒ずつ進め、画面は1回だけ描画する。
+    const steps = Math.ceil(elapsed * 60);
+    for (let i = 0; i < steps && this.state === GameState.PLAYING; i++) {
+      this.update(elapsed / steps);
+    }
+  }
+
   update(deltaTime) {
     if (this.state !== GameState.PLAYING) return;
     this.view.update(deltaTime);

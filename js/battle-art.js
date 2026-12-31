@@ -136,9 +136,10 @@ const BattleArt = (() => {
         outline(ctx, [-10,-8, 11.1,-8, 11.1,8, -10,8], tint, width, reduced);
         // 後辺の白い目盛りが残りの小型機数。
         ctx.beginPath();
-        for (let i = enemy.launched; i < 3; i++) {
-          ctx.moveTo(-10, -6.5 + 5 * i);
-          ctx.lineTo(-10, -3.5 + 5 * i);
+        for (let i = enemy.launched; i < enemy.miniCapacity; i++) {
+          const y = (i - (enemy.miniCapacity - 1) / 2) * 5;
+          ctx.moveTo(-10, y - 1.5);
+          ctx.lineTo(-10, y + 1.5);
         }
         ctx.strokeStyle = "#fff9da";
         ctx.lineWidth = width;

@@ -4,6 +4,7 @@
 // Copyright (c) 2026 Shinsuke Oouchi. See ../LICENSE.md.
 
 const WAVES_PER_STAGE = 5;
+const STORY_BATTLE_SPEED = 1.5;
 const STORY_STAGES = [
   { id: "earth", boss: "gatekeeper", special: "sniper" },
   { id: "moon", boss: "luna", special: "repairer" },
@@ -142,7 +143,6 @@ function buildStoryWave(wave) {
   const stage = STORY_STAGES[Math.floor((wave - 1) / WAVES_PER_STAGE)];
   if (!Number.isInteger(wave) || !stage) throw new RangeError("Invalid story wave");
   const round = (wave - 1) % WAVES_PER_STAGE + 1;
-  if (wave <= 2) return buildWave(wave);
   if (round === WAVES_PER_STAGE) {
     return [{ delay: 0, type: "boss", bossId: stage.boss, x: CANVAS_WIDTH / 2, y: 114 }];
   }
@@ -153,65 +153,72 @@ function buildStoryWave(wave) {
   const far = fromLeft ? SPAWN_ANCHORS.right : SPAWN_ANCHORS.left;
   const corner = fromLeft ? SPAWN_ANCHORS.topLeft : SPAWN_ANCHORS.topRight;
   const bottom = { x: CANVAS_WIDTH / 2, y: CANVAS_HEIGHT + 60 };
-  const scouts = 4 + Math.floor(round / 2);
+  // 各ステージの第1〜4波の合計は地球36・月40・火星48・木星52・土星59・記憶庫67。
+  // 編隊を小さくして進入方向と特殊機を残す。分裂機も全航路で30機から20機に減らす。
+  const scouts = [2, 3, 3, 4][round - 1];
+  const beforeBoss = round === WAVES_PER_STAGE - 1;
 
   switch (stage.id) {
     case "earth":
-      // 初めてのシールド機、続いて分裂機を単独で見せる。
-      addVFormation(events, 0.8, corner(), "scout", scouts);
+      addVFormation(events, 0.8, corner(), "scout", 3);
+      if (round <= 2) {
+        // 最初の2波はエンドレスと別に編成し、2波目でドリル機を紹介する。
+        addWaveFormation(events, 5.3, "scout", 4);
+        if (round === 2) addLineFormation(events, 10.3, randomSideAnchor(), "driller", 1);
+        break;
+      }
       addLineFormation(events, 5, near(), "shielder", 1);
       addWaveFormation(events, 8, "scout", scouts);
       addLineFormation(events, 13, far(), "splitter", 1);
-      if (round >= 4) addLineFormation(events, 19, near(), "driller", 2, 1.8);
+      if (beforeBoss) addLineFormation(events, 19, near(), "driller", 1);
       break;
     case "moon":
       // 両側から交互に来る縦列。第3波は月の裏側からの奇襲。
       addLineFormation(events, 0.8, near(), "scout", scouts);
       addLineFormation(events, 4, far(), "shielder", round >= 3 ? 2 : 1, 1.5);
-      addVFormation(events, 8, round === 3 ? bottom : near(), "scout", scouts);
-      addLineFormation(events, 14, far(), "driller", 2, 1.7);
-      if (round >= 2) addLineFormation(events, 18, near(), "splitter", 1);
+      addVFormation(events, 8, round === 3 ? bottom : near(), "scout", 3);
+      addLineFormation(events, 14, far(), "driller", 1);
+      if (round >= 2) addLineFormation(events, 18, near(), round === 2 ? "driller" : "splitter", 1);
       break;
     case "mars":
       // 先行する偵察隊に続いて高速機が側面から突入。
-      addWaveFormation(events, 0.8, "scout", scouts + 2);
-      addLineFormation(events, 5, near(), "driller", round >= 4 ? 3 : 2, 1.6);
-      addVFormation(events, 11, corner(), "scout", scouts);
+      addWaveFormation(events, 0.8, "scout", scouts + 1);
+      addLineFormation(events, 5, near(), "driller", beforeBoss ? 2 : 1, 1.6);
+      addVFormation(events, 11, corner(), "scout", 3);
       addLineFormation(events, 16, far(), "driller", 2, 1.8);
       addLineFormation(events, 20, near(), round === 3 ? "splitter" : "shielder", 1);
       break;
     case "jupiter":
       // 分裂機を中心に、左右から時間差で挟み込む。
-      addVFormation(events, 0.8, near(), "scout", scouts);
-      addLineFormation(events, 4, far(), "splitter", round >= 4 ? 2 : 1, 2);
-      addVFormation(events, 9, round === 3 ? bottom : far(), "scout", scouts);
+      addVFormation(events, 0.8, near(), "scout", beforeBoss ? 5 : 3);
+      addLineFormation(events, 4, far(), "splitter", 1);
+      addVFormation(events, 9, round === 3 ? bottom : far(), "scout", 3);
       addLineFormation(events, 13, near(), "splitter", 1);
-      if (round >= 2) addLineFormation(events, 13.8, far(), "splitter", 1);
       addWaveFormation(events, 18, "scout", scouts);
       // 上の編隊と同時に側面を狙う。ECHOを残しておくと両側を守れる。
       if (round >= 2) addLineFormation(events, 18.6, far(), "driller", 1);
       break;
     case "saturn":
       // 上下と左右から十字に攻める。第3波は下方に集結。
-      addVFormation(events, 0.8, bottom, "scout", scouts);
-      addWaveFormation(events, 4, "scout", scouts);
-      addLineFormation(events, 8, near(), "shielder", 2, 1.5);
-      addLineFormation(events, 12, far(), "driller", round >= 4 ? 2 : 1, 2);
-      addClusterFormation(events, 16, round === 3 ? bottom : corner(), "scout", scouts);
-      addLineFormation(events, 17, far(), "splitter", 1);
+      addVFormation(events, 0.8, bottom, "scout", 3);
+      addWaveFormation(events, 4, "scout", 3);
+      addLineFormation(events, 8, near(), "shielder", beforeBoss ? 2 : 1, 1.5);
+      addLineFormation(events, 12, far(), "driller", beforeBoss ? 2 : 1, 2);
+      addClusterFormation(events, 16, round === 3 ? bottom : corner(), "scout", round === 3 ? 2 : 3);
+      if (round >= 3) addLineFormation(events, 17, far(), "splitter", 1);
       if (round >= 2) addVFormation(events, 18, bottom, "scout", 3);
       break;
     case "archive":
       // これまでの進入経路を組み合わせる。
-      addVFormation(events, 0.8, corner(), "scout", scouts);
-      addLineFormation(events, 4, near(), "shielder", round >= 4 ? 2 : 1, 1.5);
-      addVFormation(events, 7, bottom, "scout", scouts);
-      addLineFormation(events, 12, far(), "splitter", 2, 2.5);
-      addWaveFormation(events, 18, "scout", scouts);
-      addLineFormation(events, 22, near(), "driller", 2, 2);
+      addVFormation(events, 0.8, corner(), "scout", 3);
+      addLineFormation(events, 4, near(), "shielder", 1);
+      addVFormation(events, 7, bottom, "scout", 3);
+      addLineFormation(events, 12, far(), "splitter", beforeBoss ? 2 : 1, 2.5);
+      addWaveFormation(events, 18, "scout", 3);
+      addLineFormation(events, 22, near(), "driller", round === 1 ? 1 : 2, 2);
       // 最後の混成部隊。ドリル機に対応している間に逆側からも接近する。
-      if (round >= 2) addVFormation(events, 21, far(), "scout", round + 2);
-      if (round === 4) addLineFormation(events, 20, far(), "shielder", 1);
+      if (round >= 2) addVFormation(events, 21, far(), "scout", beforeBoss ? 5 : 3);
+      if (beforeBoss) addLineFormation(events, 20, far(), "shielder", 1);
       break;
   }
 
@@ -219,7 +226,7 @@ function buildStoryWave(wave) {
   if (round >= 3) {
     const ally = events.find(e => e.type === "shielder") || events[0];
     events.push({ ...ally, type: stage.special, delay: ally.delay + 0.6 });
-    if (round === 4) {
+    if (beforeBoss) {
       const previous = STORY_STAGES[STORY_STAGES.indexOf(stage) - 1];
       addLineFormation(events, 13.5, far(), previous?.special || stage.special, 1);
     }

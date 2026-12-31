@@ -542,7 +542,7 @@
     previousTime = timestamp;
 
     if (game.state !== GameState.TITLE && !endingOpen()) {
-      game.update(deltaTime);
+      game.advanceFrame(deltaTime);
       game.draw();
       syncHud();
     }

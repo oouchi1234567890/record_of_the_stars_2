@@ -5,6 +5,66 @@
 module.exports = ({ G, test, assert, assertClose, newGame, storage }) => {
   const apply = (game, id) => G.UPGRADE_POOL.find(option => option.id === id).apply(game);
 
+  test("story schedules two thirds of the original drones and keeps each stage's boss", () => {
+    const original = [54, 60, 72, 78, 89, 100];
+    let total = 0, splitters = 0, carriers = 0;
+    for (const [index, stage] of G.STORY_STAGES.entries()) {
+      const start = index * G.WAVES_PER_STAGE;
+      let count = 0;
+      for (let round = 1; round < G.WAVES_PER_STAGE; round++) {
+        const wave = G.buildStoryWave(start + round);
+        count += wave.length;
+        splitters += wave.filter(e => e.type === "splitter").length;
+        carriers += wave.filter(e => e.type === "carrier").length;
+        if (round >= 3) assert(wave.some(e => e.type === stage.special));
+      }
+      assert(count === Math.round(original[index] * 2 / 3), stage.id);
+      total += count;
+      const boss = G.buildStoryWave(start + G.WAVES_PER_STAGE);
+      assert(boss.length === 1 && boss[0].bossId === stage.boss && boss[0].delay === 0);
+    }
+    assert(total === 302 && splitters === 20 && carriers === 3);
+  });
+
+  test("only Story runs at 1.5x, including bosses, with no progress during pause", () => {
+    for (const mode of ["story", "rush", "endless", "training"]) {
+      const game = newGame();
+      game.startNewGame({ mode });
+      const seconds = mode === "story" ? 1.5 : 1;
+      for (const fps of [20, 30, 60, 120]) {
+        game.restart();
+        for (let i = 0; i < fps; i++) game.advanceFrame(1 / fps);
+        game.togglePause();
+        game.advanceFrame(1);
+        game.togglePause();
+        assertClose(game.enemyManager.elapsed, seconds);
+        assertClose(game.player.flightTime, seconds);
+        assertClose(game.echo.time, seconds);
+        if (game.rush) assertClose(game.rush.elapsed, seconds);
+      }
+      if (game.story) {
+        game.loadStory({ ...game.checkpoint, wave: 5, upgrades: Array(4).fill("energyMax") });
+        for (let i = 0; i < 60; i++) game.advanceFrame(1 / 60);
+        assertClose(game.enemyManager.boss.age, 1.5);
+      }
+    }
+  });
+
+  test("story carriers launch two Minis while other modes keep three", () => {
+    for (const mode of ["story", "endless"]) {
+      const game = newGame();
+      game.startNewGame({ mode });
+      const manager = game.enemyManager;
+      manager.spawnEvents = [{ type: "carrier", delay: 0, x: 90, y: 170 }];
+      manager.update(0.02, game);
+      const [carrier] = manager.aliveEnemies;
+      // Count every launch without letting the first Minis reach the core.
+      for (let i = 0; i < 250; i++) carrier.update(0.02, game);
+      assert(carrier.launched === (game.story ? 2 : 3));
+      assert(manager.aliveEnemies.filter(e => e.type === "mini").length === carrier.launched);
+    }
+  });
+
   test("upgrades plateau safely and maxed upgrades never occupy one of the three choices", () => {
     const game = newGame();
     for (let n = 0; n < 24; n++) {

@@ -1,5 +1,10 @@
 # Update Log
 
+## Hoshi no Kiroku 2 · Shorter Story battles
+
+- Story battles now run at 1.5× speed, including boss fights. The six stages have 302 scheduled drones before their bosses, down from 453. Splitters and Carriers can produce up to 46 extra Minis in total, down from 69.
+- Existing checkpoints, four upgrades per stage, specialist encounters and all six bosses remain available. Endless, Boss Rush and Training keep their original pace.
+
 ## Hoshi no Kiroku 2 · Landscape touch controls
 
 - Phones now show a movement pad on the left and Fire and Missiles on the right. Move and shoot at the same time or tap a destination on the field to fly there and shoot.

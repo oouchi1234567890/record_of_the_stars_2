@@ -12,12 +12,13 @@ const SPECIAL_ENEMIES = {
 Object.assign(ENEMY_CONFIG, SPECIAL_ENEMIES);
 
 class SpecialEnemy extends Enemy {
-  constructor(type, x, y, wave, scaling) {
+  constructor(type, x, y, wave, scaling, story = false) {
     super(type, x, y, wave, scaling);
     this.activeTime = 0;
     this.nextAction = 0.55;
     this.beam = null;
     this.repairTarget = null;
+    this.miniCapacity = story ? 2 : 3;
     this.launched = 0;
     this.jamRadius = 180;
     this.lastPilot = null;
@@ -108,7 +109,7 @@ class SpecialEnemy extends Enemy {
   }
 
   launch(manager) {
-    if (this.launched >= 3 || this.activeTime < this.nextAction ||
+    if (this.launched >= this.miniCapacity || this.activeTime < this.nextAction ||
         distance(this.x, this.y, CORE_CONFIG.x, CORE_CONFIG.y) < 95) return;
     const dir = unitVector(this.x, this.y, CORE_CONFIG.x, CORE_CONFIG.y);
     const side = this.launched % 2 === 0 ? 23 : -23;
@@ -231,9 +232,9 @@ class SpecialEnemy extends Enemy {
         this.fillArmor(ctx, armor);
         ctx.fillStyle = "#6a361c";
         ctx.fillRect(-8, -5.5, 16, 11);
-        for (let i = 0; i < 3; i++) {
+        for (let i = 0; i < this.miniCapacity; i++) {
           ctx.fillStyle = i < this.launched ? "#874e2e" : "#ffe5a1";
-          ctx.fillRect(-6 + i * 4, -4, 2.5, 8);
+          ctx.fillRect(-2 * this.miniCapacity + i * 4, -4, 2.5, 8);
         }
         ctx.translate(8, 0);
         this.drawSensor(ctx, "#ff5f46");
