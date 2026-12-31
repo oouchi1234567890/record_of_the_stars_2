@@ -8,7 +8,7 @@ const vm = require("vm");
 
 module.exports = ({ G, test, assert }) => {
   const key = "hoshiNoKiroku2Memory";
-  const scripts = ["save.js", "memory.js"].map(file =>
+  const scripts = ["config.js", "loadout.js", "save.js", "memory.js"].map(file =>
     fs.readFileSync(path.join(__dirname, "..", "js", file), "utf8")).join("\n");
 
   // ページを開き直すたびに別のメモリ空間を使い、保存領域だけを共有する。
@@ -22,10 +22,51 @@ module.exports = ({ G, test, assert }) => {
       },
       window: { addEventListener: (name, handler) => { context[name] = handler; } },
     };
-    context.log = vm.runInNewContext(scripts + "\nMemoryLog", context);
+    const api = vm.runInNewContext(scripts + "\n({ log: MemoryLog, save: StorySave })", context);
+    Object.assign(context, api);
     context.log.load();
     return context;
   }
+
+  const checkpoint = {
+    version: 1, name: "NOVA", difficulty: "normal", wave: 1, score: 0, coreHp: 100,
+    lives: 3, weapon: "normal", upgrades: [], complete: false,
+  };
+
+  test("stale autosaves and retries cannot replace another tab's story or reset on a title preview", () => {
+    const storage = new Map();
+    const a = page(storage).save;
+    const b = page(storage).save;
+    a.begin(a.readSlot());
+    assert(a.write(checkpoint));
+    b.begin(b.readSlot());
+    const next = { ...checkpoint, wave: 2, upgrades: ["fireRate"] };
+    assert(a.write(next) && !a.changed);
+    assert(b.load().data.wave === 2);
+    assert(!b.write(checkpoint) && b.changed && !b.write(checkpoint));
+    assert(a.load().data.wave === 2);
+    b.begin(b.readSlot());
+    assert(b.write({ ...next, score: 9900 }) && !b.changed);
+    assert(!a.write(next) && a.changed && a.load().data.score === 9900);
+    a.begin(a.readSlot());
+    assert(a.write(checkpoint) && b.load().data.wave === 1);
+  });
+
+  test("temporary read or write errors preserve the accepted save and allow retry", () => {
+    const { localStorage, save } = page(new Map());
+    save.begin(save.readSlot());
+    assert(save.write(checkpoint));
+    const { getItem, setItem } = localStorage;
+    const denied = () => { throw new Error("denied"); };
+    const retry = { ...checkpoint, score: 3210 };
+    localStorage.getItem = denied;
+    assert(!save.write(retry) && !save.changed);
+    localStorage.getItem = getItem;
+    localStorage.setItem = denied;
+    assert(!save.write(retry) && !save.changed && save.load().data.score === 0);
+    localStorage.setItem = setItem;
+    assert(save.write(retry) && save.load().data.score === 3210);
+  });
 
   test("memory IDs are unique, bounded, and independent of the story slot", () => {
     const storage = new Map([["hoshiNoKiroku2Story", "original"]]);

@@ -16,6 +16,74 @@ module.exports = ({ G, test, assert, newGame, assertClose }) => {
     return { game, spawn, arms: new G.Ordnance() };
   }
 
+  test("fast shots stop on the first drone crossed even if the farther one spawned first", () => {
+    for (const echo of [false, true]) {
+      const { game, spawn } = arena();
+      const far = spawn("scout", 185);
+      const near = spawn("mini", 148);
+      const miss = spawn("mini", 132, 131);
+      game.projectiles.firePlayerShot(120, 120, 0, 1300, echo);
+      game.projectiles.update(0.05);
+      game.handleCollisions();
+      assert(near.dead && !far.dead && !miss.dead && game.score === near.score);
+      assert(!game.projectiles.playerShots.length);
+    }
+  });
+
+  test("a shot can strike an edge target before leaving the playfield in the same frame", () => {
+    const { game, spawn } = arena();
+    const target = spawn("mini", 953);
+    game.projectiles.firePlayerShot(936, 120, 0, 1300);
+    game.projectiles.update(0.05);
+    game.handleCollisions();
+    assert(target.dead && !game.projectiles.playerShots.length);
+  });
+
+  test("crossing shots collide in flight only if they meet at the same time", () => {
+    const { game, spawn } = arena();
+    const behind = spawn("mini", 169);
+    game.projectiles.firePlayerShot(120, 120, 0, 1040);
+    game.projectiles.fireEnemyShot(144, 120, 100, 120, 170);
+    game.projectiles.fireEnemyShot(138, 128, 100, 128, 170);
+    game.projectiles.update(0.05);
+    game.handleCollisions();
+    assert(!behind.dead && !game.projectiles.playerShots.length);
+    assert(game.projectiles.enemyShots.length === 1 && game.projectiles.enemyShots[0].y === 128);
+
+    // Same path, different times. Neither catches up.
+    game.projectiles.reset();
+    game.projectiles.firePlayerShot(120, 180, 0, 520);
+    game.projectiles.fireEnemyShot(110, 180, 200, 180, 340);
+    game.projectiles.update(0.05);
+    game.handleCollisions();
+    assert(game.projectiles.enemyShots.length === 1 && game.projectiles.playerShots.length === 1);
+  });
+
+  test("a moving target crossing the shot between frames takes damage", () => {
+    const { game, spawn } = arena();
+    const drone = spawn("mini", 150, 120);
+    drone.update = () => { drone.y = 136; };
+    game.enemyManager.update(0.05, game);
+    game.projectiles.firePlayerShot(120, 120, 0, 1200);
+    game.projectiles.update(0.05);
+    game.handleCollisions();
+    assert(drone.dead && !game.projectiles.playerShots.length);
+  });
+
+  test("the core or its barrier intercepts an incoming shot before a later clash", () => {
+    for (const barrier of [0, 1]) {
+      const { game } = arena();
+      const { x, y } = G.CORE_CONFIG;
+      game.barrier = barrier;
+      game.projectiles.fireEnemyShot(x - 55, y, x, y, 2200, 4);
+      game.projectiles.firePlayerShot(x + 60, y, Math.PI, 520);
+      game.projectiles.update(0.05);
+      game.handleCollisions();
+      assert(game.coreHp === G.CORE_CONFIG.maxHp - (barrier ? 0 : 4));
+      assert(!game.projectiles.enemyShots.length && game.projectiles.playerShots.length === 1);
+    }
+  });
+
   test("laser pierces a formation once, leaves enemy rounds intact and fades without damage", () => {
     const { game, spawn, arms } = arena();
     const behind = spawn("scout", 60);

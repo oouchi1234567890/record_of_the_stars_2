@@ -214,6 +214,7 @@ html, body {
 
 .canvas-wrapper {
   position: relative;
+  align-self: flex-start;
   flex: 1 1 auto;
   min-width: 0;
 }
@@ -490,12 +491,10 @@ html, body {
 
 /* --- レスポンシブ --- */
 @media (max-width: 900px) {
-  .battle-layout {
-    flex-direction: column;
-  }
-  .mission-panel {
-    flex: 1 1 auto;
-  }
+  /* 狭い画面では、長いミッション情報より先に武器を操作できるようにする。 */
+  .battle-layout { display: contents; }
+  .canvas-wrapper, .mission-panel { width: 100%; flex: none; }
+  .mission-panel { order: 1; }
 }
 
 @media (max-width: 480px) {

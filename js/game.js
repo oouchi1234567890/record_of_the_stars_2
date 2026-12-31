@@ -188,12 +188,25 @@ class Game {
     if (this.story) {
       this.beginWave({
         ...this.nextRecord(),
+        ...this.storyResupply(),
         upgrades: [...this.checkpoint.upgrades, choice.id],
       }, true);
       return;
     }
     choice.apply(this);
     this.startNextWave();
+  }
+
+  // 追い込まれた状態のまま次のチェックポイントが固定されるのを軽減する。
+  // 実際の補給は強化選択時の一度だけ。再挑戦やロード時はセーブ値をそのまま使う。
+  storyResupply() {
+    if (!this.story) return null;
+    const easy = this.difficulty === Difficulty.EASY;
+    const beforeBoss = this.waveInStage === WAVES_PER_STAGE - 1;
+    if (!easy && !(beforeBoss && this.difficulty === Difficulty.NORMAL)) return null;
+    const coreHp = Math.max(this.coreHp, easy ? 40 : 25);
+    const lives = Math.max(this.player.lives, 2);
+    return coreHp === this.coreHp && lives === this.player.lives ? null : { coreHp, lives };
   }
 
   nextRecord() {
@@ -249,8 +262,8 @@ class Game {
     this.score += Math.round(points);
     if (this.rush) return;
     if (this.score > this.highScore) {
-      this.highScore = this.score;
-      saveHighScore(this.highScore);
+      this.highScore = Math.max(this.score, loadHighScore());
+      if (this.score === this.highScore) saveHighScore(this.highScore);
     }
   }
 
@@ -272,7 +285,7 @@ class Game {
     return true;
   }
 
-  tryFire(now) {
+  tryFire(now, frameMs = 0) {
     const p = this.player;
     if (!p.canFire(now) || (p.weapon === Weapon.BIT && p.bitTime > 0)) return;
     const cost = ENERGY_CONFIG.costs[p.weapon];
@@ -282,7 +295,9 @@ class Game {
     }
 
     p.spendEnergy(cost);
-    p.lastFireTime = now;
+    // 連射間隔の端数だけ次のフレームに繰り越す。入力を離した時間は貯めない。
+    const late = now - p.lastFireTime - p.lastDelay;
+    p.lastFireTime = late <= frameMs ? now - late : now;
     const delay = p.weapon === Weapon.LASER ? 2.5 : p.weapon === Weapon.MISSILE ? 4 : 1;
     p.lastDelay = p.fireInterval * delay;
     if (p.weapon === Weapon.BIT) {
@@ -302,16 +317,18 @@ class Game {
 
     // 照準：最も近い画面内の敵。いなければ機体の向き
     const target = this.findNearestEnemy(p.x, p.y);
+    const speed = PROJECTILE_CONFIG.player.speed * p.bulletSpeedMult;
     let angle;
     if (target) {
-      angle = Math.atan2(target.y - origin.y, target.x - origin.x);
+      angle = p.weapon === Weapon.NORMAL || p.weapon === Weapon.SPREAD
+        ? this.aimShot(origin, target, speed)
+        : Math.atan2(target.y - origin.y, target.x - origin.x);
     } else {
       angle = Math.atan2(p.facing.y, p.facing.x);
     }
 
     const attack = {
-      weapon: p.weapon, ...origin, angle,
-      speed: PROJECTILE_CONFIG.player.speed * p.bulletSpeedMult,
+      weapon: p.weapon, ...origin, angle, speed,
     };
     this.echo.recordAttack(attack);
     this.fireVolley(attack);
@@ -319,6 +336,18 @@ class Game {
     else if (p.weapon === Weapon.MISSILE) AudioFX.missile();
     else if (p.weapon === Weapon.SPREAD) AudioFX.spread();
     else AudioFX.shoot();
+  }
+
+  // コアへ直進する高速機は、現在位置に向けて撃ち続けても横からは命中しない。
+  // 弾の進行方向に直交する敵の速度成分だけを補正する。
+  aimShot(origin, target, speed) {
+    const angle = Math.atan2(target.y - origin.y, target.x - origin.x);
+    if (target.type !== "driller" || target.isStunned) return angle;
+    const direction = Math.atan2(CORE_CONFIG.y - target.y, CORE_CONFIG.x - target.x);
+    const lead = Math.asin(clamp(Math.sin(direction - angle) * target.speed / speed, -1, 1));
+    // 遠距離の迎撃には機体の位置取りや弾速強化も必要。補正範囲を約0.16秒分に抑える。
+    const range = Math.max(1, distance(origin.x, origin.y, target.x, target.y));
+    return angle + lead * Math.min(1, 0.16 * speed / range);
   }
 
   // 再生弾は当時の照準と弾速を使い、実機のエネルギーや連射間隔に干渉しない。
@@ -342,7 +371,7 @@ class Game {
     for (const origin of bitPositions(p)) {
       const target = this.findNearestEnemy(origin.x, origin.y);
       if (!target) continue;
-      const angle = Math.atan2(target.y - origin.y, target.x - origin.x);
+      const angle = this.aimShot(origin, target, BIT_CONFIG.speed);
       const attack = { weapon: Weapon.BIT, ...origin, angle, speed: BIT_CONFIG.speed };
       this.echo.recordAttack(attack);
       this.fireVolley(attack);
@@ -493,7 +522,7 @@ class Game {
 
   // ===== メインループ =====
 
-  update(deltaTime, now) {
+  update(deltaTime) {
     if (this.state !== GameState.PLAYING) return;
     this.view.update(deltaTime);
     this.ordnance.update(deltaTime);
@@ -514,7 +543,7 @@ class Game {
       if (attack.weapon === Weapon.EMP) this.fireEmp(attack, true);
       else this.fireVolley(attack, true);
     });
-    if (this.input.fire && !boss?.dead) this.tryFire(now);
+    if (this.input.fire && !boss?.dead) this.tryFire(this.player.flightTime * 1000, deltaTime * 1000);
     if (boss?.dead) return;
     this.updateBits(deltaTime);
     this.training?.refillEnergy(this.player);
@@ -583,7 +612,7 @@ class Game {
     }
 
     // アップグレード候補を3つ抽選
-    const pool = UPGRADE_POOL.slice();
+    const pool = UPGRADE_POOL.filter(option => !option.available || option.available(this));
     this.upgradeChoices = [];
     for (let i = 0; i < 3 && pool.length > 0; i++) {
       const idx = Math.floor(Math.random() * pool.length);
@@ -597,68 +626,34 @@ class Game {
   handleCollisions() {
     const alive = this.enemyManager.aliveEnemies;
 
-    // 自機の弾 × 敵
-    for (const shot of this.projectiles.playerShots) {
-      if (shot.dead) continue;
-      for (const enemy of alive) {
-        if (enemy.dead) continue;
-        if (this.touchesEnemy(shot, enemy)) {
-          shot.dead = true;
-          if (enemy.hit(shot.damage, shot)) {
-            this.destroyEnemy(enemy);
-            if (enemy.isBoss) return;
-          } else {
-            AudioFX.hitEnemy();
-          }
-          break;
+    for (const { shot, target, kind, time } of this.projectiles.impacts(alive, this.player, this.barrier)) {
+      if (shot.dead || target.dead) continue;
+      shot.dead = true;
+      // 弱点と着弾演出には、弾の終点ではなく最初に触れた位置を使う。
+      const { x, y } = positionAt(shot, time);
+      if (kind === "enemy") {
+        if (target.hit(shot.damage, { x, y, echo: shot.echo, impactTime: time })) {
+          this.destroyEnemy(target);
+          if (target.isBoss) return;
+        } else {
+          AudioFX.hitEnemy();
         }
-      }
-    }
-
-    // 自機の弾 × 敵の弾。命中した2発を相殺する
-    for (const playerShot of this.projectiles.playerShots) {
-      if (playerShot.dead) continue;
-      for (const enemyShot of this.projectiles.enemyShots) {
-        if (enemyShot.dead) continue;
-        if (circlesCollide(playerShot, enemyShot)) {
-          playerShot.dead = true;
-          enemyShot.dead = true;
-          this.view.burst(enemyShot.x, enemyShot.y, "#dbeafe", "clash");
-          AudioFX.shotClash();
-          break;
-        }
-      }
-    }
-
-    // 敵の弾 × 自機
-    for (const shot of this.projectiles.enemyShots) {
-      if (shot.dead) continue;
-      if (this.barrier > 0 && distance(shot.x, shot.y, CORE_CONFIG.x, CORE_CONFIG.y)
-          <= SUPPORT_CONFIG.radius + shot.radius) {
-        shot.dead = true;
-        this.view.burst(shot.x, shot.y, "#79ffcb", "clash");
+      } else if (kind === "clash" || kind === "shield") {
+        if (kind === "clash") target.dead = true;
+        this.view.burst(x, y, kind === "shield" ? "#79ffcb" : "#dbeafe", "clash");
         AudioFX.shotClash();
-        continue;
-      }
-      if (circlesCollide(shot, this.player)) {
-        shot.dead = true;
+      } else if (kind === "player") {
         this.hitPlayer();
-        if (this.state === GameState.GAME_OVER) return;
-        continue;
-      }
-
-      // 敵の弾 × 防衛コア
-      if (circlesCollide(shot, CORE_CONFIG)) {
-        shot.dead = true;
+      } else if (kind === "core") {
         if (!this.training) this.coreHp = Math.max(0, this.coreHp - shot.damage);
-        this.view.burst(shot.x, shot.y, "#ffb17b", "core");
+        this.view.burst(x, y, "#ffb17b", "core");
         AudioFX.enemyShotHitCore();
-        if (this.coreHp <= 0) {
-          this.gameOver();
-          break;
-        }
+        if (this.coreHp <= 0) this.gameOver();
       }
+      if (this.state === GameState.GAME_OVER) break;
     }
+    this.projectiles.removeSpent();
+    if (this.state === GameState.GAME_OVER) return;
 
     // 敵 × 自機（体当たり）。無敵時間中は判定しない
     if (!this.player.isInvincible) {
@@ -674,13 +669,6 @@ class Game {
         }
       }
     }
-
-    this.projectiles.playerShots = this.projectiles.playerShots.filter(
-      (s) => !s.dead,
-    );
-    this.projectiles.enemyShots = this.projectiles.enemyShots.filter(
-      (s) => !s.dead,
-    );
   }
 
   hitPlayer() {
@@ -707,7 +695,8 @@ class Game {
 // ===== localStorage =====
 
 function loadHighScore() {
-  return Number(readSetting(HIGH_SCORE_KEY)) || 0;
+  const score = Number(readSetting(HIGH_SCORE_KEY));
+  return Number.isSafeInteger(score) && score > 0 ? score : 0;
 }
 
 function saveHighScore(value) {

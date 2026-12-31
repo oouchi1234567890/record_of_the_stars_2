@@ -3,14 +3,19 @@
 
 class BossRush {
   constructor(difficulty) {
+    this.difficulty = difficulty;
     this.elapsed = 0;
     this.splits = [];
     this.upgrades = ["fireRate", "fireRate", "energyRegen", "energyMax"];
     this.key = "hoshiNoKiroku2Rush." + difficulty;
-    const saved = Number(readSetting(this.key));
-    this.best = Number.isSafeInteger(saved) && saved > 0 ? saved : 0;
+    this.best = this.readBest();
     this.record = false;
     this.saved = false;
+  }
+
+  readBest() {
+    const saved = Number(readSetting(this.key));
+    return Number.isSafeInteger(saved) && saved > 0 ? saved : 0;
   }
 
   // 一時停止と強化画面を除いた、実際に戦っていた時間をミリ秒で記録する。
@@ -19,6 +24,9 @@ class BossRush {
   finishBoss() {
     this.splits.push(this.time);
     if (this.splits.length !== STORY_STAGES.length) return false;
+    // 出撃中に別のタブで短縮したベストを遅いタイムで上書きしない。
+    const latest = this.readBest();
+    if (latest && (!this.best || latest < this.best)) this.best = latest;
     if (this.time > 0 && (!this.best || this.time < this.best)) {
       this.record = true;
       this.best = this.time;
@@ -27,13 +35,19 @@ class BossRush {
     return true;
   }
 
+  get restoreLives() {
+    return this.difficulty === Difficulty.EASY ||
+      (this.difficulty === Difficulty.NORMAL && this.splits.length === STORY_STAGES.length - 1);
+  }
+
   nextRound(game, choice) {
     this.upgrades.push(choice.id);
     game.beginWave({
       wave: game.wave + 1, difficulty: game.difficulty, score: game.score,
       ship: game.player.ship, weapon: game.player.weapon, upgrades: this.upgrades,
       coreHp: Math.min(CORE_CONFIG.maxHp, game.coreHp + 20),
-      lives: Math.min(PLAYER_CONFIG.initialLives, game.player.lives + 1),
+      lives: this.restoreLives ? PLAYER_CONFIG.initialLives
+        : Math.min(PLAYER_CONFIG.initialLives, game.player.lives + 1),
     });
   }
 }

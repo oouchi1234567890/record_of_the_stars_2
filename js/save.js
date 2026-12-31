@@ -52,13 +52,17 @@ const StorySave = (() => {
     return { version, name, ship, difficulty, wave, score, coreHp, lives, weapon, upgrades: [...upgrades], complete, echoCooldown };
   }
 
-  function load() {
-    let raw;
+  // 未保存 (null) と一時的な読み取り失敗 (undefined) を区別する。
+  function readSlot() {
     try {
-      raw = localStorage.getItem(key);
+      return localStorage.getItem(key);
     } catch {
-      return { status: "unavailable", data: null };
+      return undefined;
     }
+  }
+
+  function load(raw = readSlot()) {
+    if (raw === undefined) return { status: "unavailable", data: null };
     if (raw === null) return { status: "empty", data: null };
     let record;
     try {
@@ -73,11 +77,27 @@ const StorySave = (() => {
     return { status: data ? "ok" : "invalid", data };
   }
 
-  function write(checkpoint) {
-    const data = normalize(checkpoint);
-    // 先に既存データを消さず、一度の書き込みで置き換える。
-    return data !== null && writeSetting(key, JSON.stringify(data));
+  // 出撃時に確認した記録を保持する。タイトルに戻った際の一覧更新では変更しない。
+  let expected;
+  let changed = false;
+  function begin(slot) {
+    expected = slot ?? null;
+    changed = false;
   }
 
-  return Object.freeze({ load, write });
+  function write(checkpoint) {
+    const data = normalize(checkpoint);
+    if (!data) return false;
+    const current = readSlot();
+    if (current === undefined) return false;
+    changed = expected !== undefined && current !== expected;
+    if (changed) return false;
+    // 保存に失敗した場合は比較元を維持し、同じ記録から再試行できるようにする。
+    const raw = JSON.stringify(data);
+    if (!writeSetting(key, raw)) return false;
+    if (expected !== undefined) expected = raw;
+    return true;
+  }
+
+  return Object.freeze({ load, write, begin, readSlot, get changed() { return changed; } });
 })();

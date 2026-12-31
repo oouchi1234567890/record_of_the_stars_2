@@ -48,7 +48,7 @@ function renderLoadRecord(record) {
 
 function renderSaveStatus(el, game) {
   el.classList.toggle("failed", !game.saved);
-  el.textContent = I18n.t(game.saved ? "save.saved" : "save.failed");
+  el.textContent = I18n.t(game.saved ? "save.saved" : StorySave.changed ? "save.changed" : "save.failed");
 }
 
 function renderStoryHud(game) {
@@ -66,7 +66,7 @@ function renderStoryHud(game) {
   renderRoute(document.getElementById("flightRoute"), game.stageNumber,
     game.state === GameState.STORY_CLEAR);
   renderSaveStatus(document.getElementById("saveState"), game);
-  pause.textContent = I18n.t(game.saved ? "save.pause" : "save.failureNote");
+  pause.textContent = I18n.t(game.saved ? "save.pause" : StorySave.changed ? "save.changed" : "save.failureNote");
 }
 
 function renderStageReport(game, screen) {

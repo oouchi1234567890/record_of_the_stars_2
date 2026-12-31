@@ -1,5 +1,13 @@
 # Update Log
 
+## Hoshi no Kiroku 2 · Gameplay and stability update
+
+- Fast projectiles now resolve impacts in travel order, including shots crossing paths or leaving the screen. Corrected rear hits on IGNIS and the immediate gravity field bonus on GRAVITON.
+- Stabilized automatic fire across frame rates and pauses. Normal shots, spread shots and bits now lead incoming Drillers. Adjusted overlapping formations from Jupiter through the Archive.
+- Fire rate and energy regeneration upgrades now add fixed amounts. Capped shot speed at five upgrades and removed maxed upgrades from the choice pool. Existing saves retain their upgrade history.
+- Added low-health Story resupply on Easy and before Normal bosses. Boss Rush restores full lives after each fight on Easy and before the final fight on Normal.
+- Prevented stale tabs from silently replacing newer checkpoints and records. Fixed ending navigation and Archive refresh, added automatic pause on focus loss and improved layout on short displays.
+
 ## Hoshi no Kiroku 2 · Phase 8
 
 - Added two illustrated endings. Finish Story for NORMAL END or collect all 18 records for TRUE END. Replay them from Archive → Endings, even if you finish collecting fragments in Endless after clearing Story.

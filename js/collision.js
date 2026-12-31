@@ -16,6 +16,33 @@ function circlesCollide(a, b) {
   return dx * dx + dy * dy <= r * r;
 }
 
+// 1フレーム内に二つの円が初めて接触する時点 (0〜1)。相対移動で
+// |始点の差 + t × 移動量の差|² = 半径の和² を解く。接触しなければ Infinity。
+function contactTime(a, b) {
+  // 発射直後でまだ移動していない弾には、発射前の相手の動きを含めない。
+  if (a.prevX === undefined) return circlesCollide(a, b) ? 0 : Infinity;
+  const x = a.prevX - (b.prevX ?? b.x);
+  const y = a.prevY - (b.prevY ?? b.y);
+  const radius = a.radius + b.radius;
+  const outside = x * x + y * y - radius * radius;
+  if (outside <= 0) return 0;
+  const dx = a.x - b.x - x;
+  const dy = a.y - b.y - y;
+  const toward = -(x * dx + y * dy);
+  if (toward <= 0) return Infinity;
+  const discriminant = toward * toward - (dx * dx + dy * dy) * outside;
+  if (discriminant < 0) return Infinity;
+  const t = outside / (toward + Math.sqrt(discriminant));
+  return t <= 1 ? t : Infinity;
+}
+
+function positionAt(body, time) {
+  return {
+    x: body.x + ((body.prevX ?? body.x) - body.x) * (1 - time),
+    y: body.y + ((body.prevY ?? body.y) - body.y) * (1 - time),
+  };
+}
+
 function clamp(value, min, max) {
   return Math.min(Math.max(value, min), max);
 }

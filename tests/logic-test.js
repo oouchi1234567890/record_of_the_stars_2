@@ -898,6 +898,8 @@ require("./special-enemy-test.js")({ G, test, assert, newGame, assertClose });
 
 require("./modes-test.js")({ G, test, assert, newGame, storage });
 
+require("./balance-test.js")({ G, test, assert, assertClose, newGame, storage });
+
 require("./training-test.js")({ G, test, assert, newGame });
 
 require("./ordnance-test.js")({ G, test, assert, newGame, assertClose });

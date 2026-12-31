@@ -13,6 +13,8 @@ const BOSS_TYPES = {
 const ATTACK_SECONDS = { sweep: 1.7, twins: 1.4, rush: 0.92, heat: 0.65, pull: 2.8, ring: 3.8, trace: 1.5 };
 
 class Boss {
+  #game;
+
   constructor(event, scaling) {
     this.isBoss = true;
     this.type = "boss";
@@ -50,7 +52,9 @@ class Boss {
   // 装甲の構造や攻撃に応じた弱点。露出中の倍率とは重ねない。
   weakPoint(source) {
     if (!source) return false;
-    const angle = Math.atan2(source.y - this.y, source.x - this.x);
+    // 突進中も弾と同じ時点の位置を基準に、背面への命中を判定する。
+    const center = source.impactTime === undefined ? this : positionAt(this, source.impactTime);
+    const angle = Math.atan2(source.y - center.y, source.x - center.x);
     switch (this.id) {
       case "gatekeeper":
         return source.emp;
@@ -65,7 +69,8 @@ class Boss {
       case "ignis":
         return Math.cos(angle - this.angle) < -0.5;
       case "graviton":
-        return this.gravity && this.counterField;
+        // レーザーとEMPは次のボス更新より先に命中する。展開直後の場も有効。
+        return !!(this.gravity && this.#game?.gravityField);
       case "orbital":
         return this.attack === "ring" && Math.cos(angle - this.gap) >= Math.cos(this.halfGap);
       case "zero":
@@ -142,6 +147,7 @@ class Boss {
   }
 
   startAttack(game) {
+    this.#game = game;
     this.setMode("attack", ATTACK_SECONDS[this.attack] / this.speed);
     AudioFX.bossFire();
     const coreAngle = Math.atan2(CORE_CONFIG.y - this.y, CORE_CONFIG.x - this.x);
@@ -167,7 +173,6 @@ class Boss {
   update(dt, game) {
     this.age += dt;
     this.weakHit = Math.max(0, this.weakHit - dt);
-    this.counterField = !!game.gravityField;
     this.hitTimer = Math.max(0, this.hitTimer - dt);
     this.timer = Math.max(0, this.timer - dt);
     if (this.timer === 0) {
@@ -255,7 +260,10 @@ class Boss {
     const shift = 212 * separation;
     this.radius = BOSS_TYPES.luna.radius - 18 * separation;
     this.x = CANVAS_WIDTH / 2 - shift;
-    this.twin = shift > 0 ? { x: CANVAS_WIDTH / 2 + shift, y: this.y, radius: this.radius } : null;
+    this.twin = shift > 0 ? {
+      prevX: this.twin?.x ?? CANVAS_WIDTH / 2,
+      x: CANVAS_WIDTH / 2 + shift, y: this.y, radius: this.radius,
+    } : null;
   }
 
   pullShots(dt, game, p) {

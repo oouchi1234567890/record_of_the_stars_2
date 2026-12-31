@@ -20,8 +20,10 @@ function createTitleScreen({ start, resume, load }) {
   let selected = document.getElementById("newGameButton");
   let suspended = false;
   let record = null;
+  let slot;
 
-  name.value = readSetting(OPERATOR_NAME_KEY) || "";
+  const savedName = readSetting(OPERATOR_NAME_KEY) || "";
+  name.value = savedName.length <= name.maxLength ? savedName : "";
   difficulty.value = loadDifficulty();
   name.addEventListener("change", () => {
     writeSetting(OPERATOR_NAME_KEY, name.value.trim());
@@ -35,7 +37,8 @@ function createTitleScreen({ start, resume, load }) {
   }
 
   function refresh() {
-    const { status, data } = StorySave.load();
+    slot = StorySave.readSlot();
+    const { status, data } = StorySave.load(slot);
     record = data;
     warning.hidden = status === "ok" || status === "empty";
     warning.textContent = warning.hidden ? "" : I18n.t("save." + status);
@@ -52,19 +55,33 @@ function createTitleScreen({ start, resume, load }) {
     select(continueButton.hidden ? document.getElementById("newGameButton") : continueButton);
   }
   window.addEventListener("hoshiLanguageChange", refresh);
+  // 出撃準備中でも、別タブで保存先が更新されたら古い上書き確認を無効にする。
+  function syncSlot() {
+    if (slot === StorySave.readSlot()) return true;
+    const status = refresh();
+    if (dialog.open) {
+      if (dialog.dataset.view === "mission") prepareOverwrite(status);
+      if (dialog.dataset.view === "load") {
+        if (record) showLoad();
+        else dialog.close();
+      }
+    }
+    return false;
+  }
   window.addEventListener("storage", () => {
-    if (root.classList.contains("active") && !dialog.open) refresh();
+    if (root.classList.contains("active")) syncSlot();
   });
 
-  function openPanel(panel, kicker, key) {
-    replace.required = false;
+  function prepareOverwrite(status) {
     replace.checked = false;
-    document.getElementById("overwriteLabel").hidden = true;
+    replace.required = !["empty", "unavailable"].includes(status);
+    document.getElementById("overwriteLabel").hidden = !replace.required;
+  }
+
+  function openPanel(panel, kicker, key) {
+    prepareOverwrite(panel === "mission" ? refresh() : "empty");
     if (modes.includes(panel)) hangar.open(panel === "mission");
     if (panel === "mission") {
-      const status = refresh();
-      replace.required = !["empty", "unavailable"].includes(status);
-      document.getElementById("overwriteLabel").hidden = !replace.required;
       renderRoute(document.getElementById("titleRoute"), 1);
       renderTransmission(document.getElementById("prologueCall"), PROLOGUE_CALL);
     }
@@ -75,7 +92,7 @@ function createTitleScreen({ start, resume, load }) {
     for (const section of form.querySelectorAll("[data-panel]")) {
       section.hidden = !section.dataset.panel.split(" ").includes(panel);
     }
-    dialog.showModal();
+    if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
   }
 
@@ -95,7 +112,10 @@ function createTitleScreen({ start, resume, load }) {
       resume();
       return;
     }
-    if (!record) return;
+    if (record) showLoad();
+  });
+
+  function showLoad() {
     renderLoadRecord(record);
     resumeEndless.hidden = !suspended;
     if (suspended) resumeEndless.textContent = I18n.t("menu.suspended", {
@@ -103,11 +123,14 @@ function createTitleScreen({ start, resume, load }) {
     });
     openPanel("load", record.complete ? "ALL STAGES CLEAR" : "STORY  /  AUTO SAVE",
       record.complete ? "save.results" : "menu.resume");
-  });
+  }
   document.getElementById("loadButton").addEventListener("click", () => {
+    if (!syncSlot() || !record) return;
     dialog.close();
-    if (!record.complete) load(record);
-    else {
+    if (!record.complete) {
+      StorySave.begin(slot);
+      load(record);
+    } else {
       MemoryLog.restore(record);
       showEnding();
     }
@@ -140,8 +163,15 @@ function createTitleScreen({ start, resume, load }) {
   document.getElementById("closePanel").addEventListener("click", () => dialog.close());
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    dialog.close();
     const panel = dialog.dataset.view;
+    if (panel === "mission") {
+      if (!syncSlot()) {
+        replace.reportValidity();
+        return;
+      }
+      StorySave.begin(slot);
+    }
+    dialog.close();
     if (modes.includes(panel)) launch(panel === "mission" ? "story" : panel);
   });
   dialog.addEventListener("click", (event) => {

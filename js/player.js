@@ -18,6 +18,8 @@ class Player {
     this.bitCooldown = 0;
     this.x = CORE_CONFIG.x;
     this.y = CORE_CONFIG.y + 120;
+    this.prevX = this.x;
+    this.prevY = this.y;
     this.lives = PLAYER_CONFIG.initialLives;
     this.lastFireTime = -Infinity;
     this.invincibleTimer = 0;
@@ -95,6 +97,8 @@ class Player {
 
   // input: { up, down, left, right }
   update(deltaTime, input, gravity = null) {
+    this.prevX = this.x;
+    this.prevY = this.y;
     // 移動方向の決定（ダッシュ中はダッシュ方向を優先）
     let mx = 0;
     let my = 0;

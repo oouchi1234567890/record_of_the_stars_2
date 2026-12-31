@@ -156,6 +156,42 @@ module.exports = ({ G, test, assert, newGame, assertClose }) => {
     assertClose(game.player.y, before);
   });
 
+  test("GRAVITON takes the field bonus on the same frame as an instant attack", () => {
+    const { game, boss } = battle(4);
+    advance(game, 4.3);
+    assert(boss.gravity);
+    const hp = boss.hp;
+    game.deployGravityField();
+    game.ordnance.laser(game, { x: boss.x, y: boss.y + 150, angle: -Math.PI / 2 });
+    assert(boss.hp === hp - 8, "the first laser must already be doubled");
+    game.fireEmp({ x: boss.x, y: boss.y + 150 });
+    assert(boss.hp === hp - 8 - G.EMP_CONFIG.damage * 2);
+  });
+
+  test("an upgraded ECHO shot hits the rear of IGNIS before passing its centre", () => {
+    const { game, boss } = battle(3);
+    advance(game, 2.6);
+    const hp = boss.hp;
+    const distance = boss.radius + 6;
+    game.projectiles.firePlayerShot(boss.x - distance * Math.cos(boss.angle),
+      boss.y - distance * Math.sin(boss.angle), boss.angle, 1300, true);
+    game.projectiles.update(0.05);
+    game.handleCollisions();
+    assert(boss.hp === hp - 2 && !game.projectiles.playerShots.length);
+  });
+
+  test("the flank of a charging IGNIS is not a rear hit when the boss moves past the impact", () => {
+    const { game, boss } = battle(3);
+    advance(game, 4.3);
+    assert(boss.mode === "attack" && boss.attack === "rush");
+    const hp = boss.hp;
+    const side = boss.angle + Math.PI / 2;
+    game.projectiles.firePlayerShot(boss.x + 57 * Math.cos(side), boss.y + 57 * Math.sin(side),
+      side + Math.PI, 520);
+    game.update(0.05, 4350);
+    assert(boss.hp === hp - 1, "judge the side at impact, not at the end of the charge step");
+  });
+
   test("ORBITAL ring gap is safe and vulnerable, the solid arc can hit", () => {
     const { game, boss } = battle(5);
     advance(game, 2.6);

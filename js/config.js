@@ -177,14 +177,18 @@ const COMBO_CONFIG = {
 // ウェーブクリア時のボーナス：コア残存耐久 × この値
 const CORE_HP_BONUS_RATE = 5;
 
+// 弾速は5段階。旧セーブを再生した場合も有効範囲を超えないようにする。
+const MAX_BULLET_MULT = 1.2 ** 5;
+
 // ウェーブ終了時に3つ提示される選択式アップグレード
 const UPGRADE_POOL = [
   {
     id: "bulletSpeed",
     name: "弾速強化",
-    desc: "通常弾・拡散弾の速度 +20%",
+    desc: "通常弾・拡散弾の速度 +20%（最大5回）",
+    available: game => game.player.bulletSpeedMult < MAX_BULLET_MULT - 1e-8,
     apply(game) {
-      game.player.bulletSpeedMult *= 1.2;
+      game.player.bulletSpeedMult = Math.min(MAX_BULLET_MULT, game.player.bulletSpeedMult * 1.2);
     },
   },
   {
@@ -199,13 +203,14 @@ const UPGRADE_POOL = [
   {
     id: "energyRegen",
     name: "回復効率強化",
-    desc: "エネルギー回復速度 +30%",
+    desc: "エネルギー回復速度 +4.8/秒",
     apply(game) {
-      game.player.energyRegen *= 1.3;
+      game.player.energyRegen += ENERGY_CONFIG.regenPerSec * 0.3;
     },
   },
   {
     id: "dashCost",
+    available: game => game.player.dashCost > 5,
     name: "推進系最適化",
     desc: "ダッシュ消費 -5（最低5）",
     apply(game) {
@@ -214,6 +219,7 @@ const UPGRADE_POOL = [
   },
   {
     id: "gravityCooldown",
+    available: game => game.gravityCooldownMax > 4,
     name: "フィールド再充填",
     desc: "重力フィールド再使用時間 -2秒（最低4秒）",
     apply(game) {
@@ -223,9 +229,12 @@ const UPGRADE_POOL = [
   {
     id: "fireRate",
     name: "連射制御強化",
-    desc: "発射間隔 -15%",
+    desc: "連射速度 +約18%（初期値基準）",
     apply(game) {
-      game.player.fireInterval *= 0.85;
+      // 初回は従来通り間隔を15%短縮。2回目以降も初回と同じ発射数を加算する。
+      const p = game.player;
+      const base = PLAYER_CONFIG.fireInterval / SHIP_TYPES[p.ship].rate;
+      p.fireInterval = 1 / (1 / p.fireInterval + (1 / 0.85 - 1) / base);
     },
   },
 ];

@@ -73,8 +73,12 @@ function setupModes(game, canvas) {
       const screen = el("waveClearScreen");
       screen.querySelector("h2").textContent = rush ? "BOSS " + game.wave + " / 6　CLEAR" : "WAVE CLEAR";
       screen.querySelector(".rush-next").hidden = !rush;
-      screen.querySelector(".upgrade-caption").textContent = I18n.t(rush ? "rush.upgrade" : "waveClear.caption");
+      const supply = game.storyResupply();
+      screen.querySelector(".upgrade-caption").textContent = supply
+        ? I18n.t("waveClear.resupply", supply) : I18n.t(rush ? "rush.upgrade" : "waveClear.caption");
       if (rush) {
+        screen.querySelector(".rush-next [data-i18n]").textContent =
+          I18n.t(rush.restoreLives ? "rush.restore" : "rush.repair");
         renderRoute(screen.querySelector(".route"), game.wave + 1);
         el("rushNext").textContent = "NEXT　/　" + catalogName(STORY_STAGES[game.wave].boss);
       }

@@ -125,3 +125,10 @@
   .book-nav button { letter-spacing: 0; font-size: 12px; }
   #endingDialog header { position: static; align-items: center; }
 }
+@media (max-height: 510px) and (orientation: landscape) {
+  #endingDialog header { position: absolute; }
+  #endingCanvas { max-height: max(90px, calc(96svh - 158px)); }
+  .ending-script { padding: 6px 4%; }
+  #endingText { font-size: 14px; line-height: 1.45; margin-top: 3px; min-height: 4.35em; }
+  #endingDialog footer { padding: 0 4% 8px; }
+}

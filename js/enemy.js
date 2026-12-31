@@ -345,7 +345,10 @@ class EnemyManager {
 
     for (const enemy of this.enemies) {
       if (game.state !== GameState.PLAYING) break;
-      if (!enemy.dead) enemy.update(deltaTime, game);
+      if (enemy.dead) continue;
+      enemy.prevX = enemy.x;
+      enemy.prevY = enemy.y;
+      enemy.update(deltaTime, game);
     }
     this.enemies = this.enemies.filter((e) => !e.dead);
   }

@@ -186,8 +186,10 @@ function buildStoryWave(wave) {
       addLineFormation(events, 4, far(), "splitter", round >= 4 ? 2 : 1, 2);
       addVFormation(events, 9, round === 3 ? bottom : far(), "scout", scouts);
       addLineFormation(events, 13, near(), "splitter", 1);
+      if (round >= 2) addLineFormation(events, 13.8, far(), "splitter", 1);
       addWaveFormation(events, 18, "scout", scouts);
-      if (round >= 2) addLineFormation(events, 22, far(), "driller", 1);
+      // 上の編隊と同時に側面を狙う。ECHOを残しておくと両側を守れる。
+      if (round >= 2) addLineFormation(events, 18.6, far(), "driller", 1);
       break;
     case "saturn":
       // 上下と左右から十字に攻める。第3波は下方に集結。
@@ -196,7 +198,8 @@ function buildStoryWave(wave) {
       addLineFormation(events, 8, near(), "shielder", 2, 1.5);
       addLineFormation(events, 12, far(), "driller", round >= 4 ? 2 : 1, 2);
       addClusterFormation(events, 16, round === 3 ? bottom : corner(), "scout", scouts);
-      addLineFormation(events, 20, far(), "splitter", 1);
+      addLineFormation(events, 17, far(), "splitter", 1);
+      if (round >= 2) addVFormation(events, 18, bottom, "scout", 3);
       break;
     case "archive":
       // これまでの進入経路を組み合わせる。
@@ -206,7 +209,9 @@ function buildStoryWave(wave) {
       addLineFormation(events, 12, far(), "splitter", 2, 2.5);
       addWaveFormation(events, 18, "scout", scouts);
       addLineFormation(events, 22, near(), "driller", 2, 2);
-      if (round === 3) addVFormation(events, 26, far(), "scout", 4);
+      // 最後の混成部隊。ドリル機に対応している間に逆側からも接近する。
+      if (round >= 2) addVFormation(events, 21, far(), "scout", round + 2);
+      if (round === 4) addLineFormation(events, 20, far(), "shielder", 1);
       break;
   }
 

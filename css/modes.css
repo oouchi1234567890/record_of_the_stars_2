@@ -9,6 +9,10 @@
   #titleScreen { --row: clamp(22px, 6.2svh, 38px); }
   .title-menu { margin-top: 2svh; }
 }
+@media (max-height: 340px) and (orientation: landscape) {
+  #titleScreen { padding-block: 4px; }
+  .title-body { margin-block: 2px; }
+}
 #gameScreen:is([data-mode="rush"], [data-mode="training"]) #saveState::before { display: none; }
 #gameScreen[data-mode="rush"] #highScoreDisplay { font-variant-numeric: tabular-nums; color: #ffdfa0; }
 .rush-next { width: min(90%, 540px); margin: 3px auto 10px; }
@@ -58,29 +62,59 @@
 #gameScreen[data-mode="training"] .hud-top { padding-block: 6px; }
 #gameScreen[data-mode="training"] #stageName { font-size: 15px; }
 #gameScreen[data-mode="training"] .mission-panel .mission-block { margin-bottom: 7px; padding-bottom: 7px; }
-@media (min-width: 961px) and (max-height: 800px) {
-  #gameScreen:is([data-mode="training"], [data-mode="rush"]) {
+/* 戦闘中のスクロールを防ぐ。高さに合わせて戦場と右の情報欄の余白を調整。 */
+@media (min-width: 901px) and (max-height: 800px) {
+  #gameScreen {
     padding-block: 6px 0;
-    max-width: clamp(1150px, calc(178svh - 96px), 1264px);
+    max-width: clamp(980px, calc(178svh - 20px), 1264px);
   }
+  #gameScreen[data-mode="training"] {
+    max-width: clamp(901px, calc(178svh - 104px), 1264px);
+  }
+  #gameScreen #flightBar { padding-bottom: 4px; }
+  #gameScreen .hud-top { padding-block: 6px; }
   #trainingBar { padding-block: 4px; }
-  #trainingReset, #gameScreen[data-mode="training"] #pauseButton { margin-block: 0; }
-  #gameScreen:is([data-mode="training"], [data-mode="rush"]) .weapon-bar { padding-block: 6px; }
-  #gameScreen:is([data-mode="training"], [data-mode="rush"]) .mission-panel {
-    padding-block: 9px;
-  }
-  #gameScreen:is([data-mode="training"], [data-mode="rush"]) .mission-block {
-    margin-bottom: 5px;
-    padding-bottom: 5px;
-  }
-  #gameScreen:is([data-mode="training"], [data-mode="rush"]) .operator-line { margin-bottom: 6px; }
-  #gameScreen:is([data-mode="training"], [data-mode="rush"]) #echoButton {
-    margin-bottom: 8px;
-    padding-block: 6px;
-  }
-  #gameScreen[data-mode="training"] .enemy-guide { padding-bottom: 0; margin-bottom: 0; }
-  #gameScreen[data-mode="training"] .enemy-guide ul { line-height: 1.6; }
-  #gameScreen[data-mode="training"] .mission-panel h3 { margin-bottom: 4px; }
+  #trainingReset, #pauseButton { margin-block: 0; }
+  #gameScreen .weapon-bar { padding-block: 6px; }
+  #gameScreen .mission-panel { padding-block: 9px; }
+  #gameScreen .mission-panel h2, #gameScreen .operator-line { margin-bottom: 6px; }
+  #gameScreen .mission-panel h3 { margin-bottom: 4px; }
+  #gameScreen .mission-panel .bar-text { margin: 4px 0 0; }
+  #gameScreen .mission-panel .mission-block { margin-bottom: 5px; padding-bottom: 5px; }
+  #gameScreen #echoButton { margin-bottom: 8px; padding-block: 6px; }
+  #gameScreen :is(#enemyGuide, #bossGuide) { padding-bottom: 0; margin-bottom: 0; border: none; }
+  .enemy-guide ul { line-height: 1.6; }
+}
+@media (min-width: 901px) and (max-width: 1160px),
+       (min-width: 901px) and (max-height: 710px) {
+  .hud-top { gap: 6px; font-size: 13px; letter-spacing: 0; }
+  .energy-block { flex-basis: 205px; }
+  .volume-control { gap: 4px; letter-spacing: 0; }
+  .volume-control input[type="range"] { width: 68px; }
+  #gameScreen .weapon-hint { display: none; }
+}
+@media (min-width: 901px) and (max-height: 680px) {
+  #gameScreen .mission-panel { padding: 6px 10px; font-size: 12px; }
+  #gameScreen .mission-panel .mission-block { margin-bottom: 3px; padding-bottom: 3px; }
+  #gameScreen .mission-panel h3 { margin-bottom: 2px; }
+  #gameScreen #supportStatus { margin: 0 0 4px; }
+  #gameScreen #echoButton { margin-bottom: 5px; padding-block: 4px; }
+  .enemy-guide ul { line-height: 1.45; }
+  #gameScreen .weapon-btn { padding-block: 6px; }
+}
+@media (min-width: 901px) and (max-width: 999px),
+       (min-width: 901px) and (max-height: 615px) {
+  #gameScreen .weapon-label { display: none; }
+  #gameScreen .weapon-btn { padding-inline: 7px; }
+  .hud-top, .hud-top strong { font-size: 12px; }
+  .energy-block { flex-basis: 180px; }
+  .volume-control input[type="range"] { width: 50px; }
+  #pauseButton { padding-inline: 7px; }
+}
+@media (min-width: 901px) and (max-height: 640px) {
+  /* 攻略情報が長くても、ボタンが下へ押し出されないようにする。 */
+  #gameScreen .mission-panel { overflow-y: auto; max-height: max(350px, calc(100svh - 145px)); }
+  #gameScreen[data-mode="training"] .mission-panel { max-height: max(350px, calc(100svh - 185px)); }
 }
 @media (max-width: 780px) {
   #trainingBar { gap: 6px 12px; }

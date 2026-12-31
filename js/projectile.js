@@ -32,6 +32,8 @@ class Projectile {
       }
     }
 
+    this.prevX = this.x;
+    this.prevY = this.y;
     this.x += this.vx * deltaTime;
     this.y += this.vy * deltaTime;
     // 発射点より後ろに尾を出さず、自機弾と敵弾の形を区別する。
@@ -40,15 +42,10 @@ class Projectile {
       this.trailLength + Math.hypot(this.vx, this.vy) * deltaTime,
     );
 
+    // 画面外まで進んだ弾も、このフレームの命中判定が終わるまで残す。
     const margin = 40;
-    if (
-      this.x < -margin ||
-      this.x > CANVAS_WIDTH + margin ||
-      this.y < -margin ||
-      this.y > CANVAS_HEIGHT + margin
-    ) {
-      this.dead = true;
-    }
+    this.outside = this.x < -margin || this.x > CANVAS_WIDTH + margin ||
+      this.y < -margin || this.y > CANVAS_HEIGHT + margin;
   }
 
   draw(ctx, reducedMotion = false) {
@@ -157,6 +154,38 @@ class ProjectileManager {
     for (const shot of this.enemyShots) shot.update(deltaTime, gravityFields);
     this.playerShots = this.playerShots.filter((s) => !s.dead);
     this.enemyShots = this.enemyShots.filter((s) => !s.dead);
+  }
+
+  // 敵の登録順ではなく、弾が相手に届いた順で処理する。先に撃破・相殺された
+  // 相手との接触は呼び出し側で飛ばし、次の候補に弾を通す。
+  impacts(enemies, player, barrier) {
+    const hits = [];
+    function check(shot, target, kind, body = target) {
+      const time = contactTime(shot, body);
+      if (time !== Infinity) hits.push({ shot, target, kind, time });
+    }
+    for (const shot of this.playerShots) {
+      for (const enemy of enemies) {
+        if (!enemy.isBoss) check(shot, enemy, "enemy");
+        else if (enemy.isOnScreen()) {
+          for (const body of enemy.bodies) check(shot, enemy, "enemy", body);
+        }
+      }
+      for (const other of this.enemyShots) check(shot, other, "clash");
+    }
+    const shield = barrier && { x: CORE_CONFIG.x, y: CORE_CONFIG.y, radius: SUPPORT_CONFIG.radius };
+    for (const shot of this.enemyShots) {
+      if (shield) check(shot, shield, "shield");
+      check(shot, player, "player");
+      check(shot, CORE_CONFIG, "core");
+    }
+    return hits.sort((a, b) => a.time - b.time);
+  }
+
+  removeSpent() {
+    const flying = shot => !shot.dead && !shot.outside;
+    this.playerShots = this.playerShots.filter(flying);
+    this.enemyShots = this.enemyShots.filter(flying);
   }
 
   draw(ctx, reducedMotion = false) {

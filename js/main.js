@@ -78,6 +78,12 @@
   const gameOverHighScoreEl = document.getElementById("gameOverHighScore");
   const operatorNameDisplay = document.getElementById("operatorNameDisplay");
 
+  window.addEventListener("storage", event => {
+    if (event.key !== HIGH_SCORE_KEY) return;
+    game.highScore = Math.max(game.highScore, loadHighScore());
+    document.getElementById("titleHighScore").textContent = String(game.highScore).padStart(6, "0");
+  });
+
   const title = createTitleScreen({
     start(name, difficulty, mode, ship) {
       suspended = false;
@@ -382,6 +388,15 @@
   }
   showScreen(GameState.TITLE);
 
+  // タブ移動やウィンドウ切替で keyup が届かなくても移動・連射を止める。
+  function pauseAway() {
+    if (game.state === GameState.PLAYING) togglePauseWithBgm(true);
+  }
+  window.addEventListener("blur", pauseAway);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) pauseAway();
+  });
+
   // --- キーボード操作 ---
   const preventScrollKeys = new Set([
     "Space",
@@ -394,6 +409,7 @@
   window.addEventListener("keydown", (event) => {
     if (game.state === GameState.TITLE || archive.open || endingOpen() || event.isComposing) return;
     if (event.target.closest?.("#trainingBar") && event.code !== "Escape") return;
+    if (event.repeat && ["Escape", "KeyP", "KeyR"].includes(event.code)) return;
     // 音量スライダーの矢印キー操作を自機移動として扱わない
     if (volumeSliders.has(event.target) && event.code.startsWith("Arrow")) return;
 
@@ -509,7 +525,7 @@
     previousTime = timestamp;
 
     if (game.state !== GameState.TITLE && !endingOpen()) {
-      game.update(deltaTime, timestamp);
+      game.update(deltaTime);
       game.draw();
       syncHud();
     }

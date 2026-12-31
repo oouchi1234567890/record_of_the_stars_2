@@ -35,7 +35,9 @@ Speeds are relative to SHIN-01 before upgrades. Deploy the gravity field with **
 The route travels from Earth to the Moon, Mars, Jupiter, Saturn and the Stellar Archive. Each of the six stages has five waves.
 
 - Choose an upgrade after waves 1–4. Face a different boss on wave 5 of each stage. The next stage starts with full core HP and lives. Your ship, score, weapon and upgrades carry over.
+- Resupply on Easy brings you up to at least two lives and 40 core HP when you pick an upgrade. On Normal this happens only before a boss, with a minimum of two lives and 25 core HP. Hard has no automatic mid-stage resupply.
 - The game saves on launch, after each upgrade and on stage clear. Reloading or retrying with R while paused or after game over restarts the saved wave. Mid-wave enemy positions and shots are not stored.
+- If a different tab saves first, the older tab stops saving and displays a warning. Continue in the tab with the latest checkpoint or reload the page and choose **Continue**. Reloading loses any unsaved progress.
 - One story slot lives in the current browser's `localStorage`. Use the same origin or local file path. Clearing site data removes the save. Retry failed saves from pause or the stage results screen.
 - After wave 30, Results shows the completed run. New Game requires confirmation to overwrite a save.
 - Endless leaves the story slot untouched. It only supports in-page resume. R starts Endless again from wave 1.
@@ -49,7 +51,7 @@ Both modes are available from the start with all three ships and all six weapons
 Fight all six bosses in order, from GATEKEEPER at Earth to ARCHIVE ZERO at the Stellar Archive.
 
 - Start with two Fire Control Boosts, one Energy Expansion and one Recovery Boost.
-- Choose one upgrade between fights. Your ship regains all its energy, the core recovers up to 20 HP and you regain one life up to the starting limit.
+- Choose one upgrade between fights. You regain all your energy, up to 20 core HP and one life. You regain all lives after every boss on Easy and before the last boss on Normal.
 - The timer stops during pauses, results screens and the explosions after each victory. Beat all six bosses to set a best time for your difficulty. Retrying starts a new run at the first boss.
 
 ### Training
@@ -102,7 +104,8 @@ Each location has its own backdrop. Endless cycles through Earth, the Moon, Mars
 - Twin trails show your dash path. A blue-white shield indicates invincibility.
 - Normal and spread shots are cyan, incoming fire is amber. EMP releases a cyan electrical pulse. The outer arc of the violet gravity field shows its remaining duration.
 - The ring around the core shows its health. At 25% or below, the crystal turns red and the mission panel displays a critical alert.
-- Enable **Reduce battle motion and flashes** in Settings to reduce background movement, trails and flashes. It follows the operating system's reduced-motion preference until you choose a setting.
+- Switching tabs or windows during battle pauses the game. Press Esc or P to resume when you return.
+- Enable **Reduce motion and flashes in battles and endings** in Settings to reduce background movement, trails and flashes. It follows the operating system's reduced-motion preference until you choose a setting.
 
 ## How to Run
 
@@ -147,9 +150,11 @@ Bits cost energy once per deployment. Switch to another weapon to fire alongside
 
 - Defend the core at the center of the screen from drone formations and bosses.
 - A wave ends when no active or incoming drones remain. Choose one of three upgrades after regular waves.
+- Each Fire Control Boost adds roughly 18% of your base fire rate. Recovery Boost adds 4.8 energy per second per upgrade. You can upgrade shot speed five times. Upgrades for shot speed, dash cost and gravity field recharge leave the pool once they reach their limits.
 - The game ends if the core's HP reaches zero or the fighter runs out of lives.
 - Firing and dashing consume the same energy reserve. Careful energy management is essential for survival.
 - Normal shots, spread shots and lasers lock onto the nearest target. If there is no target or a Jammer disrupts your aim, shots travel in the direction your fighter faces.
+- Normal rounds, spread shots and bits lead Drillers heading straight toward the core. From Jupiter onward, save bits or ECHO to fight off simultaneous attacks from multiple sides.
 - The gravity field lasts five seconds and bends the trajectories of enemy shots within its range outward.
 - EMP damages nearby enemies, clears bullets and briefly stuns surviving drones. It cannot stop a boss’s main weapon.
 - Defeating enemies in quick succession increases the combo multiplier.

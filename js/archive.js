@@ -16,6 +16,7 @@ const { openArchive, renderTransmission, renderReportMemories } = (() => {
   const isFragment = id => id % 3 === 2;
   let selectedPerson = "kake";
   let selectedEntry = 0;
+  let displayedCount = 0;
 
   function element(tag, style, text) {
     const el = document.createElement(tag);
@@ -112,6 +113,7 @@ const { openArchive, renderTransmission, renderReportMemories } = (() => {
   }
 
   function updateProgress() {
+    displayedCount = MemoryLog.count;
     const percent = Math.round(MemoryLog.count / CHRONICLE.length * 100) + "%";
     document.getElementById("collectionCount").textContent = MemoryLog.count + " / " + CHRONICLE.length;
     document.getElementById("collectionPercent").textContent = percent;
@@ -244,6 +246,14 @@ const { openArchive, renderTransmission, renderReportMemories } = (() => {
     dialog.showModal();
     switchBook("memories");
   }
+
+  // 他のタブで記録を得た場合、MemoryLog が取り込んだ内容を表示中のページにも反映する。
+  window.addEventListener("storage", () => {
+    if (!dialog.open || displayedCount === MemoryLog.count) return;
+    updateProgress();
+    if (!document.getElementById("memoryPage").hidden) renderMemories();
+    if (!document.getElementById("endingsPage").hidden) renderEndingGallery();
+  });
 
   for (const tab of tabs) tab.addEventListener("click", () => switchBook(tab.dataset.book));
   for (const modal of [dialog, sheet]) {

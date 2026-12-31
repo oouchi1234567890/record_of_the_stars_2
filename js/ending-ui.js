@@ -25,6 +25,10 @@ const { showEnding, endingOpen, renderEndingGallery } = (() => {
     started = clock;
     const [scene, id, ...line] = frames[n];
     const last = n === frames.length - 1;
+    // 操作中のボタンが非表示や無効になっても、矢印キーを受け取れるようにする。
+    if ((last && document.activeElement === auto) || (n === 0 && document.activeElement === prev)) {
+      next.focus({ preventScroll: true });
+    }
     prev.disabled = n === 0;
     next.textContent = t("back");
     if (!last) next.textContent = I18n.t("book.next") + "　›";
