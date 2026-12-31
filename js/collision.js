@@ -20,6 +20,16 @@ function clamp(value, min, max) {
   return Math.min(Math.max(value, min), max);
 }
 
+// 表示した線分の最短距離で判定する。予告線には当たり判定がない。
+function beamHits(beam, target) {
+  if (!beam.active) return false;
+  const dx = Math.cos(beam.angle);
+  const dy = Math.sin(beam.angle);
+  const t = clamp((target.x - beam.x) * dx + (target.y - beam.y) * dy, 0, beam.length);
+  return distance(beam.x + dx * t, beam.y + dy * t, target.x, target.y)
+    <= beam.width / 2 + target.radius;
+}
+
 // (ax, ay) から (bx, by) への単位ベクトル。距離0のときは (0, -1) を返す
 function unitVector(ax, ay, bx, by) {
   const dx = bx - ax;

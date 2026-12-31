@@ -53,6 +53,19 @@ class BattleView {
     this.bursts.push({ x, y, color, small, age: 0, duration: small ? 0.18 : 0.44 });
   }
 
+  shatter(body, color) {
+    this.bursts.length = Math.min(this.bursts.length, 8);
+    for (let i = 0; i < 12; i++) {
+      const a = Math.PI * 2 * i / 12;
+      const r = body.radius * (i % 2 ? 0.85 : 0.42);
+      this.bursts.push({
+        x: body.x + r * Math.cos(a), y: body.y + r * Math.sin(a),
+        color: i % 3 ? color : "#ffe8ac",
+        age: -0.045 * i, duration: 0.46,
+      });
+    }
+  }
+
   emp(x, y, echo = false) {
     if (this.pulses.length >= 4) this.pulses.shift();
     this.pulses.push({ x, y, echo, age: 0, duration: 0.48 });
@@ -63,7 +76,7 @@ class BattleView {
     if (game.gravityField) this.drawField(ctx, game.gravityField);
     this.drawCore(ctx, game.coreHp);
     for (const pulse of this.pulses) this.drawPulse(ctx, pulse);
-    for (const burst of this.bursts) this.drawBurst(ctx, burst);
+    for (const burst of this.bursts) if (burst.age >= 0) this.drawBurst(ctx, burst);
     if (game.echo?.ghost) this.drawEcho(ctx, game.echo);
     // 煙や破片の手前に生きている敵・弾・自機を置く。
     game.enemyManager.draw(ctx, this.reduced);

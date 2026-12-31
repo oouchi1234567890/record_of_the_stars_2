@@ -61,6 +61,10 @@ for (const file of [
   "projectile.js",
   "player.js",
   "enemy.js",
+  "special-enemy.js",
+  "boss-art.js",
+  "boss-effects.js",
+  "boss.js",
   "stage.js",
   "save.js",
   "battle-view.js",
@@ -72,7 +76,7 @@ for (const file of [
 }
 
 const G = vm.runInContext(
-  "({ I18n, Game, Enemy, GameState, Weapon, CORE_CONFIG, ENEMY_CONFIG, EMP_CONFIG, PLAYER_CONFIG, UPGRADE_POOL, CORE_HP_BONUS_RATE, buildWave, loadVolume, saveVolume, loadBgmVolume, saveBgmVolume, STORY_STAGES, WAVES_PER_STAGE, buildStoryWave, StorySave })",
+  "({ I18n, Game, Enemy, Boss, BOSS_TYPES, SpecialEnemy, SPECIAL_ENEMIES, beamHits, GameState, Weapon, CORE_CONFIG, ENEMY_CONFIG, EMP_CONFIG, PLAYER_CONFIG, UPGRADE_POOL, CORE_HP_BONUS_RATE, buildWave, loadVolume, saveVolume, loadBgmVolume, saveBgmVolume, STORY_STAGES, WAVES_PER_STAGE, buildStoryWave, StorySave })",
   sandbox
 );
 
@@ -444,7 +448,7 @@ test("story has six distinct routes of five waves with valid enemy events", () =
   assert(G.WAVES_PER_STAGE === 5 && new Set(G.STORY_STAGES.map(s => s.id)).size === 6);
   for (let wave = 1; wave <= 30; wave++) {
     const events = G.buildStoryWave(wave);
-    assert(events.length > 0 && events.every(e => G.ENEMY_CONFIG[e.type] &&
+    assert(events.length > 0 && events.every(e => (e.type === "boss" ? G.BOSS_TYPES[e.bossId] : G.ENEMY_CONFIG[e.type]) &&
       Number.isFinite(e.x) && Number.isFinite(e.y) && Number.isFinite(e.delay) && e.delay >= 0));
   }
   for (const lang of ["ja", "en"]) {
@@ -878,11 +882,20 @@ test("endless keeps ECHO cooldown across waves but discards the replay and recor
   assert(game.echo.cooldown === 0 && !game.echo.ready);
 });
 
+require("./special-enemy-test.js")({ G, test, assert, newGame, assertClose });
+
+require("./boss-test.js")({ G, test, assert, newGame, assertClose });
+
 test("every title and HUD text is present in both languages", () => {
   const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
   const keys = Array.from(html.matchAll(/data-i18n="([^"]+)"/g), match => match[1]);
   keys.push(...["recording", "ready", "playing", "cooldown", "replay", "seconds", "progress"]
     .map(id => "echo." + id));
+  keys.push(...Object.keys(G.SPECIAL_ENEMIES).map(id => "enemy." + id));
+  for (const [id, type] of Object.entries(G.BOSS_TYPES)) {
+    keys.push("boss." + id + ".hint", ...type.attacks.map(name => "boss." + name));
+  }
+  keys.push("boss.aim", "boss.down", "boss.open", "boss.shift", "boss.load");
   const translations = fs.readFileSync(path.join(jsDir, "i18n.js"), "utf8");
   for (const key of keys) {
     assert(translations.split('"' + key + '":').length === 3, key + " needs ja and en");

@@ -5,12 +5,12 @@
 
 const WAVES_PER_STAGE = 5;
 const STORY_STAGES = [
-  { id: "earth" },
-  { id: "moon" },
-  { id: "mars" },
-  { id: "jupiter" },
-  { id: "saturn" },
-  { id: "archive" },
+  { id: "earth", boss: "gatekeeper", special: "sniper" },
+  { id: "moon", boss: "luna", special: "repairer" },
+  { id: "mars", boss: "ignis", special: "stealth" },
+  { id: "jupiter", boss: "graviton", special: "carrier" },
+  { id: "saturn", boss: "orbital", special: "jammer" },
+  { id: "archive", boss: "zero", special: "mirror" },
 ];
 
 // 画面外の出現基準点
@@ -129,6 +129,11 @@ function buildWave(wave) {
     events.push({ delay: t + 1, type: "driller", x: CANVAS_WIDTH + 40, y: 80 });
   }
 
+  // エンドレスには第4波から特殊機を1種ずつ投入。ボスはストーリー専用。
+  if (wave >= 4) {
+    const stage = STORY_STAGES[(wave - 4) % STORY_STAGES.length];
+    addLineFormation(events, 7, randomSideAnchor(), stage.special, 1);
+  }
   return events;
 }
 
@@ -138,6 +143,9 @@ function buildStoryWave(wave) {
   if (!Number.isInteger(wave) || !stage) throw new RangeError("Invalid story wave");
   const round = (wave - 1) % WAVES_PER_STAGE + 1;
   if (wave <= 2) return buildWave(wave);
+  if (round === WAVES_PER_STAGE) {
+    return [{ delay: 0, type: "boss", bossId: stage.boss, x: CANVAS_WIDTH / 2, y: 114 }];
+  }
 
   const events = [];
   const fromLeft = round % 2 === 1;
@@ -146,13 +154,12 @@ function buildStoryWave(wave) {
   const corner = fromLeft ? SPAWN_ANCHORS.topLeft : SPAWN_ANCHORS.topRight;
   const bottom = { x: CANVAS_WIDTH / 2, y: CANVAS_HEIGHT + 60 };
   const scouts = 4 + Math.floor(round / 2);
-  const finale = round === WAVES_PER_STAGE;
 
   switch (stage.id) {
     case "earth":
       // 初めてのシールド機、続いて分裂機を単独で見せる。
       addVFormation(events, 0.8, corner(), "scout", scouts);
-      addLineFormation(events, 5, near(), "shielder", finale ? 2 : 1, 1.5);
+      addLineFormation(events, 5, near(), "shielder", 1);
       addWaveFormation(events, 8, "scout", scouts);
       addLineFormation(events, 13, far(), "splitter", 1);
       if (round >= 4) addLineFormation(events, 19, near(), "driller", 2, 1.8);
@@ -199,15 +206,18 @@ function buildStoryWave(wave) {
       addLineFormation(events, 12, far(), "splitter", 2, 2.5);
       addWaveFormation(events, 18, "scout", scouts);
       addLineFormation(events, 22, near(), "driller", 2, 2);
-      if (round === 3 || finale) addVFormation(events, 26, far(), "scout", 4);
+      if (round === 3) addVFormation(events, 26, far(), "scout", 4);
       break;
   }
 
-  // 各ステージの最終波では、先行部隊の後方から増援が到着する。
-  if (finale) {
-    const last = Math.max(...events.map((event) => event.delay));
-    addVFormation(events, last + 4, corner(), "scout", 5);
-    addLineFormation(events, last + 6, far(), "driller", 1);
+  // 第3波で新型機を紹介し、第4波では直前の航路の機体と組み合わせる。
+  if (round >= 3) {
+    const ally = events.find(e => e.type === "shielder") || events[0];
+    events.push({ ...ally, type: stage.special, delay: ally.delay + 0.6 });
+    if (round === 4) {
+      const previous = STORY_STAGES[STORY_STAGES.indexOf(stage) - 1];
+      addLineFormation(events, 13.5, far(), previous?.special || stage.special, 1);
+    }
   }
   return events;
 }

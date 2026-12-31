@@ -118,6 +118,15 @@ const AudioFX = (function () {
       tone({ startFreq: 330, endFreq: 990, duration: 0.11, type: "square", gain: 0.04 });
       tone({ startFreq: 165, endFreq: 330, duration: 0.13, type: "triangle", gain: 0.055 });
     },
+    // 大型機の接近警報と主砲の発射音。
+    bossAlert() {
+      for (const delay of [0, 0.4, 0.8]) {
+        tone({ startFreq: 230, endFreq: 440, duration: 0.28, type: "triangle", gain: 0.12, delay });
+      }
+    },
+    bossFire() {
+      tone({ startFreq: 940, endFreq: 85, duration: 0.45, type: "sawtooth", gain: 0.035 });
+    },
     // 記憶再生の起動。短い走査音が遅れて反響する。
     echo() {
       tone({ startFreq: 270, endFreq: 1700, duration: 0.32, type: "sine", gain: 0.12 });

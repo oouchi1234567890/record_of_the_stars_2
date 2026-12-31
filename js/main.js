@@ -286,6 +286,7 @@
   // 毎フレームのHUD更新
   function syncHud() {
     syncEcho();
+    syncEncounter(game);
     waveEl.textContent = String(game.waveInStage).padStart(2, "0");
     scoreEl.textContent = game.score;
     highScoreEl.textContent = game.highScore;
@@ -370,7 +371,7 @@
       event.preventDefault();
     }
 
-    if (game.state === GameState.PLAYING) {
+    if (game.state === GameState.PLAYING && !game.enemyManager.boss?.dead) {
       if (event.code === "ArrowLeft" || event.code === "KeyA") game.input.left = true;
       if (event.code === "ArrowRight" || event.code === "KeyD") game.input.right = true;
       if (event.code === "ArrowUp" || event.code === "KeyW") game.input.up = true;

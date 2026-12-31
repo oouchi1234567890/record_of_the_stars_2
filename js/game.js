@@ -217,7 +217,7 @@ class Game {
   // ===== プレイヤーの行動 =====
 
   activateEcho() {
-    if (this.state !== GameState.PLAYING) return false;
+    if (this.state !== GameState.PLAYING || this.enemyManager.boss?.dead) return false;
     if (!this.echo.activate()) {
       AudioFX.warning();
       return false;
@@ -277,11 +277,15 @@ class Game {
     this.view.emp(x, y, echo);
     this.projectiles.clearEnemyShotsWithin(x, y, EMP_CONFIG.radius);
     for (const enemy of this.enemyManager.aliveEnemies) {
-      if (distance(enemy.x, enemy.y, x, y) <= EMP_CONFIG.radius) {
-        if (enemy.hit(EMP_CONFIG.damage)) {
+      if (enemy.dead || (enemy.isBoss && !enemy.isOnScreen())) continue;
+      const inRange = enemy.isBoss
+        ? enemy.bodies.some(body => distance(body.x, body.y, x, y) <= EMP_CONFIG.radius + body.radius)
+        : distance(enemy.x, enemy.y, x, y) <= EMP_CONFIG.radius;
+      if (inRange) {
+        if (enemy.hit(EMP_CONFIG.damage, { x, y, echo, emp: true })) {
           this.destroyEnemy(enemy);
         } else {
-          enemy.stun(EMP_CONFIG.stunDuration);
+          if (!enemy.isBoss) enemy.stun(EMP_CONFIG.stunDuration);
         }
       }
     }
@@ -316,18 +320,31 @@ class Game {
     }
   }
 
+  isJammed(x, y) {
+    return this.enemyManager.enemies.some(enemy =>
+      !enemy.dead && enemy.jamming && distance(enemy.x, enemy.y, x, y) <= enemy.jamRadius);
+  }
+
   findNearestEnemy(x, y) {
+    if (this.isJammed(x, y)) return null;
     let nearest = null;
     let best = Infinity;
     for (const enemy of this.enemyManager.aliveEnemies) {
-      if (!enemy.isOnScreen()) continue;
-      const d = distance(enemy.x, enemy.y, x, y);
-      if (d < best) {
-        best = d;
-        nearest = enemy;
+      if (enemy.cloaked || !enemy.isOnScreen()) continue;
+      for (const target of enemy.isBoss ? enemy.bodies : [enemy]) {
+        const d = distance(target.x, target.y, x, y);
+        if (d < best) {
+          best = d;
+          nearest = target;
+        }
       }
     }
     return nearest;
+  }
+
+  touchesEnemy(object, enemy) {
+    if (!enemy.isBoss) return circlesCollide(object, enemy);
+    return enemy.isOnScreen() && enemy.bodies.some(body => circlesCollide(object, body));
   }
 
   // ===== 敵・コア関連 =====
@@ -336,6 +353,13 @@ class Game {
     enemy.dead = true;
     this.view.burst(enemy.x, enemy.y, enemy.color);
     if (awardScore) this.registerKill(enemy);
+
+    if (enemy.isBoss) {
+      enemy.debrisTime = 0.95;
+      this.projectiles.reset();
+      for (const other of this.enemyManager.enemies) other.dead = true;
+      for (const body of enemy.bodies) this.view.shatter(body, enemy.color);
+    }
 
     // 分裂機：撃破時に小型機2体へ分かれる
     if (enemy.type === "splitter") {
@@ -375,12 +399,20 @@ class Game {
     this.view.update(deltaTime);
 
     // プレイヤー
-    this.player.update(deltaTime, this.input);
+    const boss = this.enemyManager.boss;
+    if (boss?.dead) {
+      // 撃破後は敵弾も入力も受け付けず、爆発が終わってから結果を表示する。
+      boss.debrisTime -= deltaTime;
+      if (boss.debrisTime <= 0) this.completeWave();
+      return;
+    }
+    this.player.update(deltaTime, this.input, boss?.gravity);
     this.echo.update(deltaTime, this.player, (attack) => {
       if (attack.weapon === Weapon.EMP) this.fireEmp(attack, true);
       else this.fireVolley(attack, true);
     });
-    if (this.input.fire) this.tryFire(now);
+    if (this.input.fire && !boss?.dead) this.tryFire(now);
+    if (boss?.dead) return;
 
     // 重力フィールド
     if (this.gravityCooldown > 0) {
@@ -405,7 +437,7 @@ class Game {
     this.projectiles.update(deltaTime, fields);
 
     this.handleCollisions();
-    if (this.state !== GameState.PLAYING) return;
+    if (this.state !== GameState.PLAYING || boss?.dead) return;
 
     // ウェーブクリア判定
     if (this.enemyManager.remainingCount === 0) {
@@ -457,10 +489,11 @@ class Game {
       if (shot.dead) continue;
       for (const enemy of alive) {
         if (enemy.dead) continue;
-        if (circlesCollide(shot, enemy)) {
+        if (this.touchesEnemy(shot, enemy)) {
           shot.dead = true;
-          if (enemy.hit(shot.damage)) {
+          if (enemy.hit(shot.damage, shot)) {
             this.destroyEnemy(enemy);
+            if (enemy.isBoss) return;
           } else {
             AudioFX.hitEnemy();
           }
@@ -490,6 +523,7 @@ class Game {
       if (circlesCollide(shot, this.player)) {
         shot.dead = true;
         this.hitPlayer();
+        if (this.state === GameState.GAME_OVER) return;
         continue;
       }
 
@@ -510,8 +544,8 @@ class Game {
     if (!this.player.isInvincible) {
       for (const enemy of alive) {
         if (enemy.dead) continue;
-        if (circlesCollide(enemy, this.player)) {
-          if (enemy.hit(1)) {
+        if (this.touchesEnemy(this.player, enemy)) {
+          if (!enemy.isBoss && enemy.hit(1)) {
             // 体当たりで壊した敵にはスコアを与えない
             this.destroyEnemy(enemy, false);
           }

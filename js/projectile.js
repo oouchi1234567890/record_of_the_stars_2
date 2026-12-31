@@ -122,7 +122,7 @@ class ProjectileManager {
     );
   }
 
-  fireEnemyShot(x, y, targetX, targetY, speed) {
+  fireEnemyShot(x, y, targetX, targetY, speed, damage = 1) {
     if (this.enemyShots.length >= PROJECTILE_CONFIG.enemy.maxCount) return false;
     const dir = unitVector(x, y, targetX, targetY);
     this.enemyShots.push(
@@ -133,7 +133,7 @@ class ProjectileManager {
         dir.y * speed,
         PROJECTILE_CONFIG.enemy.radius,
         false,
-        1,
+        damage,
         "#fbbf24"
       )
     );

@@ -1,5 +1,11 @@
 # Update Log
 
+## Hoshi no Kiroku 2 · Phase 5
+
+- Added six special drones to Story and Endless, from laser Snipers to Mirrors that copy your movements.
+- Replaced the fifth wave of each story stage with a unique boss battle. Each boss has a weakness and briefly raises a shield before entering its second phase.
+- Added attack warnings, boss HP, bilingual tactical hints and tests for drone behavior and boss battles.
+
 ## Hoshi no Kiroku 2 · Phase 4
 
 - Added ECHO to Story and Endless. Press Q or click ECHO to replay eight seconds of movement, dashes, shots and EMP while flying independently.

@@ -1,4 +1,4 @@
-// enemy.js — 暴走ドローン（敵）5種の行動・描画と、ウェーブ中の出現管理
+// enemy.js — 通常ドローン5種の行動・描画と、ウェーブ中の出現管理
 
 // Copyright (c) 2026 Shinsuke Oouchi. See ../LICENSE.md.
 
@@ -304,6 +304,7 @@ class EnemyManager {
     this.wave = wave;
     this.scaling = scaling;
     this.enemies = [];
+    this.boss = null;
     this.elapsed = 0;
     this.spawnEvents = events.sort((a, b) => a.delay - b.delay);
     this.spawnIndex = 0;
@@ -332,13 +333,18 @@ class EnemyManager {
       this.spawnEvents[this.spawnIndex].delay <= this.elapsed
     ) {
       const ev = this.spawnEvents[this.spawnIndex];
-      this.enemies.push(
-        new Enemy(ev.type, ev.x, ev.y, this.wave, this.scaling),
-      );
+      if (ev.type === "boss") {
+        this.boss = new Boss(ev, this.scaling);
+        this.addEnemy(this.boss);
+      } else {
+        const Drone = SPECIAL_ENEMIES[ev.type] ? SpecialEnemy : Enemy;
+        this.addEnemy(new Drone(ev.type, ev.x, ev.y, this.wave, this.scaling));
+      }
       this.spawnIndex += 1;
     }
 
     for (const enemy of this.enemies) {
+      if (game.state !== GameState.PLAYING) break;
       if (!enemy.dead) enemy.update(deltaTime, game);
     }
     this.enemies = this.enemies.filter((e) => !e.dead);

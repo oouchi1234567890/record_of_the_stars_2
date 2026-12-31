@@ -1,0 +1,84 @@
+/* 星のきろく2 — 大型兵器と新型機の戦闘表示 */
+#bossHud { color: var(--hull); font-variant-numeric: tabular-nums; }
+#bossHud[data-phase="2"] { color: #ff897a; }
+#bossHud.exposed { color: #ffdf80; }
+.boss-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 600 12px/1.4 "Segoe UI", sans-serif;
+  letter-spacing: .06em;
+}
+#bossName { font-size: 15px; letter-spacing: .15em; color: #f7faff; }
+#bossHp { margin-left: auto; font-variant-numeric: tabular-nums; }
+.boss-meter {
+  position: relative;
+  height: 8px;
+  margin-top: 6px;
+  background: #202e44;
+  transform: skewX(-24deg);
+  overflow: hidden;
+}
+.boss-meter::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to right, transparent 0 calc(5% - 2px), #09192b 0 5%);
+}
+#bossFill { height: 100%; background: currentColor; }
+#bossWarning {
+  position: absolute;
+  top: 47%;
+  left: 0;
+  transform: translateY(-50%);
+  width: 100%;
+  text-align: center;
+  padding: clamp(6px, 1.2vw, 16px) 0;
+  background: linear-gradient(90deg, #390f1e11, #2a0f1df2 24% 76%, #390f1e11);
+  border-block: 1px solid #fc8669b3;
+  pointer-events: none;
+}
+#bossWarning span {
+  color: #ffaa84;
+  font: 700 clamp(10px, 1.15vw, 14px)/1.6 "Segoe UI", Meiryo, sans-serif;
+  letter-spacing: .3em;
+}
+#bossWarning span::before, #bossWarning span::after {
+  content: "";
+  display: inline-block;
+  height: .8em;
+  width: 3.4em;
+  margin: 0 1em;
+  background: repeating-linear-gradient(120deg, #ff8d68 0 4px, transparent 4px 8px);
+}
+#bossWarning strong {
+  display: block;
+  color: #fff4eb;
+  font: 600 clamp(18px, 2.5vw, 32px)/1.4 "Segoe UI", sans-serif;
+  letter-spacing: .22em;
+  text-shadow: 0 0 15px #ef774874;
+}
+#jamAlert {
+  position: absolute;
+  bottom: 3%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 14px;
+  color: #ffb0ed;
+  font-size: 13px;
+  background: #2d0c30e6;
+  border: 1px solid #fb8cd9;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#bossGuide p { margin: 6px 0 0; line-height: 1.55; font-size: 12px; color: #d3e6fa; }
+#bossGuide p:last-child, #bossSignal[data-mode="open"] { color: #ffdf86; }
+#bossSignal { color: #ff9d86; font-size: 13px; }
+#specialList { line-height: 2; list-style: none; margin: 0; padding: 0; }
+#specialList .dot, #enemyRoster .dot { box-shadow: none; }
+.special-manual { border-top: 1px solid #7790b34d; }
+@media (max-width: 820px) {
+  #bossHud { grid-column: 1 / -1; grid-row: 2; margin-top: 5px; }
+  .boss-line, #bossHp { font-size: 10px; }
+  #bossName { font-size: 12px; letter-spacing: .08em; }
+}

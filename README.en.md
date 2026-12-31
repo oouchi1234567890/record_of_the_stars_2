@@ -20,7 +20,7 @@ Use the up and down arrows and Enter, or click an item. Switch between Japanese 
 
 The route travels from Earth to the Moon, Mars, Jupiter, Saturn and the Stellar Archive. Each of the six stages has five waves.
 
-- Choose an upgrade after waves 1–4. Defeat reinforcements on wave 5 to restore core HP and lives for the next stage. Score, weapon and upgrades carry over.
+- Choose an upgrade after waves 1–4. Face a different boss on wave 5 of each stage. The next stage starts with full core HP and lives. Score, weapon and upgrades carry over.
 - The game saves on launch, after each upgrade and on stage clear. Reloading or retrying with R while paused or after game over restarts the saved wave. Mid-wave enemy positions and shots are not stored.
 - One story slot lives in the current browser's `localStorage`. Use the same origin or local file path. Clearing site data removes the save. Retry failed saves from pause or the stage results screen.
 - After wave 30, Results shows the completed run. New Game requires confirmation to overwrite a save.
@@ -70,13 +70,13 @@ Supported browsers: the latest versions of Google Chrome, Microsoft Edge, and Fi
 
 ## Gameplay Overview
 
-- Defend the core at the center of the screen from formations of mining drones arriving from multiple directions.
+- Defend the core at the center of the screen from drone formations and bosses.
 - A wave ends when no active or incoming drones remain. Choose one of three upgrades after regular waves.
 - The game ends if the core's HP reaches zero or the fighter runs out of lives.
 - Firing and dashing consume the same energy reserve. Careful energy management is essential for survival.
-- Shots automatically target the nearest enemy. If no enemy is present, they fire in the direction the fighter is facing.
+- Shots lock onto the nearest target. If there is no target or a Jammer disrupts your aim, shots travel in the direction your fighter faces.
 - The gravity field lasts five seconds and bends the trajectories of enemy shots within its range outward.
-- EMP damages nearby enemies, removes enemy shots, and briefly stuns survivors.
+- EMP damages nearby enemies, clears bullets and briefly stuns surviving drones. It cannot stop a boss’s main weapon.
 - Defeating enemies in quick succession increases the combo multiplier.
 - Clearing a wave awards bonus points based on the core's remaining HP.
 - High score, difficulty, and operator name are saved in `localStorage`.
@@ -89,9 +89,30 @@ Supported browsers: the latest versions of Google Chrome, Microsoft Edge, and Fi
 | Shielder | Purple hexagon with armor ring | Slow and durable; moves directly toward the core            |
 | Driller  | Long red diamond               | Rushes the core at high speed and deals the most core damage |
 | Splitter | Purple sphere with three arms  | Weaves forward and splits into two mini drones when destroyed |
-| Mini     | Small triangle                 | Fast, small drone created by a destroyed Splitter           |
+| Mini     | Small triangle                 | Fast drone released by a Splitter or Carrier                |
+| Sniper | Pink twin rails | Locks its laser onto the dashed line. Move aside before it fires |
+| Repairer | Lime cross | Repairs one damaged drone nearby at a time |
+| Stealth | Blue-violet wedge | Slips past auto-aim while only a dashed outline is visible |
+| Carrier | Gold hangar | Releases up to three Minis in succession |
+| Jammer | Pink signal arcs | Disrupts auto-aim inside its circle. EMP interrupts the signal |
+| Mirror | Blue fighter with a red sensor | Mirrors your horizontal movement and follows your vertical movement before heading for the core |
 
-Enemy speed, durability, and numbers increase with each wave. They also vary with the selected difficulty: Easy, Normal, or Hard.
+Each story stage introduces one of the six special drones on wave 3, in the order listed from Sniper to Mirror. They return in mixed formations on wave 4. Endless cycles through the same six drones starting on wave 4. Difficulty affects enemy speed and durability.
+
+## Boss battles
+
+On wave 5 of each story stage, the top bar shows the boss’s name and HP. The mission panel shows incoming attacks and tactical tips. Dodge the red dashed lines and fire when the crystal turns gold after an attack. **All attacks deal double damage while the crystal is exposed.** The tactics below also deal double damage. These bonuses do not stack.
+
+At half HP, each boss briefly shields itself while switching to phase 2. Watch for stronger attacks after the next warning.
+
+| Location | Boss | Main attacks | How to deal double damage |
+| --- | --- | --- | --- |
+| Earth | GATEKEEPER | Rotating laser | Move close and fire EMP |
+| Moon | LUNA | Crossfire from two halves | Hit one half, then the other within one second |
+| Mars | IGNIS | High-speed charges and heat rays | Attack from behind |
+| Jupiter | GRAVITON | Pulls your fighter and shots inward | Attack with your gravity field active during the pull |
+| Saturn | ORBITAL | Expanding shock rings | Fire through the gap in the first ring |
+| Archive | ARCHIVE ZERO | Beams aimed at your past positions, rotating lasers and shock rings | Replay your attacks with ECHO |
 
 ## File Structure
 
@@ -105,6 +126,7 @@ record_of_the_stars_2/
 ├─ css/
 │  ├─ style.css
 │  ├─ story.css
+│  ├─ encounter.css
 │  └─ title.css
 ├─ js/
 │  ├─ i18n.js
@@ -115,6 +137,11 @@ record_of_the_stars_2/
 │  ├─ echo.js
 │  ├─ player.js
 │  ├─ enemy.js
+│  ├─ special-enemy.js
+│  ├─ boss.js
+│  ├─ boss-art.js
+│  ├─ boss-effects.js
+│  ├─ encounter-ui.js
 │  ├─ stage.js
 │  ├─ save.js
 │  ├─ story-ui.js
@@ -129,7 +156,10 @@ record_of_the_stars_2/
 │     ├─ 星のきろく_フル.mp4
 │     ├─ watermello-sport-techno-477131.mp3
 │     └─ *.txt
-├─ tests/logic-test.js
+├─ tests/
+│  ├─ logic-test.js
+│  ├─ special-enemy-test.js
+│  └─ boss-test.js
 ├─ README.md
 ├─ README.en.md
 └─ UPDATE_LOG.md
@@ -141,7 +171,7 @@ record_of_the_stars_2/
 node tests/logic-test.js
 ```
 
-The automated tests mock browser APIs such as Canvas and `localStorage` and verify energy consumption, combo multipliers, Splitters, the gravity field, core HP, wave progression, ECHO playback and cooldown, and compatibility with earlier saves.
+The automated tests mock browser APIs such as Canvas and `localStorage` and verify energy consumption, combo multipliers, special drones, boss battles, the gravity field, core HP, wave progression, ECHO playback and cooldown, and compatibility with earlier saves.
 
 ## Assets
 

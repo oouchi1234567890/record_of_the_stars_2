@@ -88,7 +88,7 @@ class Player {
   }
 
   // input: { up, down, left, right }
-  update(deltaTime, input) {
+  update(deltaTime, input, gravity = null) {
     // 移動方向の決定（ダッシュ中はダッシュ方向を優先）
     let mx = 0;
     let my = 0;
@@ -113,6 +113,11 @@ class Player {
     } else {
       this.x += mx * PLAYER_CONFIG.speed * deltaTime;
       this.y += my * PLAYER_CONFIG.speed * deltaTime;
+      if (gravity) {
+        const dir = unitVector(this.x, this.y, gravity.x, gravity.y);
+        this.x += dir.x * gravity.force * deltaTime;
+        this.y += dir.y * gravity.force * deltaTime;
+      }
     }
 
     // 画面内に収める

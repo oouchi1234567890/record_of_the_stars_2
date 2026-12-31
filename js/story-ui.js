@@ -36,7 +36,10 @@ function renderLoadRecord(record) {
     score: record.score, lives: record.lives, core: record.coreHp, count: record.upgrades.length,
   });
   document.getElementById("loadBrief").textContent =
-    record.complete ? I18n.t("stage.final") : stageText(stage, "brief");
+    record.complete ? I18n.t("stage.final") :
+    wave === WAVES_PER_STAGE ? I18n.t("boss.load", { boss: BOSS_TYPES[STORY_STAGES[stage - 1].boss].name })
+      + "　" + I18n.t("boss." + STORY_STAGES[stage - 1].boss + ".hint") :
+    stageText(stage, "brief");
   document.getElementById("loadNote").textContent =
     record.complete ? "" : I18n.t("save.restartNote");
   document.getElementById("loadButton").textContent =
