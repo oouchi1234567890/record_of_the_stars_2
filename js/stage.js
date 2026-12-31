@@ -129,7 +129,7 @@ function buildWave(wave) {
     events.push({ delay: t + 1, type: "driller", x: CANVAS_WIDTH + 40, y: 80 });
   }
 
-  // エンドレスには第4波から特殊機を1種ずつ投入。ボスはストーリー専用。
+  // エンドレスには第4波から特殊機を1種ずつ投入。エンドレスにボスは出現しない。
   if (wave >= 4) {
     const stage = STORY_STAGES[(wave - 4) % STORY_STAGES.length];
     addLineFormation(events, 7, randomSideAnchor(), stage.special, 1);

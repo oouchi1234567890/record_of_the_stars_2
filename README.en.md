@@ -12,7 +12,9 @@ Use the up and down arrows and Enter, or click an item. Switch between Japanese 
 
 - **New Game** opens the prologue, The Light Returns. Enter your name, choose a difficulty and select your ship. Clear the first wave to receive a transmission.
 - **Endless** lets you choose a ship and try all six weapons from the first wave.
-- **Archive** lets you reread transmissions and memory fragments, meet the family and look up enemy tactics.
+- **Boss Rush** pits you against all six bosses in a race against the clock.
+- **Training** lets you choose a formation or opponent and try different ships and weapons.
+- **Archive** lets you reread transmissions and memory fragments, meet the family, look up enemy tactics and replay unlocked endings.
 - **Settings** adjusts the operator name, difficulty, music and effects volume.
 - **Continue** previews your story checkpoint before launch. Returning to the title from pause also lets you resume the exact moment you suspended within the same page.
 
@@ -38,30 +40,60 @@ The route travels from Earth to the Moon, Mars, Jupiter, Saturn and the Stellar 
 - After wave 30, Results shows the completed run. New Game requires confirmation to overwrite a save.
 - Endless leaves the story slot untouched. It only supports in-page resume. R starts Endless again from wave 1.
 
+## Boss Rush and Training
+
+Both modes are available from the start with all three ships and all six weapons. They leave your Story save, Archive collection and regular high score untouched. If you return to the title from pause, choose **Continue** to resume while the same page stays open.
+
+### Boss Rush
+
+Fight all six bosses in order, from GATEKEEPER at Earth to ARCHIVE ZERO at the Stellar Archive.
+
+- Start with two Fire Control Boosts, one Energy Expansion and one Recovery Boost.
+- Choose one upgrade between fights. Your ship regains all its energy, the core recovers up to 20 HP and you regain one life up to the starting limit.
+- The timer stops during pauses, results screens and the explosions after each victory. Beat all six bosses to set a best time for your difficulty. Retrying starts a new run at the first boss.
+
+### Training
+
+Choose from 13 drills covering a standard formation, six special drone types and six bosses. Core HP and lives never run out. **Infinite energy** starts enabled. Turn it off to practice managing your power reserve.
+
+Switch ships or opponents from the battle screen. The drill repeats automatically and keeps counting your kills. Changing ships, changing targets or selecting **Reset drill** resets the kill count.
+
 ## Family transmissions and the Archive
 
 Kakeru calls from Earth to report that he can hear the ocean through the receiver at home. Use **Previous** and **Next** to review conversations in the prologue and after clearing a wave. You can launch or choose an upgrade at any point in the conversation.
 
-Open the Archive from the title menu to explore four tabs. You can also check the collection from the pause screen during battle.
+Open the Archive from the title menu to explore five tabs. You can also check the collection from the pause screen during battle.
 
 - **Records** holds 18 entries, three per stage. Clear waves 1 and 5 of each Story stage to receive 12 transmissions. Destroy each stage’s special drone to recover one of six memory fragments. You can also recover missed fragments in Endless.
 - **Family** introduces Grandpa Sousuke, Grandma Kyoko, Kakeru’s parents Shin and Miho, Kakeru, the guardian Gokuu and the yokai cat Rei. The eighth profile is a memory of young Kakeru preserved in the crystal. Each profile opens the full character artwork.
 - **Enemies** shows standard drones, special drones and bosses. Select one to see its appearance, base HP and tactical tips.
+- **Endings** shows the requirements for both endings and lets you replay the ones you’ve unlocked.
 - **Files** includes the memory of the sea, the signal report, the ECHO field test log and the film from [the original game](https://oouchi1234567890.github.io/record_of_the_stars/).
 
 The collection uses its own `localStorage` key, `hoshiNoKiroku2Memory`, and carries over when you start a new game. The game restores transmissions for waves cleared in earlier story saves. Those saves lack drone kill history, so defeat the matching drones to collect their fragments.
 
 If records seem to be missing, keep your site data intact and check that you are using the same browser and origin or local file path as before. If saving fails, newly collected entries remain available while the page stays open. Check browser storage permissions and free space before reloading.
 
+## Two endings
+
+After the last Story battle, the game plays the ending determined by your collection.
+
+| Ending | How to unlock it |
+| --- | --- |
+| NORMAL END — Earth, Safely Home | Finish Story to receive transmission No. 018 |
+| TRUE END — A Record of the Stars | Collect all 18 entries, including No. 018 |
+
+With all 18 entries, TRUE END plays automatically. If you recover your last missing fragments in Endless after finishing Story, open **Archive → Endings** to watch TRUE END without fighting the final boss again. With a completed Story save, you can also replay the ending from **Results**. Move between scenes manually or select **Auto-play**. Press Esc to close.
+
 ## ECHO memory replay
 
-In Story and Endless, the crystal records your last eight seconds of movement and attacks. When the mission panel shows **Ready**, press **Q** or click **ECHO**. Try firing a spread on the left flank, moving right, then activating ECHO when another formation arrives from the left.
+In every mode, the crystal records your last eight seconds of movement and attacks. When the mission panel shows **Ready**, press **Q** or click **ECHO**. Try firing a spread on the left flank, moving right, then activating ECHO when another formation arrives from the left.
 
 - A green hologram of your ship repeats your movement, dashes and attacks. Vertical marks on the timeline show when you fired. The white cursor tracks playback.
 - Normal, spread and Bit shots keep their original positions, angles and speeds. ECHO repeats the shots the Bits fired. Lasers follow their original lines and EMP repeats at its original center.
 - Missiles launch from the recorded position and direction, then seek current enemies. ECHO skips the gravity field and MIHO-02’s repair and barrier.
-- You retain control of your fighter. Replaying costs no energy. Enemies and shots pass through the hologram. Its attacks can destroy enemies and cancel incoming fire. Kills count toward your score and combo.
-- ECHO recharges in 30 seconds of battle time from activation. Each wave starts a fresh recording and ends any replay. The remaining cooldown carries over to the next wave and is included in story saves. Existing saves still work.
+- You retain control of your fighter. Replaying costs no energy. Enemies and shots pass through the hologram. Its attacks can destroy enemies and cancel incoming fire. Kills count toward your Training tally or your score and combo in other modes.
+- ECHO recharges in 30 seconds of battle time from activation. Each wave starts a fresh recording and ends any replay. Story and Endless carry the remaining cooldown into the next wave. Story saves preserve it too. In Boss Rush and Training, ECHO is ready once you record eight seconds of the next fight.
 
 ## Battle visuals
 
@@ -144,7 +176,7 @@ Each story stage introduces one of the six special drones on wave 3, in the orde
 
 ## Boss battles
 
-On wave 5 of each story stage, the top bar shows the boss’s name and HP. The mission panel shows incoming attacks and tactical tips. Dodge the red dashed lines and fire when the crystal turns gold after an attack. **All attacks deal double damage while the crystal is exposed.** The tactics below also deal double damage. These bonuses do not stack.
+During boss battles, the top bar shows the boss’s name and HP. The mission panel shows incoming attacks and tactical tips. Dodge the red dashed lines and fire when the crystal turns gold after an attack. **All attacks deal double damage while the crystal is exposed.** The tactics below also deal double damage. These bonuses do not stack.
 
 At half HP, each boss briefly shields itself while switching to phase 2. Watch for stronger attacks after the next warning.
 
@@ -173,12 +205,17 @@ record_of_the_stars_2/
 │  ├─ archive.css
 │  ├─ catalog.css
 │  ├─ hangar.css
+│  ├─ modes.css
+│  ├─ ending.css
 │  └─ title.css
 ├─ js/
 │  ├─ i18n.js
 │  ├─ title.js
 │  ├─ main.js
 │  ├─ game.js
+│  ├─ boss-rush.js
+│  ├─ training.js
+│  ├─ mode-ui.js
 │  ├─ battle-view.js
 │  ├─ echo.js
 │  ├─ player.js
@@ -196,6 +233,9 @@ record_of_the_stars_2/
 │  ├─ save.js
 │  ├─ memory.js
 │  ├─ chronicle.js
+│  ├─ endings.js
+│  ├─ ending-ui.js
+│  ├─ ending-art.js
 │  ├─ archive.js
 │  ├─ catalog.js
 │  ├─ story-ui.js
@@ -226,6 +266,8 @@ record_of_the_stars_2/
 │  ├─ memory-test.js
 │  ├─ loadout-test.js
 │  ├─ ordnance-test.js
+│  ├─ training-test.js
+│  ├─ modes-test.js
 │  └─ chronicle-test.js
 ├─ README.md
 ├─ README.en.md
@@ -238,7 +280,7 @@ record_of_the_stars_2/
 node tests/logic-test.js
 ```
 
-The automated tests mock browser APIs such as Canvas and `localStorage` and verify energy consumption, combo multipliers, special drones, boss battles, the gravity field, core HP, wave progression, ECHO playback and cooldown, and compatibility with earlier saves. They also check dialogue data, collection persistence, ship performance, weapon unlocks and attacks.
+The automated tests mock browser APIs such as Canvas and `localStorage` and verify energy consumption, combo multipliers, special drones, boss battles, the gravity field, core HP, wave progression, ECHO playback and cooldown, and compatibility with earlier saves. They also check dialogue data, collection persistence, ship performance, weapon unlocks, attacks, ending requirements, Boss Rush and Training.
 
 ## Assets
 

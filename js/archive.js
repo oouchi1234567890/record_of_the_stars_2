@@ -102,7 +102,10 @@ const { openArchive, renderTransmission, renderReportMemories } = (() => {
     if (game.state === GameState.STORY_CLEAR) {
       links.append(button("", I18n.t("menu.archive") + "　›", () => openArchive(id)));
     }
-    if (!MemoryLog.saved) {
+    if (game.mode === "endless" && game.newMemories.length && unlockedEnding() === "true") {
+      links.append(button("", I18n.t("ending.available") + "　›", () => showEnding("true")));
+    }
+    if (!MemoryLog.saved && !game.rush) {
       links.append(button("memory-retry", t("retry") + "　›", () => openArchive()));
     }
     links.hidden = !links.childElementCount;
@@ -230,6 +233,7 @@ const { openArchive, renderTransmission, renderReportMemories } = (() => {
     if (book === "memories") renderMemories();
     if (book === "people") renderPeople();
     if (book === "catalog") renderCatalog(target);
+    if (book === "endings") renderEndingGallery();
     dialog.scrollTop = 0;
   }
 

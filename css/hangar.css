@@ -1,13 +1,13 @@
 /* 星のきろく2 — 出撃準備・機体選択 */
-#titleDialog[data-view="mission"], #titleDialog[data-view="endless"] {
+#titleDialog[data-view="mission"], #titleDialog.quick-launch {
   max-height: 95svh;
   width: min(1120px, 96vw);
   max-width: 96vw;
 }
-#titleDialog[data-view="endless"] { width: min(650px, 96vw); }
-#titleDialog[data-view="endless"] #titleForm { padding: 24px 34px; }
-#titleDialog[data-view="endless"] #panelTitle { margin-block: 3px 15px; }
-#titleDialog[data-view="endless"] .pilot-options { margin: 15px 0 0; }
+#titleDialog.quick-launch { width: min(650px, 96vw); }
+#titleDialog.quick-launch #titleForm { padding: 24px 34px; }
+#titleDialog.quick-launch #panelTitle { margin-block: 3px 15px; }
+#titleDialog.quick-launch .pilot-options { margin: 15px 0 0; }
 #titleDialog[data-view="mission"] #titleForm {
   display: grid;
   grid-template-columns: minmax(0, .98fr) minmax(0, 1fr);
@@ -163,7 +163,7 @@ html[lang="en"] #gameScreen .pilot-heading { letter-spacing: 0; font-size: 13px;
   #gameScreen .weapon-label { display: none; }
 }
 @media (max-width: 580px) {
-  #titleDialog[data-view="mission"] #titleForm, #titleDialog[data-view="endless"] #titleForm { padding: 20px 15px; }
+  #titleDialog[data-view="mission"] #titleForm, #titleDialog.quick-launch #titleForm { padding: 20px 15px; }
   #shipChoices { gap: 5px; }
   #shipChoices b { font-size: clamp(10px, 3.1vw, 14px); letter-spacing: 0; }
   #shipChoices button { font-size: 11px; }
@@ -182,12 +182,12 @@ html[lang="en"] #gameScreen .pilot-heading { letter-spacing: 0; font-size: 13px;
   #titleDialog[data-view="mission"] #prologueCall { min-height: 125px; margin-block: 8px; }
 }
 @media (max-height: 830px) {
-  #titleDialog[data-view="endless"] #titleForm { padding-block: 18px; }
-  #titleDialog[data-view="endless"] #panelTitle { margin: 0 0 4px; font-size: 26px; }
-  #titleDialog[data-view="endless"] #shipChoices { margin-top: 7px; }
-  #titleDialog[data-view="endless"] #shipChoices canvas { max-width: 123px; }
-  #titleDialog[data-view="endless"] #shipInfo { margin-block: 8px; }
-  #titleDialog[data-view="endless"] #shipStats { padding-block: 6px; }
-  #titleDialog[data-view="endless"] #armoryGuide > div { padding-block: 5px; }
-  #titleDialog[data-view="endless"] .pilot-options { margin: 9px 0 0; }
+  #titleDialog.quick-launch #titleForm { padding-block: 18px; }
+  #titleDialog.quick-launch #panelTitle { margin: 0 0 4px; font-size: 26px; }
+  #titleDialog.quick-launch #shipChoices { margin-top: 7px; }
+  #titleDialog.quick-launch #shipChoices canvas { max-width: 123px; }
+  #titleDialog.quick-launch #shipInfo { margin-block: 8px; }
+  #titleDialog.quick-launch #shipStats { padding-block: 6px; }
+  #titleDialog.quick-launch #armoryGuide > div { padding-block: 5px; }
+  #titleDialog.quick-launch .pilot-options { margin: 9px 0 0; }
 }

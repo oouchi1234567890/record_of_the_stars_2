@@ -13,6 +13,7 @@ function createTitleScreen({ start, resume, load }) {
   const archive = document.getElementById("archiveDialog");
   const fullscreen = document.getElementById("fullscreenButton");
   const hangar = createHangar();
+  const modes = ["mission", "endless", "rush", "training"];
   const replace = document.getElementById("replaceSave");
   const warning = document.getElementById("saveWarning");
   const resumeEndless = document.getElementById("resumeEndless");
@@ -59,7 +60,7 @@ function createTitleScreen({ start, resume, load }) {
     replace.required = false;
     replace.checked = false;
     document.getElementById("overwriteLabel").hidden = true;
-    if (panel === "mission" || panel === "endless") hangar.open(panel === "mission");
+    if (modes.includes(panel)) hangar.open(panel === "mission");
     if (panel === "mission") {
       const status = refresh();
       replace.required = !["empty", "unavailable"].includes(status);
@@ -68,6 +69,7 @@ function createTitleScreen({ start, resume, load }) {
       renderTransmission(document.getElementById("prologueCall"), PROLOGUE_CALL);
     }
     dialog.dataset.view = panel;
+    dialog.classList.toggle("quick-launch", modes.includes(panel) && panel !== "mission");
     document.getElementById("panelKicker").textContent = kicker;
     document.getElementById("panelTitle").textContent = I18n.t(key);
     for (const section of form.querySelectorAll("[data-panel]")) {
@@ -77,9 +79,9 @@ function createTitleScreen({ start, resume, load }) {
     dialog.scrollTop = 0;
   }
 
-  function launch(story) {
+  function launch(mode) {
     writeSetting(OPERATOR_NAME_KEY, name.value.trim());
-    start(name.value.trim() || "GUEST", difficulty.value, story, hangar.confirmSelection());
+    start(name.value.trim() || "GUEST", difficulty.value, mode, hangar.confirmSelection());
   }
 
   for (const button of buttons) {
@@ -96,12 +98,19 @@ function createTitleScreen({ start, resume, load }) {
     if (!record) return;
     renderLoadRecord(record);
     resumeEndless.hidden = !suspended;
+    if (suspended) resumeEndless.textContent = I18n.t("menu.suspended", {
+      mode: I18n.t("menu." + suspended),
+    });
     openPanel("load", record.complete ? "ALL STAGES CLEAR" : "STORY  /  AUTO SAVE",
       record.complete ? "save.results" : "menu.resume");
   });
   document.getElementById("loadButton").addEventListener("click", () => {
     dialog.close();
     if (!record.complete) load(record);
+    else {
+      MemoryLog.restore(record);
+      showEnding();
+    }
   });
   resumeEndless.addEventListener("click", () => {
     dialog.close();
@@ -112,6 +121,12 @@ function createTitleScreen({ start, resume, load }) {
   });
   document.getElementById("endlessButton").addEventListener("click", () => {
     openPanel("endless", "ENDLESS   /   2188", "menu.endless");
+  });
+  document.getElementById("bossRushButton").addEventListener("click", () => {
+    openPanel("rush", "BOSS RUSH   /   01 — 06", "menu.rush");
+  });
+  document.getElementById("trainingButton").addEventListener("click", () => {
+    openPanel("training", "TRAINING   /   SIMULATOR", "menu.training");
   });
   document.getElementById("archiveButton").addEventListener("click", () => {
     openArchive();
@@ -126,9 +141,8 @@ function createTitleScreen({ start, resume, load }) {
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     dialog.close();
-    if (dialog.dataset.view === "mission" || dialog.dataset.view === "endless") {
-      launch(dialog.dataset.view === "mission");
-    }
+    const panel = dialog.dataset.view;
+    if (modes.includes(panel)) launch(panel === "mission" ? "story" : panel);
   });
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) dialog.close();
@@ -139,14 +153,14 @@ function createTitleScreen({ start, resume, load }) {
   dialog.addEventListener("keydown", (event) => {
     if (event.key === "Enter" && event.target.id === "panelTitle" && !event.repeat) {
       event.preventDefault();
-      if (dialog.dataset.view === "mission" || dialog.dataset.view === "endless") form.requestSubmit();
+      if (modes.includes(dialog.dataset.view)) form.requestSubmit();
       if (dialog.dataset.view === "load") document.getElementById("loadButton").click();
     }
   });
 
   // モーダル内のフォーム操作や日本語入力には干渉しない。
   window.addEventListener("keydown", (event) => {
-    if (!root.classList.contains("active") || dialog.open || archive.open || event.isComposing) return;
+    if (!root.classList.contains("active") || dialog.open || archive.open || endingOpen() || event.isComposing) return;
     const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
     if (step) {
       event.preventDefault();

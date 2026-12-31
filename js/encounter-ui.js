@@ -26,7 +26,7 @@ const syncEncounter = (() => {
 
   return game => {
     const manager = game.enemyManager;
-    const boss = game.story && manager.boss;
+    const boss = manager.boss;
     const playing = game.state === GameState.PLAYING;
     if (manager !== previousManager || boss !== previousBoss || I18n.language !== previousLanguage) {
       previousManager = manager;

@@ -1,5 +1,12 @@
 # Update Log
 
+## Hoshi no Kiroku 2 · Phase 8
+
+- Added two illustrated endings. Finish Story for NORMAL END or collect all 18 records for TRUE END. Replay them from Archive → Endings, even if you finish collecting fragments in Endless after clearing Story.
+- Added Boss Rush with six consecutive bosses, upgrades and repairs between battles, and a personal best time for each difficulty.
+- Added 13 repeating Training drills. Switch ships and targets during practice, and toggle unlimited energy to compare weapon costs.
+- Both new modes offer all ships and weapons immediately. They preserve the Story checkpoint, Archive collection and regular high score.
+
 ## Hoshi no Kiroku 2 · Phase 7
 
 - Added three ships to New Game and Endless. Choose SHIN-01 for balanced handling, MIHO-02 for core repairs and a barrier, or KAKERU-03 for speed and rapid fire.

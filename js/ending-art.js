@@ -1,0 +1,433 @@
+// 星のきろく2 — エンディングの風景。960 × 540 の論理座標で描く。
+// Copyright (c) 2026 Shinsuke Oouchi. See ../LICENSE.md.
+
+const drawEndingArt = (() => {
+  const tau = 2 * Math.PI;
+  const layers = new Map();
+  // 星や水面の並びは時刻に依存させず、戦闘で使う乱数も消費しない。
+  function random(seed) {
+    return () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  }
+
+  function layer(ctx, key, draw) {
+    if (typeof document === "undefined") return draw(ctx);
+    if (!layers.has(key)) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 960;
+      canvas.height = 540;
+      draw(canvas.getContext("2d"));
+      layers.set(key, canvas);
+    }
+    ctx.drawImage(layers.get(key), 0, 0);
+  }
+
+  function ramp(gradient, colors) {
+    colors.forEach((color, i) => gradient.addColorStop(i / (colors.length - 1), color));
+    return gradient;
+  }
+
+  function shade(c, y1, y2, ...colors) {
+    return ramp(c.createLinearGradient(0, y1, 0, y2), colors);
+  }
+
+  function oval(c, x, y, a, b, fill) {
+    c.fillStyle = fill;
+    c.beginPath();
+    c.ellipse(x, y, a, b, 0, 0, tau);
+    c.fill();
+  }
+
+  function light(c, x, y, r, color) {
+    const halo = c.createRadialGradient(x, y, 0, x, y, r);
+    halo.addColorStop(0, color);
+    halo.addColorStop(1, color.slice(0, 7) + "00");
+    c.fillStyle = halo;
+    c.fillRect(x - r, y - r, 2 * r, 2 * r);
+  }
+
+  function poly(c, fill, ...p) {
+    c.beginPath();
+    c.moveTo(p[0], p[1]);
+    for (let i = 2; i < p.length; i += 2) c.lineTo(p[i], p[i + 1]);
+    c.closePath();
+    c.fillStyle = fill;
+    c.fill();
+  }
+
+  function line(c, color, width, x, y, dx, dy) {
+    c.beginPath();
+    c.moveTo(x, y);
+    c.lineTo(dx, dy);
+    c.strokeStyle = color;
+    c.lineWidth = width;
+    c.stroke();
+  }
+
+  function star(c, x, y, r) {
+    light(c, x, y, 2 * r, "#7cdcff5e");
+    poly(c, "#faffff", x - r, y, x - 1, y - 1, x, y - 1.4 * r, x + 1, y - 1,
+      x + r, y, x + 1, y + 1, x, y + 1.4 * r, x - 1, y + 1);
+  }
+
+  function sky(c, scene) {
+    const rng = random(817);
+    const space = scene === "crystal", dawn = scene === "home";
+    c.fillStyle = space ? shade(c, 0, 540, "#050e24", "#0d2442", "#040815")
+      : dawn ? shade(c, 0, 249, "#142446", "#504278", "#bf6b94", "#ffb17d", "#ffe7ac")
+      : shade(c, 0, 249, "#040c20", "#102251", "#254e8a", "#5c9ed3", "#d5e8f0");
+    c.fillRect(0, 0, 960, 540);
+    if (!dawn) {
+      // 星雲の明るい筋と暗黒帯
+      c.save();
+      c.translate(480, space ? 226 : 49);
+      c.rotate(-0.29);
+      for (let i = 0; i < 230; i++) {
+        const x = rng() * 1300 - 650;
+        const y = (rng() + rng() - 1) * 160 + 24 * Math.sin(x / 76);
+        light(c, x, y, rng() * 88 + 23, y > 14 ? "#367dd125" : "#7145af22");
+      }
+      for (let i = 0; i < 4600; i++) {
+        const x = rng() * 1200 - 600;
+        const y = (rng() + rng() - 1) * 119 + 24 * Math.sin(x / 76);
+        c.fillStyle = i % 2 ? "#e0fbff55" : "#89d5ff66";
+        c.fillRect(x, y, rng() * 1.5, 1);
+      }
+      for (let x = -560; x < 560; x += 9) {
+        light(c, x, 24 * Math.sin(x / 76) + rng() * 24, rng() * 49 + 29, "#000d2536");
+      }
+      c.restore();
+    }
+    for (let i = 0; i < (space ? 1750 : 590); i++) {
+      const x = rng() * 960, y = rng() * (space ? 540 : 229);
+      const size = .4 + rng() ** 4 * 1.4;
+      c.globalAlpha = (.24 + rng() * .7) * (space ? 1 : (1 - y / 230) * (dawn ? .64 : 1));
+      if (i % 105 === 0) star(c, x, y, 4 + rng() * 3);
+      c.fillStyle = i % 7 === 0 ? "#ffd996" : "#ccf1ff";
+      c.fillRect(x, y, size, size);
+    }
+    c.globalAlpha = 1;
+  }
+
+  function moon(c, x, y, r, blue) {
+    const rng = random(2179);
+    light(c, x, y, r * 2.45, blue ? "#c1eaff91" : "#ffbeef5e");
+    light(c, x, y, r * 1.33, "#e3feffff");
+    c.save();
+    c.beginPath();
+    c.arc(x, y, r, 0, tau);
+    c.clip();
+    const base = c.createRadialGradient(x - .48 * r, y - .4 * r, .01, x, y, r);
+    c.fillStyle = ramp(base, blue ? ["#ffffff", "#ccedff", "#76abd9"] : ["#fff6f9", "#c8ade8", "#665f9c"]);
+    c.fillRect(x - r, y - r, 2 * r, 2 * r);
+    for (let i = 0; i < 37; i++) {
+      const a = x + (rng() * 2 - 1) * r, b = y + (rng() * 2 - 1) * r;
+      for (let k = 0; k < 33; k++) {
+        const s = (.012 + rng() ** 2 * .12) * r;
+        oval(c, a + (rng() - .5) * r * .44, b + (rng() - .5) * r * .44,
+          s, s * .76, i % 3 ? "#347fbb14" : "#f0ffff23");
+      }
+    }
+    c.strokeStyle = "#f4ffffee";
+    c.lineWidth = 2;
+    c.beginPath();
+    c.arc(x, y, r, 0, tau);
+    c.stroke();
+    c.restore();
+  }
+
+  // 細長い雲の下端に朝日や月光を受ける縁を入れる。
+  function clouds(c, dawn) {
+    const rng = random(5517);
+    for (let i = 0; i < 39; i++) {
+      const x = rng() * 1080 - 60, y = 70 + rng() * 164;
+      const size = (23 + rng() * 78) * (y > 185 ? .63 : 1);
+      if (Math.abs(x - (dawn ? 294 : 543)) < 136 && y < 180) continue;
+      if (!dawn && Math.abs(x - 669) < 66 + size && y < 119) continue;
+      c.globalAlpha = .09 + rng() * .39;
+      const slope = .065 * Math.sin(i * 2.68);
+      const height = i % 4 ? 1.5 : .67;
+      for (let j = 0; j < 42; j++) {
+        const off = (rng() * 2 - 1) * size;
+        const h = (.01 + rng() * .115) * height * size * (1 - Math.abs(off) / size);
+        const ridge = .034 * size * Math.sin(off / 11 + i) * height;
+        const yy = y - h + off * slope + ridge;
+        oval(c, x + off, yy + .92 * h, h * 2.6, .8 + h * .32, dawn ? "#ffd695" : "#bceffb");
+        oval(c, x + off, yy, h * 2.8, h + .6, dawn ? "#965079" : "#346597");
+      }
+    }
+    c.globalAlpha = 1;
+  }
+
+  function coast(c, dawn) {
+    const rng = random(978);
+    for (let ridge = 0; ridge < 3; ridge++) {
+      const color = (dawn ? ["#b07584", "#6b577a", "#353657"] : ["#5276a3", "#284677", "#0c2245"])[ridge];
+      const coastLine = [0, 258];
+      for (let x = 0; x <= 960; x += 2) {
+        const d = Math.abs(x - (dawn ? 302 : 547));
+        const h = Math.max(0, d - 100 - 94 * ridge)
+          * (.13 + .053 * Math.sin(x / 59 + ridge * 3) + .024 * Math.cos(x / 19));
+        const y = 251 - h - rng() * Math.min(h / 3, 5);
+        coastLine.push(x, y);
+      }
+      poly(c, color, ...coastLine, 960, 260);
+    }
+    for (let i = 0; i < 170; i++) {
+      const x = rng() * 960;
+      if (Math.abs(x - (dawn ? 302 : 547)) < 191) continue;
+      c.fillStyle = i % 3 ? "#ffe198" : "#fda988";
+      c.fillRect(x, 247 - rng() * 5, rng() * 2.4, 1);
+    }
+  }
+
+  function horizon(c, dawn) {
+    sky(c, dawn ? "home" : "sea");
+    if (dawn) {
+      light(c, 302, 214, 193, "#ffd66cbd");
+      light(c, 302, 214, 71, "#fff598db");
+      oval(c, 302, 214, 22, 22, "#fffde1");
+    } else {
+      moon(c, 544, 128, 63, true);
+      moon(c, 669, 75, 22, false);
+    }
+    clouds(c, dawn);
+    coast(c, dawn);
+    c.fillStyle = dawn ? shade(c, 249, 480, "#ffbf8b", "#926e99", "#232f59", "#0d1630")
+      : shade(c, 249, 490, "#77acdb", "#1a5b91", "#0d3060", "#03162f", "#050d1d");
+    c.fillRect(0, 249, 960, 291);
+    const rng = random(256);
+    for (let i = 0; i < 3900; i++) {
+      const x = rng() * 960, z = rng();
+      c.fillStyle = i % 2 ? "#b8f7ff2b" : "#02082925";
+      c.fillRect(x, 249 + z * z * 245, 2 + z * rng() * 72, .5 + z);
+    }
+    light(c, dawn ? 302 : 544, 249, 143, dawn ? "#fff39892" : "#96fcff65");
+  }
+
+  function water(c, t, dawn) {
+    const rng = random(8782);
+    for (let i = 0; i < 610; i++) {
+      const z = rng();
+      const small = !dawn && i % 4 === 0;
+      const x = (small ? 669 : dawn ? 302 : 544) + (rng() + rng() - 1) * (small ? 43 : 75 + z * 87);
+      const y = 249 + 211 * z * z;
+      const wave = Math.sin(2 * t + i * 94 + z * 12);
+      c.globalAlpha = (.53 + .38 * wave) * (1 - z * .8);
+      c.fillStyle = small ? "#f3bff6" : dawn ? "#ffefaf" : "#ceffff";
+      c.fillRect(x + wave * 7, y + wave * z * 3, (3 + rng() * 24) * (.42 + z), .7 + z * 1.7);
+    }
+    c.globalAlpha = 1;
+    if (dawn) return;
+    // 沖から手前へ届く二本の波の光
+    for (let i = 0; i < 2; i++) {
+      const phase = (t / 10 + i * .5) % 1;
+      const y = 286 + 130 * phase;
+      c.globalAlpha = .72 * Math.sin(Math.PI * phase);
+      c.beginPath();
+      for (let x = -5; x <= 967; x += 3) {
+        const yy = y + 5 * Math.sin(x / 59 + t) + 7 * Math.sin(x / 171 + i * 3)
+          + 2 * Math.sin(x / 17 + t * 1.35) + rng() * 1.65;
+        c.lineTo(x, yy);
+      }
+      c.strokeStyle = "#2af3ff3e";
+      c.lineWidth = 10;
+      c.stroke();
+      c.strokeStyle = "#85ffff";
+      c.lineWidth = 1.2;
+      c.stroke();
+    }
+    c.globalAlpha = 1;
+  }
+
+  function cottage(c) {
+    const rng = random(472);
+    // 山側から海の家へ渡る電線と電柱
+    for (const dy of [0, 6, 23]) {
+      c.beginPath();
+      c.moveTo(585, 135 + dy);
+      c.quadraticCurveTo(730, 221 + dy, 967, 85 + dy);
+      c.lineWidth = .95;
+      c.strokeStyle = "#2a233e";
+      c.stroke();
+    }
+    line(c, "#1e1b34", 5, 586, 124, 590, 329);
+    for (const y of [135, 160]) {
+      line(c, "#1e1b34", 3, 568, y, 608, y);
+      for (const x of [570, 582, 594, 605]) line(c, "#1e1b34", 3, x, y, x, y - 6);
+    }
+    // 受信アンテナ
+    line(c, "#261e37", 2, 739, 156, 739, 62);
+    line(c, "#261e37", 2, 706, 84, 779, 60);
+    for (let i = 0; i < 6; i++) {
+      line(c, "#311f38", 1.8, 707 + 14 * i, 74 - 5 * i, 722 + 11 * i, 91 - 5 * i);
+    }
+
+    // 切妻屋根。左の妻面は海からの光を受ける。
+    poly(c, "#191930", 640, 181, 745, 119, 890, 170, 890, 316, 637, 316);
+    poly(c, "#653b45", 638, 176, 710, 110, 780, 176, 780, 300, 638, 300);
+    poly(c, "#554056", 710, 107, 833, 109, 919, 181, 789, 181);
+    for (let x = 710; x <= 835; x += 8) line(c, "#392944", 3, x, 109, x + 82, 180);
+    for (let y = 113; y <= 180; y += 8) {
+      line(c, "#271c36", 2.5, 710 + (y - 111) * 1.12, y, 833 + (y - 111) * 1.16, y);
+    }
+    poly(c, "#16162e", 610, 178, 708, 102, 807, 178, 920, 178, 912, 187, 791, 187,
+      710, 123, 627, 187, 611, 187);
+    line(c, "#ffa56d", 3, 610, 178, 708, 102);
+    line(c, "#281830", 6, 704, 105, 837, 106);
+    for (const y of [144, 149, 154]) line(c, "#251d31", 3, 699, y, 721, y);
+
+    function windowPane(x, y, w, h, lit) {
+      c.fillStyle = "#211a2b";
+      c.fillRect(x - 3, y - 3, w + 6, h + 6);
+      c.fillStyle = lit ? shade(c, y, y + h, "#ff9153", "#ffefaa", "#ffb15b") : "#583750";
+      c.fillRect(x, y, w, h);
+      for (let i = 1; i < 6; i++) line(c, "#593038", i === 3 ? 3 : 1, x + i * w / 6, y, x + i * w / 6, y + h);
+      for (let i = 1; i < 4; i++) line(c, "#773c38", 1, x, y + i * h / 4, x + w, y + i * h / 4);
+      if (lit) light(c, x + w / 2, y + h / 2, w, "#ffb9544d");
+    }
+    windowPane(658, 169, 43, 34, true);
+    windowPane(718, 169, 43, 34, false);
+    windowPane(811, 192, 61, 22, true);
+    poly(c, "#3d2835", 619, 227, 787, 227, 787, 306, 619, 306);
+    poly(c, "#36283b", 624, 207, 780, 207, 823, 236, 593, 236);
+    for (let i = 0; i < 19; i++) line(c, "#211b32", 3, 624 + i * 8.6, 208, 598 + i * 12, 235);
+    line(c, "#14172a", 8, 592, 236, 921, 236);
+    for (const x of [639, 695, 751]) windowPane(x, 247, 48, 48, x < 750);
+    windowPane(832, 247, 43, 39, false);
+    for (const x of [621, 691, 747, 803]) line(c, "#211425", 5, x, 238, x, 308);
+    for (let x = 600; x < 812; x += 15) line(c, "#1e1726", 3, x, 285, x, 312);
+    line(c, "#1e1726", 4, 598, 285, 817, 285);
+    line(c, "#171329", 8, 591, 304, 832, 304);
+
+    const ground = "#0c1225";
+    poly(c, shade(c, 287, 439, "#26213b", ground), 0, 424, 273, 396, 445, 338, 546, 328,
+      633, 305, 805, 305, 960, 255, 960, 540, 0, 540);
+    for (let i = 0; i < 1800; i++) {
+      const x = rng() * 960;
+      const y = x < 273 ? 424 - x * .102 : x < 445 ? 396 - (x - 273) * .337 : Math.max(305, 338 - (x - 445) * .16);
+      const h = 4 + rng() * (x > 600 && x < 800 ? 4 : 17);
+      if (x > 420 && x < 548) continue;
+      const cy = y + rng() * 12;
+      poly(c, rng() > .52 ? "#17182e" : "#26233c",
+        x, cy, x + 2, cy, x - h * (rng() - .3), cy - h);
+    }
+    light(c, 692, 274, 108, "#ff88341f");
+    for (let i = 0; i < 900; i++) {
+      const x = 818 + rng() * 150;
+      const y = 302 - (x - 820) * 1.04 + (rng() - .19) * (147 + (x - 820));
+      const r = 5 + rng() * 13;
+      oval(c, x, y, r, r * .85, rng() > .2 ? "#12172c" : "#1b1c34");
+    }
+  }
+
+  function cat(c, x, y, size, gold, t) {
+    c.save();
+    c.translate(x, y);
+    c.scale(size, size);
+    const fur = gold ? "#462535" : "#141832";
+    const rim = gold ? "#ffb863" : "#f3a77c";
+    c.strokeStyle = fur;
+    c.lineWidth = 6;
+    c.lineCap = "round";
+    c.beginPath();
+    c.moveTo(6, -5);
+    c.bezierCurveTo(19, 0, 32, -4, 33, 6 + Math.sin(t * 1.5) * 3);
+    c.stroke();
+    oval(c, 0, -14, 10, 16, fur);
+    oval(c, 0, -5, 13, 7, fur);
+    oval(c, -3, -30, 10, 9, fur);
+    poly(c, fur, -12, -30, -12, -44, -4, -37, 0, -36, 7, -43, 6, -30);
+    line(c, rim, 1.2, -12, -44, -12, -29);
+    line(c, rim, 1, -12, -44, -5, -38);
+    line(c, rim, 1.3, -7, -23, -10, -10);
+    c.restore();
+  }
+
+  function crystal(c, t) {
+    const rng = random(1123);
+    c.save();
+    c.translate(480, 207 + Math.sin(t * .74) * 5);
+    light(c, 0, 0, 280, "#12d5b662");
+    light(c, 0, 0, 165, "#27fcf37d");
+    // 軌道を前後に分け、結晶を巡る欠片の奥行きを保つ。
+    function orbit(front) {
+      for (let i = 0; i < 4; i++) {
+        c.save();
+        c.rotate([-0.29, -0.29, .47, 1.06][i]);
+        const a = [305, 285, 208, 164][i], b = [64, 57, 52, 66][i];
+        const start = front ? 0 : Math.PI;
+        c.strokeStyle = ["#74ffea70", "#66daf245", "#fdd99880", "#90efff47"][i];
+        c.lineWidth = i === 0 ? 1.25 : .85;
+        c.beginPath();
+        c.ellipse(0, 0, a, b, 0, start, start + Math.PI);
+        c.stroke();
+        for (let j = 0; j < 7; j++) {
+          const phi = (t * (.12 + .032 * i) + j * tau / 7 + .7 * i) % tau;
+          if ((phi < Math.PI) !== front) continue;
+          const x = a * Math.cos(phi), y = b * Math.sin(phi);
+          if (j % 3 === 0) star(c, x, y, 5);
+          else oval(c, x, y, 2, 2, i === 2 ? "#ffdfa5" : "#9fffea");
+        }
+        c.restore();
+      }
+    }
+    orbit(false);
+    for (let i = 0; i < 69; i++) {
+      const a = rng() * tau + t * .04, r = 114 + rng() * 270;
+      const x = r * Math.cos(a), y = .63 * r * Math.sin(a);
+      const s = .9 + rng() ** 4 * 6;
+      poly(c, i % 5 ? "#73e8e796" : "#f8d6a8", x, y - s, x + s * .63, y,
+        x - s * .25, y + 1.7 * s, x - s * .76, y);
+    }
+    c.rotate(.12 + .045 * Math.sin(t / 2));
+    const ring = angle => [68 * Math.cos(angle), 15 * Math.sin(angle)];
+    function facet(b) {
+      const r = Math.round(223 * b ** 2.7);
+      const g = Math.round(38 + 216 * Math.sin(b * 1.56));
+      const blue = Math.round(112 + b * 134);
+      return "rgb(" + r + "," + g + "," + blue + ")";
+    }
+    // 八角柱の可視面を、上端・肩・腰・下端に分けて投影する。
+    for (let i = 0; i < 8; i++) {
+      const phi = i * tau / 8 + t * .22 + .21;
+      const mid = phi + tau / 16;
+      if (Math.sin(mid) <= 0) continue;
+      const [x, y] = ring(phi), [u, v] = ring(phi + tau / 8);
+      const bright = .5 + .49 * Math.sin(mid * 3.7);
+      poly(c, shade(c, -119, -31, "#ffffff", facet(1 - .76 * bright)), 0, -119, x, y - 35, u, v - 35);
+      poly(c, shade(c, -38, 34, facet(.24 + .76 * bright), facet(.73 * bright)), x, y - 35, u, v - 35, u * .88, v + 28);
+      poly(c, shade(c, -30, 36, facet(.73 * (1 - bright)), facet(1 - .76 * bright)),
+        x, y - 35, u * .88, v + 28, x * .88, y + 28);
+      poly(c, shade(c, 32, 124, facet(.73 * bright), "#20ffe2"), x * .88, y + 28, u * .88, v + 28, 0, 124);
+      line(c, "#dafffbc0", 1.3, 0, -119, x, y - 35);
+      line(c, "#c3fff69e", 1, x, y - 35, u, v - 35);
+      line(c, "#91ffff9e", 1, x * .88, y + 28, 0, 124);
+    }
+    light(c, 0, 0, 60, "#adfff1bf");
+    star(c, 0, 0, 20 + Math.cos(t) * 2);
+    star(c, 0, -118, 9);
+    star(c, 0, 124, 7);
+    c.rotate(-.12 - .045 * Math.sin(t / 2));
+    orbit(true);
+    c.restore();
+  }
+
+  return function drawEndingArt(ctx, scene, t = 0, reduced = false) {
+    const time = reduced ? 1.5 : t;
+    ctx.save();
+    if (scene === "crystal") {
+      layer(ctx, "stars", c => sky(c, scene));
+      crystal(ctx, time);
+    } else {
+      const dawn = scene === "home";
+      layer(ctx, dawn ? "dawn" : "night", c => horizon(c, dawn));
+      water(ctx, time, dawn);
+      if (dawn) {
+        layer(ctx, "cottage", cottage);
+        cat(ctx, 460, 338, 1.18, true, time);
+        cat(ctx, 492, 335, .96, false, time + 2);
+      }
+    }
+    ctx.restore();
+  };
+})();

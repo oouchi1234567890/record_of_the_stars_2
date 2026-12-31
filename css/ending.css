@@ -1,0 +1,127 @@
+/* 星のきろく2 — 二つの結末 */
+#endingDialog {
+  --gold: #ffdea2;
+  --mincho: "Yu Mincho", YuMincho, "Hiragino Mincho ProN", Georgia, serif;
+  position: fixed;
+  padding: 0;
+  width: min(1100px, 96vw, 164svh);
+  max-width: 96vw;
+  max-height: 96svh;
+  background: #020918;
+  border: 1px solid #8ea8c98c;
+  border-radius: 5px;
+  box-shadow: 0 20px 95px #000e;
+  color: white;
+  overflow: auto;
+  color-scheme: dark;
+}
+#endingDialog::backdrop { background: #020815f2; backdrop-filter: blur(8px); }
+#endingCanvas { width: 100%; display: block; }
+#endingDialog header, #endingDialog footer {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  left: 0;
+  right: 0;
+  gap: 16px;
+}
+#endingDialog header {
+  align-items: flex-start;
+  top: 0;
+  padding: 3% 4% 6%;
+  background: linear-gradient(#010a1c9c, transparent);
+}
+#endingDialog header div { margin-right: auto; }
+#endingKind {
+  font: 600 12px/1.6 "Segoe UI", sans-serif;
+  letter-spacing: .28em;
+  color: var(--gold);
+  text-shadow: 0 1px 4px #000;
+}
+#endingDialog h2 {
+  font: 500 clamp(20px, 2.2vw, 32px)/1.45 var(--mincho);
+  letter-spacing: .14em;
+  margin: .12em 0 0;
+  text-shadow: 0 2px 10px #061532;
+}
+#endingDialog button {
+  cursor: pointer;
+  color: #e4f2ff;
+  background: #03152ba6;
+  border: 1px solid #addaff55;
+  border-radius: 3px;
+  padding: 7px 15px;
+  min-height: 36px;
+  font-size: 14px;
+}
+#endingDialog button:disabled { cursor: default; opacity: .48; }
+#endingDialog #endingClose { padding: 0; width: 38px; font: 24px/1 sans-serif; flex: none; }
+#endingDialog #endingNext, #endingDialog #endingAuto[aria-pressed="true"] {
+  border-color: #f3d49ca8;
+  color: var(--gold);
+  background-color: #463c2b88;
+}
+#endingDialog button:enabled:hover { border-color: var(--gold); background-color: #243f58; }
+#endingDialog button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.ending-script {
+  position: absolute;
+  inset: auto 0 0;
+  background: linear-gradient(transparent, #021023ce 34%, #020c1afc 80%);
+  padding: 9% 8% 77px;
+}
+#endingSpeaker { color: var(--gold); letter-spacing: .12em; font: 500 15px/1.6 var(--mincho); }
+#endingText {
+  min-height: 3.5em;
+  margin: 7px 0 0;
+  text-shadow: 0 1px 5px #000;
+  font: 500 clamp(16px, min(1.62vw, 3svh), 22px)/1.75 var(--mincho);
+  letter-spacing: .04em;
+}
+#endingText:lang(en) { letter-spacing: .015em; }
+#endingDialog footer { bottom: 0; padding: 0 8% 22px; }
+#endingTrack { flex: 1; height: 2px; background: #bde2ff45; }
+#endingTrack > div { height: 100%; background: var(--gold); box-shadow: 0 0 6px #ffe2af; }
+#endingCount { font-size: 13px; color: #c4dbf6; font-variant-numeric: tabular-nums; }
+.book-nav { grid-template-columns: repeat(5, 1fr); }
+#endingsPage:not([hidden]) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-content: center;
+}
+#endingsPage button {
+  border: 1px solid #7198c670;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  background: #08182c;
+  color: #f0f7ff;
+  padding: 0 0 18px;
+}
+#endingsPage canvas { display: block; width: 100%; margin-bottom: 14px; }
+#endingsPage button:enabled:hover { border-color: var(--gold); background-color: #0f2543; }
+#endingsPage button:disabled { cursor: default; color: #b9c9de; }
+#endingsPage button:disabled canvas { filter: grayscale(.8) brightness(.5); }
+#endingsPage button :is(span, strong, small, b) { padding-inline: 18px; }
+#endingsPage span { font-size: 11px; color: var(--gold); letter-spacing: .25em; }
+#endingsPage strong { margin: 5px 0; font: 500 23px/1.4 var(--mincho); letter-spacing: .06em; }
+#endingsPage small { color: #bfdaff; font-size: 13px; line-height: 1.7; flex: 1; }
+#endingsPage b { margin-top: 12px; font-size: 14px; color: var(--gold); }
+@media (max-width: 830px), (max-height: 510px) {
+  #endingDialog { width: min(96vw, 960px); }
+  #endingDialog header { gap: 6px; padding: 12px; background: linear-gradient(#020c1dc9, transparent); }
+  #endingDialog h2 { font-size: 18px; letter-spacing: .04em; }
+  #endingKind { font-size: 10px; }
+  #endingCanvas { max-height: 58svh; object-fit: contain; }
+  .ending-script { position: static; padding: 12px 5%; }
+  #endingText { font-size: 16px; min-height: 5.25em; }
+  #endingDialog footer { position: static; gap: 10px; padding: 0 5% 14px; }
+  #endingDialog button { padding: 6px 10px; font-size: 13px; }
+}
+@media (max-width: 650px) {
+  #endingsPage:not([hidden]) { grid-template-columns: 1fr; gap: 14px; }
+  #endingsPage button { padding-bottom: 12px; }
+  .book-nav button { letter-spacing: 0; font-size: 12px; }
+  #endingDialog header { position: static; align-items: center; }
+}

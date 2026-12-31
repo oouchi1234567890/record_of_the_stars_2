@@ -43,7 +43,7 @@ function renderLoadRecord(record) {
   document.getElementById("loadNote").textContent =
     record.complete ? "" : I18n.t("save.restartNote");
   document.getElementById("loadButton").textContent =
-    I18n.t(record.complete ? "action.back" : "save.load");
+    I18n.t(record.complete ? "ending.play" : "save.load");
 }
 
 function renderSaveStatus(el, game) {

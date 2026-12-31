@@ -15,6 +15,8 @@
     <link rel="stylesheet" href="css/archive.css" />
     <link rel="stylesheet" href="css/catalog.css" />
     <link rel="stylesheet" href="css/hangar.css" />
+    <link rel="stylesheet" href="css/modes.css" />
+    <link rel="stylesheet" href="css/ending.css" />
   </head>
   <body>
     <div class="app">
@@ -70,6 +72,8 @@
             <button id="continueButton" hidden data-i18n="menu.resume">つづきから</button>
             <button id="newGameButton" class="selected" data-i18n="menu.new">はじめから</button>
             <button id="endlessButton" data-i18n="menu.endless">エンドレス</button>
+            <button id="bossRushButton" data-i18n="menu.rush">ボスラッシュ</button>
+            <button id="trainingButton" data-i18n="menu.training">トレーニング</button>
             <button id="archiveButton" data-i18n="menu.archive">星の記録</button>
             <button id="settingsButton" data-i18n="menu.settings">設定</button>
           </nav>
@@ -122,7 +126,7 @@
               <div id="prologueCall" class="transmission"></div>
             </div>
 
-            <section id="hangar" data-panel="mission endless" aria-labelledby="hangarTitle">
+            <section id="hangar" data-panel="mission endless rush training" aria-labelledby="hangarTitle">
               <div class="hangar-heading">
                 <h3 id="hangarTitle" data-i18n="hangar.title"></h3>
                 <span>SELECT SHIP</span>
@@ -139,7 +143,7 @@
               <div id="armoryGuide"></div>
             </section>
 
-            <div data-panel="mission endless settings" class="pilot-options">
+            <div data-panel="mission endless rush training settings" class="pilot-options">
               <label><span data-i18n="title.operatorName">オペレーター名</span>
                 <input id="operatorNameInput" type="text" maxlength="16" placeholder="GUEST" autocomplete="nickname"/>
               </label>
@@ -190,12 +194,14 @@
                 <p data-i18n="boss.weak"></p>
               </details>
             </div>
-            <div data-panel="mission endless" class="launch-panel">
+            <div data-panel="mission endless rush training" class="launch-panel">
               <label id="overwriteLabel" hidden>
                 <input type="checkbox" id="replaceSave" />
                 <span data-i18n="save.replace"></span>
               </label>
               <p class="note" data-panel="mission" data-i18n="save.hint"></p>
+              <p class="note" data-panel="rush" data-i18n="rush.intro"></p>
+              <p class="note" data-panel="training" data-i18n="training.intro"></p>
               <p class="note" data-panel="endless" data-i18n="hangar.endless"></p>
               <button class="panel-action" type="submit" id="startButton" data-i18n="action.start">出撃する</button>
             </div>
@@ -222,9 +228,15 @@
           </div>
           <span class="save-status" id="saveState" role="status"></span>
         </div>
+        <div id="trainingBar" hidden>
+          <label><span data-i18n="training.target"></span> <select id="trainingTarget"></select></label>
+          <label><span data-i18n="hangar.title"></span> <select id="trainingShip"></select></label>
+          <label><input type="checkbox" id="trainingEnergy" checked /> <span data-i18n="training.energy"></span></label>
+          <button id="trainingReset" class="btn btn-small" data-i18n="training.reset"></button>
+        </div>
         <header class="hud-top">
           <span class="hud-item"
-            >WAVE <strong id="waveDisplay">01</strong><span id="waveLimit" hidden></span></span
+            ><span id="roundLabel">WAVE</span> <strong id="waveDisplay">01</strong><span id="waveLimit" hidden></span></span
           >
           <div class="hud-item energy-block">
             <span>ENERGY</span>
@@ -234,10 +246,10 @@
             <span id="energyText" class="bar-text energy-text">100 / 100</span>
           </div>
           <span class="hud-item"
-            >SCORE <strong id="scoreDisplay">0</strong></span
+            ><span id="scoreLabel">SCORE</span> <strong id="scoreDisplay">0</strong></span
           >
           <span class="hud-item"
-            >HIGH <strong id="highScoreDisplay">0</strong></span
+            ><span id="highLabel">HIGH</span> <strong id="highScoreDisplay">0</strong></span
           >
           <span class="hud-item"
             ><span data-i18n="hud.lives">残機</span>
@@ -318,6 +330,11 @@
             <!-- ウェーブクリア（アップグレード選択）画面 -->
             <div id="waveClearScreen" class="overlay-screen">
               <h2>WAVE CLEAR</h2>
+              <div class="rush-next" hidden>
+                <ol class="route"></ol>
+                <p id="rushNext"></p>
+                <p data-i18n="rush.repair"></p>
+              </div>
               <p>
                 <span data-i18n="waveClear.coreBonus">コア残存ボーナス：</span
                 ><strong id="waveClearBonus">0</strong>
@@ -363,9 +380,24 @@
                 <div class="recovered" hidden></div>
                 <ol class="route"></ol>
                 <p data-i18n="stage.final"></p>
+                <button id="playEnding" class="btn btn-primary" data-i18n="ending.play"></button>
                 <p class="save-status" role="status"></p>
                 <button class="btn retry-save" hidden data-i18n="save.retry"></button>
                 <button class="btn report-home" data-i18n="action.toTitle"></button>
+              </div>
+            </div>
+
+            <div id="rushClearScreen" class="overlay-screen debrief">
+              <div class="report">
+                <span class="report-label">BOSS RUSH　/　06 OF 06</span>
+                <h2 data-i18n="rush.clear"></h2>
+                <div id="rushResult"></div>
+                <ol id="rushTimes"></ol>
+                <p id="rushBest"></p>
+                <div class="report-actions">
+                  <button id="rushRetry" class="btn btn-primary" data-i18n="rush.retry"></button>
+                  <button class="btn report-home" data-i18n="action.toTitle"></button>
+                </div>
               </div>
             </div>
 
@@ -531,6 +563,7 @@
         <button data-book="memories" aria-controls="memoryPage" data-i18n="book.memories"></button>
         <button data-book="people" aria-controls="peoplePage" data-i18n="book.people"></button>
         <button data-book="catalog" aria-controls="catalogPage" data-i18n="book.catalog"></button>
+        <button data-book="endings" aria-controls="endingsPage" data-i18n="book.endings"></button>
         <button data-book="files" aria-controls="filesPage" data-i18n="book.files"></button>
       </div>
       <div id="memoryWarning" role="status" hidden>
@@ -546,6 +579,7 @@
         <article class="profile"></article>
       </section>
       <section id="catalogPage" hidden></section>
+      <section id="endingsPage" hidden></section>
       <section id="filesPage" class="records" hidden>
         <details open>
           <summary data-i18n="archive.memory"></summary>
@@ -580,6 +614,28 @@
       <img alt="" />
     </dialog>
 
+    <dialog id="endingDialog" aria-labelledby="endingTitle">
+      <canvas id="endingCanvas" width="960" height="540" aria-hidden="true"></canvas>
+      <header>
+        <div>
+          <span id="endingKind"></span>
+          <h2 id="endingTitle"></h2>
+        </div>
+        <button id="endingAuto" aria-pressed="false"></button>
+        <button id="endingClose" aria-label="閉じる / Close">×</button>
+      </header>
+      <div class="ending-script" aria-live="polite">
+        <div id="endingSpeaker"></div>
+        <p id="endingText"></p>
+      </div>
+      <footer>
+        <button id="endingPrev" data-i18n="book.previous"></button>
+        <div id="endingTrack"><div></div></div>
+        <span id="endingCount"></span>
+        <button id="endingNext" autofocus></button>
+      </footer>
+    </dialog>
+
     <script src="js/i18n.js"></script>
     <script src="js/config.js"></script>
     <script src="js/collision.js"></script>
@@ -600,9 +656,15 @@
     <script src="js/memory.js"></script>
     <script src="js/battle-view.js"></script>
     <script src="js/echo.js"></script>
+    <script src="js/training.js"></script>
+    <script src="js/boss-rush.js"></script>
+    <script src="js/endings.js"></script>
     <script src="js/game.js"></script>
     <script src="js/story-ui.js"></script>
     <script src="js/catalog.js"></script>
+    <script src="js/ending-art.js"></script>
+    <script src="js/ending-ui.js"></script>
+    <script src="js/mode-ui.js"></script>
     <script src="js/archive.js"></script>
     <script src="js/hangar.js"></script>
     <script src="js/title.js"></script>

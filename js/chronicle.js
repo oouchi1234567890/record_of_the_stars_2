@@ -205,7 +205,7 @@ const CHRONICLE = [
     lines: [
       ["kakeJ", "ただいま！　ねえ、ぼくが帰ってきたら、なんて言うの？", "I’m home! Hey, what do you say when I come home?"],
       ["miho", "おかえり、カケル。……ほら、今度はちゃんと、みんなの声が入ったわ。", "Welcome home, Kakeru. …There. This time, we got everyone’s voices on the tape."],
-      ["shin", "応答受理。地球の復元は停止。あの星の記憶も、一つ残らずここにある。", "Reply accepted. Earth’s restoration has stopped. Every last memory of that world is still here."],
+      ["shin", "応答受理。地球の復元は停止。……待って、あの星から、まだ何か届いてる。", "Reply accepted. Earth’s restoration has stopped. Wait… there’s one more signal from that world."],
       ["kake", "海はあるよ。窓を少し開けて、聞いててね。今度は僕の番だ。", "Yes, we have an ocean. Open your window a little and listen. It’s my turn now."],
       ["gokuu", "……さて、窓はそのままにしておけ。今夜は、二つの海が聞こえる。", "…Leave the window like that. Tonight I can hear two seas."],
     ],

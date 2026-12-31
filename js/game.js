@@ -15,7 +15,9 @@ class Game {
     this.score = 0;
     this.highScore = loadHighScore();
     this.wave = 1;
-    this.story = false;
+    this.mode = "endless";
+    this.rush = null;
+    this.training = null;
     this.checkpoint = null;
     this.saved = false;
 
@@ -71,7 +73,11 @@ class Game {
     if (this.onStateChange) this.onStateChange(state);
   }
 
+  get story() { return this.mode === "story"; }
+
   get stageNumber() {
+    if (this.rush) return this.wave;
+    if (this.training) return this.training.stageNumber;
     return Math.floor((this.wave - 1) / WAVES_PER_STAGE) + 1;
   }
 
@@ -79,15 +85,32 @@ class Game {
     return this.story ? (this.wave - 1) % WAVES_PER_STAGE + 1 : this.wave;
   }
 
-  startNewGame({ story = false, name = "GUEST", ship = "shin" } = {}) {
-    this.story = story;
+  startNewGame({
+    story = false, mode = story ? "story" : "endless", name = "GUEST", ship = "shin",
+    target = "formation", infinite = true,
+  } = {}) {
+    this.mode = mode;
+    this.rush = mode === "rush" ? new BossRush(this.difficulty) : null;
+    this.training = mode === "training" ? new TrainingSession(target, infinite) : null;
     this.saved = false;
     this.checkpoint = null;
     this.beginWave({
       version: 1, name, ship, difficulty: this.difficulty, wave: 1, score: 0,
       coreHp: CORE_CONFIG.maxHp, lives: PLAYER_CONFIG.initialLives,
-      weapon: Weapon.NORMAL, upgrades: [], complete: false,
-    }, story);
+      weapon: Weapon.NORMAL, upgrades: this.rush?.upgrades || [], complete: false,
+    }, this.story);
+  }
+
+  // 自動再出現時は撃破数を引き継ぐ。手動リセットや機体・標的の変更では最初から。
+  resetDrill(ship = this.player.ship, target = this.training?.target, repeat = false) {
+    if (!this.training) return;
+    this.training.target = target;
+    if (!repeat) this.training.kills = 0;
+    this.beginWave({
+      wave: repeat ? this.wave + 1 : 1, difficulty: this.difficulty, score: 0,
+      coreHp: CORE_CONFIG.maxHp, lives: PLAYER_CONFIG.initialLives,
+      ship, weapon: this.player.weapon, upgrades: [],
+    });
   }
 
   // 出撃・再挑戦・ロードで同じ初期化を使い、一時効果や強化の二重適用を防ぐ。
@@ -106,9 +129,16 @@ class Game {
     }
     this.projectiles.reset();
     // 編隊は毎回変化するが、敵の耐久・速度補正はステージごとに2段階ずつ上げる。
-    this.enemyManager = this.story
-      ? new EnemyManager(1 + (this.stageNumber - 1) * 2, this.getScaling(), buildStoryWave(this.wave))
-      : new EnemyManager(this.wave, this.getScaling());
+    if (this.training) {
+      this.enemyManager = this.training.createManager(this.getScaling());
+    } else if (this.story || this.rush) {
+      const wave = this.rush ? this.wave * WAVES_PER_STAGE : this.wave;
+      this.enemyManager = new EnemyManager(
+        1 + (this.stageNumber - 1) * 2, this.getScaling(), buildStoryWave(wave),
+      );
+    } else {
+      this.enemyManager = new EnemyManager(this.wave, this.getScaling());
+    }
     this.gravityField = null;
     this.gravityCooldown = 0;
     this.combo = 0;
@@ -126,13 +156,15 @@ class Game {
   loadStory(record) {
     MemoryLog.restore(record);
     if (record.complete) return;
-    this.story = true;
+    this.mode = "story";
+    this.training = this.rush = null;
     this.saved = true;
     this.beginWave(record);
   }
 
   restart() {
-    if (!this.story) this.startNewGame({ ship: this.player.ship });
+    if (this.training) this.resetDrill();
+    else if (!this.story) this.startNewGame({ mode: this.mode, ship: this.player.ship });
     else if (!this.checkpoint.complete) this.beginWave(this.checkpoint);
   }
 
@@ -152,6 +184,7 @@ class Game {
   chooseUpgrade(index) {
     const choice = this.upgradeChoices[index];
     if (!choice || this.state !== GameState.WAVE_CLEAR) return;
+    if (this.rush) return this.rush.nextRound(this, choice);
     if (this.story) {
       this.beginWave({
         ...this.nextRecord(),
@@ -212,7 +245,9 @@ class Game {
   }
 
   addScore(points) {
+    if (this.training) return;
     this.score += Math.round(points);
+    if (this.rush) return;
     if (this.score > this.highScore) {
       this.highScore = this.score;
       saveHighScore(this.highScore);
@@ -407,7 +442,8 @@ class Game {
   }
 
   destroyEnemy(enemy, awardScore = true) {
-    this.remember(fragmentEntry(enemy.type));
+    if (this.training) this.training.kills++;
+    else if (!this.rush) this.remember(fragmentEntry(enemy.type));
     enemy.dead = true;
     this.view.burst(enemy.x, enemy.y, enemy.color);
     if (awardScore) this.registerKill(enemy);
@@ -437,7 +473,7 @@ class Game {
   }
 
   onEnemyReachedCore(enemy) {
-    if (this.barrier > 0) {
+    if (this.training || this.barrier > 0) {
       this.view.burst(enemy.x, enemy.y, "#79ffcb", "clash");
       AudioFX.shotClash();
       return;
@@ -471,6 +507,7 @@ class Game {
       if (boss.debrisTime <= 0) this.completeWave();
       return;
     }
+    if (this.rush) this.rush.elapsed += deltaTime;
     this.player.update(deltaTime, this.input, boss?.gravity);
     this.echo.update(deltaTime, this.player, (attack) => {
       if (boss?.dead) return;
@@ -480,6 +517,7 @@ class Game {
     if (this.input.fire && !boss?.dead) this.tryFire(now);
     if (boss?.dead) return;
     this.updateBits(deltaTime);
+    this.training?.refillEnergy(this.player);
 
     // 重力フィールド
     if (this.gravityCooldown > 0) {
@@ -520,10 +558,17 @@ class Game {
 
   completeWave() {
     if (this.state !== GameState.PLAYING) return;
+    if (this.training) return this.resetDrill(undefined, undefined, true);
     if (this.story) this.remember(chapterEntry(this.stageNumber, this.waveInStage));
     // コア残存耐久ボーナス
     this.lastWaveBonus = this.coreHp * CORE_HP_BONUS_RATE;
     this.addScore(this.lastWaveBonus);
+
+    if (this.rush && this.rush.finishBoss()) {
+      AudioFX.waveClear();
+      this.setState(GameState.RUSH_CLEAR);
+      return;
+    }
 
     // 最終ウェーブは結果画面を開く前に保存。最終地点に第7ステージは作らない。
     if (this.story && this.waveInStage === WAVES_PER_STAGE) {
@@ -605,7 +650,7 @@ class Game {
       // 敵の弾 × 防衛コア
       if (circlesCollide(shot, CORE_CONFIG)) {
         shot.dead = true;
-        this.coreHp = Math.max(0, this.coreHp - shot.damage);
+        if (!this.training) this.coreHp = Math.max(0, this.coreHp - shot.damage);
         this.view.burst(shot.x, shot.y, "#ffb17b", "core");
         AudioFX.enemyShotHitCore();
         if (this.coreHp <= 0) {
@@ -641,6 +686,7 @@ class Game {
   hitPlayer() {
     const wasHit = this.player.hit();
     if (wasHit) {
+      if (this.training) this.player.lives = PLAYER_CONFIG.initialLives;
       this.view.burst(this.player.x, this.player.y, "#90ebff", "pilot");
       this.combo = 0;
       this.comboTimer = 0;

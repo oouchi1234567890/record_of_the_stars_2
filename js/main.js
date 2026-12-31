@@ -7,6 +7,7 @@
   MemoryLog.load();
   MemoryLog.restore(StorySave.load().data);
   const game = new Game(canvas);
+  const modes = setupModes(game, canvas);
   let bgmPausedByEscape = false;
 
   const effectsOption = document.getElementById("reducedEffects");
@@ -36,6 +37,7 @@
     stageClear: document.getElementById("stageClearScreen"),
     storyClear: document.getElementById("storyClearScreen"),
     gameOver: document.getElementById("gameOverScreen"),
+    rushClear: document.getElementById("rushClearScreen"),
   };
 
   // HUD要素
@@ -77,12 +79,12 @@
   const operatorNameDisplay = document.getElementById("operatorNameDisplay");
 
   const title = createTitleScreen({
-    start(name, difficulty, isStory, ship) {
+    start(name, difficulty, mode, ship) {
       suspended = false;
       operatorNameDisplay.textContent = name;
       AudioFX.unlock();
       game.setDifficulty(difficulty);
-      game.startNewGame({ story: isStory, name, ship });
+      game.startNewGame({ mode, name, ship });
     },
     load(record) {
       suspended = false;
@@ -169,7 +171,10 @@
   }
 
   function showScreen(state) {
-    if (state !== GameState.TITLE) renderStoryHud(game);
+    if (state !== GameState.TITLE) {
+      renderStoryHud(game);
+      modes.render();
+    }
     if (state === GameState.PLAYING) shownArmory = -1;
     if (state !== GameState.PLAYING) {
       for (const key of Object.keys(game.input)) game.input[key] = false;
@@ -207,6 +212,16 @@
         renderStageReport(game, screens[state]);
         renderReportMemories(screens[state], game);
         screens[state].querySelector("#nextStageButton, .report-home").focus({ preventScroll: true });
+        if (state === GameState.STORY_CLEAR) {
+          document.getElementById("playEnding").textContent = I18n.t("ending.replay");
+          showEnding();
+        }
+        break;
+      case GameState.RUSH_CLEAR:
+        BackgroundMusic.stop();
+        screens.game.classList.add("active");
+        screens.rushClear.classList.add("active");
+        document.getElementById("rushRetry").focus({ preventScroll: true });
         break;
       case GameState.GAME_OVER:
         bgmPausedByEscape = false;
@@ -217,7 +232,7 @@
         gameOverScoreEl.textContent = game.score;
         gameOverWaveEl.textContent = game.story
           ? "STAGE " + game.stageNumber + " / WAVE " + game.waveInStage : game.wave;
-        gameOverHighScoreEl.textContent = game.highScore;
+        gameOverHighScoreEl.textContent = game.rush ? formatRunTime(game.rush.time) : game.highScore;
         break;
       default:
         break;
@@ -296,9 +311,9 @@
     syncEcho();
     syncEncounter(game);
     waveEl.textContent = String(game.waveInStage).padStart(2, "0");
-    scoreEl.textContent = game.score;
-    highScoreEl.textContent = game.highScore;
-    livesEl.textContent = game.player.lives;
+    scoreEl.textContent = game.training ? game.training.kills : game.score;
+    highScoreEl.textContent = game.rush ? formatRunTime(game.rush.time) : game.highScore;
+    livesEl.textContent = game.training ? "∞" : game.player.lives;
 
     const energyRatio = game.player.energy / game.player.energyMax;
     energyFillEl.style.width = Math.round(energyRatio * 100) + "%";
@@ -377,7 +392,8 @@
   ]);
 
   window.addEventListener("keydown", (event) => {
-    if (game.state === GameState.TITLE || archive.open || event.isComposing) return;
+    if (game.state === GameState.TITLE || archive.open || endingOpen() || event.isComposing) return;
+    if (event.target.closest?.("#trainingBar") && event.code !== "Escape") return;
     // 音量スライダーの矢印キー操作を自機移動として扱わない
     if (volumeSliders.has(event.target) && event.code.startsWith("Arrow")) return;
 
@@ -451,7 +467,7 @@
     .getElementById("pauseToTitleButton")
     .addEventListener("click", () => {
       // 同じページ内では停止時の Game をそのまま再開できる。
-      suspended = game.story ? "story" : "endless";
+      suspended = game.mode;
       game.goToTitle();
     });
   function retry() {
@@ -459,6 +475,8 @@
     game.restart();
   }
   document.getElementById("retryButton").addEventListener("click", retry);
+  document.getElementById("rushRetry").addEventListener("click", retry);
+  document.getElementById("playEnding").addEventListener("click", () => showEnding());
   for (const button of document.querySelectorAll(".retry-save")) {
     button.addEventListener("click", () => {
       game.saved = StorySave.write(game.checkpoint);
@@ -490,7 +508,7 @@
     const deltaTime = Math.min((timestamp - previousTime) / 1000, 0.05);
     previousTime = timestamp;
 
-    if (game.state !== GameState.TITLE) {
+    if (game.state !== GameState.TITLE && !endingOpen()) {
       game.update(deltaTime, timestamp);
       game.draw();
       syncHud();

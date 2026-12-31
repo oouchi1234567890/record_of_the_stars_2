@@ -74,6 +74,9 @@ for (const file of [
   "memory.js",
   "battle-view.js",
   "echo.js",
+  "endings.js",
+  "training.js",
+  "boss-rush.js",
   "game.js"
 ]) {
   const code = fs.readFileSync(path.join(jsDir, file), "utf8");
@@ -81,7 +84,7 @@ for (const file of [
 }
 
 const G = vm.runInContext(
-  "({ I18n, Game, Ordnance, SHIP_TYPES, BIT_CONFIG, SUPPORT_CONFIG, ENERGY_CONFIG, armoryLevel, Enemy, Boss, BOSS_TYPES, SpecialEnemy, SPECIAL_ENEMIES, beamHits, GameState, Weapon, CORE_CONFIG, ENEMY_CONFIG, EMP_CONFIG, PLAYER_CONFIG, UPGRADE_POOL, CORE_HP_BONUS_RATE, buildWave, loadVolume, saveVolume, loadBgmVolume, saveBgmVolume, STORY_STAGES, WAVES_PER_STAGE, buildStoryWave, StorySave, FAMILY, CHRONICLE, PROLOGUE_CALL, MemoryLog, chapterEntry, fragmentEntry })",
+  "({ I18n, Game, ENDINGS, unlockedEnding, BossRush, TrainingSession, formatRunTime, Ordnance, SHIP_TYPES, BIT_CONFIG, SUPPORT_CONFIG, ENERGY_CONFIG, armoryLevel, Enemy, Boss, BOSS_TYPES, SpecialEnemy, SPECIAL_ENEMIES, beamHits, GameState, Weapon, CORE_CONFIG, ENEMY_CONFIG, EMP_CONFIG, PLAYER_CONFIG, UPGRADE_POOL, CORE_HP_BONUS_RATE, buildWave, loadVolume, saveVolume, loadBgmVolume, saveBgmVolume, STORY_STAGES, WAVES_PER_STAGE, buildStoryWave, StorySave, FAMILY, CHRONICLE, PROLOGUE_CALL, MemoryLog, chapterEntry, fragmentEntry })",
   sandbox
 );
 
@@ -892,6 +895,10 @@ test("endless keeps ECHO cooldown across waves but discards the replay and recor
 });
 
 require("./special-enemy-test.js")({ G, test, assert, newGame, assertClose });
+
+require("./modes-test.js")({ G, test, assert, newGame, storage });
+
+require("./training-test.js")({ G, test, assert, newGame });
 
 require("./ordnance-test.js")({ G, test, assert, newGame, assertClose });
 
