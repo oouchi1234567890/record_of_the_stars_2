@@ -1,5 +1,11 @@
 # Update Log
 
+## Hoshi no Kiroku 2 · Phase 2
+
+- Added a six-stage story route with 30 waves, distinct formations, stage repairs and final results.
+- Added a versioned local story save, checkpoint preview, retry and overwrite confirmation. Endless stays independent.
+- Added bilingual flight progress, stage reports and automated progression and storage tests.
+
 ## Hoshi no Kiroku 2 · Phase 1
 
 - Introduced the orbital title screen, bilingual prologue, signal archive and the first incoming message.

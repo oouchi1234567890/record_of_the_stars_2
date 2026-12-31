@@ -253,13 +253,12 @@ class Enemy {
 }
 
 class EnemyManager {
-  constructor(wave, scaling) {
+  constructor(wave, scaling, events = buildWave(wave)) {
     this.wave = wave;
     this.scaling = scaling;
     this.enemies = [];
     this.elapsed = 0;
-    // buildWave は stage.js で定義。delay 順に処理する
-    this.spawnEvents = buildWave(wave).sort((a, b) => a.delay - b.delay);
+    this.spawnEvents = events.sort((a, b) => a.delay - b.delay);
     this.spawnIndex = 0;
   }
 

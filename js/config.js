@@ -10,6 +10,8 @@ const GameState = Object.freeze({
   PLAYING: "playing",
   PAUSED: "paused",
   WAVE_CLEAR: "waveClear",
+  STAGE_CLEAR: "stageClear",
+  STORY_CLEAR: "storyClear",
   GAME_OVER: "gameOver",
 });
 

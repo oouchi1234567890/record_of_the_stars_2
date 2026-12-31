@@ -13,6 +13,9 @@ class Game {
     this.score = 0;
     this.highScore = loadHighScore();
     this.wave = 1;
+    this.story = false;
+    this.checkpoint = null;
+    this.saved = false;
 
     this.player = new Player();
     this.projectiles = new ProjectileManager();
@@ -87,27 +90,68 @@ class Game {
     if (this.onStateChange) this.onStateChange(state);
   }
 
-  startNewGame() {
-    this.score = 0;
-    this.wave = 1;
-    this.coreHp = CORE_CONFIG.maxHp;
+  get stageNumber() {
+    return Math.floor((this.wave - 1) / WAVES_PER_STAGE) + 1;
+  }
+
+  get waveInStage() {
+    return this.story ? (this.wave - 1) % WAVES_PER_STAGE + 1 : this.wave;
+  }
+
+  startNewGame({ story = false, name = "GUEST" } = {}) {
+    this.story = story;
+    this.saved = false;
+    this.checkpoint = null;
+    this.beginWave({
+      version: 1, name, difficulty: this.difficulty, wave: 1, score: 0,
+      coreHp: CORE_CONFIG.maxHp, lives: PLAYER_CONFIG.initialLives,
+      weapon: Weapon.NORMAL, upgrades: [], complete: false,
+    }, story);
+  }
+
+  // 出撃・再挑戦・ロードで同じ初期化を使い、一時効果や強化の二重適用を防ぐ。
+  beginWave(record, save = false) {
+    this.score = record.score;
+    this.wave = record.wave;
+    this.difficulty = record.difficulty;
+    this.coreHp = record.coreHp;
     this.player.reset();
+    this.player.lives = record.lives;
+    this.player.weapon = record.weapon;
+    this.gravityCooldownMax = GRAVITY_FIELD_CONFIG.cooldown;
+    for (const id of record.upgrades) {
+      UPGRADE_POOL.find((upgrade) => upgrade.id === id).apply(this);
+    }
     this.projectiles.reset();
-    this.enemyManager = new EnemyManager(this.wave, this.getScaling());
+    // 編隊は毎回変化するが、敵の耐久・速度補正はステージごとに2段階ずつ上げる。
+    this.enemyManager = this.story
+      ? new EnemyManager(1 + (this.stageNumber - 1) * 2, this.getScaling(), buildStoryWave(this.wave))
+      : new EnemyManager(this.wave, this.getScaling());
     this.gravityField = null;
     this.gravityCooldown = 0;
-    this.gravityCooldownMax = GRAVITY_FIELD_CONFIG.cooldown;
     this.combo = 0;
     this.comboTimer = 0;
     this.explosions = [];
     this.empPulses = [];
     this.upgradeChoices = [];
     this.lastWaveBonus = 0;
+    if (this.story) {
+      this.checkpoint = record;
+      if (save) this.saved = StorySave.write(record);
+    }
     this.setState(GameState.PLAYING);
   }
 
+  loadStory(record) {
+    if (record.complete) return;
+    this.story = true;
+    this.saved = true;
+    this.beginWave(record);
+  }
+
   restart() {
-    this.startNewGame();
+    if (!this.story) this.startNewGame();
+    else if (!this.checkpoint.complete) this.beginWave(this.checkpoint);
   }
 
   togglePause() {
@@ -125,8 +169,31 @@ class Game {
   // ウェーブクリア画面で選ばれたアップグレードを適用して次のウェーブへ
   chooseUpgrade(index) {
     const choice = this.upgradeChoices[index];
-    if (choice) choice.apply(this);
+    if (!choice || this.state !== GameState.WAVE_CLEAR) return;
+    if (this.story) {
+      this.beginWave({
+        ...this.nextRecord(),
+        upgrades: [...this.checkpoint.upgrades, choice.id],
+      }, true);
+      return;
+    }
+    choice.apply(this);
     this.startNextWave();
+  }
+
+  nextRecord() {
+    return {
+      ...this.checkpoint,
+      wave: this.wave + 1,
+      weapon: this.player.weapon,
+      score: this.score,
+      coreHp: this.coreHp,
+      lives: this.player.lives,
+    };
+  }
+
+  startNextStage() {
+    if (this.state === GameState.STAGE_CLEAR) this.beginWave(this.checkpoint);
   }
 
   startNextWave() {
@@ -290,7 +357,7 @@ class Game {
             "mini",
             enemy.x + offset,
             enemy.y + Math.abs(offset) * 0.4,
-            this.wave,
+            this.enemyManager.wave,
             this.getScaling(),
           ),
         );
@@ -385,9 +452,22 @@ class Game {
   }
 
   completeWave() {
+    if (this.state !== GameState.PLAYING) return;
     // コア残存耐久ボーナス
     this.lastWaveBonus = this.coreHp * CORE_HP_BONUS_RATE;
     this.addScore(this.lastWaveBonus);
+
+    // 最終ウェーブは結果画面を開く前に保存。最終地点に第7ステージは作らない。
+    if (this.story && this.waveInStage === WAVES_PER_STAGE) {
+      const complete = this.stageNumber === STORY_STAGES.length;
+      this.checkpoint = complete
+        ? { ...this.nextRecord(), wave: this.wave, complete: true }
+        : { ...this.nextRecord(), coreHp: CORE_CONFIG.maxHp, lives: PLAYER_CONFIG.initialLives };
+      this.saved = StorySave.write(this.checkpoint);
+      AudioFX.waveClear();
+      this.setState(complete ? GameState.STORY_CLEAR : GameState.STAGE_CLEAR);
+      return;
+    }
 
     // アップグレード候補を3つ抽選
     const pool = UPGRADE_POOL.slice();
@@ -646,39 +726,40 @@ class Game {
 // ===== localStorage =====
 
 function loadHighScore() {
-  return Number(localStorage.getItem(HIGH_SCORE_KEY)) || 0;
+  return Number(readSetting(HIGH_SCORE_KEY)) || 0;
 }
 
 function saveHighScore(value) {
-  localStorage.setItem(HIGH_SCORE_KEY, String(value));
+  writeSetting(HIGH_SCORE_KEY, value);
 }
 
 function loadDifficulty() {
-  return localStorage.getItem(DIFFICULTY_KEY) || Difficulty.NORMAL;
+  const saved = readSetting(DIFFICULTY_KEY);
+  return Object.values(Difficulty).includes(saved) ? saved : Difficulty.NORMAL;
 }
 
 function saveDifficulty(value) {
-  localStorage.setItem(DIFFICULTY_KEY, value);
+  writeSetting(DIFFICULTY_KEY, value);
 }
 
 function loadVolume() {
-  const saved = localStorage.getItem(VOLUME_KEY);
+  const saved = readSetting(VOLUME_KEY);
   if (saved === null) return 0;
   const v = Number(saved);
   return Number.isFinite(v) ? clamp(v, 0, 1) : 0;
 }
 
 function saveVolume(value) {
-  localStorage.setItem(VOLUME_KEY, String(value));
+  writeSetting(VOLUME_KEY, value);
 }
 
 function loadBgmVolume() {
-  const saved = localStorage.getItem(BGM_VOLUME_KEY);
+  const saved = readSetting(BGM_VOLUME_KEY);
   if (saved === null) return 0;
   const v = Number(saved);
   return Number.isFinite(v) ? clamp(v, 0, 1) : 0;
 }
 
 function saveBgmVolume(value) {
-  localStorage.setItem(BGM_VOLUME_KEY, String(value));
+  writeSetting(BGM_VOLUME_KEY, value);
 }

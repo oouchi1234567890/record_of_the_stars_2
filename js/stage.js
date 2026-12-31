@@ -3,6 +3,16 @@
 
 // Copyright (c) 2026 Shinsuke Oouchi. See ../LICENSE.md.
 
+const WAVES_PER_STAGE = 5;
+const STORY_STAGES = [
+  { id: "earth" },
+  { id: "moon" },
+  { id: "mars" },
+  { id: "jupiter" },
+  { id: "saturn" },
+  { id: "archive" },
+];
+
 // 画面外の出現基準点
 const SPAWN_ANCHORS = {
   top: () => ({ x: 120 + Math.random() * (CANVAS_WIDTH - 240), y: -40 }),
@@ -119,5 +129,85 @@ function buildWave(wave) {
     events.push({ delay: t + 1, type: "driller", x: CANVAS_WIDTH + 40, y: 80 });
   }
 
+  return events;
+}
+
+// ストーリーの通算番号から編隊を生成する。エンドレスの物量補正は重ねない。
+function buildStoryWave(wave) {
+  const stage = STORY_STAGES[Math.floor((wave - 1) / WAVES_PER_STAGE)];
+  if (!Number.isInteger(wave) || !stage) throw new RangeError("Invalid story wave");
+  const round = (wave - 1) % WAVES_PER_STAGE + 1;
+  if (wave <= 2) return buildWave(wave);
+
+  const events = [];
+  const fromLeft = round % 2 === 1;
+  const near = fromLeft ? SPAWN_ANCHORS.left : SPAWN_ANCHORS.right;
+  const far = fromLeft ? SPAWN_ANCHORS.right : SPAWN_ANCHORS.left;
+  const corner = fromLeft ? SPAWN_ANCHORS.topLeft : SPAWN_ANCHORS.topRight;
+  const bottom = { x: CANVAS_WIDTH / 2, y: CANVAS_HEIGHT + 60 };
+  const scouts = 4 + Math.floor(round / 2);
+  const finale = round === WAVES_PER_STAGE;
+
+  switch (stage.id) {
+    case "earth":
+      // 初めてのシールド機、続いて分裂機を単独で見せる。
+      addVFormation(events, 0.8, corner(), "scout", scouts);
+      addLineFormation(events, 5, near(), "shielder", finale ? 2 : 1, 1.5);
+      addWaveFormation(events, 8, "scout", scouts);
+      addLineFormation(events, 13, far(), "splitter", 1);
+      if (round >= 4) addLineFormation(events, 19, near(), "driller", 2, 1.8);
+      break;
+    case "moon":
+      // 両側から交互に来る縦列。第3波は月の裏側からの奇襲。
+      addLineFormation(events, 0.8, near(), "scout", scouts);
+      addLineFormation(events, 4, far(), "shielder", round >= 3 ? 2 : 1, 1.5);
+      addVFormation(events, 8, round === 3 ? bottom : near(), "scout", scouts);
+      addLineFormation(events, 14, far(), "driller", 2, 1.7);
+      if (round >= 2) addLineFormation(events, 18, near(), "splitter", 1);
+      break;
+    case "mars":
+      // 先行する偵察隊に続いて高速機が側面から突入。
+      addWaveFormation(events, 0.8, "scout", scouts + 2);
+      addLineFormation(events, 5, near(), "driller", round >= 4 ? 3 : 2, 1.6);
+      addVFormation(events, 11, corner(), "scout", scouts);
+      addLineFormation(events, 16, far(), "driller", 2, 1.8);
+      addLineFormation(events, 20, near(), round === 3 ? "splitter" : "shielder", 1);
+      break;
+    case "jupiter":
+      // 分裂機を中心に、左右から時間差で挟み込む。
+      addVFormation(events, 0.8, near(), "scout", scouts);
+      addLineFormation(events, 4, far(), "splitter", round >= 4 ? 2 : 1, 2);
+      addVFormation(events, 9, round === 3 ? bottom : far(), "scout", scouts);
+      addLineFormation(events, 13, near(), "splitter", 1);
+      addWaveFormation(events, 18, "scout", scouts);
+      if (round >= 2) addLineFormation(events, 22, far(), "driller", 1);
+      break;
+    case "saturn":
+      // 上下と左右から十字に攻める。第3波は下方に集結。
+      addVFormation(events, 0.8, bottom, "scout", scouts);
+      addWaveFormation(events, 4, "scout", scouts);
+      addLineFormation(events, 8, near(), "shielder", 2, 1.5);
+      addLineFormation(events, 12, far(), "driller", round >= 4 ? 2 : 1, 2);
+      addClusterFormation(events, 16, round === 3 ? bottom : corner(), "scout", scouts);
+      addLineFormation(events, 20, far(), "splitter", 1);
+      break;
+    case "archive":
+      // これまでの進入経路を組み合わせる。
+      addVFormation(events, 0.8, corner(), "scout", scouts);
+      addLineFormation(events, 4, near(), "shielder", round >= 4 ? 2 : 1, 1.5);
+      addVFormation(events, 7, bottom, "scout", scouts);
+      addLineFormation(events, 12, far(), "splitter", 2, 2.5);
+      addWaveFormation(events, 18, "scout", scouts);
+      addLineFormation(events, 22, near(), "driller", 2, 2);
+      if (round === 3 || finale) addVFormation(events, 26, far(), "scout", 4);
+      break;
+  }
+
+  // 各ステージの最終波では、先行部隊の後方から増援が到着する。
+  if (finale) {
+    const last = Math.max(...events.map((event) => event.delay));
+    addVFormation(events, last + 4, corner(), "scout", 5);
+    addLineFormation(events, last + 6, far(), "driller", 1);
+  }
   return events;
 }

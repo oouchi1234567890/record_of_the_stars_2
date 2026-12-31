@@ -15,6 +15,8 @@
     game: document.getElementById("gameScreen"),
     paused: document.getElementById("pauseScreen"),
     waveClear: document.getElementById("waveClearScreen"),
+    stageClear: document.getElementById("stageClearScreen"),
+    storyClear: document.getElementById("storyClearScreen"),
     gameOver: document.getElementById("gameOverScreen"),
   };
 
@@ -38,7 +40,6 @@
   const weaponButtons = Array.from(document.querySelectorAll(".weapon-btn"));
 
   const firstContact = document.getElementById("firstContact");
-  let story = false;
   let suspended = false;
   const waveClearBonusEl = document.getElementById("waveClearBonus");
   const waveClearScoreEl = document.getElementById("waveClearScore");
@@ -51,11 +52,16 @@
   const title = createTitleScreen({
     start(name, difficulty, isStory) {
       suspended = false;
-      story = isStory;
       operatorNameDisplay.textContent = name;
       AudioFX.unlock();
       game.setDifficulty(difficulty);
-      game.startNewGame();
+      game.startNewGame({ story: isStory, name });
+    },
+    load(record) {
+      suspended = false;
+      operatorNameDisplay.textContent = record.name;
+      AudioFX.unlock();
+      game.loadStory(record);
     },
     resume() {
       if (!suspended) return;
@@ -135,6 +141,7 @@
   }
 
   function showScreen(state) {
+    if (state !== GameState.TITLE) renderStoryHud(game);
     if (state !== GameState.PLAYING) {
       for (const key of Object.keys(game.input)) game.input[key] = false;
     }
@@ -158,10 +165,18 @@
       case GameState.WAVE_CLEAR:
         screens.game.classList.add("active");
         screens.waveClear.classList.add("active");
-        firstContact.hidden = !story || game.wave !== 1;
+        firstContact.hidden = !game.story || game.wave !== 1;
         waveClearBonusEl.textContent = game.lastWaveBonus;
         waveClearScoreEl.textContent = game.score;
         renderUpgradeChoices();
+        break;
+      case GameState.STAGE_CLEAR:
+      case GameState.STORY_CLEAR:
+        BackgroundMusic.stop();
+        screens.game.classList.add("active");
+        screens[state].classList.add("active");
+        renderStageReport(game, screens[state]);
+        screens[state].querySelector("button:not([hidden])").focus({ preventScroll: true });
         break;
       case GameState.GAME_OVER:
         bgmPausedByEscape = false;
@@ -169,7 +184,8 @@
         screens.game.classList.add("active");
         screens.gameOver.classList.add("active");
         gameOverScoreEl.textContent = game.score;
-        gameOverWaveEl.textContent = game.wave;
+        gameOverWaveEl.textContent = game.story
+          ? "STAGE " + game.stageNumber + " / WAVE " + game.waveInStage : game.wave;
         gameOverHighScoreEl.textContent = game.highScore;
         break;
       default:
@@ -206,7 +222,7 @@
 
   // 毎フレームのHUD更新
   function syncHud() {
-    waveEl.textContent = String(game.wave).padStart(2, "0");
+    waveEl.textContent = String(game.waveInStage).padStart(2, "0");
     scoreEl.textContent = game.score;
     highScoreEl.textContent = game.highScore;
     livesEl.textContent = game.player.lives;
@@ -285,20 +301,15 @@
     // 音量スライダーの矢印キー操作を自機移動として扱わない
     if (volumeSliders.has(event.target) && event.code.startsWith("Arrow")) return;
 
-    if (preventScrollKeys.has(event.code) && game.state !== GameState.TITLE) {
+    if (preventScrollKeys.has(event.code) && game.state === GameState.PLAYING) {
       event.preventDefault();
     }
 
-    // 移動：WASD＋矢印キー
-    if (event.code === "ArrowLeft" || event.code === "KeyA")
-      game.input.left = true;
-    if (event.code === "ArrowRight" || event.code === "KeyD")
-      game.input.right = true;
-    if (event.code === "ArrowUp" || event.code === "KeyW") game.input.up = true;
-    if (event.code === "ArrowDown" || event.code === "KeyS")
-      game.input.down = true;
-
     if (game.state === GameState.PLAYING) {
+      if (event.code === "ArrowLeft" || event.code === "KeyA") game.input.left = true;
+      if (event.code === "ArrowRight" || event.code === "KeyD") game.input.right = true;
+      if (event.code === "ArrowUp" || event.code === "KeyW") game.input.up = true;
+      if (event.code === "ArrowDown" || event.code === "KeyS") game.input.down = true;
       // 通常攻撃（長押し可）
       if (event.code === "Space") game.input.fire = true;
       // ダッシュ
@@ -324,7 +335,7 @@
         game.state === GameState.GAME_OVER ||
         game.state === GameState.PAUSED
       ) {
-        game.restart();
+        retry();
       }
     }
   });
@@ -354,12 +365,26 @@
     .getElementById("pauseToTitleButton")
     .addEventListener("click", () => {
       // 同じページ内では停止時の Game をそのまま再開できる。
-      suspended = true;
+      suspended = game.story ? "story" : "endless";
       game.goToTitle();
     });
-  document
-    .getElementById("retryButton")
-    .addEventListener("click", () => game.restart());
+  function retry() {
+    bgmPausedByEscape = false;
+    game.restart();
+  }
+  document.getElementById("retryButton").addEventListener("click", retry);
+  for (const button of document.querySelectorAll(".retry-save")) {
+    button.addEventListener("click", () => {
+      game.saved = StorySave.write(game.checkpoint);
+      renderStoryHud(game);
+      const report = screens[game.state];
+      if (report?.classList.contains("debrief")) renderStageReport(game, report);
+    });
+  }
+  document.getElementById("nextStageButton").addEventListener("click", () => game.startNextStage());
+  for (const button of document.querySelectorAll(".report-home")) {
+    button.addEventListener("click", () => game.goToTitle());
+  }
   document
     .getElementById("gameOverToTitleButton")
     .addEventListener("click", () => game.goToTitle());

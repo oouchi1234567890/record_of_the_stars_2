@@ -1,7 +1,7 @@
 // 星のきろく2 — タイトルメニューと任務前の設定
 // Copyright (c) 2026 Shinsuke Oouchi. See ../LICENSE.md.
 
-function createTitleScreen({ start, resume }) {
+function createTitleScreen({ start, resume, load }) {
   const root = document.getElementById("titleScreen");
   const menu = root.querySelector(".title-menu");
   const buttons = Array.from(menu.querySelectorAll("button"));
@@ -12,12 +12,17 @@ function createTitleScreen({ start, resume }) {
   const difficulty = document.getElementById("difficultySelect");
   const intro = document.getElementById("previousIntro");
   const fullscreen = document.getElementById("fullscreenButton");
+  const replace = document.getElementById("replaceSave");
+  const warning = document.getElementById("saveWarning");
+  const resumeEndless = document.getElementById("resumeEndless");
   let selected = document.getElementById("newGameButton");
+  let suspended = false;
+  let record = null;
 
-  name.value = localStorage.getItem(OPERATOR_NAME_KEY) || "";
+  name.value = readSetting(OPERATOR_NAME_KEY) || "";
   difficulty.value = loadDifficulty();
   name.addEventListener("change", () => {
-    localStorage.setItem(OPERATOR_NAME_KEY, name.value.trim());
+    writeSetting(OPERATOR_NAME_KEY, name.value.trim());
   });
   difficulty.addEventListener("change", () => saveDifficulty(difficulty.value));
 
@@ -27,13 +32,37 @@ function createTitleScreen({ start, resume }) {
     selected.classList.add("selected");
   }
 
-  function show(score, canResume) {
-    document.getElementById("titleHighScore").textContent = String(score).padStart(6, "0");
-    continueButton.hidden = !canResume;
-    select(canResume ? continueButton : document.getElementById("newGameButton"));
+  function refresh() {
+    const { status, data } = StorySave.load();
+    record = data;
+    warning.hidden = status === "ok" || status === "empty";
+    warning.textContent = warning.hidden ? "" : I18n.t("save." + status);
+    continueButton.hidden = !suspended && !record;
+    continueButton.textContent = I18n.t(!suspended && record?.complete ? "save.results" : "menu.resume");
+    if (selected.hidden) select(document.getElementById("newGameButton"));
+    return status;
   }
 
+  function show(score, pausedMode) {
+    suspended = pausedMode;
+    document.getElementById("titleHighScore").textContent = String(score).padStart(6, "0");
+    refresh();
+    select(continueButton.hidden ? document.getElementById("newGameButton") : continueButton);
+  }
+  window.addEventListener("hoshiLanguageChange", refresh);
+  window.addEventListener("storage", () => {
+    if (root.classList.contains("active") && !dialog.open) refresh();
+  });
+
   function openPanel(panel, kicker, key) {
+    replace.required = false;
+    replace.checked = false;
+    if (panel === "mission") {
+      const status = refresh();
+      replace.required = !["empty", "unavailable"].includes(status);
+      document.getElementById("overwriteLabel").hidden = !replace.required;
+      renderRoute(document.getElementById("titleRoute"), 1);
+    }
     dialog.dataset.view = panel;
     document.getElementById("panelKicker").textContent = kicker;
     document.getElementById("panelTitle").textContent = I18n.t(key);
@@ -45,7 +74,7 @@ function createTitleScreen({ start, resume }) {
   }
 
   function launch(story) {
-    localStorage.setItem(OPERATOR_NAME_KEY, name.value.trim());
+    writeSetting(OPERATOR_NAME_KEY, name.value.trim());
     start(name.value.trim() || "GUEST", difficulty.value, story);
   }
 
@@ -54,7 +83,26 @@ function createTitleScreen({ start, resume }) {
     button.addEventListener("focus", () => select(button));
   }
 
-  continueButton.addEventListener("click", resume);
+  continueButton.addEventListener("click", () => {
+    refresh();
+    if (suspended === "story" || (suspended && !record)) {
+      resume();
+      return;
+    }
+    if (!record) return;
+    renderLoadRecord(record);
+    resumeEndless.hidden = !suspended;
+    openPanel("load", record.complete ? "ALL STAGES CLEAR" : "STORY  /  AUTO SAVE",
+      record.complete ? "save.results" : "menu.resume");
+  });
+  document.getElementById("loadButton").addEventListener("click", () => {
+    dialog.close();
+    if (!record.complete) load(record);
+  });
+  resumeEndless.addEventListener("click", () => {
+    dialog.close();
+    resume();
+  });
   document.getElementById("newGameButton").addEventListener("click", () => {
     openPanel("mission", "PROLOGUE   /   2188", "story.heading");
   });
@@ -77,12 +125,15 @@ function createTitleScreen({ start, resume }) {
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) dialog.close();
   });
-  dialog.addEventListener("close", () => intro.pause());
+  dialog.addEventListener("close", () => {
+    intro.pause();
+    if (root.classList.contains("active")) refresh();
+  });
   dialog.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" && event.target.id === "panelTitle" && !event.repeat &&
-        dialog.dataset.view === "mission") {
+    if (event.key === "Enter" && event.target.id === "panelTitle" && !event.repeat) {
       event.preventDefault();
-      form.requestSubmit();
+      if (dialog.dataset.view === "mission") form.requestSubmit();
+      if (dialog.dataset.view === "load") document.getElementById("loadButton").click();
     }
   });
   intro.closest("details").addEventListener("toggle", (event) => {

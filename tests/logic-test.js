@@ -56,6 +56,7 @@ for (const file of [
   "player.js",
   "enemy.js",
   "stage.js",
+  "save.js",
   "game.js"
 ]) {
   const code = fs.readFileSync(path.join(jsDir, file), "utf8");
@@ -63,7 +64,7 @@ for (const file of [
 }
 
 const G = vm.runInContext(
-  "({ I18n, Game, Enemy, GameState, Weapon, CORE_CONFIG, ENEMY_CONFIG, EMP_CONFIG, PLAYER_CONFIG, UPGRADE_POOL, CORE_HP_BONUS_RATE, buildWave, loadVolume, saveVolume, loadBgmVolume, saveBgmVolume })",
+  "({ I18n, Game, Enemy, GameState, Weapon, CORE_CONFIG, ENEMY_CONFIG, EMP_CONFIG, PLAYER_CONFIG, UPGRADE_POOL, CORE_HP_BONUS_RATE, buildWave, loadVolume, saveVolume, loadBgmVolume, saveBgmVolume, STORY_STAGES, WAVES_PER_STAGE, buildStoryWave, StorySave })",
   sandbox
 );
 
@@ -416,6 +417,151 @@ test("player hit resets combo and grants invincibility", () => {
   assert(game.player.lives === G.PLAYER_CONFIG.initialLives - 1, "life decreased");
   assert(game.combo === 0, "combo reset");
   assert(game.player.isInvincible, "invincibility granted");
+});
+
+function startStory() {
+  const game = new G.Game(fakeCanvas);
+  game.startNewGame({ story: true, name: "テスト" });
+  return game;
+}
+
+function finishWave(game) {
+  game.enemyManager.spawnEvents = [];
+  game.enemyManager.spawnIndex = 0;
+  game.enemyManager.enemies = [];
+  game.update(0.016, 0);
+}
+
+test("story has six distinct routes of five waves with valid enemy events", () => {
+  assert(G.WAVES_PER_STAGE === 5 && new Set(G.STORY_STAGES.map(s => s.id)).size === 6);
+  for (let wave = 1; wave <= 30; wave++) {
+    const events = G.buildStoryWave(wave);
+    assert(events.length > 0 && events.every(e => G.ENEMY_CONFIG[e.type] &&
+      Number.isFinite(e.x) && Number.isFinite(e.y) && Number.isFinite(e.delay) && e.delay >= 0));
+  }
+  for (const lang of ["ja", "en"]) {
+    G.I18n.setLanguage(lang);
+    for (const { id } of G.STORY_STAGES) {
+      for (const field of ["place", "name", "brief"]) {
+        const key = "stage." + id + "." + field;
+        assert(G.I18n.t(key) !== key, key);
+      }
+    }
+  }
+  G.I18n.setLanguage("ja");
+});
+
+test("all 30 waves save, restore, repair at each stage, and terminate once", () => {
+  storage.clear();
+  let game = startStory();
+  let score = 0;
+  for (let wave = 1; wave <= 30; wave++) {
+    const record = G.StorySave.load().data;
+    assert(record.wave === wave && !record.complete && record.score === score);
+    const loaded = new G.Game(fakeCanvas);
+    loaded.loadStory(record);
+    assert(loaded.waveInStage === (wave - 1) % 5 + 1);
+    assert(loaded.stageNumber === Math.ceil(wave / 5));
+    assert(loaded.player.energyMax === game.player.energyMax);
+    assert(loaded.enemyManager.remainingCount > 0);
+    game = loaded;
+    game.coreHp = 80;
+    game.player.lives = 2;
+    finishWave(game);
+    score += 80 * G.CORE_HP_BONUS_RATE;
+    if (wave === 30) {
+      assert(game.state === G.GameState.STORY_CLEAR);
+      game.startNextStage();
+      game.completeWave();
+      const last = G.StorySave.load().data;
+      assert(last.complete && last.wave === 30 && last.score === score && game.score === score);
+      assert(last.upgrades.length === 24 && last.lives === 2 && last.coreHp === 80);
+    } else if (wave % 5 === 0) {
+      assert(game.state === G.GameState.STAGE_CLEAR);
+      const next = G.StorySave.load().data;
+      assert(next.wave === wave + 1 && next.lives === 3 && next.coreHp === 100);
+      game.startNextStage();
+      assert(game.state === G.GameState.PLAYING && game.waveInStage === 1);
+    } else {
+      assert(game.state === G.GameState.WAVE_CLEAR);
+      game.chooseUpgrade(0);
+      assert(game.player.lives === 2 && game.coreHp === 80);
+    }
+  }
+});
+
+test("load and retry restore the starting score and exactly one copy of each upgrade", () => {
+  const game = startStory();
+  game.setDifficulty("hard");
+  game.startNewGame({story: true, name: "NOVA"});
+  game.setWeapon(G.Weapon.SPREAD);
+  for (const id of ["energyMax", "energyMax", "fireRate", "gravityCooldown"]) {
+    finishWave(game);
+    game.upgradeChoices = [G.UPGRADE_POOL.find(upgrade => upgrade.id === id)];
+    game.chooseUpgrade(0);
+  }
+  const record = G.StorySave.load().data;
+  assert(record.difficulty === "hard" && record.name === "NOVA");
+  const resumed = new G.Game(fakeCanvas);
+  resumed.loadStory(record);
+  resumed.addScore(789);
+  resumed.gameOver();
+  resumed.restart();
+  assert(resumed.score === record.score && resumed.wave === 5);
+  assert(resumed.player.weapon === G.Weapon.SPREAD && resumed.player.energyMax === 150);
+  assert(resumed.player.energy === 150 && resumed.gravityCooldownMax === 8);
+  assertClose(resumed.player.fireInterval, G.PLAYER_CONFIG.fireInterval * 0.85);
+  assert(resumed.gravityCooldown === 0 && resumed.combo === 0);
+});
+
+test("endless never reads a story into the game or overwrites it", () => {
+  startStory();
+  const saved = JSON.stringify(G.StorySave.load().data);
+  const game = newGame();
+  for (let wave = 1; wave <= 31; wave++) {
+    assert(!game.story && game.waveInStage === wave);
+    finishWave(game);
+    assert(game.state === G.GameState.WAVE_CLEAR);
+    game.chooseUpgrade(0);
+  }
+  assert(JSON.stringify(G.StorySave.load().data) === saved);
+});
+
+test("invalid records and unknown versions are rejected without deleting data", () => {
+  const key = "hoshiNoKiroku2Story";
+  const record = startStory().checkpoint;
+  for (const values of [{wave: 0}, {wave: 31}, {name: ""}, {difficulty:"extreme"},
+    {wave: 2, upgrades:["oops"]}, {lives:0}, {coreHp:101}, {score:-1}, {complete:true}]) {
+    const broken = { ...record, ...values };
+    assert(!G.StorySave.write(broken));
+    storage.set(key, JSON.stringify(broken));
+    assert(G.StorySave.load().status === "invalid");
+  }
+  storage.set(key, "{broken");
+  assert(G.StorySave.load().status === "invalid" && storage.get(key) === "{broken");
+  storage.set(key, '{"version":2}');
+  assert(G.StorySave.load().status === "incompatible");
+  storage.clear();
+  assert(G.StorySave.load().status === "empty");
+});
+
+test("storage denied or full does not stop gameplay or erase a valid save", () => {
+  const previous = startStory().checkpoint;
+  const denied = () => { throw new Error("denied"); };
+  try {
+    sandbox.localStorage = { ...localStorageMock, setItem: denied };
+    const game = startStory();
+    game.addScore(1000);
+    finishWave(game);
+    game.chooseUpgrade(0);
+    assert(!game.saved && game.wave === 2);
+    assert(G.StorySave.load().data.wave === previous.wave);
+    sandbox.localStorage = { setItem: denied, getItem: denied };
+    assert(G.StorySave.load().status === "unavailable");
+    assert(startStory().state === G.GameState.PLAYING);
+  } finally {
+    sandbox.localStorage = localStorageMock;
+  }
 });
 
 test("every title and HUD text is present in both languages", () => {

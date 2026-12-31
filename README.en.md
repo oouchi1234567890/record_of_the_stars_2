@@ -14,9 +14,17 @@ Use the up and down arrows and Enter, or click an item. Switch between Japanese 
 - **Endless** starts defense immediately with the current settings.
 - **Archive** includes a memory of the sea, a report on the signal and the film from [the original game](https://oouchi1234567890.github.io/record_of_the_stars/).
 - **Settings** adjusts the operator name, difficulty, music and effects volume.
-- **Continue** appears after returning to the title from pause. Reloading, closing the page or starting a new run clears the suspended session.
+- **Continue** previews your story checkpoint before launch. Returning to the title from pause also lets you resume the exact moment you suspended within the same page.
 
-In this first development phase, both modes use the original endless waves. Stage progression and persistent game saves are planned. Scores and settings are stored separately from the original game.
+## Stages and saves
+
+The route travels from Earth to the Moon, Mars, Jupiter, Saturn and the Stellar Archive. Each of the six stages has five waves.
+
+- Choose an upgrade after waves 1–4. Defeat reinforcements on wave 5 to restore core HP and lives for the next stage. Score, weapon and upgrades carry over.
+- The game saves on launch, after each upgrade and on stage clear. Reloading or retrying with R while paused or after game over restarts the saved wave. Mid-wave enemy positions and shots are not stored.
+- One story slot lives in the current browser's `localStorage`. Use the same origin or local file path. Clearing site data removes the save. Retry failed saves from pause or the stage results screen.
+- After wave 30, Results shows the completed run. New Game requires confirmation to overwrite a save.
+- Endless leaves the story slot untouched. It only supports in-page resume. R starts Endless again from wave 1.
 
 ## How to Run
 
@@ -44,7 +52,7 @@ Supported browsers: the latest versions of Google Chrome, Microsoft Edge, and Fi
 ## Gameplay Overview
 
 - Defend the core at the center of the screen from formations of mining drones arriving from multiple directions.
-- Neutralize every enemy to clear the wave. Choose one of three upgrades to strengthen your fighter before starting the next wave.
+- A wave ends when no active or incoming drones remain. Choose one of three upgrades after regular waves.
 - The game ends if the core's HP reaches zero or the fighter runs out of lives.
 - Firing and dashing consume the same energy reserve. Careful energy management is essential for survival.
 - Shots automatically target the nearest enemy. If no enemy is present, they fire in the direction the fighter is facing.
@@ -77,6 +85,7 @@ record_of_the_stars_2/
 ├─ index.html
 ├─ css/
 │  ├─ style.css
+│  ├─ story.css
 │  └─ title.css
 ├─ js/
 │  ├─ i18n.js
@@ -86,6 +95,8 @@ record_of_the_stars_2/
 │  ├─ player.js
 │  ├─ enemy.js
 │  ├─ stage.js
+│  ├─ save.js
+│  ├─ story-ui.js
 │  ├─ projectile.js
 │  ├─ collision.js
 │  ├─ audio.js

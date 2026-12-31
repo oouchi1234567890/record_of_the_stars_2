@@ -10,6 +10,7 @@
     <link rel="alternate" href="LICENSE.en.md" hreflang="en" />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/title.css" />
+    <link rel="stylesheet" href="css/story.css" />
   </head>
   <body>
     <div class="app">
@@ -68,6 +69,7 @@
             <button id="archiveButton" data-i18n="menu.archive">星の記録</button>
             <button id="settingsButton" data-i18n="menu.settings">設定</button>
           </nav>
+          <p id="saveWarning" role="status" hidden></p>
         </div>
 
         <footer class="title-bottom">
@@ -95,6 +97,19 @@
             </button>
             <div class="panel-kicker" id="panelKicker"></div>
             <h2 id="panelTitle" tabindex="-1" autofocus></h2>
+            <ol id="titleRoute" class="route" data-panel="mission load"></ol>
+
+            <div data-panel="load">
+              <div class="flight-record">
+                <strong id="loadStage"></strong>
+                <span id="loadOperator"></span>
+                <span id="loadStats"></span>
+              </div>
+              <p id="loadBrief"></p>
+              <p id="loadNote" class="note"></p>
+              <button class="panel-action" type="button" id="loadButton" data-i18n="save.load"></button>
+              <button class="panel-action" type="button" id="resumeEndless" data-i18n="save.resumeEndless"></button>
+            </div>
 
             <div data-panel="mission">
               <p data-i18n="story.body1"></p>
@@ -160,7 +175,14 @@
                 <dt>R</dt><dd data-i18n="instructions.retry"></dd>
               </dl>
             </div>
-            <button class="panel-action" type="submit" id="startButton" data-panel="mission" data-i18n="action.start">出撃する</button>
+            <div data-panel="mission">
+              <label id="overwriteLabel" hidden>
+                <input type="checkbox" id="replaceSave" />
+                <span data-i18n="save.replace"></span>
+              </label>
+              <p class="note" data-i18n="save.hint"></p>
+              <button class="panel-action" type="submit" id="startButton" data-i18n="action.start">出撃する</button>
+            </div>
             <button class="panel-action" type="submit" data-panel="settings archive controls" data-i18n="action.back">タイトルに戻る</button>
           </form>
         </dialog>
@@ -168,9 +190,17 @@
 
       <!-- ゲーム画面 -->
       <section id="gameScreen" class="screen">
+        <div id="flightBar" hidden>
+          <div class="flight-name">
+            <span id="stageNumber"></span>
+            <strong id="stageName"></strong>
+          </div>
+          <ol class="route" id="flightRoute"></ol>
+          <span class="save-status" id="saveState" role="status"></span>
+        </div>
         <header class="hud-top">
           <span class="hud-item"
-            >WAVE <strong id="waveDisplay">01</strong></span
+            >WAVE <strong id="waveDisplay">01</strong><span id="waveLimit" hidden></span></span
           >
           <div class="hud-item energy-block">
             <span>ENERGY</span>
@@ -236,6 +266,8 @@
             <!-- 一時停止画面 -->
             <div id="pauseScreen" class="overlay-screen">
               <h2 data-i18n="pause.heading">PAUSE（一時停止中）</h2>
+              <p id="pauseStory" hidden></p>
+              <button id="retrySave" class="btn retry-save" hidden data-i18n="save.retry"></button>
               <button
                 id="resumeButton"
                 class="btn btn-primary"
@@ -268,6 +300,37 @@
                 強化を1つ選択して次のウェーブへ
               </p>
               <div id="upgradeChoices" class="upgrade-choices"></div>
+            </div>
+
+            <div id="stageClearScreen" class="overlay-screen debrief">
+              <div class="report">
+                <span class="report-label" id="clearedNumber"></span>
+                <h2 id="clearedName"></h2>
+                <p class="report-score"></p>
+                <ol class="route"></ol>
+                <p id="nextLocation"></p>
+                <p id="stageMessage"></p>
+                <p data-i18n="stage.repair"></p>
+                <p class="save-status" role="status"></p>
+                <button class="btn retry-save" hidden data-i18n="save.retry"></button>
+                <div class="report-actions">
+                  <button id="nextStageButton" class="btn btn-primary" data-i18n="stage.next"></button>
+                  <button class="btn report-home" data-i18n="action.toTitle"></button>
+                </div>
+              </div>
+            </div>
+
+            <div id="storyClearScreen" class="overlay-screen debrief">
+              <div class="report">
+                <span class="report-label">ALL STAGES CLEAR</span>
+                <h2 data-i18n="stage.allClear"></h2>
+                <p class="report-score"></p>
+                <ol class="route"></ol>
+                <p data-i18n="stage.final"></p>
+                <p class="save-status" role="status"></p>
+                <button class="btn retry-save" hidden data-i18n="save.retry"></button>
+                <button class="btn report-home" data-i18n="action.toTitle"></button>
+              </div>
             </div>
 
             <!-- ゲームオーバー画面 -->
@@ -396,7 +459,9 @@
     <script src="js/player.js"></script>
     <script src="js/enemy.js"></script>
     <script src="js/stage.js"></script>
+    <script src="js/save.js"></script>
     <script src="js/game.js"></script>
+    <script src="js/story-ui.js"></script>
     <script src="js/title.js"></script>
     <script src="js/main.js"></script>
   </body>
