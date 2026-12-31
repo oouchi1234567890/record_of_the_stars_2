@@ -12,7 +12,7 @@ Use the up and down arrows and Enter, or click an item. Switch between Japanese 
 
 - **New Game** opens the prologue, The Light Returns. Enter your name, select a difficulty and launch. Clear the first wave to receive a transmission.
 - **Endless** starts defense immediately with the current settings.
-- **Archive** includes a memory of the sea, a report on the signal and the film from [the original game](https://oouchi1234567890.github.io/record_of_the_stars/).
+- **Archive** includes a memory of the sea, a report on the signal, the film from [the original game](https://oouchi1234567890.github.io/record_of_the_stars/) and the ECHO field test log.
 - **Settings** adjusts the operator name, difficulty, music and effects volume.
 - **Continue** previews your story checkpoint before launch. Returning to the title from pause also lets you resume the exact moment you suspended within the same page.
 
@@ -25,6 +25,15 @@ The route travels from Earth to the Moon, Mars, Jupiter, Saturn and the Stellar 
 - One story slot lives in the current browser's `localStorage`. Use the same origin or local file path. Clearing site data removes the save. Retry failed saves from pause or the stage results screen.
 - After wave 30, Results shows the completed run. New Game requires confirmation to overwrite a save.
 - Endless leaves the story slot untouched. It only supports in-page resume. R starts Endless again from wave 1.
+
+## ECHO memory replay
+
+In Story and Endless, the crystal records your last eight seconds of movement and attacks. When the mission panel shows **Ready**, press **Q** or click **ECHO**. Try firing a spread on the left flank, moving right, then activating ECHO when another formation arrives from the left.
+
+- The green hologram repeats your movement, dashes and successful attacks. Vertical marks on the timeline show when you fired. The white cursor tracks playback.
+- Normal and spread shots keep their original positions, angles and speeds. EMP repeats at its original center. ECHO does not retarget shots or deploy gravity fields.
+- You retain control of your fighter. Replaying costs no energy. Enemies and shots pass through the hologram. Its attacks can destroy enemies and cancel incoming fire. Kills count toward your score and combo.
+- ECHO recharges in 30 seconds of battle time from activation. Each wave starts a fresh recording and ends any replay. The remaining cooldown carries over to the next wave and is included in story saves. Existing saves still work.
 
 ## Battle visuals
 
@@ -54,6 +63,7 @@ Supported browsers: the latest versions of Google Chrome, Microsoft Edge, and Fi
 | Dash                   | Shift                            | 15                           |
 | Switch weapons         | 1 (Normal), 2 (Spread), 3 (EMP)  | -                            |
 | Deploy gravity field   | E                                | - (10-second cooldown)       |
+| Replay last 8 seconds  | Q or ECHO button                 | - (30-second cooldown)       |
 | Pause / Resume         | Esc or P                         | -                            |
 | Select menu item       | Enter (title screen)             | -                            |
 | Retry                  | R (game over or paused)          | -                            |
@@ -102,6 +112,7 @@ record_of_the_stars_2/
 │  ├─ main.js
 │  ├─ game.js
 │  ├─ battle-view.js
+│  ├─ echo.js
 │  ├─ player.js
 │  ├─ enemy.js
 │  ├─ stage.js
@@ -130,7 +141,7 @@ record_of_the_stars_2/
 node tests/logic-test.js
 ```
 
-The automated tests mock browser APIs such as Canvas and `localStorage` and verify energy consumption, combo multipliers, Splitters, the gravity field, core HP, wave progression, and other game logic.
+The automated tests mock browser APIs such as Canvas and `localStorage` and verify energy consumption, combo multipliers, Splitters, the gravity field, core HP, wave progression, ECHO playback and cooldown, and compatibility with earlier saves.
 
 ## Assets
 

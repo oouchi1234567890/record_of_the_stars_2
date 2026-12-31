@@ -53,9 +53,9 @@ class BattleView {
     this.bursts.push({ x, y, color, small, age: 0, duration: small ? 0.18 : 0.44 });
   }
 
-  emp(x, y) {
+  emp(x, y, echo = false) {
     if (this.pulses.length >= 4) this.pulses.shift();
-    this.pulses.push({ x, y, age: 0, duration: 0.48 });
+    this.pulses.push({ x, y, echo, age: 0, duration: 0.48 });
   }
 
   draw(ctx, game) {
@@ -64,6 +64,7 @@ class BattleView {
     this.drawCore(ctx, game.coreHp);
     for (const pulse of this.pulses) this.drawPulse(ctx, pulse);
     for (const burst of this.bursts) this.drawBurst(ctx, burst);
+    if (game.echo?.ghost) this.drawEcho(ctx, game.echo);
     // 煙や破片の手前に生きている敵・弾・自機を置く。
     game.enemyManager.draw(ctx, this.reduced);
     game.projectiles.draw(ctx, this.reduced);
@@ -79,6 +80,97 @@ class BattleView {
       ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
       ctx.restore();
     }
+  }
+
+  drawEcho(ctx, echo) {
+    const { x, y, facing, thrust, shotGlow, dashing } = echo.ghost;
+    const age = ECHO_CONFIG.duration - echo.remaining;
+    const t = this.reduced ? 0 : age;
+    const fade = this.reduced ? 1 : Math.min(1, echo.remaining / 0.35);
+    ctx.save();
+    ctx.translate(x, y);
+    if (!this.reduced && age < 0.5) {
+      // 再生開始の光輪。再生時計に同期し、一時停止中も位相を保つ。
+      const p = age / 0.5;
+      ctx.globalAlpha = 1 - p;
+      this.ring(ctx, 15 + 34 * p, "#7fffc5", 1.5);
+      this.ring(ctx, 15 + 24 * p, "#42ff9f55", 5);
+    }
+
+    ctx.globalAlpha = fade;
+    this.glow(ctx, dashing && !this.reduced ? 34 : 24, "#26ffa749");
+    const rotation = Math.atan2(facing.y, facing.x) + Math.PI / 2;
+    ctx.rotate(rotation);
+    const jet = this.reduced ? 5 : (dashing ? 19 : 4 + 6 * thrust);
+    for (const side of [-5, 5]) {
+      ctx.fillStyle = "#58ffb9be";
+      ctx.beginPath();
+      ctx.moveTo(side - 2, 8);
+      ctx.lineTo(side, 8 + jet);
+      ctx.lineTo(side + 2, 8);
+      ctx.fill();
+      ctx.fillStyle = "#defff2";
+      ctx.fillRect(side - 1, 8, 2, 3);
+    }
+    if (shotGlow > 0 && !this.reduced) {
+      ctx.save();
+      ctx.translate(0, -PLAYER_CONFIG.radius);
+      ctx.globalAlpha = shotGlow * fade;
+      this.glow(ctx, 10, "#aaffdf");
+      ctx.restore();
+    }
+
+    // 実機の後退翼を透過する輪郭と走査線で表現。
+    ctx.beginPath();
+    ctx.moveTo(0, -PLAYER_CONFIG.radius);
+    ctx.lineTo(2, -6);
+    ctx.lineTo(12, 4);
+    ctx.lineTo(12, 9);
+    ctx.lineTo(5, 7);
+    ctx.lineTo(0, 9);
+    ctx.lineTo(-5, 7);
+    ctx.lineTo(-12, 9);
+    ctx.lineTo(-12, 4);
+    ctx.lineTo(-2, -6);
+    ctx.closePath();
+    ctx.fillStyle = "#25f19a7c";
+    ctx.fill();
+    ctx.lineJoin = "round";
+    ctx.lineWidth = 1.6;
+    ctx.strokeStyle = "#98ffd2";
+    ctx.stroke();
+    ctx.save();
+    ctx.clip();
+    ctx.rotate(-rotation);
+    ctx.fillStyle = "#cdffeaab";
+    for (let row = -16 + (t * 14) % 4; row < 16; row += 4) {
+      ctx.fillRect(-16, row, 32, 1.25);
+    }
+    ctx.restore();
+    ctx.beginPath();
+    ctx.ellipse(0, -1.5, 2.6, 5, 0, 0, Math.PI * 2);
+    ctx.fillStyle = "#063a3bd9";
+    ctx.fill();
+    ctx.strokeStyle = "#c6ffec";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.restore();
+
+    // ラベルは常に正立させ、画面端や中央コアの上に重ならない側に配置。
+    const left = Math.round(clamp(x - 21, 2, CANVAS_WIDTH - 44));
+    const nearCore = Math.abs(x - CORE_CONFIG.x) < 58 && y >= CORE_CONFIG.y && y < CORE_CONFIG.y + 75;
+    const top = Math.round(y < 42 || nearCore ? y + 22 : y - 39);
+    ctx.save();
+    ctx.globalAlpha = fade;
+    ctx.fillStyle = "#032a29ec";
+    ctx.fillRect(left, top, 42, 16);
+    ctx.fillStyle = "#b3ffda";
+    ctx.font = "bold 11px Arial, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("ECHO", left + 21, top + 11);
+    ctx.fillStyle = "#5af5a8";
+    ctx.fillRect(left, top + 15, 42 * echo.remaining / ECHO_CONFIG.duration, 1.5);
+    ctx.restore();
   }
 
   drawSky(ctx) {
@@ -239,10 +331,12 @@ class BattleView {
     ctx.save();
     ctx.translate(pulse.x, pulse.y);
     ctx.globalAlpha = (1 - p) * (this.reduced ? 0.48 : 0.94);
-    this.ring(ctx, r, "#92ffff", 2);
+    if (pulse.echo) ctx.setLineDash([9, 4]);
+    this.ring(ctx, r, pulse.echo ? "#67ffb0" : "#92ffff", 2);
     if (!this.reduced) {
-      this.ring(ctx, r * 0.97, "#389bff59", 10);
-      this.ring(ctx, r * 0.84, "#9cffff90", 1);
+      if (pulse.echo) ctx.setLineDash([]);
+      this.ring(ctx, r * 0.97, pulse.echo ? "#0dfa8359" : "#389bff59", 10);
+      this.ring(ctx, r * 0.84, pulse.echo ? "#70ffc790" : "#9cffff90", 1);
       // 放電アーク。時間以外の乱数を使わずポーズ中は完全に静止。
       ctx.beginPath();
       for (let i = 0; i <= 120; i++) {
@@ -250,7 +344,7 @@ class BattleView {
         const length = r * (0.93 + 0.055 * Math.cos(47 * a + 21 * p) * Math.sin(12 * a));
         ctx.lineTo(Math.cos(a) * length, Math.sin(a) * length);
       }
-      ctx.strokeStyle = "#b5fbff";
+      ctx.strokeStyle = pulse.echo ? "#beffdc" : "#b5fbff";
       ctx.lineWidth = 1.5;
       ctx.stroke();
     }

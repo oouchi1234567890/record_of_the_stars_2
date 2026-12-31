@@ -118,6 +118,11 @@ const AudioFX = (function () {
       tone({ startFreq: 330, endFreq: 990, duration: 0.11, type: "square", gain: 0.04 });
       tone({ startFreq: 165, endFreq: 330, duration: 0.13, type: "triangle", gain: 0.055 });
     },
+    // 記憶再生の起動。短い走査音が遅れて反響する。
+    echo() {
+      tone({ startFreq: 270, endFreq: 1700, duration: 0.32, type: "sine", gain: 0.12 });
+      tone({ startFreq: 270, endFreq: 1700, duration: 0.32, type: "sine", gain: 0.06, delay: 0.12 });
+    },
     // 重力フィールド展開：低音の上に3音を重ねた特殊効果音
     gravity() {
       tone({ startFreq: 82, endFreq: 164, duration: 0.34, type: "triangle", gain: 0.09 });

@@ -82,6 +82,9 @@ const DASH_CONFIG = {
   invincibleDuration: 0.3, // ダッシュ中の無敵（秒）
 };
 
+// クリスタルによる記憶再生。再充填は発動した瞬間から数える。
+const ECHO_CONFIG = Object.freeze({ duration: 8, cooldown: 30 });
+
 // 重力フィールド：敵弾の軌道を外側へ曲げる
 const GRAVITY_FIELD_CONFIG = {
   radius: 110,

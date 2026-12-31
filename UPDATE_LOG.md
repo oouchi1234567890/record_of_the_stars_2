@@ -1,5 +1,11 @@
 # Update Log
 
+## Hoshi no Kiroku 2 · Phase 4
+
+- Added ECHO to Story and Endless. Press Q or click ECHO to replay eight seconds of movement, dashes, shots and EMP while flying independently.
+- Added a mint-green hologram, distinct projectiles and EMP, a firing timeline, an activation sound and a bilingual field test log.
+- Preserved the 30-second cooldown across waves and story checkpoints. Added tests for replay timing, combat, pause and earlier saves.
+
 ## Hoshi no Kiroku 2 · Phase 3
 
 - Added six orbital backdrops, animated dust, aurora and satellite details. Endless cycles through the same locations.

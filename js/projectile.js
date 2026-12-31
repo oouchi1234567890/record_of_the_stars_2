@@ -3,7 +3,7 @@
 // Copyright (c) 2026 Shinsuke Oouchi. See ../LICENSE.md.
 
 class Projectile {
-  constructor(x, y, vx, vy, radius, friendly, damage, color) {
+  constructor(x, y, vx, vy, radius, friendly, damage, color, echo = false) {
     this.x = x;
     this.y = y;
     this.vx = vx;
@@ -12,6 +12,7 @@ class Projectile {
     this.friendly = friendly; // true: 自機の弾
     this.damage = damage;
     this.color = color;
+    this.echo = echo;
     this.dead = false;
     this.trailLength = 0;
   }
@@ -63,9 +64,9 @@ class Projectile {
     ctx.arc(0, 0, r, -Math.PI / 2, Math.PI / 2);
     ctx.closePath();
     ctx.lineJoin = "round";
-    ctx.strokeStyle = this.friendly ? "#042342" : "#441721";
+    ctx.strokeStyle = this.echo ? "#023932" : this.friendly ? "#042342" : "#441721";
     ctx.lineWidth = this.friendly ? 1.5 : 2.5;
-    ctx.shadowColor = this.friendly ? "#00dcff" : "#ff7a1a";
+    ctx.shadowColor = this.echo ? "#37ffad" : this.friendly ? "#00dcff" : "#ff7a1a";
     ctx.shadowBlur = 7;
     ctx.stroke();
     ctx.shadowBlur = 0;
@@ -74,7 +75,13 @@ class Projectile {
     // 自機弾は細いプラズマ光、敵弾は白熱した丸い核。
     ctx.fillStyle = this.friendly ? "#f1ffff" : "#fffce0";
     ctx.beginPath();
-    if (this.friendly) {
+    if (this.echo) {
+      // 複製弾は短い菱形の芯。実弾の長い光条と形でも見分けられる。
+      ctx.moveTo(-Math.min(tail, 4), 0);
+      ctx.lineTo(0, -1.6);
+      ctx.lineTo(2, 0);
+      ctx.lineTo(0, 1.6);
+    } else if (this.friendly) {
       ctx.moveTo(-tail * 0.78, 0);
       ctx.lineTo(0, -1.4);
       ctx.arc(0, 0, 1.4, -Math.PI / 2, Math.PI / 2);
@@ -98,7 +105,7 @@ class ProjectileManager {
   }
 
   // 自機弾。angle はラジアン（0 = 右、-PI/2 = 上）
-  firePlayerShot(x, y, angle, speed) {
+  firePlayerShot(x, y, angle, speed, echo = false) {
     const cfg = PROJECTILE_CONFIG.player;
     this.playerShots.push(
       new Projectile(
@@ -109,7 +116,8 @@ class ProjectileManager {
         cfg.radius,
         true,
         cfg.damage,
-        "#67e8f9"
+        echo ? "#4bffab" : "#67e8f9",
+        echo
       )
     );
   }

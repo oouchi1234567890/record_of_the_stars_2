@@ -166,6 +166,11 @@
                   <span data-i18n="intro.unsupported"></span>
                 </video>
               </details>
+              <details>
+                <summary data-i18n="archive.echo"></summary>
+                <p data-i18n="archive.echoLog"></p>
+                <p data-i18n="archive.echoTip"></p>
+              </details>
             </div>
             <div data-panel="controls">
               <p data-i18n="instructions.goal"></p>
@@ -175,6 +180,7 @@
                 <dt>1 / 2 / 3</dt><dd data-i18n="instructions.weapon"></dd>
                 <dt>Shift</dt><dd data-i18n="instructions.dash"></dd>
                 <dt>E</dt><dd data-i18n="instructions.gravity"></dd>
+                <dt>Q</dt><dd data-i18n="instructions.echo"></dd>
                 <dt>Esc / P</dt><dd data-i18n="instructions.pause"></dd>
                 <dt>R</dt><dd data-i18n="instructions.retry"></dd>
               </dl>
@@ -387,18 +393,40 @@
               <p class="bar-text"><span id="coreHpText">100 / 100</span></p>
             </div>
 
-            <div class="mission-block">
-              <h3 data-i18n="mission.enemiesLeft">残りの敵の数</h3>
-              <p class="big-number">
-                <span id="enemiesLeft">0</span>
-                <span data-i18n="mission.enemyUnit">機</span>
-              </p>
+            <div class="mission-block combat-stats">
+              <div>
+                <h3 data-i18n="mission.enemiesLeft">残りの敵の数</h3>
+                <p class="big-number">
+                  <span id="enemiesLeft">0</span>
+                  <span data-i18n="mission.enemyUnit">機</span>
+                </p>
+              </div>
+              <div>
+                <h3 data-i18n="mission.combo">コンボ</h3>
+                <p class="big-number" id="comboText">—</p>
+              </div>
             </div>
 
-            <div class="mission-block">
-              <h3 data-i18n="mission.combo">コンボ</h3>
-              <p class="big-number" id="comboText">—</p>
-            </div>
+            <button id="echoButton" type="button" disabled aria-keyshortcuts="Q" data-state="recording">
+              <span class="echo-heading">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+                  <path d="M12 2 21 15 12 11 3 15Z" fill="currentColor" fill-opacity=".22"/>
+                  <path d="m4 20 8-4 8 4"/>
+                </svg>
+                ECHO
+                <kbd>Q</kbd>
+              </span>
+              <svg class="echo-track" viewBox="0 0 184 16" preserveAspectRatio="none" aria-hidden="true">
+                <path stroke="currentColor" opacity=".35" d="M0 8H184 M23 5V11 M46 5V11 M69 5V11 M92 5V11 M115 5V11 M138 5V11 M161 5V11"/>
+                <rect id="echoProgress" y="6" height="4" fill="currentColor" opacity=".7"/>
+                <path id="echoAttacks" stroke="currentColor" stroke-width="2"/>
+                <rect id="echoHead" width="2" height="16" fill="#f2ffff"/>
+              </svg>
+              <span class="echo-readout">
+                <span id="echoStatus" role="status"></span>
+                <span id="echoTime"></span>
+              </span>
+            </button>
 
             <div class="mission-block">
               <h3 data-i18n="mission.gravity">重力フィールド</h3>
@@ -467,6 +495,7 @@
     <script src="js/stage.js"></script>
     <script src="js/save.js"></script>
     <script src="js/battle-view.js"></script>
+    <script src="js/echo.js"></script>
     <script src="js/game.js"></script>
     <script src="js/story-ui.js"></script>
     <script src="js/title.js"></script>

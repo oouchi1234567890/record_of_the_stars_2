@@ -64,6 +64,7 @@ for (const file of [
   "stage.js",
   "save.js",
   "battle-view.js",
+  "echo.js",
   "game.js"
 ]) {
   const code = fs.readFileSync(path.join(jsDir, file), "utf8");
@@ -534,10 +535,47 @@ test("endless never reads a story into the game or overwrites it", () => {
   assert(JSON.stringify(G.StorySave.load().data) === saved);
 });
 
+test("story saves keep only the ECHO cooldown through upgrades, stage transitions and retries", () => {
+  for (const wave of [1, 5]) {
+    const game = startStory();
+    game.loadStory({ ...game.checkpoint, wave, upgrades: Array(wave - 1).fill("energyMax") });
+    game.enemyManager.spawnEvents = [{ delay: 60, type: "scout", x: 0, y: 0 }];
+    for (let i = 1; i <= 160; i++) game.update(0.05, i * 50);
+    assert(game.activateEcho());
+    finishWave(game);
+    const remaining = game.echo.cooldown;
+    assert(remaining > 29 && remaining < 30);
+    if (wave === 5) game.startNextStage();
+    else game.chooseUpgrade(0);
+    const raw = JSON.parse(storage.get("hoshiNoKiroku2Story"));
+    assert(raw.wave === wave + 1 && raw.echoCooldown === remaining);
+    assert(!("echo" in raw) && !("frames" in raw) && !("playback" in raw));
+    const loaded = new G.Game(fakeCanvas);
+    loaded.loadStory(G.StorySave.load().data);
+    for (const run of [game, loaded]) {
+      assert(run.echo.cooldown === remaining && run.echo.ghost === null && run.echo.recorded === 0);
+      run.update(0.05, 50);
+      assert(run.echo.cooldown < remaining);
+      run.restart();
+      assert(run.echo.cooldown === remaining && run.echo.recorded === 0);
+    }
+  }
+});
+
+test("legacy saves start ECHO with a fresh recording and no cooldown", () => {
+  const record = { ...startStory().checkpoint };
+  delete record.echoCooldown;
+  storage.set("hoshiNoKiroku2Story", JSON.stringify(record));
+  const game = new G.Game(fakeCanvas);
+  game.loadStory(G.StorySave.load().data);
+  assert(game.echo.cooldown === 0 && game.echo.recorded === 0 && !game.echo.ready);
+});
+
 test("invalid records and unknown versions are rejected without deleting data", () => {
   const key = "hoshiNoKiroku2Story";
   const record = startStory().checkpoint;
   for (const values of [{wave: 0}, {wave: 31}, {name: ""}, {difficulty:"extreme"},
+    {echoCooldown: -0.1}, {echoCooldown: 31}, {echoCooldown: null}, {echoCooldown: "7"},
     {wave: 2, upgrades:["oops"]}, {lives:0}, {coreHp:101}, {score:-1}, {complete:true}]) {
     const broken = { ...record, ...values };
     assert(!G.StorySave.write(broken));
@@ -658,9 +696,193 @@ test("effects stay bounded and clear on the next wave", () => {
   assert(!game.view.coreHit && !game.view.bursts.length && !game.view.pulses.length);
 });
 
+// 敵の出現を遅らせ、記録と再生でフレーム間隔を変えられるようにする。
+function echoFlight() {
+  const game = newGame();
+  game.enemyManager.spawnEvents = [{ delay: 120, type: "scout", x: 0, y: 0 }];
+  let now = 0;
+  function advance(ms, frameMs = 20) {
+    for (let elapsed = 0; elapsed < ms; elapsed += frameMs) {
+      const step = Math.min(frameMs, ms - elapsed);
+      now += step;
+      game.update(step / 1000, now);
+    }
+  }
+  return { game, advance };
+}
+
+test("ECHO requires eight seconds, freezes on pause and recharges 30 seconds from activation", () => {
+  const { game, advance } = echoFlight();
+  advance(7980);
+  assert(!game.echo.ready && !game.activateEcho());
+  advance(20);
+  assert(game.echo.ready && game.echo.recorded === 8);
+  game.togglePause();
+  assert(!game.activateEcho(), "cannot activate while paused");
+  game.togglePause();
+  assert(game.activateEcho() && !game.activateEcho(), "no overlapping replays");
+  advance(2000);
+  game.togglePause();
+  advance(12000);
+  assertClose(game.echo.remaining, 6);
+  assertClose(game.echo.cooldown, 28);
+  for (const reduced of [true, false]) {
+    game.view.reduced = reduced;
+    const before = JSON.stringify(game.echo);
+    game.draw();
+    assert(JSON.stringify(game.echo) === before, "rendering cannot advance playback");
+  }
+  game.togglePause();
+  advance(6000);
+  assert(game.echo.ghost === null && game.echo.remaining === 0);
+  advance(21980);
+  assert(!game.activateEcho(), "one frame left");
+  advance(20);
+  assert(game.echo.cooldown === 0 && game.activateEcho());
+});
+
+test("ECHO replays only the latest eight seconds, including a dash, independently of live input", () => {
+  const { game, advance } = echoFlight();
+  game.input.fire = true;
+  advance(20);
+  game.input.fire = false;
+  advance(980);
+  game.input.left = true;
+  advance(200);
+  game.tryDash();
+  advance(100);
+  const x = game.player.x;
+  game.input.left = false;
+  advance(7700);
+  assert(game.activateEcho());
+  game.input.right = true;
+  advance(300, 50);
+  const ghost = game.echo.ghost;
+  assertClose(ghost.x, x, 0.01, "recorded dash position at a lower frame rate");
+  assert(ghost.dashing && ghost.facing.x < 0 && game.player.facing.x > 0);
+  assert(game.player.x > ghost.x && !game.player.isDashing);
+  assert(game.projectiles.playerShots.length === 0, "old shot fell outside the recording");
+  game.projectiles.fireEnemyShot(ghost.x, ghost.y, ghost.x + 1, ghost.y, 0);
+  game.handleCollisions();
+  assert(game.projectiles.enemyShots.length === 1, "the hologram does not block incoming fire");
+});
+
+test("ECHO preserves original aim, speed and spread, skipping failed shots without spending energy", () => {
+  const { game, advance } = echoFlight();
+  const target = new G.Enemy("shielder", 900, 80, 1, game.getScaling());
+  target.stun(2);
+  game.enemyManager.addEnemy(target);
+  game.player.bulletSpeedMult = 1.2;
+  game.input.fire = true;
+  advance(40); // 連射間隔内の2フレーム目は発射できない
+  game.input.fire = false;
+  advance(260);
+  game.setWeapon(G.Weapon.SPREAD);
+  game.input.fire = true;
+  advance(20);
+  game.input.fire = false;
+  advance(80);
+  const shots = game.projectiles.playerShots.map(({ x, y, vx, vy }) => ({ x, y, vx, vy }));
+  assert(shots.length === 4);
+  game.enemyManager.enemies = [];
+  game.player.energyRegen = 0;
+  game.player.energy = 0;
+  game.input.fire = true;
+  advance(200);
+  game.input.fire = false;
+  advance(7400);
+  game.player.bulletSpeedMult = 1;
+  game.setWeapon(G.Weapon.EMP);
+  assert(game.activateEcho());
+  advance(400);
+  const replay = game.projectiles.playerShots;
+  assert(replay.length === 4 && replay.every(shot => shot.echo));
+  shots.forEach((expected, i) => {
+    for (const key of ["x", "y", "vx", "vy"]) assertClose(replay[i][key], expected[key], 0.01, key);
+  });
+  advance(200);
+  assert(game.projectiles.playerShots.length === 4, "failed shots are not replayed");
+  assert(game.player.energy === 0 && game.player.weapon === G.Weapon.EMP);
+});
+
+test("ECHO shots score real kills while the operator can still fire", () => {
+  const { game, advance } = echoFlight();
+  game.input.fire = true;
+  advance(20);
+  game.input.fire = false;
+  advance(7980);
+  assert(game.activateEcho());
+  const target = new G.Enemy("scout", game.player.x, game.player.y - 80, 1, game.getScaling());
+  target.stun(1);
+  game.enemyManager.addEnemy(target);
+  game.input.right = true;
+  advance(60);
+  game.input.fire = true;
+  advance(20);
+  game.input.fire = false;
+  const shots = game.projectiles.playerShots;
+  assert(shots.length === 2 && shots.some(shot => shot.echo) && shots.some(shot => !shot.echo));
+  advance(60);
+  assert(target.dead && game.combo === 1 && game.score === target.score);
+  assert(game.projectiles.playerShots.length === 1 && !game.projectiles.playerShots[0].echo);
+});
+
+test("ECHO fires the last recorded shot exactly once even when playback ends between frames", () => {
+  const { game, advance } = echoFlight();
+  advance(7980);
+  game.input.fire = true;
+  advance(20);
+  game.input.fire = false;
+  assert(game.activateEcho());
+  advance(7990, 50);
+  assert(game.projectiles.playerShots.length === 0);
+  advance(100, 50);
+  const shots = game.projectiles.playerShots;
+  assert(game.echo.ghost === null && shots.length === 1 && shots[0].echo);
+});
+
+test("ECHO replays EMP at its recorded center and does not redeploy gravity", () => {
+  const { game, advance } = echoFlight();
+  game.deployGravityField();
+  game.setWeapon(G.Weapon.EMP);
+  game.input.fire = true;
+  advance(20);
+  game.input.fire = false;
+  game.input.left = true;
+  advance(1200);
+  game.input.left = false;
+  advance(6780);
+  const target = new G.Enemy("shielder", 540, 390, 1, game.getScaling());
+  game.enemyManager.addEnemy(target);
+  game.projectiles.fireEnemyShot(540, 390, 600, 390, 0);
+  game.projectiles.fireEnemyShot(game.player.x, game.player.y - 60, 600, 390, 0);
+  assert(game.activateEcho());
+  advance(100);
+  assert(target.hp === target.maxHp - G.EMP_CONFIG.damage && target.isStunned);
+  assert(game.projectiles.enemyShots.length === 1);
+  assertClose(game.projectiles.enemyShots[0].x, game.player.x);
+  assert(game.gravityField === null && game.player.energy === game.player.energyMax);
+});
+
+test("endless keeps ECHO cooldown across waves but discards the replay and recording", () => {
+  const { game, advance } = echoFlight();
+  advance(8000);
+  assert(game.activateEcho());
+  advance(1000);
+  finishWave(game);
+  const cooldown = game.echo.cooldown;
+  game.chooseUpgrade(0);
+  assert(game.echo.ghost === null && game.echo.recorded === 0 && game.echo.remaining === 0);
+  assert(cooldown > 28 && game.echo.cooldown === cooldown && !game.activateEcho());
+  game.restart();
+  assert(game.echo.cooldown === 0 && !game.echo.ready);
+});
+
 test("every title and HUD text is present in both languages", () => {
   const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
   const keys = Array.from(html.matchAll(/data-i18n="([^"]+)"/g), match => match[1]);
+  keys.push(...["recording", "ready", "playing", "cooldown", "replay", "seconds", "progress"]
+    .map(id => "echo." + id));
   const translations = fs.readFileSync(path.join(jsDir, "i18n.js"), "utf8");
   for (const key of keys) {
     assert(translations.split('"' + key + '":').length === 3, key + " needs ja and en");

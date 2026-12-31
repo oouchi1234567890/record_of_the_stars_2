@@ -49,6 +49,12 @@
   const enemiesLeftEl = document.getElementById("enemiesLeft");
   const comboEl = document.getElementById("comboText");
   const gravityStatusEl = document.getElementById("gravityStatus");
+  const echoButton = document.getElementById("echoButton");
+  const echoStatus = document.getElementById("echoStatus");
+  const echoTime = document.getElementById("echoTime");
+  const echoProgress = document.getElementById("echoProgress");
+  const echoHead = document.getElementById("echoHead");
+  const echoAttacks = document.getElementById("echoAttacks");
   const bgmVolumeSlider = document.getElementById("bgmVolumeSlider");
   const bgmVolumeValueEl = document.getElementById("bgmVolumeValue");
   const volumeSlider = document.getElementById("battleVolumeSlider");
@@ -237,8 +243,49 @@
     });
   }
 
+  // 縦線は発射の時刻。再生時は記録を固定してカーソルだけを進める。
+  function syncEcho() {
+    const echo = game.echo;
+    const { duration, cooldown } = ECHO_CONFIG;
+    const state = echo.ghost ? "playing" : echo.ready ? "ready" :
+      echo.cooldown > duration - echo.recorded ? "cooldown" : "recording";
+    echoButton.disabled = !echo.ready || game.state !== GameState.PLAYING;
+    const label = I18n.t("echo." + state);
+    if (echoStatus.textContent !== label) {
+      echoButton.dataset.state = state;
+      echoStatus.textContent = label;
+      echoButton.title = I18n.t("instructions.echo");
+    }
+
+    let ratio = echo.recorded / duration;
+    let text = I18n.t("echo.replay");
+    if (state === "recording") {
+      text = I18n.t("echo.progress", { seconds: (Math.floor(echo.recorded * 10) / 10).toFixed(1) });
+    } else if (state !== "ready") {
+      const playing = state === "playing";
+      const time = playing ? echo.remaining : echo.cooldown;
+      ratio = 1 - time / (playing ? duration : cooldown);
+      text = I18n.t("echo.seconds", { seconds: (Math.ceil(time * 10) / 10).toFixed(1) });
+    }
+    if (echoTime.textContent !== text) echoTime.textContent = text;
+    const width = Math.round(184 * ratio);
+    echoProgress.setAttribute("width", width);
+    echoHead.setAttribute("x", Math.min(182, width));
+    let marks = "";
+    if (state !== "cooldown") {
+      const start = echo.playback?.start ?? echo.time - echo.recorded;
+      for (const shot of echo.playback?.attacks ?? echo.attacks) {
+        const x = Math.round(182 * (shot.time - start) / duration) + 1;
+        const h = shot.weapon === Weapon.EMP ? 8 : shot.weapon === Weapon.SPREAD ? 6 : 4;
+        marks += "M" + x + " " + (8 - h) + "v" + (2 * h);
+      }
+    }
+    echoAttacks.setAttribute("d", marks);
+  }
+
   // 毎フレームのHUD更新
   function syncHud() {
+    syncEcho();
     waveEl.textContent = String(game.waveInStage).padStart(2, "0");
     scoreEl.textContent = game.score;
     highScoreEl.textContent = game.highScore;
@@ -339,6 +386,7 @@
       if (event.code === "Digit3") game.setWeapon(Weapon.EMP);
       // 重力フィールド
       if (event.code === "KeyE") game.deployGravityField();
+      if (event.code === "KeyQ" && !event.repeat) game.activateEcho();
     }
 
     // 一時停止：Esc または P
@@ -373,6 +421,10 @@
   });
 
   // --- ボタン操作 ---
+  echoButton.addEventListener("click", () => {
+    game.activateEcho();
+    canvas.focus({ preventScroll: true });
+  });
   document
     .getElementById("pauseButton")
     .addEventListener("click", () => togglePauseWithBgm(false));

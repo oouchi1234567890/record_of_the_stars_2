@@ -284,6 +284,52 @@ canvas {
   color: #67e8f9;
 }
 
+.combat-stats {
+  display: grid;
+  grid-template-columns: 46% 54%;
+}
+
+.combat-stats h3 { letter-spacing: 0; }
+#comboText { font-size: 15px; line-height: 27px; }
+.mission-panel .mission-block { margin-bottom: 11px; padding-bottom: 10px; }
+.mission-panel .enemy-guide { margin-bottom: 0; padding-bottom: 0; }
+
+#echoButton {
+  width: 100%;
+  display: grid;
+  gap: 4px;
+  margin: 0 0 12px;
+  padding: 9px 11px;
+  font: inherit;
+  color: #a3d8e9;
+  background: linear-gradient(115deg, #102e40, #0b1c32);
+  border: 1px solid #33536a;
+  border-radius: 7px;
+  opacity: 1;
+}
+#echoButton[data-state="ready"], #echoButton[data-state="playing"] {
+  color: #8fffd3;
+  background: linear-gradient(115deg, #11453e, #092337);
+  border-color: #47cfa4;
+}
+#echoButton:enabled { cursor: pointer; box-shadow: 0 0 14px #48efae26; }
+#echoButton:enabled:hover, #echoButton:focus-visible { border-color: white; }
+.echo-heading, .echo-readout { display: flex; align-items: center; }
+.echo-heading { font: 700 14px "Segoe UI", sans-serif; letter-spacing: .19em; gap: 6px; }
+.echo-heading kbd {
+  margin-left: auto;
+  font: bold 12px/18px "Segoe UI", sans-serif;
+  width: 22px;
+  color: inherit;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+}
+#echoButton:enabled kbd { color: #062b31; background: #92ffcf; }
+.echo-track { width: 100%; height: 16px; }
+.echo-readout { justify-content: space-between; font-size: 12px; font-variant-numeric: tabular-nums; }
+#echoStatus { font-weight: bold; }
+#echoTime { color: #e4f8ff; }
+
 .skill-status {
   margin: 2px 0 0;
   color: #4ade80;

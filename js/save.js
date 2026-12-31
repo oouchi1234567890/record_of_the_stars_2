@@ -27,7 +27,10 @@ const StorySave = (() => {
     if (!record || record.version !== version) return null;
     const { name, difficulty, wave, score, coreHp, lives, weapon, upgrades, complete } = record;
     const lastWave = STORY_STAGES.length * WAVES_PER_STAGE;
+    // ECHO実装前のバージョン1には再充填時間がない。
+    const { echoCooldown = 0 } = record;
     if (
+      !Number.isFinite(echoCooldown) || echoCooldown < 0 || echoCooldown > ECHO_CONFIG.cooldown ||
       typeof name !== "string" || !name.trim() || name.length > 16 ||
       !Object.values(Difficulty).includes(difficulty) ||
       !Number.isInteger(wave) || wave < 1 || wave > lastWave ||
@@ -45,7 +48,7 @@ const StorySave = (() => {
     for (const id of upgrades) {
       if (!UPGRADE_POOL.some((option) => option.id === id)) return null;
     }
-    return { version, name, difficulty, wave, score, coreHp, lives, weapon, upgrades: [...upgrades], complete };
+    return { version, name, difficulty, wave, score, coreHp, lives, weapon, upgrades: [...upgrades], complete, echoCooldown };
   }
 
   function load() {

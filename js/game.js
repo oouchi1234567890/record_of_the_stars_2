@@ -18,6 +18,7 @@ class Game {
     this.saved = false;
 
     this.player = new Player();
+    this.echo = new EchoReplay(this.player);
     this.projectiles = new ProjectileManager();
     this.enemyManager = new EnemyManager(this.wave, this.getScaling());
 
@@ -94,6 +95,7 @@ class Game {
     this.player.reset();
     this.player.lives = record.lives;
     this.player.weapon = record.weapon;
+    this.echo = new EchoReplay(this.player, record.echoCooldown);
     this.gravityCooldownMax = GRAVITY_FIELD_CONFIG.cooldown;
     for (const id of record.upgrades) {
       UPGRADE_POOL.find((upgrade) => upgrade.id === id).apply(this);
@@ -164,6 +166,7 @@ class Game {
       score: this.score,
       coreHp: this.coreHp,
       lives: this.player.lives,
+      echoCooldown: this.echo.cooldown,
     };
   }
 
@@ -179,6 +182,7 @@ class Game {
 
   startNextWave() {
     this.wave += 1;
+    this.echo = new EchoReplay(this.player, this.echo.cooldown);
     this.resetView();
     this.projectiles.reset();
     this.enemyManager = new EnemyManager(this.wave, this.getScaling());
@@ -212,6 +216,16 @@ class Game {
 
   // ===== プレイヤーの行動 =====
 
+  activateEcho() {
+    if (this.state !== GameState.PLAYING) return false;
+    if (!this.echo.activate()) {
+      AudioFX.warning();
+      return false;
+    }
+    AudioFX.echo();
+    return true;
+  }
+
   tryFire(now) {
     const p = this.player;
     if (!p.canFire(now)) return;
@@ -221,9 +235,10 @@ class Game {
       return;
     }
 
+    p.spendEnergy(cost);
+    p.lastFireTime = now;
     if (p.weapon === Weapon.EMP) {
-      p.spendEnergy(cost);
-      p.lastFireTime = now;
+      this.echo.recordAttack({ weapon: p.weapon, x: p.x, y: p.y });
       this.fireEmp();
       return;
     }
@@ -240,38 +255,29 @@ class Game {
       angle = Math.atan2(p.facing.y, p.facing.x);
     }
 
-    const speed = PROJECTILE_CONFIG.player.speed * p.bulletSpeedMult;
-    p.spendEnergy(cost);
-    p.lastFireTime = now;
+    const attack = {
+      weapon: p.weapon, ...origin, angle,
+      speed: PROJECTILE_CONFIG.player.speed * p.bulletSpeedMult,
+    };
+    this.echo.recordAttack(attack);
+    this.fireVolley(attack);
+    if (p.weapon === Weapon.SPREAD) AudioFX.spread();
+    else AudioFX.shoot();
+  }
 
-    if (p.weapon === Weapon.SPREAD) {
-      const spreadAngle = PROJECTILE_CONFIG.spreadAngle;
-      this.projectiles.firePlayerShot(
-        origin.x,
-        origin.y,
-        angle - spreadAngle,
-        speed,
-      );
-      this.projectiles.firePlayerShot(origin.x, origin.y, angle, speed);
-      this.projectiles.firePlayerShot(
-        origin.x,
-        origin.y,
-        angle + spreadAngle,
-        speed,
-      );
-      AudioFX.spread();
-    } else {
-      this.projectiles.firePlayerShot(origin.x, origin.y, angle, speed);
-      AudioFX.shoot();
+  // 再生弾は当時の照準と弾速を使い、実機のエネルギーや連射間隔に干渉しない。
+  fireVolley({ weapon, x, y, angle, speed }, echo = false) {
+    const spread = weapon === Weapon.SPREAD ? 1 : 0;
+    for (let i = -spread; i <= spread; i++) {
+      this.projectiles.firePlayerShot(x, y, angle + i * PROJECTILE_CONFIG.spreadAngle, speed, echo);
     }
   }
 
-  fireEmp() {
-    const p = this.player;
-    this.view.emp(p.x, p.y);
-    this.projectiles.clearEnemyShotsWithin(p.x, p.y, EMP_CONFIG.radius);
+  fireEmp({ x, y } = this.player, echo = false) {
+    this.view.emp(x, y, echo);
+    this.projectiles.clearEnemyShotsWithin(x, y, EMP_CONFIG.radius);
     for (const enemy of this.enemyManager.aliveEnemies) {
-      if (distance(enemy.x, enemy.y, p.x, p.y) <= EMP_CONFIG.radius) {
+      if (distance(enemy.x, enemy.y, x, y) <= EMP_CONFIG.radius) {
         if (enemy.hit(EMP_CONFIG.damage)) {
           this.destroyEnemy(enemy);
         } else {
@@ -370,6 +376,10 @@ class Game {
 
     // プレイヤー
     this.player.update(deltaTime, this.input);
+    this.echo.update(deltaTime, this.player, (attack) => {
+      if (attack.weapon === Weapon.EMP) this.fireEmp(attack, true);
+      else this.fireVolley(attack, true);
+    });
     if (this.input.fire) this.tryFire(now);
 
     // 重力フィールド
