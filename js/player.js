@@ -9,7 +9,13 @@ class Player {
   }
 
   // ゲーム開始時の完全リセット（アップグレードも初期化）
-  reset() {
+  reset(ship = "shin") {
+    this.ship = Object.hasOwn(SHIP_TYPES, ship) ? ship : "shin";
+    const spec = SHIP_TYPES[this.ship];
+    this.speed = PLAYER_CONFIG.speed * spec.speed;
+    this.lastDelay = 0;
+    this.bitTime = 0;
+    this.bitCooldown = 0;
     this.x = CORE_CONFIG.x;
     this.y = CORE_CONFIG.y + 120;
     this.lives = PLAYER_CONFIG.initialLives;
@@ -23,7 +29,7 @@ class Player {
     this.weapon = Weapon.NORMAL;
 
     // エネルギー
-    this.energyMax = ENERGY_CONFIG.max;
+    this.energyMax = spec.energy;
     this.energy = this.energyMax;
     this.energyRegen = ENERGY_CONFIG.regenPerSec;
 
@@ -34,7 +40,7 @@ class Player {
 
     // アップグレードで変化するステータス
     this.bulletSpeedMult = 1.0;
-    this.fireInterval = PLAYER_CONFIG.fireInterval;
+    this.fireInterval = PLAYER_CONFIG.fireInterval / spec.rate;
   }
 
   get isInvincible() {
@@ -52,7 +58,7 @@ class Player {
   }
 
   canFire(now) {
-    return now - this.lastFireTime >= this.fireInterval;
+    return now - this.lastFireTime >= this.lastDelay;
   }
 
   // 機首の発射口
@@ -107,12 +113,12 @@ class Player {
     const dashing = this.isDashing;
     if (dashing) {
       this.dashTimer -= deltaTime;
-      const dashSpeed = PLAYER_CONFIG.speed * DASH_CONFIG.speedMultiplier;
+      const dashSpeed = this.speed * DASH_CONFIG.speedMultiplier;
       this.x += this.dashDir.x * dashSpeed * deltaTime;
       this.y += this.dashDir.y * dashSpeed * deltaTime;
     } else {
-      this.x += mx * PLAYER_CONFIG.speed * deltaTime;
-      this.y += my * PLAYER_CONFIG.speed * deltaTime;
+      this.x += mx * this.speed * deltaTime;
+      this.y += my * this.speed * deltaTime;
       if (gravity) {
         const dir = unitVector(this.x, this.y, gravity.x, gravity.y);
         this.x += dir.x * gravity.force * deltaTime;
@@ -168,11 +174,11 @@ class Player {
         ctx.lineTo(b.x - dir.y * side, b.y + dir.x * side);
       }
       ctx.globalAlpha = 0.32 * fade;
-      ctx.strokeStyle = "#008dff";
+      ctx.strokeStyle = SHIP_TYPES[this.ship].color;
       ctx.lineWidth = 7 * fade;
       ctx.stroke();
       ctx.globalAlpha = 0.86 * fade;
-      ctx.strokeStyle = "#74faff";
+      ctx.strokeStyle = "#f1ffff";
       ctx.lineWidth = 2 * fade;
       ctx.stroke();
     }
@@ -198,85 +204,9 @@ class Player {
       ctx.stroke();
     }
 
-    // 双発エンジンの噴射と左右対称の後退翼
-    const flicker = reducedMotion ? 1 : 1 + 0.09 * Math.sin(this.flightTime * 38);
-    const length = (4 + this.thrust * (reducedMotion ? 3 : 7)) * flicker;
-    for (const side of [-1, 1]) {
-      ctx.save();
-      ctx.scale(side, 1);
-      ctx.shadowColor = "#1accff";
-      ctx.shadowBlur = 8;
-      ctx.beginPath();
-      ctx.moveTo(2.8, 8);
-      ctx.lineTo(5, 8 + length);
-      ctx.lineTo(7.2, 8);
-      ctx.fillStyle = "#13dfff";
-      ctx.fill();
-      ctx.shadowBlur = 0;
-      ctx.beginPath();
-      ctx.moveTo(3.6, 8);
-      ctx.lineTo(5, 8 + length * 0.57);
-      ctx.lineTo(6.4, 8);
-      ctx.fillStyle = "#f1ffff";
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.moveTo(2, -6);
-      ctx.lineTo(11.5, 4);
-      ctx.lineTo(12, 9);
-      ctx.lineTo(7, 7);
-      ctx.lineTo(7, 9);
-      ctx.lineTo(3, 9);
-      ctx.lineTo(0, 3);
-      ctx.closePath();
-      ctx.strokeStyle = "#052445";
-      ctx.lineWidth = 2;
-      ctx.stroke();
-      ctx.fillStyle = "#21dbff";
-      ctx.fill();
-      ctx.beginPath();
-      ctx.moveTo(2, -6);
-      ctx.lineTo(11.5, 4);
-      ctx.lineTo(5, 1.5);
-      ctx.fillStyle = "#eafeff";
-      ctx.fill();
-      ctx.fillStyle = "#106598";
-      ctx.fillRect(3, 3, 4, 5);
-      ctx.fillStyle = "#aaffff";
-      ctx.fillRect(3.2, 8, 3.6, 1);
-      ctx.fillStyle = "#ffe4a2";
-      ctx.fillRect(9, 4.5, 2.5, 1.6);
-      ctx.restore();
-    }
-
-    // 白い機首と紺のキャノピー
-    ctx.beginPath();
-    ctx.moveTo(0, -this.radius);
-    ctx.lineTo(4, 0);
-    ctx.lineTo(0, 8);
-    ctx.lineTo(-4, 0);
-    ctx.closePath();
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = "#159fd6";
-    ctx.stroke();
-    ctx.fillStyle = "#f5ffff";
-    ctx.fill();
-    ctx.beginPath();
-    ctx.ellipse(0, -1.5, 2.15, 4.1, 0, 0, Math.PI * 2);
-    ctx.fillStyle = "#05254c";
-    ctx.fill();
-    ctx.fillStyle = "#78f6ff";
-    ctx.fillRect(-1.25, -3, 1.4, 3);
-
-    if (this.shotGlow > 0 && !reducedMotion) {
-      ctx.globalAlpha = this.shotGlow;
-      ctx.fillStyle = "#eeffff";
-      ctx.shadowColor = "#45f5ff";
-      ctx.shadowBlur = 7;
-      ctx.beginPath();
-      ctx.ellipse(0, -this.radius, 5, 1.7, 0, 0, Math.PI * 2);
-      ctx.fill();
-    }
+    drawShip(ctx, this.ship, {
+      thrust: this.thrust, time: this.flightTime, reduced: reducedMotion, flash: this.shotGlow,
+    });
     ctx.restore();
   }
 }

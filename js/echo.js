@@ -28,7 +28,8 @@ class EchoReplay {
 
   pose(player) {
     return {
-      time: this.time, x: player.x, y: player.y, facing: { ...player.facing },
+      time: this.time, ship: player.ship, bitTime: player.bitTime,
+      x: player.x, y: player.y, facing: { ...player.facing },
       thrust: player.thrust, dashing: player.isDashing,
     };
   }
@@ -80,7 +81,7 @@ class EchoReplay {
     while (replay.nextAttack < replay.attacks.length &&
            replay.attacks[replay.nextAttack].time <= cutoff + ECHO_EPSILON) {
       const attack = replay.attacks[replay.nextAttack++];
-      if (attack.weapon !== Weapon.EMP) replay.lastFlash = attack.time;
+      if (attack.weapon !== Weapon.EMP && attack.weapon !== Weapon.BIT) replay.lastFlash = attack.time;
       fire(attack);
     }
     if (this.remaining <= ECHO_EPSILON) {

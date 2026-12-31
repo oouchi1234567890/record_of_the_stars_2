@@ -75,12 +75,15 @@ class BattleView {
     this.drawSky(ctx);
     if (game.gravityField) this.drawField(ctx, game.gravityField);
     this.drawCore(ctx, game.coreHp);
+    if (game.barrier > 0) this.drawBarrier(ctx, game.barrier);
     for (const pulse of this.pulses) this.drawPulse(ctx, pulse);
     for (const burst of this.bursts) if (burst.age >= 0) this.drawBurst(ctx, burst);
     if (game.echo?.ghost) this.drawEcho(ctx, game.echo);
     // 煙や破片の手前に生きている敵・弾・自機を置く。
     game.enemyManager.draw(ctx, this.reduced);
+    game.ordnance.draw(ctx, this.reduced);
     game.projectiles.draw(ctx, this.reduced);
+    if (game.player.bitTime > 0) this.drawBits(ctx, game.player);
     game.player.draw(ctx, this.reduced);
     if (this.pilotHit > 0 && !this.reduced) {
       ctx.save();
@@ -95,10 +98,65 @@ class BattleView {
     }
   }
 
+  drawBarrier(ctx, remaining) {
+    const { radius, barrier } = SUPPORT_CONFIG;
+    ctx.save();
+    ctx.translate(CORE_CONFIG.x, CORE_CONFIG.y);
+    this.ring(ctx, radius, "#69ffd29c", 1.5);
+    // 外周の太い弧で残り時間を示す。
+    ctx.beginPath();
+    ctx.arc(0, 0, radius + 4, -Math.PI / 2, (2 * remaining / barrier - 0.5) * Math.PI);
+    ctx.strokeStyle = "#8dffdd";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    if (!this.reduced) ctx.rotate(this.time * 0.42);
+    for (let side = 0; side < 6; side++) {
+      ctx.rotate(Math.PI / 3);
+      ctx.beginPath();
+      ctx.moveTo(-16, -34);
+      ctx.lineTo(0, -39);
+      ctx.lineTo(16, -34);
+      ctx.strokeStyle = "#49ffb9";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  drawBits(ctx, pilot, echo = false) {
+    const tint = echo ? "#74ffc9" : "#da9eff";
+    ctx.save();
+    ctx.translate(pilot.x, pilot.y);
+    this.ring(ctx, BIT_CONFIG.radius, tint + "52", 1);
+    for (const bit of bitPositions(pilot)) {
+      ctx.save();
+      const x = bit.x - pilot.x;
+      const y = bit.y - pilot.y;
+      ctx.translate(x, y);
+      ctx.rotate(Math.atan2(y, x));
+      if (!this.reduced) this.glow(ctx, 14, tint + "7a");
+      ctx.beginPath();
+      ctx.moveTo(9, 0);
+      ctx.lineTo(-3, -6);
+      ctx.lineTo(-6, 0);
+      ctx.lineTo(-3, 6);
+      ctx.closePath();
+      ctx.fillStyle = echo ? "#174a49" : "#442178";
+      ctx.fill();
+      ctx.strokeStyle = tint;
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+      ctx.fillStyle = "#fffaff";
+      ctx.fillRect(-2, -1.5, 5, 3);
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
   drawEcho(ctx, echo) {
     const { x, y, facing, thrust, shotGlow, dashing } = echo.ghost;
     const age = ECHO_CONFIG.duration - echo.remaining;
-    const t = this.reduced ? 0 : age;
+    if (echo.ghost.bitTime > 0) this.drawBits(ctx, echo.ghost, true);
     const fade = this.reduced ? 1 : Math.min(1, echo.remaining / 0.35);
     ctx.save();
     ctx.translate(x, y);
@@ -112,61 +170,10 @@ class BattleView {
 
     ctx.globalAlpha = fade;
     this.glow(ctx, dashing && !this.reduced ? 34 : 24, "#26ffa749");
-    const rotation = Math.atan2(facing.y, facing.x) + Math.PI / 2;
-    ctx.rotate(rotation);
-    const jet = this.reduced ? 5 : (dashing ? 19 : 4 + 6 * thrust);
-    for (const side of [-5, 5]) {
-      ctx.fillStyle = "#58ffb9be";
-      ctx.beginPath();
-      ctx.moveTo(side - 2, 8);
-      ctx.lineTo(side, 8 + jet);
-      ctx.lineTo(side + 2, 8);
-      ctx.fill();
-      ctx.fillStyle = "#defff2";
-      ctx.fillRect(side - 1, 8, 2, 3);
-    }
-    if (shotGlow > 0 && !this.reduced) {
-      ctx.save();
-      ctx.translate(0, -PLAYER_CONFIG.radius);
-      ctx.globalAlpha = shotGlow * fade;
-      this.glow(ctx, 10, "#aaffdf");
-      ctx.restore();
-    }
-
-    // 実機の後退翼を透過する輪郭と走査線で表現。
-    ctx.beginPath();
-    ctx.moveTo(0, -PLAYER_CONFIG.radius);
-    ctx.lineTo(2, -6);
-    ctx.lineTo(12, 4);
-    ctx.lineTo(12, 9);
-    ctx.lineTo(5, 7);
-    ctx.lineTo(0, 9);
-    ctx.lineTo(-5, 7);
-    ctx.lineTo(-12, 9);
-    ctx.lineTo(-12, 4);
-    ctx.lineTo(-2, -6);
-    ctx.closePath();
-    ctx.fillStyle = "#25f19a7c";
-    ctx.fill();
-    ctx.lineJoin = "round";
-    ctx.lineWidth = 1.6;
-    ctx.strokeStyle = "#98ffd2";
-    ctx.stroke();
-    ctx.save();
-    ctx.clip();
-    ctx.rotate(-rotation);
-    ctx.fillStyle = "#cdffeaab";
-    for (let row = -16 + (t * 14) % 4; row < 16; row += 4) {
-      ctx.fillRect(-16, row, 32, 1.25);
-    }
-    ctx.restore();
-    ctx.beginPath();
-    ctx.ellipse(0, -1.5, 2.6, 5, 0, 0, Math.PI * 2);
-    ctx.fillStyle = "#063a3bd9";
-    ctx.fill();
-    ctx.strokeStyle = "#c6ffec";
-    ctx.lineWidth = 1;
-    ctx.stroke();
+    ctx.rotate(Math.atan2(facing.y, facing.x) + Math.PI / 2);
+    drawShip(ctx, echo.ghost.ship, {
+      echo: true, time: age, thrust, flash: shotGlow, reduced: this.reduced,
+    });
     ctx.restore();
 
     // ラベルは常に正立させ、画面端や中央コアの上に重ならない側に配置。

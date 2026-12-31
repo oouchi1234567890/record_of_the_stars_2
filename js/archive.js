@@ -90,6 +90,11 @@ const { openArchive, renderTransmission, renderReportMemories } = (() => {
     if (el) renderTransmission(el, id && CHRONICLE[id - 1], id);
     const links = screen.querySelector(".recovered");
     links.replaceChildren();
+    if (game.armory > game.initialArmory) {
+      const weapons = ADVANCED_WEAPONS.slice(game.initialArmory, game.armory)
+        .map(key => I18n.t("weapon." + key));
+      links.append(element("span", "gear-unlock", I18n.t("hangar.unlocked") + "　" + weapons.join(" / ")));
+    }
     for (const key of game.newMemories.filter(isFragment)) {
       const label = t("received") + "　" + code(key) + "　" + translated(CHRONICLE[key - 1].title);
       links.append(button("", label + "　›", () => openArchive(key)));

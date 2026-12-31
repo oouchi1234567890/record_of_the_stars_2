@@ -10,17 +10,29 @@
 
 Use the up and down arrows and Enter, or click an item. Switch between Japanese and English in the upper right.
 
-- **New Game** opens the prologue, The Light Returns. Enter your name, select a difficulty and launch. Clear the first wave to receive a transmission.
-- **Endless** starts defense immediately with the current settings.
+- **New Game** opens the prologue, The Light Returns. Enter your name, choose a difficulty and select your ship. Clear the first wave to receive a transmission.
+- **Endless** lets you choose a ship and try all six weapons from the first wave.
 - **Archive** lets you reread transmissions and memory fragments, meet the family and look up enemy tactics.
 - **Settings** adjusts the operator name, difficulty, music and effects volume.
 - **Continue** previews your story checkpoint before launch. Returning to the title from pause also lets you resume the exact moment you suspended within the same page.
+
+## Ship selection
+
+All three ships are available from the start. The game remembers your last choice for the next launch. Continue uses the ship in your story save. Older saves without a ship resume with SHIN-01.
+
+| Ship | Speed | Fire rate | Initial energy capacity | Role |
+| --- | ---: | ---: | ---: | --- |
+| SHIN-01 | 100% | 100% | 100 | Balanced cyan fighter with the original handling |
+| MIHO-02 | 90% | 100% | 100 | Emerald support ship that repairs and shields the core when deploying the gravity field |
+| KAKERU-03 | 120% | 125% | 80 | Fast orange fighter. Fire in short bursts to conserve energy for dashes |
+
+Speeds are relative to SHIN-01 before upgrades. Deploy the gravity field with **E** on MIHO-02 to restore up to 6 core HP. A barrier also protects the core from enemy bullets and drone contact for three seconds.
 
 ## Stages and saves
 
 The route travels from Earth to the Moon, Mars, Jupiter, Saturn and the Stellar Archive. Each of the six stages has five waves.
 
-- Choose an upgrade after waves 1–4. Face a different boss on wave 5 of each stage. The next stage starts with full core HP and lives. Score, weapon and upgrades carry over.
+- Choose an upgrade after waves 1–4. Face a different boss on wave 5 of each stage. The next stage starts with full core HP and lives. Your ship, score, weapon and upgrades carry over.
 - The game saves on launch, after each upgrade and on stage clear. Reloading or retrying with R while paused or after game over restarts the saved wave. Mid-wave enemy positions and shots are not stored.
 - One story slot lives in the current browser's `localStorage`. Use the same origin or local file path. Clearing site data removes the save. Retry failed saves from pause or the stage results screen.
 - After wave 30, Results shows the completed run. New Game requires confirmation to overwrite a save.
@@ -45,8 +57,9 @@ If records seem to be missing, keep your site data intact and check that you are
 
 In Story and Endless, the crystal records your last eight seconds of movement and attacks. When the mission panel shows **Ready**, press **Q** or click **ECHO**. Try firing a spread on the left flank, moving right, then activating ECHO when another formation arrives from the left.
 
-- The green hologram repeats your movement, dashes and successful attacks. Vertical marks on the timeline show when you fired. The white cursor tracks playback.
-- Normal and spread shots keep their original positions, angles and speeds. EMP repeats at its original center. ECHO does not retarget shots or deploy gravity fields.
+- A green hologram of your ship repeats your movement, dashes and attacks. Vertical marks on the timeline show when you fired. The white cursor tracks playback.
+- Normal, spread and Bit shots keep their original positions, angles and speeds. ECHO repeats the shots the Bits fired. Lasers follow their original lines and EMP repeats at its original center.
+- Missiles launch from the recorded position and direction, then seek current enemies. ECHO skips the gravity field and MIHO-02’s repair and barrier.
 - You retain control of your fighter. Replaying costs no energy. Enemies and shots pass through the hologram. Its attacks can destroy enemies and cancel incoming fire. Kills count toward your score and combo.
 - ECHO recharges in 30 seconds of battle time from activation. Each wave starts a fresh recording and ends any replay. The remaining cooldown carries over to the next wave and is included in story saves. Existing saves still work.
 
@@ -55,7 +68,7 @@ In Story and Endless, the crystal records your last eight seconds of movement an
 Each location has its own backdrop. Endless cycles through Earth, the Moon, Mars, Jupiter, Saturn and the Stellar Archive every five waves.
 
 - Twin trails show your dash path. A blue-white shield indicates invincibility.
-- Friendly plasma is cyan, incoming fire is amber. EMP releases a cyan electrical pulse. The outer arc of the violet gravity field shows its remaining duration.
+- Normal and spread shots are cyan, incoming fire is amber. EMP releases a cyan electrical pulse. The outer arc of the violet gravity field shows its remaining duration.
 - The ring around the core shows its health. At 25% or below, the crystal turns red and the mission panel displays a critical alert.
 - Enable **Reduce battle motion and flashes** in Settings to reduce background movement, trails and flashes. It follows the operating system's reduced-motion preference until you choose a setting.
 
@@ -74,14 +87,29 @@ Supported browsers: the latest versions of Google Chrome, Microsoft Edge, and Fi
 | Action                 | Key                              | Energy Cost                  |
 | ---------------------- | -------------------------------- | ---------------------------- |
 | Move in all directions | WASD or Arrow keys               | -                            |
-| Fire (hold to repeat)  | Space                            | Normal 2 / Spread 8 / EMP 30 |
+| Fire (hold to repeat)  | Space                            | See weapons below            |
 | Dash                   | Shift                            | 15                           |
-| Switch weapons         | 1 (Normal), 2 (Spread), 3 (EMP)  | -                            |
+| Switch weapons         | 1–6 or weapon buttons            | -                            |
 | Deploy gravity field   | E                                | - (10-second cooldown)       |
 | Replay last 8 seconds  | Q or ECHO button                 | - (30-second cooldown)       |
 | Pause / Resume         | Esc or P                         | -                            |
 | Select menu item       | Enter (title screen)             | -                            |
 | Retry                  | R (game over or paused)          | -                            |
+
+## Weapons and unlocks
+
+Select a weapon with a number key or weapon button, then press **Space** to fire or deploy it. In Story, collecting Archive records unlocks weapons. Even if you miss special drone fragments, clearing Earth and the Moon will unlock the last two weapons.
+
+| Key | Weapon | Energy | Story unlock | How to use it |
+| --- | --- | ---: | --- | --- |
+| 1 | Normal | 2 | Start | Low cost leaves energy for dashes |
+| 2 | Spread | 8 | Start | Fires in three directions. Get close to hit one target with multiple shots |
+| 3 | EMP | 30 | Start | Clears nearby bullets and damages nearby enemies |
+| 4 | Laser | 12 | 1 record | Pierces enemies in a straight line. Line up a formation before firing |
+| 5 | Homing missiles | 18 | 3 records or clearing Earth (No. 003) | Launches three missiles in a fan to track up to three targets |
+| 6 | Bits | 32 | 6 records or clearing the Moon (No. 006) | Two helpers orbit your ship and fire automatically for six seconds |
+
+Bits cost energy once per deployment. Switch to another weapon to fire alongside them. They deactivate at the end of the wave. Jamming pauses Bit fire and causes missiles inside the affected area to fly straight.
 
 ## Gameplay Overview
 
@@ -89,7 +117,7 @@ Supported browsers: the latest versions of Google Chrome, Microsoft Edge, and Fi
 - A wave ends when no active or incoming drones remain. Choose one of three upgrades after regular waves.
 - The game ends if the core's HP reaches zero or the fighter runs out of lives.
 - Firing and dashing consume the same energy reserve. Careful energy management is essential for survival.
-- Shots lock onto the nearest target. If there is no target or a Jammer disrupts your aim, shots travel in the direction your fighter faces.
+- Normal shots, spread shots and lasers lock onto the nearest target. If there is no target or a Jammer disrupts your aim, shots travel in the direction your fighter faces.
 - The gravity field lasts five seconds and bends the trajectories of enemy shots within its range outward.
 - EMP damages nearby enemies, clears bullets and briefly stuns surviving drones. It cannot stop a boss’s main weapon.
 - Defeating enemies in quick succession increases the combo multiplier.
@@ -144,6 +172,7 @@ record_of_the_stars_2/
 │  ├─ encounter.css
 │  ├─ archive.css
 │  ├─ catalog.css
+│  ├─ hangar.css
 │  └─ title.css
 ├─ js/
 │  ├─ i18n.js
@@ -153,6 +182,10 @@ record_of_the_stars_2/
 │  ├─ battle-view.js
 │  ├─ echo.js
 │  ├─ player.js
+│  ├─ loadout.js
+│  ├─ hangar.js
+│  ├─ ship-art.js
+│  ├─ ordnance.js
 │  ├─ enemy.js
 │  ├─ special-enemy.js
 │  ├─ boss.js
@@ -191,6 +224,8 @@ record_of_the_stars_2/
 │  ├─ special-enemy-test.js
 │  ├─ boss-test.js
 │  ├─ memory-test.js
+│  ├─ loadout-test.js
+│  ├─ ordnance-test.js
 │  └─ chronicle-test.js
 ├─ README.md
 ├─ README.en.md
@@ -203,7 +238,7 @@ record_of_the_stars_2/
 node tests/logic-test.js
 ```
 
-The automated tests mock browser APIs such as Canvas and `localStorage` and verify energy consumption, combo multipliers, special drones, boss battles, the gravity field, core HP, wave progression, ECHO playback and cooldown, and compatibility with earlier saves. They also check dialogue data and how the game saves and restores the collection.
+The automated tests mock browser APIs such as Canvas and `localStorage` and verify energy consumption, combo multipliers, special drones, boss battles, the gravity field, core HP, wave progression, ECHO playback and cooldown, and compatibility with earlier saves. They also check dialogue data, collection persistence, ship performance, weapon unlocks and attacks.
 
 ## Assets
 

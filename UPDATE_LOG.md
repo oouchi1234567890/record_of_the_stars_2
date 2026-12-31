@@ -1,5 +1,12 @@
 # Update Log
 
+## Hoshi no Kiroku 2 · Phase 7
+
+- Added three ships to New Game and Endless. Choose SHIN-01 for balanced handling, MIHO-02 for core repairs and a barrier, or KAKERU-03 for speed and rapid fire.
+- Added piercing lasers, homing missiles and orbiting Bits on keys 4–6. Story unlocks them through Archive records or stage clears. Endless makes all six weapons available immediately.
+- Extended ECHO to replay the selected ship and its new attacks. Missiles seek current enemies after launch, and Bits replay the shots they fired.
+- Remembered the last ship choice and saved the ship in story checkpoints. Earlier saves resume with SHIN-01. Added tests for ships, weapon unlocks and combat.
+
 ## Hoshi no Kiroku 2 · Phase 6
 
 - Added family conversations to the prologue and wave results. Players can go back and forth through the dialogue or launch and choose upgrades immediately.

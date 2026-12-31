@@ -10,6 +10,7 @@ class Game {
 
     this.state = GameState.TITLE;
     this.newMemories = [];
+    this.armory = ADVANCED_WEAPONS.length;
     this.difficulty = loadDifficulty();
     this.score = 0;
     this.highScore = loadHighScore();
@@ -18,6 +19,8 @@ class Game {
     this.checkpoint = null;
     this.saved = false;
 
+    this.ordnance = new Ordnance();
+    this.barrier = 0;
     this.player = new Player();
     this.echo = new EchoReplay(this.player);
     this.projectiles = new ProjectileManager();
@@ -76,12 +79,12 @@ class Game {
     return this.story ? (this.wave - 1) % WAVES_PER_STAGE + 1 : this.wave;
   }
 
-  startNewGame({ story = false, name = "GUEST" } = {}) {
+  startNewGame({ story = false, name = "GUEST", ship = "shin" } = {}) {
     this.story = story;
     this.saved = false;
     this.checkpoint = null;
     this.beginWave({
-      version: 1, name, difficulty: this.difficulty, wave: 1, score: 0,
+      version: 1, name, ship, difficulty: this.difficulty, wave: 1, score: 0,
       coreHp: CORE_CONFIG.maxHp, lives: PLAYER_CONFIG.initialLives,
       weapon: Weapon.NORMAL, upgrades: [], complete: false,
     }, story);
@@ -93,7 +96,7 @@ class Game {
     this.wave = record.wave;
     this.difficulty = record.difficulty;
     this.coreHp = record.coreHp;
-    this.player.reset();
+    this.player.reset(record.ship);
     this.player.lives = record.lives;
     this.player.weapon = record.weapon;
     this.echo = new EchoReplay(this.player, record.echoCooldown);
@@ -129,7 +132,7 @@ class Game {
   }
 
   restart() {
-    if (!this.story) this.startNewGame();
+    if (!this.story) this.startNewGame({ ship: this.player.ship });
     else if (!this.checkpoint.complete) this.beginWave(this.checkpoint);
   }
 
@@ -177,7 +180,12 @@ class Game {
   }
 
   resetView() {
+    this.ordnance = new Ordnance();
+    this.barrier = 0;
+    this.player.bitTime = this.player.bitCooldown = 0;
     this.newMemories = [];
+    this.armory = armoryLevel(this.story, this.player.weapon);
+    this.initialArmory = this.armory;
     // エンドレスも5ウェーブごとに航路を巡る。敵の生成と難易度は独立。
     const index = (this.stageNumber - 1) % STORY_STAGES.length;
     this.view.reset(STORY_STAGES[index].id);
@@ -185,8 +193,8 @@ class Game {
 
   startNextWave() {
     this.wave += 1;
-    this.echo = new EchoReplay(this.player, this.echo.cooldown);
     this.resetView();
+    this.echo = new EchoReplay(this.player, this.echo.cooldown);
     this.projectiles.reset();
     this.enemyManager = new EnemyManager(this.wave, this.getScaling());
     this.gravityField = null;
@@ -231,7 +239,7 @@ class Game {
 
   tryFire(now) {
     const p = this.player;
-    if (!p.canFire(now)) return;
+    if (!p.canFire(now) || (p.weapon === Weapon.BIT && p.bitTime > 0)) return;
     const cost = ENERGY_CONFIG.costs[p.weapon];
     if (p.energy < cost) {
       AudioFX.warning();
@@ -240,6 +248,14 @@ class Game {
 
     p.spendEnergy(cost);
     p.lastFireTime = now;
+    const delay = p.weapon === Weapon.LASER ? 2.5 : p.weapon === Weapon.MISSILE ? 4 : 1;
+    p.lastDelay = p.fireInterval * delay;
+    if (p.weapon === Weapon.BIT) {
+      p.bitTime = BIT_CONFIG.duration;
+      p.bitCooldown = 0;
+      AudioFX.bit();
+      return;
+    }
     if (p.weapon === Weapon.EMP) {
       this.echo.recordAttack({ weapon: p.weapon, x: p.x, y: p.y });
       this.fireEmp();
@@ -264,15 +280,38 @@ class Game {
     };
     this.echo.recordAttack(attack);
     this.fireVolley(attack);
-    if (p.weapon === Weapon.SPREAD) AudioFX.spread();
+    if (p.weapon === Weapon.LASER) AudioFX.laser();
+    else if (p.weapon === Weapon.MISSILE) AudioFX.missile();
+    else if (p.weapon === Weapon.SPREAD) AudioFX.spread();
     else AudioFX.shoot();
   }
 
   // 再生弾は当時の照準と弾速を使い、実機のエネルギーや連射間隔に干渉しない。
-  fireVolley({ weapon, x, y, angle, speed }, echo = false) {
+  fireVolley(attack, echo = false) {
+    const { weapon, x, y, angle, speed } = attack;
+    if (weapon === Weapon.LASER) return this.ordnance.laser(this, attack, echo);
+    if (weapon === Weapon.MISSILE) return this.ordnance.missiles(this, attack, echo);
     const spread = weapon === Weapon.SPREAD ? 1 : 0;
     for (let i = -spread; i <= spread; i++) {
-      this.projectiles.firePlayerShot(x, y, angle + i * PROJECTILE_CONFIG.spreadAngle, speed, echo);
+      this.projectiles.firePlayerShot(x, y, angle + i * PROJECTILE_CONFIG.spreadAngle, speed, echo, weapon);
+    }
+  }
+
+  // ビットは武器の切替後も作動。ECHOには実際に撃った弾の発射位置と方向を残す。
+  updateBits(dt) {
+    const p = this.player;
+    if (p.bitTime <= 0) return;
+    p.bitTime = Math.max(0, p.bitTime - dt);
+    p.bitCooldown = Math.max(0, p.bitCooldown - dt);
+    if (!p.bitTime || p.bitCooldown > 0 || this.isJammed(p.x, p.y)) return;
+    for (const origin of bitPositions(p)) {
+      const target = this.findNearestEnemy(origin.x, origin.y);
+      if (!target) continue;
+      const angle = Math.atan2(target.y - origin.y, target.x - origin.x);
+      const attack = { weapon: Weapon.BIT, ...origin, angle, speed: BIT_CONFIG.speed };
+      this.echo.recordAttack(attack);
+      this.fireVolley(attack);
+      p.bitCooldown = BIT_CONFIG.interval;
     }
   }
 
@@ -314,13 +353,21 @@ class Game {
       timer: GRAVITY_FIELD_CONFIG.duration,
     };
     this.gravityCooldown = this.gravityCooldownMax;
+    if (this.player.ship === "miho") {
+      this.barrier = SUPPORT_CONFIG.barrier;
+      this.coreHp = Math.min(CORE_CONFIG.maxHp, this.coreHp + SUPPORT_CONFIG.repair);
+    }
     AudioFX.gravity();
   }
 
+  canEquip(weapon) {
+    return Object.values(Weapon).includes(weapon) && ADVANCED_WEAPONS.indexOf(weapon) < this.armory;
+  }
+
   setWeapon(weapon) {
-    if (Object.values(Weapon).includes(weapon)) {
-      this.player.weapon = weapon;
-    }
+    if (!this.canEquip(weapon)) return false;
+    this.player.weapon = weapon;
+    return true;
   }
 
   isJammed(x, y) {
@@ -353,7 +400,10 @@ class Game {
   // ===== 敵・コア関連 =====
 
   remember(id) {
-    if (id && MemoryLog.unlock(id)) this.newMemories.push(id);
+    if (id && MemoryLog.unlock(id)) {
+      this.newMemories.push(id);
+      this.armory = Math.max(this.armory, armoryLevel(this.story));
+    }
   }
 
   destroyEnemy(enemy, awardScore = true) {
@@ -387,6 +437,11 @@ class Game {
   }
 
   onEnemyReachedCore(enemy) {
+    if (this.barrier > 0) {
+      this.view.burst(enemy.x, enemy.y, "#79ffcb", "clash");
+      AudioFX.shotClash();
+      return;
+    }
     this.coreHp = Math.max(0, this.coreHp - enemy.coreDamage);
     this.view.burst(enemy.x, enemy.y, "#ff955f", "core");
     AudioFX.coreDamage();
@@ -405,6 +460,8 @@ class Game {
   update(deltaTime, now) {
     if (this.state !== GameState.PLAYING) return;
     this.view.update(deltaTime);
+    this.ordnance.update(deltaTime);
+    this.barrier = Math.max(0, this.barrier - deltaTime);
 
     // プレイヤー
     const boss = this.enemyManager.boss;
@@ -416,11 +473,13 @@ class Game {
     }
     this.player.update(deltaTime, this.input, boss?.gravity);
     this.echo.update(deltaTime, this.player, (attack) => {
+      if (boss?.dead) return;
       if (attack.weapon === Weapon.EMP) this.fireEmp(attack, true);
       else this.fireVolley(attack, true);
     });
     if (this.input.fire && !boss?.dead) this.tryFire(now);
     if (boss?.dead) return;
+    this.updateBits(deltaTime);
 
     // 重力フィールド
     if (this.gravityCooldown > 0) {
@@ -529,6 +588,13 @@ class Game {
     // 敵の弾 × 自機
     for (const shot of this.projectiles.enemyShots) {
       if (shot.dead) continue;
+      if (this.barrier > 0 && distance(shot.x, shot.y, CORE_CONFIG.x, CORE_CONFIG.y)
+          <= SUPPORT_CONFIG.radius + shot.radius) {
+        shot.dead = true;
+        this.view.burst(shot.x, shot.y, "#79ffcb", "clash");
+        AudioFX.shotClash();
+        continue;
+      }
       if (circlesCollide(shot, this.player)) {
         shot.dead = true;
         this.hitPlayer();

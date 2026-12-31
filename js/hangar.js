@@ -1,0 +1,124 @@
+// 星のきろく2 — 出撃機体と追加武装の案内
+// Copyright (c) 2026 Shinsuke Oouchi. See ../LICENSE.md.
+
+const SHIP_KEY = "hoshiNoKiroku2Ship";
+
+function gearHint(weapon) {
+  const key = { laser: "unlockLaser", missile: "unlockMissile", bit: "unlockBit" };
+  return I18n.t("hangar." + key[weapon]);
+}
+
+function createHangar() {
+  const choices = document.getElementById("shipChoices");
+  const guide = document.getElementById("armoryGuide");
+  const selector = document.getElementById("hangar");
+  const t = key => I18n.t("hangar." + key);
+  let ship;
+
+  function node(tag, text) {
+    const el = document.createElement(tag);
+    if (text) el.textContent = text;
+    return el;
+  }
+
+  function select(id) {
+    ship = id;
+    const spec = SHIP_TYPES[id];
+    selector.style.setProperty("--ship-color", spec.color);
+    for (const button of choices.children) {
+      button.setAttribute("aria-pressed", button.dataset.ship === id);
+    }
+    const stats = document.getElementById("shipStats");
+    stats.replaceChildren();
+    for (const key of ["speed", "rate", "energy"]) {
+      const value = key === "energy" ? spec.energy : Math.round(spec[key] * 100) + "%";
+      const stat = node("span", t(key));
+      stat.append(node("b", String(value)));
+      stats.append(stat);
+    }
+    document.getElementById("shipSpecial").textContent = t(id + "Info");
+  }
+
+  function open(story) {
+    const saved = readSetting(SHIP_KEY);
+    choices.replaceChildren();
+    for (const [id, spec] of Object.entries(SHIP_TYPES)) {
+      const button = node("button");
+      button.type = "button";
+      button.dataset.ship = id;
+      button.style.setProperty("--accent", spec.color);
+      const canvas = node("canvas");
+      canvas.width = 450;
+      canvas.height = 324;
+      canvas.setAttribute("aria-hidden", "true");
+      const ctx = canvas.getContext("2d");
+      ctx.translate(canvas.width / 2, canvas.height * 0.47);
+      ctx.scale(canvas.height / 34, canvas.height / 34);
+      drawShip(ctx, id, { preview: true, reduced: true });
+      button.append(canvas, node("b", spec.name), node("span", t(id)));
+      button.addEventListener("click", () => select(id));
+      choices.append(button);
+    }
+    select(Object.hasOwn(SHIP_TYPES, saved) ? saved : "shin");
+    const level = armoryLevel(story);
+    document.getElementById("gearCount").textContent = story
+      ? I18n.t("hangar.progress", { n: MemoryLog.count }) : t("free");
+    guide.replaceChildren();
+    ADVANCED_WEAPONS.forEach((weapon, index) => {
+      const row = node("div");
+      const ready = index < level;
+      row.className = ready ? "equipped" : "locked";
+      row.append(node("b", I18n.t("weapon." + weapon)), node("span", t(weapon)),
+        node("small", ready ? "✓ " + t("active") : gearHint(weapon)));
+      guide.append(row);
+    });
+  }
+
+  choices.addEventListener("keydown", event => {
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    const ships = Object.keys(SHIP_TYPES);
+    select(ships[(ships.indexOf(ship) + step + ships.length) % ships.length]);
+    choices.querySelector('[aria-pressed="true"]').focus();
+  });
+  return {
+    open,
+    confirmSelection() {
+      writeSetting(SHIP_KEY, ship);
+      return ship;
+    },
+  };
+}
+
+function renderLoadout(game, buttons) {
+  const display = document.getElementById("shipDisplay");
+  const spec = SHIP_TYPES[game.player.ship];
+  display.style.color = spec.color;
+  display.textContent = spec.name;
+  for (const button of buttons) {
+    const weapon = button.dataset.weapon;
+    const index = ADVANCED_WEAPONS.indexOf(weapon);
+    if (index < 0) continue;
+    button.disabled = !game.canEquip(weapon);
+    button.querySelector("em").textContent = button.disabled
+      ? I18n.t("hangar.required", { n: [1, 3, 6][index] })
+      : I18n.t("weapon.price", { cost: ENERGY_CONFIG.costs[weapon] });
+    button.title = button.disabled ? gearHint(weapon) : I18n.t("instructions." + weapon);
+  }
+}
+
+function syncSupport(game) {
+  const status = document.getElementById("supportStatus");
+  const active = [];
+  if (game.barrier > 0) active.push(I18n.t("hangar.shield", { s: game.barrier.toFixed(1) }));
+  if (game.player.bitTime > 0) active.push(I18n.t("hangar.bits", { s: game.player.bitTime.toFixed(1) }));
+  const fallback = game.player.ship === "miho" ? I18n.t("hangar.help")
+    : game.player.ship === "kakeru" ? I18n.t("hangar.boost") : "";
+  const text = active.join("　") || fallback;
+  if (status.textContent !== text) {
+    status.textContent = text;
+    status.hidden = !text;
+    status.classList.toggle("support-on", active.length > 0);
+  }
+}

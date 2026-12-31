@@ -59,6 +59,9 @@ for (const file of [
   "collision.js",
   "audio.js",
   "projectile.js",
+  "loadout.js",
+  "ship-art.js",
+  "ordnance.js",
   "player.js",
   "enemy.js",
   "special-enemy.js",
@@ -78,7 +81,7 @@ for (const file of [
 }
 
 const G = vm.runInContext(
-  "({ I18n, Game, Enemy, Boss, BOSS_TYPES, SpecialEnemy, SPECIAL_ENEMIES, beamHits, GameState, Weapon, CORE_CONFIG, ENEMY_CONFIG, EMP_CONFIG, PLAYER_CONFIG, UPGRADE_POOL, CORE_HP_BONUS_RATE, buildWave, loadVolume, saveVolume, loadBgmVolume, saveBgmVolume, STORY_STAGES, WAVES_PER_STAGE, buildStoryWave, StorySave, FAMILY, CHRONICLE, PROLOGUE_CALL, MemoryLog, chapterEntry, fragmentEntry })",
+  "({ I18n, Game, Ordnance, SHIP_TYPES, BIT_CONFIG, SUPPORT_CONFIG, ENERGY_CONFIG, armoryLevel, Enemy, Boss, BOSS_TYPES, SpecialEnemy, SPECIAL_ENEMIES, beamHits, GameState, Weapon, CORE_CONFIG, ENEMY_CONFIG, EMP_CONFIG, PLAYER_CONFIG, UPGRADE_POOL, CORE_HP_BONUS_RATE, buildWave, loadVolume, saveVolume, loadBgmVolume, saveBgmVolume, STORY_STAGES, WAVES_PER_STAGE, buildStoryWave, StorySave, FAMILY, CHRONICLE, PROLOGUE_CALL, MemoryLog, chapterEntry, fragmentEntry })",
   sandbox
 );
 
@@ -106,6 +109,8 @@ function assertClose(actual, expected, epsilon = 0.001, message = "") {
     throw new Error(`${message} expected=${expected} actual=${actual}`);
   }
 }
+
+require("./loadout-test.js")({ G, test, assert, newGame, assertClose, storage });
 
 require("./chronicle-test.js")({ G, test, assert, newGame, startStory, finishWave, storage });
 
@@ -887,6 +892,8 @@ test("endless keeps ECHO cooldown across waves but discards the replay and recor
 });
 
 require("./special-enemy-test.js")({ G, test, assert, newGame, assertClose });
+
+require("./ordnance-test.js")({ G, test, assert, newGame, assertClose });
 
 require("./boss-test.js")({ G, test, assert, newGame, assertClose });
 

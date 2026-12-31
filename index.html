@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="css/encounter.css" />
     <link rel="stylesheet" href="css/archive.css" />
     <link rel="stylesheet" href="css/catalog.css" />
+    <link rel="stylesheet" href="css/hangar.css" />
   </head>
   <body>
     <div class="app">
@@ -114,14 +115,31 @@
               <button class="panel-action" type="button" id="resumeEndless" data-i18n="save.resumeEndless"></button>
             </div>
 
-            <div data-panel="mission">
+            <div data-panel="mission" class="mission-story">
               <p data-i18n="story.body1"></p>
               <blockquote data-i18n="story.signal"></blockquote>
               <p data-i18n="story.objective"></p>
               <div id="prologueCall" class="transmission"></div>
             </div>
 
-            <div data-panel="mission settings" class="pilot-options">
+            <section id="hangar" data-panel="mission endless" aria-labelledby="hangarTitle">
+              <div class="hangar-heading">
+                <h3 id="hangarTitle" data-i18n="hangar.title"></h3>
+                <span>SELECT SHIP</span>
+              </div>
+              <div id="shipChoices"></div>
+              <div id="shipInfo" aria-live="polite">
+                <div id="shipStats"></div>
+                <p id="shipSpecial"></p>
+              </div>
+              <div class="armory-heading">
+                <b data-i18n="hangar.gear"></b>
+                <span id="gearCount"></span>
+              </div>
+              <div id="armoryGuide"></div>
+            </section>
+
+            <div data-panel="mission endless settings" class="pilot-options">
               <label><span data-i18n="title.operatorName">オペレーター名</span>
                 <input id="operatorNameInput" type="text" maxlength="16" placeholder="GUEST" autocomplete="nickname"/>
               </label>
@@ -156,6 +174,9 @@
                 <dt>WASD / ↑ ← ↓ →</dt><dd data-i18n="instructions.move"></dd>
                 <dt>Space</dt><dd data-i18n="instructions.fire"></dd>
                 <dt>1 / 2 / 3</dt><dd data-i18n="instructions.weapon"></dd>
+                <dt>4</dt><dd data-i18n="instructions.laser"></dd>
+                <dt>5</dt><dd data-i18n="instructions.missile"></dd>
+                <dt>6</dt><dd data-i18n="instructions.bit"></dd>
                 <dt>Shift</dt><dd data-i18n="instructions.dash"></dd>
                 <dt>E</dt><dd data-i18n="instructions.gravity"></dd>
                 <dt>Q</dt><dd data-i18n="instructions.echo"></dd>
@@ -169,12 +190,13 @@
                 <p data-i18n="boss.weak"></p>
               </details>
             </div>
-            <div data-panel="mission">
+            <div data-panel="mission endless" class="launch-panel">
               <label id="overwriteLabel" hidden>
                 <input type="checkbox" id="replaceSave" />
                 <span data-i18n="save.replace"></span>
               </label>
-              <p class="note" data-i18n="save.hint"></p>
+              <p class="note" data-panel="mission" data-i18n="save.hint"></p>
+              <p class="note" data-panel="endless" data-i18n="hangar.endless"></p>
               <button class="panel-action" type="submit" id="startButton" data-i18n="action.start">出撃する</button>
             </div>
             <button class="panel-action" type="submit" data-panel="settings controls" data-i18n="action.back">タイトルに戻る</button>
@@ -382,7 +404,9 @@
 
           <!-- 右側：ミッション情報欄 -->
           <aside class="mission-panel">
-            <h2 data-i18n="mission.title">ミッション情報</h2>
+            <h2 class="pilot-heading"><span data-i18n="mission.title">ミッション情報</span>
+              <span id="shipDisplay"></span>
+            </h2>
             <p class="operator-line">
               <span data-i18n="mission.operator">オペレーター：</span
               ><strong id="operatorNameDisplay">guest</strong>
@@ -444,6 +468,7 @@
               </p>
             </div>
 
+            <p id="supportStatus" hidden></p>
             <div id="enemyGuide" class="mission-block enemy-guide">
               <h3 data-i18n="mission.enemyTypes"></h3>
               <ul id="enemyRoster"></ul>
@@ -471,6 +496,15 @@
           <button class="weapon-btn" data-weapon="emp">
             <span data-i18n="weapon.emp">[3] EMP</span>
             <em data-i18n="weapon.cost30">消費30</em>
+          </button>
+          <button class="weapon-btn" data-weapon="laser">
+            <span data-i18n="weapon.laser"></span><em></em>
+          </button>
+          <button class="weapon-btn" data-weapon="missile">
+            <span data-i18n="weapon.missile"></span><em></em>
+          </button>
+          <button class="weapon-btn" data-weapon="bit">
+            <span data-i18n="weapon.bit"></span><em></em>
           </button>
           <span class="weapon-hint" data-i18n="weapon.hint"
             >[Shift] ダッシュ 消費15　[E] 重力フィールド</span
@@ -551,6 +585,9 @@
     <script src="js/collision.js"></script>
     <script src="js/audio.js"></script>
     <script src="js/projectile.js"></script>
+    <script src="js/loadout.js"></script>
+    <script src="js/ship-art.js"></script>
+    <script src="js/ordnance.js"></script>
     <script src="js/player.js"></script>
     <script src="js/enemy.js"></script>
     <script src="js/special-enemy.js"></script>
@@ -567,6 +604,7 @@
     <script src="js/story-ui.js"></script>
     <script src="js/catalog.js"></script>
     <script src="js/archive.js"></script>
+    <script src="js/hangar.js"></script>
     <script src="js/title.js"></script>
     <script src="js/encounter-ui.js"></script>
     <script src="js/main.js"></script>

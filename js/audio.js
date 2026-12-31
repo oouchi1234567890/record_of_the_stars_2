@@ -80,6 +80,19 @@ const AudioFX = (function () {
       tone({ startFreq: 659, endFreq: 659, duration: 0.055, type: "square", gain: 0.04, delay: 0.035 });
       tone({ startFreq: 784, endFreq: 700, duration: 0.07, type: "square", gain: 0.035, delay: 0.07 });
     },
+    laser() {
+      tone({ startFreq: 2450, endFreq: 165, duration: 0.25, type: "sawtooth", gain: 0.043 });
+      tone({ startFreq: 960, endFreq: 440, duration: 0.19, type: "sine", gain: 0.08 });
+    },
+    missile() {
+      for (const delay of [0, 0.04, 0.08]) {
+        tone({ startFreq: 245, endFreq: 62, duration: 0.27, type: "sawtooth", gain: 0.044, delay });
+      }
+    },
+    bit() {
+      tone({ startFreq: 410, endFreq: 1740, duration: 0.2, type: "sine", gain: 0.09 });
+      tone({ startFreq: 590, endFreq: 1920, duration: 0.2, type: "triangle", gain: 0.065, delay: 0.08 });
+    },
     // 敵弾：自機より低い8ビット風レーザー音
     enemyShoot() {
       const now = Date.now();

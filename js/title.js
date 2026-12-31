@@ -12,6 +12,7 @@ function createTitleScreen({ start, resume, load }) {
   const difficulty = document.getElementById("difficultySelect");
   const archive = document.getElementById("archiveDialog");
   const fullscreen = document.getElementById("fullscreenButton");
+  const hangar = createHangar();
   const replace = document.getElementById("replaceSave");
   const warning = document.getElementById("saveWarning");
   const resumeEndless = document.getElementById("resumeEndless");
@@ -57,6 +58,8 @@ function createTitleScreen({ start, resume, load }) {
   function openPanel(panel, kicker, key) {
     replace.required = false;
     replace.checked = false;
+    document.getElementById("overwriteLabel").hidden = true;
+    if (panel === "mission" || panel === "endless") hangar.open(panel === "mission");
     if (panel === "mission") {
       const status = refresh();
       replace.required = !["empty", "unavailable"].includes(status);
@@ -76,7 +79,7 @@ function createTitleScreen({ start, resume, load }) {
 
   function launch(story) {
     writeSetting(OPERATOR_NAME_KEY, name.value.trim());
-    start(name.value.trim() || "GUEST", difficulty.value, story);
+    start(name.value.trim() || "GUEST", difficulty.value, story, hangar.confirmSelection());
   }
 
   for (const button of buttons) {
@@ -107,7 +110,9 @@ function createTitleScreen({ start, resume, load }) {
   document.getElementById("newGameButton").addEventListener("click", () => {
     openPanel("mission", "PROLOGUE   /   2188", "story.heading");
   });
-  document.getElementById("endlessButton").addEventListener("click", () => launch(false));
+  document.getElementById("endlessButton").addEventListener("click", () => {
+    openPanel("endless", "ENDLESS   /   2188", "menu.endless");
+  });
   document.getElementById("archiveButton").addEventListener("click", () => {
     openArchive();
   });
@@ -121,7 +126,9 @@ function createTitleScreen({ start, resume, load }) {
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     dialog.close();
-    if (dialog.dataset.view === "mission") launch(true);
+    if (dialog.dataset.view === "mission" || dialog.dataset.view === "endless") {
+      launch(dialog.dataset.view === "mission");
+    }
   });
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) dialog.close();
@@ -132,7 +139,7 @@ function createTitleScreen({ start, resume, load }) {
   dialog.addEventListener("keydown", (event) => {
     if (event.key === "Enter" && event.target.id === "panelTitle" && !event.repeat) {
       event.preventDefault();
-      if (dialog.dataset.view === "mission") form.requestSubmit();
+      if (dialog.dataset.view === "mission" || dialog.dataset.view === "endless") form.requestSubmit();
       if (dialog.dataset.view === "load") document.getElementById("loadButton").click();
     }
   });

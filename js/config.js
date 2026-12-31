@@ -60,6 +60,9 @@ const ENERGY_CONFIG = {
     normal: 2,
     spread: 8,
     emp: 30,
+    laser: 12,
+    missile: 18,
+    bit: 32,
     dash: 15,
   },
 };
@@ -68,6 +71,9 @@ const Weapon = Object.freeze({
   NORMAL: "normal",
   SPREAD: "spread",
   EMP: "emp",
+  LASER: "laser",
+  MISSILE: "missile",
+  BIT: "bit",
 });
 
 const PROJECTILE_CONFIG = {

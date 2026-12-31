@@ -63,6 +63,7 @@
   const volumeValueEl = document.getElementById("battleVolumeValue");
   const volumeSliders = new Set([bgmVolumeSlider, volumeSlider]);
   const weaponButtons = Array.from(document.querySelectorAll(".weapon-btn"));
+  let shownArmory = -1;
 
   document.getElementById("pauseArchive").addEventListener("click", () => openArchive());
   const archive = document.getElementById("archiveDialog");
@@ -76,12 +77,12 @@
   const operatorNameDisplay = document.getElementById("operatorNameDisplay");
 
   const title = createTitleScreen({
-    start(name, difficulty, isStory) {
+    start(name, difficulty, isStory, ship) {
       suspended = false;
       operatorNameDisplay.textContent = name;
       AudioFX.unlock();
       game.setDifficulty(difficulty);
-      game.startNewGame({ story: isStory, name });
+      game.startNewGame({ story: isStory, name, ship });
     },
     load(record) {
       suspended = false;
@@ -98,6 +99,7 @@
   });
 
   window.addEventListener("hoshiLanguageChange", () => {
+    shownArmory = -1;
     if (game.state === GameState.WAVE_CLEAR) renderUpgradeChoices();
     syncHud();
   });
@@ -168,6 +170,7 @@
 
   function showScreen(state) {
     if (state !== GameState.TITLE) renderStoryHud(game);
+    if (state === GameState.PLAYING) shownArmory = -1;
     if (state !== GameState.PLAYING) {
       for (const key of Object.keys(game.input)) game.input[key] = false;
     }
@@ -332,11 +335,17 @@
       gravityStatusEl.classList.remove("cooldown");
     }
 
+    if (game.armory !== shownArmory) {
+      renderLoadout(game, weaponButtons);
+      shownArmory = game.armory;
+    }
+    syncSupport(game);
     for (const button of weaponButtons) {
-      button.classList.toggle(
-        "active",
-        button.dataset.weapon === game.player.weapon,
-      );
+      const selected = button.dataset.weapon === game.player.weapon;
+      if (button.getAttribute("aria-pressed") !== String(selected)) {
+        button.classList.toggle("active", selected);
+        button.setAttribute("aria-pressed", String(selected));
+      }
     }
   }
 
@@ -387,9 +396,10 @@
       if (event.code === "ShiftLeft" || event.code === "ShiftRight")
         game.tryDash();
       // 武器切替
-      if (event.code === "Digit1") game.setWeapon(Weapon.NORMAL);
-      if (event.code === "Digit2") game.setWeapon(Weapon.SPREAD);
-      if (event.code === "Digit3") game.setWeapon(Weapon.EMP);
+      if (/^Digit[1-6]$/.test(event.code) && !event.repeat) {
+        const weapon = weaponButtons[Number(event.code.slice(-1)) - 1].dataset.weapon;
+        if (!game.setWeapon(weapon)) AudioFX.warning();
+      }
       // 重力フィールド
       if (event.code === "KeyE") game.deployGravityField();
       if (event.code === "KeyQ" && !event.repeat) game.activateEcho();
@@ -466,7 +476,10 @@
     .addEventListener("click", () => game.goToTitle());
   for (const button of weaponButtons) {
     button.addEventListener("click", () => {
-      game.setWeapon(button.dataset.weapon);
+      if (game.state === GameState.PLAYING) {
+        game.setWeapon(button.dataset.weapon);
+        canvas.focus({ preventScroll: true });
+      }
     });
   }
 

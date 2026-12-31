@@ -105,7 +105,7 @@ class ProjectileManager {
   }
 
   // 自機弾。angle はラジアン（0 = 右、-PI/2 = 上）
-  firePlayerShot(x, y, angle, speed, echo = false) {
+  firePlayerShot(x, y, angle, speed, echo = false, weapon = Weapon.NORMAL) {
     const cfg = PROJECTILE_CONFIG.player;
     this.playerShots.push(
       new Projectile(
@@ -116,7 +116,7 @@ class ProjectileManager {
         cfg.radius,
         true,
         cfg.damage,
-        echo ? "#4bffab" : "#67e8f9",
+        echo ? "#4bffab" : weapon === Weapon.BIT ? "#efafff" : "#67e8f9",
         echo
       )
     );
