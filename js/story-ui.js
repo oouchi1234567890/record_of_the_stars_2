@@ -30,7 +30,8 @@ function renderLoadRecord(record) {
   document.getElementById("loadStage").textContent =
     stageCode(stage) + "   ·   " + stageText(stage, "name") + "   /   WAVE " + wave;
   document.getElementById("loadOperator").textContent =
-    record.name + "   /   " + SHIP_TYPES[record.ship].name + "   /   " + I18n.t("difficulty." + record.difficulty) +
+    record.name + "   /   " + pilotLabel(record.pilot) + "   /   " + SHIP_TYPES[record.ship].name +
+    "   /   " + I18n.t("difficulty." + record.difficulty) +
     "   /   " + I18n.t("weapon." + record.weapon);
   document.getElementById("loadStats").textContent = I18n.t("save.stats", {
     score: record.score, lives: record.lives, core: record.coreHp, count: record.upgrades.length,

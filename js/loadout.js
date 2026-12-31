@@ -2,9 +2,9 @@
 // Copyright (c) 2026 Shinsuke Oouchi. See ../LICENSE.md.
 
 const SHIP_TYPES = Object.freeze({
-  shin: { name: "SHIN-01", color: "#7ce7ff", speed: 1, rate: 1, energy: ENERGY_CONFIG.max },
-  miho: { name: "MIHO-02", color: "#69f6c1", speed: 0.9, rate: 1, energy: ENERGY_CONFIG.max },
-  kakeru: { name: "KAKERU-03", color: "#ffb05c", speed: 1.2, rate: 1.25, energy: 80 },
+  shin: { name: "AQUA-01", color: "#7ce7ff", speed: 1, rate: 1, energy: ENERGY_CONFIG.max },
+  miho: { name: "JADE-02", color: "#69f6c1", speed: 0.9, rate: 1, energy: ENERGY_CONFIG.max },
+  kakeru: { name: "FLARE-03", color: "#ffb05c", speed: 1.2, rate: 1.25, energy: 80 },
 });
 
 const SUPPORT_CONFIG = { repair: 6, barrier: 3, radius: CORE_CONFIG.radius + 14 };

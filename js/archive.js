@@ -1,7 +1,7 @@
 // 星のきろく2 — 通信再生と記録図鑑
 // Copyright (c) 2026 Shinsuke Oouchi. See ../LICENSE.md.
 
-const { openArchive, renderTransmission, renderReportMemories } = (() => {
+const { openArchive, renderTransmission, renderReportMemories, portrait } = (() => {
   const dialog = document.getElementById("archiveDialog");
   const sheet = document.getElementById("sheetDialog");
   const intro = document.getElementById("previousIntro");
@@ -14,7 +14,7 @@ const { openArchive, renderTransmission, renderReportMemories } = (() => {
   const code = id => "No. " + String(id).padStart(3, "0");
   const imagePath = id => "assets/images/orbits/" + (FAMILY[id].file || id) + ".jpeg";
   const isFragment = id => id % 3 === 2;
-  let selectedPerson = "kake";
+  let selectedPerson = PILOT_IDS[0];
   let selectedEntry = 0;
   let displayedCount = 0;
 
@@ -35,8 +35,8 @@ const { openArchive, renderTransmission, renderReportMemories } = (() => {
   // 設定画はそのまま保持し、会話のときだけ指定された正方形を見せる。
   function portrait(id) {
     const frame = element("span", "family-portrait");
-    if (id === "voice") {
-      frame.classList.add("lyra-signal");
+    if (id === "voice" || id === "element") {
+      frame.classList.add(id === "voice" ? "lyra-signal" : "element-light");
       return frame;
     }
     const [x, y, size] = FAMILY[id].portrait;
@@ -68,7 +68,7 @@ const { openArchive, renderTransmission, renderReportMemories } = (() => {
     const body = element("div", "radio-body");
     body.setAttribute("aria-live", "polite");
     const heading = element("div", "radio-heading",
-      (id ? code(id) : t("call")) + "　" + translated(scene.title));
+      (id ? code(id) : t("prologue")) + "　" + translated(scene.title));
     const controls = element("div", "radio-controls");
     const previous = button("line-prev", "‹ " + t("previous"), () => showLine(index - 1));
     const next = button("line-next", t("next") + " ›", () => showLine(index + 1));
@@ -204,7 +204,9 @@ const { openArchive, renderTransmission, renderReportMemories } = (() => {
     for (const item of people.children) item.setAttribute("aria-pressed", item.dataset.person === id);
     const person = FAMILY[id];
     const text = element("div", "profile-text");
-    text.append(element("span", "profile-role", translated(person.role)),
+    const role = person.age ? t("age", { age: person.age }) + "　·　" + translated(person.role)
+      : translated(person.role);
+    text.append(element("span", "profile-role", role),
       element("h3", "", translated(person.name)), element("p", "", translated(person.bio)),
       button("show-sheet", t("sheet") + "　↗", showSheet));
     profile.replaceChildren(portrait(id), text);
@@ -216,9 +218,6 @@ const { openArchive, renderTransmission, renderReportMemories } = (() => {
       const tile = button("family-tile", "", () => selectPerson(id));
       tile.dataset.person = id;
       const name = element("span", "", translated(person.name));
-      if (id === "kyoko" && I18n.language === "ja") {
-        name.replaceChildren(name.textContent.slice(0, 2), element("wbr"), name.textContent.slice(2));
-      }
       tile.append(portrait(id), name);
       people.append(tile);
     }
@@ -280,5 +279,5 @@ const { openArchive, renderTransmission, renderReportMemories } = (() => {
   });
   dialog.addEventListener("close", () => intro.pause());
 
-  return { openArchive, renderTransmission, renderReportMemories };
+  return { openArchive, renderTransmission, renderReportMemories, portrait };
 })();

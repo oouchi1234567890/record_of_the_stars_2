@@ -1,5 +1,11 @@
 # Update Log
 
+## Hoshi no Kiroku 2 · Earth’s Young Defenders
+
+- Seven first graders who heard the same cry for help in their dreams now take flight together. Revised the prologue, six stages, 18 records, profiles, illustrations and both endings in Japanese and English.
+- Select any of the seven children in all four modes. The HUD and Story checkpoints show your pilot, and the previous name field now holds the team name.
+- Renamed the three ships AQUA-01, JADE-02 and FLARE-03. Their performance and internal save identifiers are unchanged. Earlier checkpoints default to Kakeru and retain the same ships, equipment and progress.
+
 ## Hoshi no Kiroku 2 · Morning on Two Worlds
 
 - Rewrote the prologue, 18 records, family profiles and both endings in Japanese and English. Earth depends on its Element for stable rotation. Lyra needs power for drinking water and can use other sources.

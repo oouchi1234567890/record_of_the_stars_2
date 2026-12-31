@@ -16,6 +16,7 @@ class Game {
     this.highScore = loadHighScore();
     this.wave = 1;
     this.mode = "endless";
+    this.pilot = PILOT_IDS[0];
     this.rush = null;
     this.training = null;
     this.checkpoint = null;
@@ -86,16 +87,17 @@ class Game {
   }
 
   startNewGame({
-    story = false, mode = story ? "story" : "endless", name = "GUEST", ship = "shin",
+    story = false, mode = story ? "story" : "endless", name = "ORBIT", ship = "shin", pilot = PILOT_IDS[0],
     target = "formation", infinite = true,
   } = {}) {
     this.mode = mode;
+    this.pilot = PILOT_IDS.includes(pilot) ? pilot : PILOT_IDS[0];
     this.rush = mode === "rush" ? new BossRush(this.difficulty) : null;
     this.training = mode === "training" ? new TrainingSession(target, infinite) : null;
     this.saved = false;
     this.checkpoint = null;
     this.beginWave({
-      version: 1, name, ship, difficulty: this.difficulty, wave: 1, score: 0,
+      version: 1, name, ship, pilot: this.pilot, difficulty: this.difficulty, wave: 1, score: 0,
       coreHp: CORE_CONFIG.maxHp, lives: PLAYER_CONFIG.initialLives,
       weapon: Weapon.NORMAL, upgrades: this.rush?.upgrades || [], complete: false,
     }, this.story);
@@ -157,6 +159,7 @@ class Game {
     MemoryLog.restore(record);
     if (record.complete) return;
     this.mode = "story";
+    this.pilot = PILOT_IDS.includes(record.pilot) ? record.pilot : PILOT_IDS[0];
     this.training = this.rush = null;
     this.saved = true;
     this.beginWave(record);
@@ -164,7 +167,7 @@ class Game {
 
   restart() {
     if (this.training) this.resetDrill();
-    else if (!this.story) this.startNewGame({ mode: this.mode, ship: this.player.ship });
+    else if (!this.story) this.startNewGame({ mode: this.mode, ship: this.player.ship, pilot: this.pilot });
     else if (!this.checkpoint.complete) this.beginWave(this.checkpoint);
   }
 

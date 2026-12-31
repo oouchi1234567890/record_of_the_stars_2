@@ -4,7 +4,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>星のきろく2 ― ふたつの星の朝 ―</title>
+    <title>星のきろく2 ― ぼくたちだけの地球防衛 ―</title>
     <meta name="copyright" content="Copyright (c) 2026 Shinsuke Oouchi" />
     <link rel="license" href="LICENSE.md" hreflang="ja" />
     <link rel="alternate" href="LICENSE.en.md" hreflang="en" />
@@ -65,7 +65,7 @@
                 <circle cx="43" cy="91" r="2.2" fill="currentColor"/>
               </svg></span>
             </h1>
-            <div class="subtitle"><i></i><span data-i18n="title.subtitle">ふたつの星の朝</span><i></i></div>
+            <div class="subtitle"><i></i><span data-i18n="title.subtitle">ぼくたちだけの地球防衛</span><i></i></div>
           </div>
 
           <nav class="title-menu" aria-label="メニュー / Main menu">
@@ -126,6 +126,14 @@
               <div id="prologueCall" class="transmission"></div>
             </div>
 
+            <section id="pilotPanel" data-panel="mission endless rush training" aria-labelledby="pilotTitle">
+              <div class="hangar-heading">
+                <h3 id="pilotTitle" data-i18n="hangar.pilot"></h3>
+                <b id="pilotName" aria-live="polite"></b>
+              </div>
+              <div id="pilotChoices"></div>
+            </section>
+
             <section id="hangar" data-panel="mission endless rush training" aria-labelledby="hangarTitle">
               <div class="hangar-heading">
                 <h3 id="hangarTitle" data-i18n="hangar.title"></h3>
@@ -144,8 +152,8 @@
             </section>
 
             <div data-panel="mission endless rush training settings" class="pilot-options">
-              <label><span data-i18n="title.operatorName">オペレーター名</span>
-                <input id="operatorNameInput" type="text" maxlength="16" placeholder="GUEST" autocomplete="nickname"/>
+              <label><span data-i18n="title.operatorName">隊名</span>
+                <input id="operatorNameInput" type="text" maxlength="16" placeholder="ORBIT" autocomplete="off"/>
               </label>
               <label><span data-i18n="title.difficulty">難易度</span>
                 <select id="difficultySelect">
@@ -437,13 +445,16 @@
 
           <!-- 右側：ミッション情報欄 -->
           <aside class="mission-panel">
-            <h2 class="pilot-heading"><span data-i18n="mission.title">ミッション情報</span>
-              <span id="shipDisplay"></span>
-            </h2>
-            <p class="operator-line">
-              <span data-i18n="mission.operator">オペレーター：</span
-              ><strong id="operatorNameDisplay">guest</strong>
-            </p>
+            <div class="crew">
+              <span id="pilotPortrait"></span>
+              <h2 class="pilot-heading">
+                <span id="pilotDisplay"></span>
+                <span id="shipDisplay"></span>
+              </h2>
+              <p class="operator-line">
+                <span data-i18n="mission.operator">隊名：</span><strong id="operatorNameDisplay"></strong>
+              </p>
+            </div>
 
             <div class="mission-block">
               <h3><span data-i18n="mission.coreHp">防衛コア耐久</span>

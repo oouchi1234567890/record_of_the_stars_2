@@ -85,12 +85,12 @@
   });
 
   const title = createTitleScreen({
-    start(name, difficulty, mode, ship) {
+    start(name, difficulty, mode, { ship, pilot }) {
       suspended = false;
       operatorNameDisplay.textContent = name;
       AudioFX.unlock();
       game.setDifficulty(difficulty);
-      game.startNewGame({ mode, name, ship });
+      game.startNewGame({ mode, name, ship, pilot });
     },
     load(record) {
       suspended = false;

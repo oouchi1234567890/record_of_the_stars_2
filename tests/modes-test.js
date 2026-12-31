@@ -25,7 +25,7 @@ module.exports = ({ G, test, assert, newGame, storage }) => {
       assert(frames[0][1] === "kakeJ" && frames.at(-1)[1] === null);
       for (const [scene, speaker, ja, en] of frames) {
         assert(art.includes(scene));
-        assert(speaker === null || speaker === "voice" || speaker === "scene" || G.FAMILY[speaker]);
+        assert(speaker === null || ["voice", "scene", "element"].includes(speaker) || G.FAMILY[speaker]);
         assert(ja && en && ja !== en);
       }
     }
@@ -35,12 +35,13 @@ module.exports = ({ G, test, assert, newGame, storage }) => {
     const game = newGame();
     const before = new Map(storage);
     const high = game.highScore;
-    game.startNewGame({ mode: "rush", ship: "kakeru" });
+    game.startNewGame({ mode: "rush", ship: "kakeru", pilot: "minaho" });
     const run = game.rush;
     game.setWeapon(Weapon.LASER);
     for (const [i, stage] of STORY_STAGES.entries()) {
       assert(game.wave === i + 1 && game.stageNumber === i + 1 && run.upgrades.length === i + 4);
       assert(game.player.ship === "kakeru" && game.player.weapon === Weapon.LASER);
+      assert(game.pilot === "minaho");
       assert(game.player.energy === game.player.energyMax);
       game.togglePause();
       game.update(10, 10000);
@@ -68,6 +69,7 @@ module.exports = ({ G, test, assert, newGame, storage }) => {
     for (const [key, value] of before) assert(storage.get(key) === value, key);
     game.restart();
     assert(game.wave === 1 && game.rush.best === 240 && game.rush.time === 0 && !game.rush.record);
+    assert(game.pilot === "minaho");
     assert(!game.rush.splits.length && game.score === 0);
     storage.delete(run.key);
   });

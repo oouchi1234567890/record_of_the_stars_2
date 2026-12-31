@@ -27,9 +27,10 @@ const StorySave = (() => {
     if (!record || record.version !== version) return null;
     const { name, difficulty, wave, score, coreHp, lives, weapon, upgrades, complete } = record;
     const lastWave = STORY_STAGES.length * WAVES_PER_STAGE;
-    // ECHO実装前のバージョン1には再充填時間がない。
-    const { echoCooldown = 0, ship = "shin" } = record;
+    // 過去のセーブは保存当時の機体を保ち、操縦する子はカケルにする。
+    const { echoCooldown = 0, ship = "shin", pilot = PILOT_IDS[0] } = record;
     if (
+      !PILOT_IDS.includes(pilot) ||
       typeof ship !== "string" || !Object.hasOwn(SHIP_TYPES, ship) ||
       !Number.isFinite(echoCooldown) || echoCooldown < 0 || echoCooldown > ECHO_CONFIG.cooldown ||
       typeof name !== "string" || !name.trim() || name.length > 16 ||
@@ -49,7 +50,7 @@ const StorySave = (() => {
     for (const id of upgrades) {
       if (!UPGRADE_POOL.some((option) => option.id === id)) return null;
     }
-    return { version, name, ship, difficulty, wave, score, coreHp, lives, weapon, upgrades: [...upgrades], complete, echoCooldown };
+    return { version, name, ship, pilot, difficulty, wave, score, coreHp, lives, weapon, upgrades: [...upgrades], complete, echoCooldown };
   }
 
   // 未保存 (null) と一時的な読み取り失敗 (undefined) を区別する。

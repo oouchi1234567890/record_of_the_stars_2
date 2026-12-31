@@ -94,7 +94,7 @@ function drawShip(ctx, shipId, {
   const enamel = !echo && gradient(0, -35, 0, 35, light, paint, shade);
   const glass = !echo && gradient(-8, -17, 5, 10, light, shade, "#0c2540", dark);
 
-  // SHIN-01　双発エンジンと左右に張り出す後退翼。
+  // AQUA-01　双発エンジンと左右に張り出す後退翼。
   function interceptor() {
     mirror(() => {
       engine(20, 36, 8, 22);
@@ -121,7 +121,7 @@ function drawShip(ctx, shipId, {
     panel([-8,14, 0,19, 8,14, 0,27], paint);
   }
 
-  // MIHO-02　発光する左右の盾と中央の回復ユニット。
+  // JADE-02　発光する左右の盾と中央の回復ユニット。
   function guardian() {
     mirror(() => {
       engine(18, 35, 8, 18);
@@ -152,7 +152,7 @@ function drawShip(ctx, shipId, {
     ctx.fillRect(-10, -3, 20, 6);
   }
 
-  // KAKERU-03　中央の主推進器と、前方に伸びた加速用のブレード。
+  // FLARE-03　中央の主推進器と、前方に伸びた加速用のブレード。
   function pursuit() {
     engine(0, 33, 10, 30);
     mirror(() => {

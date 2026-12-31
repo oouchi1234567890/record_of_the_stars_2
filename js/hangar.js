@@ -2,6 +2,12 @@
 // Copyright (c) 2026 Shinsuke Oouchi. See ../LICENSE.md.
 
 const SHIP_KEY = "hoshiNoKiroku2Ship";
+const PILOT_KEY = "hoshiNoKiroku2Pilot";
+
+function pilotLabel(id) {
+  const pilot = FAMILY[id];
+  return I18n.t("hangar.pilotName", { name: translated(pilot.name), age: pilot.age });
+}
 
 function gearHint(weapon) {
   const key = { laser: "unlockLaser", missile: "unlockMissile", bit: "unlockBit" };
@@ -9,16 +15,26 @@ function gearHint(weapon) {
 }
 
 function createHangar() {
+  const pilots = document.getElementById("pilotChoices");
   const choices = document.getElementById("shipChoices");
   const guide = document.getElementById("armoryGuide");
   const selector = document.getElementById("hangar");
   const t = key => I18n.t("hangar." + key);
+  let pilot;
   let ship;
 
   function node(tag, text) {
     const el = document.createElement(tag);
     if (text) el.textContent = text;
     return el;
+  }
+
+  function selectPilot(id) {
+    pilot = id;
+    for (const button of pilots.children) {
+      button.setAttribute("aria-pressed", button.dataset.pilot === id);
+    }
+    document.getElementById("pilotName").textContent = pilotLabel(id);
   }
 
   function select(id) {
@@ -40,6 +56,19 @@ function createHangar() {
   }
 
   function open(story) {
+    const savedPilot = readSetting(PILOT_KEY);
+    pilots.replaceChildren();
+    for (const id of PILOT_IDS) {
+      const button = node("button");
+      button.type = "button";
+      button.dataset.pilot = id;
+      button.setAttribute("aria-label", pilotLabel(id));
+      button.append(portrait(id), node("span", translated(FAMILY[id].name)));
+      button.addEventListener("click", () => selectPilot(id));
+      pilots.append(button);
+    }
+    selectPilot(PILOT_IDS.includes(savedPilot) ? savedPilot : PILOT_IDS[0]);
+
     const saved = readSetting(SHIP_KEY);
     choices.replaceChildren();
     for (const [id, spec] of Object.entries(SHIP_TYPES)) {
@@ -74,24 +103,35 @@ function createHangar() {
     });
   }
 
-  choices.addEventListener("keydown", event => {
-    const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
-    if (!step) return;
-    event.preventDefault();
-    const ships = Object.keys(SHIP_TYPES);
-    select(ships[(ships.indexOf(ship) + step + ships.length) % ships.length]);
-    choices.querySelector('[aria-pressed="true"]').focus();
-  });
+  for (const group of [pilots, choices]) {
+    group.addEventListener("keydown", event => {
+      const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+      if (!step) return;
+      event.preventDefault();
+      const buttons = Array.from(group.children);
+      const current = buttons.findIndex(button => button.getAttribute("aria-pressed") === "true");
+      const next = buttons[(current + step + buttons.length) % buttons.length];
+      next.click();
+      next.focus();
+    });
+  }
   return {
     open,
     confirmSelection() {
       writeSetting(SHIP_KEY, ship);
-      return ship;
+      writeSetting(PILOT_KEY, pilot);
+      return { ship, pilot };
     },
   };
 }
 
 function renderLoadout(game, buttons) {
+  const photo = document.getElementById("pilotPortrait");
+  if (photo.dataset.pilotId !== game.pilot) {
+    photo.dataset.pilotId = game.pilot;
+    photo.replaceChildren(portrait(game.pilot));
+  }
+  document.getElementById("pilotDisplay").textContent = pilotLabel(game.pilot);
   const display = document.getElementById("shipDisplay");
   const spec = SHIP_TYPES[game.player.ship];
   display.style.color = spec.color;

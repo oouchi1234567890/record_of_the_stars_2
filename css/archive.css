@@ -13,6 +13,9 @@
   flex: none;
 }
 .family-portrait img { position: absolute; height: auto; max-width: none; }
+.element-light {
+  background: radial-gradient(circle, #fff 17%, #f7fcff 30%, #b9d9f5 38%, #fff 40%, #77b5f1 44%, #153665 63%, #071833 76%);
+}
 .lyra-signal {
   background: radial-gradient(circle at 38% 32%, #fffeee, #7fdde8 20%, #224881 43%, #081c3b 55%);
 }
@@ -269,7 +272,7 @@
 #peoplePage { grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); }
 .people-list {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 10px;
   align-self: center;
 }
@@ -358,11 +361,6 @@
   .people-list { gap: 5px; }
   .family-tile { font-size: 11px; letter-spacing: -.04em; text-wrap: balance; padding: 9px 1px; min-height: 98px; justify-content: start; }
   .record-target canvas { width: 64px; height: 64px; }
-  .family-tile[data-person="kyoko"] > span:last-child {
-    font-size: 10px;
-    letter-spacing: -.07em;
-    word-break: keep-all;
-  }
   .collection > span:first-child { display: none; }
   .collection { grid-template-columns: auto auto; }
   .archive-header { gap: 6px; }

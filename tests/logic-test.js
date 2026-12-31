@@ -84,7 +84,7 @@ for (const file of [
 }
 
 const G = vm.runInContext(
-  "({ I18n, Game, ENDINGS, unlockedEnding, BossRush, TrainingSession, formatRunTime, Ordnance, SHIP_TYPES, BIT_CONFIG, SUPPORT_CONFIG, ENERGY_CONFIG, armoryLevel, Enemy, Boss, BOSS_TYPES, SpecialEnemy, SPECIAL_ENEMIES, beamHits, GameState, Weapon, CORE_CONFIG, ENEMY_CONFIG, EMP_CONFIG, PLAYER_CONFIG, UPGRADE_POOL, CORE_HP_BONUS_RATE, buildWave, loadVolume, saveVolume, loadBgmVolume, saveBgmVolume, STORY_STAGES, WAVES_PER_STAGE, buildStoryWave, StorySave, FAMILY, CHRONICLE, PROLOGUE_CALL, MemoryLog, chapterEntry, fragmentEntry, speakerName })",
+  "({ I18n, Game, ENDINGS, unlockedEnding, BossRush, TrainingSession, formatRunTime, Ordnance, SHIP_TYPES, BIT_CONFIG, SUPPORT_CONFIG, ENERGY_CONFIG, armoryLevel, Enemy, Boss, BOSS_TYPES, SpecialEnemy, SPECIAL_ENEMIES, beamHits, GameState, Weapon, CORE_CONFIG, ENEMY_CONFIG, EMP_CONFIG, PLAYER_CONFIG, UPGRADE_POOL, CORE_HP_BONUS_RATE, buildWave, loadVolume, saveVolume, loadBgmVolume, saveBgmVolume, STORY_STAGES, WAVES_PER_STAGE, buildStoryWave, StorySave, PILOT_IDS, FAMILY, CHRONICLE, PROLOGUE_CALL, MemoryLog, chapterEntry, fragmentEntry, speakerName })",
   sandbox
 );
 
@@ -120,9 +120,9 @@ require("./chronicle-test.js")({ G, test, assert, newGame, startStory, finishWav
 test("UI language defaults to Japanese and switches to English", () => {
   storage.clear();
   G.I18n.setLanguage("ja");
-  assert(G.I18n.t("page.title") === "星のきろく2 ― ふたつの星の朝 ―", "Japanese title");
+  assert(G.I18n.t("page.title") === "星のきろく2 ― ぼくたちだけの地球防衛 ―", "Japanese title");
   assert(G.I18n.setLanguage("en"), "English is supported");
-  assert(G.I18n.t("page.title") === "Hoshi no Kiroku 2 — Morning on Two Worlds", "English title");
+  assert(G.I18n.t("page.title") === "Hoshi no Kiroku 2 — Earth’s Young Defenders", "English title");
   assert(
     G.I18n.t("status.combo", { count: 4, multiplier: "1.3" }) === "4 HITS ×1.3",
     "dynamic text is translated"

@@ -6,22 +6,29 @@ const fs = require("fs");
 const path = require("path");
 
 module.exports = ({ G, test, assert, newGame, startStory, finishWave, storage }) => {
-  const cast = ["sousuke", "kyoko", "shin", "miho", "kake", "gokuu", "rei", "kakeJ"];
+  const pilots = ["kakeru", "minaho", "sou", "okyou", "yumi", "ayumi", "sora"];
   const cats = ["gokuu", "rei"];
+  const cast = [...pilots, ...cats, "kakeJ"];
   function bilingual([ja, en], label) {
     assert(typeof ja === "string" && /[ぁ-んァ-ヶ一-龠]/u.test(ja), label + " (ja)");
     assert(typeof en === "string" && /[a-z]/i.test(en), label + " (en)");
   }
 
-  test("all eight family members have bilingual profiles and case-sensitive portrait paths", () => {
+  test("the seven young pilots, two cats and past recording have bilingual profiles and distinct portraits", () => {
     const files = fs.readdirSync(path.join(__dirname, "..", "assets", "images", "orbits"));
+    assert(G.PILOT_IDS.length === pilots.length && pilots.every(id => G.PILOT_IDS.includes(id)));
     assert(Object.keys(G.FAMILY).length === cast.length);
     for (const id of cast) {
       const member = G.FAMILY[id];
+      if (pilots.includes(id)) assert([6, 7].includes(member.age), id + " age");
       const file = (member.file || id) + ".jpeg";
-      assert(file === (id === "kyoko" ? "kyouko" : id) + ".jpeg" && files.includes(file), file);
+      const expected = id === "sora" ? "Gemini_Generated_Image_da18d775f88d6880" : id;
+      assert(file === expected + ".jpeg" && files.includes(file), file);
+      const [x, y, size] = member.portrait;
+      assert(size > 0 && x >= 0 && y >= 0 && x + size <= 300, id + " portrait");
       for (const field of ["name", "role", "bio"]) bilingual(member[field], id + "." + field);
     }
+    assert(G.FAMILY.sora.name[0] === "ソラ");
   });
 
   test("the prologue and 18 records have bilingual dialogue, narration and familiar voices", () => {
@@ -31,14 +38,38 @@ module.exports = ({ G, test, assert, newGame, startStory, finishWave, storage })
       bilingual(call.title, "title");
       assert(call.lines.length > 0, call.title[0]);
       for (const [id, ja, en, photo] of call.lines) {
-        assert(id === "voice" || id === "scene" || cast.includes(id), "unknown speaker " + id);
-        if (id === "scene") assert(cats.includes(photo) || photo === "both", "unknown photo " + photo);
+        assert(["element", "voice", "scene"].includes(id) || cast.includes(id), "unknown speaker " + id);
+        if (id === "scene") assert(cast.includes(photo) || photo === "both", "unknown photo " + photo);
         bilingual([ja, en], call.title[0] + " " + id);
         speakers.add(id);
       }
     }
     for (const id of cast.filter(id => !cats.includes(id))) assert(speakers.has(id), "missing speaker " + id);
-    assert(speakers.has("voice") && speakers.has("scene"));
+    assert(speakers.has("voice") && speakers.has("scene") && speakers.has("element"));
+  });
+
+  test("children meet after hearing Earth's warning in a dream and fly using a game they already know", () => {
+    const voices = G.PROLOGUE_CALL.lines.map(([id]) => id);
+    assert(voices[0] === "element" && pilots.every(id => voices.includes(id)));
+    const previous = G.I18n.language;
+    try {
+      for (const lang of ["ja", "en"]) {
+        G.I18n.setLanguage(lang);
+        const ja = lang === "ja";
+        const intro = ["story.body1", "story.signal", "story.objective"].map(key => G.I18n.t(key)).join(" ");
+        assert((ja ? /夢/ : /dream/i).test(intro), lang + " dream");
+        assert((ja ? /星.*移/ : /(star|planet|world).*(take|move)/i).test(G.I18n.t("story.signal")), lang + " warning");
+        assert((ja ? /大人.*信じ/ : /(grown-up|adult).*believ/i).test(intro), lang + " disbelief");
+        assert((ja ? /ゲーム/ : /game/i).test(intro), lang + " practice");
+        for (const id of pilots) {
+          const child = G.FAMILY[id];
+          const label = G.I18n.t("hangar.pilotName", { name: child.name[ja ? 0 : 1], age: child.age });
+          assert(label.includes(child.name[ja ? 0 : 1]) && label.includes(String(child.age)), id + " pilot label");
+        }
+      }
+    } finally {
+      G.I18n.setLanguage(previous);
+    }
   });
 
   test("Gokuu and Rei appear in the narration but never speak in any branch", () => {
@@ -61,6 +92,7 @@ module.exports = ({ G, test, assert, newGame, startStory, finishWave, storage })
         const scene = G.speakerName("scene");
         assert(scene && !/book\.scene|ゴクウ|レイ|Gokuu|\bRei\b/i.test(scene), lang + " scene label");
         assert((lang === "ja" ? /セナ/ : /Sena/).test(G.speakerName("voice")), lang + " Lyra operator");
+        assert(element.test(G.speakerName("element")), lang + " Element");
         const briefing = ["story.body1", "story.signal", "story.objective", "archive.report", "archive.risk"]
           .map(key => G.I18n.t(key)).join(" ");
         assert(element.test(briefing) && rotation.test(briefing), lang + " mission briefing");
@@ -108,9 +140,11 @@ module.exports = ({ G, test, assert, newGame, startStory, finishWave, storage })
     }
     assert(G.MemoryLog.count === 1 && G.MemoryLog.has(2));
 
-    const game = startStory();
+    const game = newGame();
+    game.startNewGame({ story: true, pilot: "ayumi" });
     for (let wave = 1; wave <= 30; wave++) {
       assert(game.wave === wave && game.newMemories.length === 0, "reset at wave " + wave);
+      assert(game.pilot === "ayumi" && G.StorySave.load().data.pilot === "ayumi", "pilot at wave " + wave);
       for (const { type } of game.enemyManager.spawnEvents) {
         if (G.SPECIAL_ENEMIES[type]) game.destroyEnemy(new G.SpecialEnemy(type, 50, 50, wave, game.getScaling()));
       }
@@ -123,6 +157,7 @@ module.exports = ({ G, test, assert, newGame, startStory, finishWave, storage })
       else if (game.state === G.GameState.WAVE_CLEAR) game.chooseUpgrade(0);
     }
     assert(game.state === G.GameState.STORY_CLEAR && G.MemoryLog.count === 18);
+    assert(G.StorySave.load().data.pilot === "ayumi", "completed record pilot");
     const replay = startStory();
     finishWave(replay);
     assert(replay.newMemories.length === 0, "repeated chapter");

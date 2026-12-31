@@ -8,7 +8,7 @@ const vm = require("vm");
 
 module.exports = ({ G, test, assert }) => {
   const key = "hoshiNoKiroku2Memory";
-  const scripts = ["config.js", "loadout.js", "save.js", "memory.js"].map(file =>
+  const scripts = ["config.js", "loadout.js", "save.js", "chronicle.js", "memory.js"].map(file =>
     fs.readFileSync(path.join(__dirname, "..", "js", file), "utf8")).join("\n");
 
   // ページを開き直すたびに別のメモリ空間を使い、保存領域だけを共有する。

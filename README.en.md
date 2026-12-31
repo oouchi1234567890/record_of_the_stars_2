@@ -1,36 +1,44 @@
-# Hoshi no Kiroku 2 — Morning on Two Worlds
+# Hoshi no Kiroku 2 — Earth’s Young Defenders
 
 [日本語](README.md) | **English**
 
 ![The orbital station and Earth’s glowing Element](assets/images/earth-orbit-2188.png)
 
-2188. Kakeru watches the sunrise cross the mark he cut in the kitchen post, then cross it again. A ship from Lyra is pulling on Earth’s Element, the glowing white sphere that keeps our planet spinning. If the ship takes it away, Earth’s rotation will falter and the planet will break apart.
+In 2188, a first grader named Kakeru dreams of a glowing white sphere resting in his hands.
 
-The people of Lyra need power to turn seawater into drinking water. Any world’s Element or another source of stored energy will do. Can we save Earth and still send the ship home with something in its hold?
+> “People from another planet are trying to take me away to their world.”
+
+If Earth loses its Element, its spin will falter and the planet will break apart. None of the grown-ups believes Kakeru. They soon stop answering his pleas for help. After school he sits on a swing, looking down at his shoes. Minaho, on the next swing, has heard the same voice.
+
+Seven children, ages six and seven, gather around a drawing of a white circle. They’ve practiced flying spaceships countless times in a game. Now they’re going to defend Earth together.
 
 ## Title menu
 
 Use the up and down arrows and Enter, or click an item. Switch between Japanese and English in the upper right.
 
-- **New Game** opens the prologue, The Morning That Came Twice. Enter your name, choose a difficulty and select your ship. Clear the first wave to receive a transmission.
+- **New Game** opens the prologue, You Heard It Too? Choose a team name, difficulty, pilot and ship. Clear the first wave to receive a transmission.
 - **Endless** lets you choose a ship and try all six weapons from the first wave.
 - **Boss Rush** pits you against all six bosses in a race against the clock.
 - **Training** lets you choose a formation or opponent and try different ships and weapons.
-- **Archive** lets you reread transmissions and relay records, meet the family, look up enemy tactics and replay unlocked endings.
-- **Settings** adjusts the operator name, difficulty, music and effects volume.
+- **Archive** lets you reread transmissions and relay records, meet the seven pilots, look up enemy tactics and replay unlocked endings.
+- **Settings** adjusts the team name, difficulty, music and effects volume.
 - **Continue** previews your story checkpoint before launch. Returning to the title from pause also lets you resume the exact moment you suspended within the same page.
 
-## Ship selection
+## Pilots and ships
 
-All three ships are available from the start. The game remembers your last choice for the next launch. Continue uses the ship in your story save. Older saves without a ship resume with SHIN-01.
+Choose Kakeru (7), Minaho (6), Sou (7), Okyou (6), Yumi (7), Ayumi (6) or Sora (7) in every mode. The seven first graders fly together. Each child can pilot any ship. Ship choice determines performance.
+
+Your pilot’s portrait, name and age appear with the team name during battle. Story saves remember the pilot. Older saves default to Kakeru and keep the previous name as your team name.
+
+All three ships are available from the start. The game remembers your last choice for the next launch. Continue uses the ship in your story save. Older saves without a ship resume with AQUA-01.
 
 | Ship | Speed | Fire rate | Initial energy capacity | Role |
 | --- | ---: | ---: | ---: | --- |
-| SHIN-01 | 100% | 100% | 100 | Balanced cyan fighter with the original handling |
-| MIHO-02 | 90% | 100% | 100 | Emerald support ship that repairs and shields the core when deploying the gravity field |
-| KAKERU-03 | 120% | 125% | 80 | Fast orange fighter. Fire in short bursts to conserve energy for dashes |
+| AQUA-01 | 100% | 100% | 100 | Balanced cyan fighter with the original handling |
+| JADE-02 | 90% | 100% | 100 | Emerald support ship that repairs and shields the core when deploying the gravity field |
+| FLARE-03 | 120% | 125% | 80 | Fast orange fighter. Fire in short bursts to conserve energy for dashes |
 
-Speeds are relative to SHIN-01 before upgrades. Deploy the gravity field with **E** on MIHO-02 to restore up to 6 core HP. A barrier also protects the core from enemy bullets and drone contact for three seconds.
+Speeds are relative to AQUA-01 before upgrades. Deploy the gravity field with **E** on JADE-02 to restore up to 6 core HP. A barrier also protects the core from enemy bullets and drone contact for three seconds.
 
 ## Stages and saves
 
@@ -62,17 +70,17 @@ Choose from 13 drills covering a standard formation, six special drone types and
 
 Switch ships or opponents from the battle screen. The drill repeats automatically and keeps counting your kills. Changing ships, changing targets or selecting **Reset drill** resets the kill count.
 
-## Family transmissions and the Archive
+## Crew transmissions and the Archive
 
-Kakeru calls from Earth to report that the sunlight on the kitchen post has moved backwards. Use **Previous** and **Next** to review conversations in the prologue and after clearing a wave. You can launch or choose an upgrade at any point in the conversation.
+The Archive lets you reread the prologue, The Next Swing, at any time. Use **Previous** and **Next** to review conversations in the prologue and after clearing a wave. You can launch or choose an upgrade at any point in the conversation.
 
 Open the Archive from the title menu to explore five tabs. You can also check the collection from the pause screen during battle.
 
 - **Records** holds 18 entries, three per stage. Clear waves 1 and 5 of each Story stage to receive 12 transmissions. Destroy each stage’s special drone to recover one of six relay timing records. You can also recover missed records in Endless.
-- **Family** introduces Grandpa Sousuke, Grandma Kyoko, Kakeru’s parents Shin and Miho, Kakeru, and the two cats, Gokuu and Rei. The cats quietly nestle beside the family. The eighth profile is a recording of young Kakeru preserved in the Element. Each profile opens the full character artwork.
+- **Friends** introduces the seven first graders, the two cats Gokuu and Rei and a recording of young Kakeru kept by the Element. Open any profile to see the original character sheet.
 - **Enemies** shows standard drones, special drones and bosses. Select one to see its appearance, base HP and tactical tips.
 - **Endings** shows the requirements for both endings and lets you replay the ones you’ve unlocked.
-- **Files** includes Kyoko’s recording diary, the recovery ship log, the ECHO field test log and the film from [the original game](https://oouchi1234567890.github.io/record_of_the_stars/).
+- **Files** includes Minaho’s picture diary, the Element’s voice, Sou’s game notebook and the film from [the original game](https://oouchi1234567890.github.io/record_of_the_stars/).
 
 The collection uses its own `localStorage` key, `hoshiNoKiroku2Memory`, and carries over when you start a new game. The game restores transmissions for waves cleared in earlier story saves. Those saves lack drone kill history, so defeat the matching drones to collect their relay records.
 
@@ -95,7 +103,7 @@ In every mode, the Element records your last eight seconds of movement and attac
 
 - A green hologram of your ship repeats your movement, dashes and attacks. Vertical marks on the timeline show when you fired. The white cursor tracks playback.
 - Normal, spread and Bit shots keep their original positions, angles and speeds. ECHO repeats the shots the Bits fired. Lasers follow their original lines and EMP repeats at its original center.
-- Missiles launch from the recorded position and direction, then seek current enemies. ECHO skips the gravity field and MIHO-02’s repair and barrier.
+- Missiles launch from the recorded position and direction, then seek current enemies. ECHO skips the gravity field and JADE-02’s repair and barrier.
 - You retain control of your fighter. Replaying costs no energy. Enemies and shots pass through the hologram. Its attacks can destroy enemies and cancel incoming fire. Kills count toward your Training tally or your score and combo in other modes.
 - ECHO recharges in 30 seconds of battle time from activation. Each wave starts a fresh recording and ends any replay. Story and Endless carry the remaining cooldown into the next wave. Story saves preserve it too. In Boss Rush and Training, ECHO is ready once you record eight seconds of the next fight.
 
@@ -161,7 +169,7 @@ Bits cost energy once per deployment. Switch to another weapon to fire alongside
 - EMP damages nearby enemies, clears bullets and briefly stuns surviving drones. It cannot stop a boss’s main weapon.
 - Defeating enemies in quick succession increases the combo multiplier.
 - Clearing a wave awards bonus points based on the core's remaining HP.
-- High score, difficulty, and operator name are saved in `localStorage`.
+- High score, difficulty, and team name are saved in `localStorage`.
 
 ## Enemy Types
 
@@ -254,6 +262,13 @@ record_of_the_stars_2/
 │  ├─ images/
 │  │  └─ orbits/
 │  │     ├─ *.png
+│  │     ├─ kakeru.jpeg
+│  │     ├─ minaho.jpeg
+│  │     ├─ sou.jpeg
+│  │     ├─ okyou.jpeg
+│  │     ├─ yumi.jpeg
+│  │     ├─ ayumi.jpeg
+│  │     ├─ Gemini_Generated_Image_da18d775f88d6880.jpeg
 │  │     ├─ sousuke.jpeg
 │  │     ├─ kyouko.jpeg
 │  │     ├─ shin.jpeg

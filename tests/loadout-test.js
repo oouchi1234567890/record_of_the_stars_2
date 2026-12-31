@@ -33,7 +33,7 @@ module.exports = ({ G, test, assert, assertClose, newGame, storage }) => {
     }
   });
 
-  test("MIHO repairs once per field and protects the core from shots and contact only during the barrier", () => {
+  test("JADE repairs once per field and protects the core from shots and contact only during the barrier", () => {
     const game = start("miho");
     game.coreHp = 90;
     game.deployGravityField();
@@ -167,7 +167,51 @@ module.exports = ({ G, test, assert, assertClose, newGame, storage }) => {
     game.draw();
   });
 
-  test("story saves preserve ship and weapon, reject unknown hulls and default old records to SHIN", () => {
+  test("all seven pilots can fly every ship and stay selected across retries in each mode", () => {
+    const game = newGame();
+    for (const [ship, label] of [["shin", "AQUA-01"], ["miho", "JADE-02"], ["kakeru", "FLARE-03"]]) {
+      assert(G.SHIP_TYPES[ship].name === label);
+      for (const pilot of G.PILOT_IDS) {
+        for (const mode of ["story", "endless", "rush", "training"]) {
+          game.startNewGame({ mode, pilot, ship });
+          assert(game.pilot === pilot && game.player.ship === ship, mode + " " + pilot + " " + ship);
+          game.restart();
+          assert(game.pilot === pilot && game.player.ship === ship, mode + " retry " + pilot);
+        }
+      }
+    }
+    game.startNewGame({ mode: "training", pilot: "okyou", ship: "miho" });
+    game.resetDrill("shin");
+    assert(game.pilot === "okyou" && game.player.ship === "shin");
+    storage.clear();
+  });
+
+  test("a pilot is saved independently of the team name and only children can be loaded", () => {
+    const game = newGame();
+    game.startNewGame({ story: true, name: "NOVA", pilot: "sora", ship: "miho" });
+    const record = G.StorySave.load().data;
+    assert(record.pilot === "sora" && record.name === "NOVA");
+    const loaded = newGame();
+    loaded.loadStory(record);
+    assert(loaded.pilot === "sora" && loaded.player.ship === "miho");
+    for (const pilot of ["shin", "miho", "gokuu", "rei", "kakeJ", "__proto__", null, ["yumi"]]) {
+      loaded.startNewGame({ mode: "endless", pilot });
+      assert(loaded.pilot === "kakeru", "unknown pilot fallback");
+      const invalid = { ...record, pilot };
+      assert(!G.StorySave.write(invalid));
+      assert(G.StorySave.load(JSON.stringify(invalid)).status === "invalid");
+      assert(G.StorySave.load().data.pilot === "sora");
+    }
+    delete record.pilot;
+    const legacy = JSON.stringify(record);
+    storage.set("hoshiNoKiroku2Story", legacy);
+    loaded.loadStory(G.StorySave.load().data);
+    assert(loaded.pilot === "kakeru" && loaded.player.ship === "miho");
+    assert(G.StorySave.readSlot() === legacy, "reading an older save must not rewrite it");
+    storage.clear();
+  });
+
+  test("story saves preserve ship and weapon, reject unknown hulls and default old records to AQUA", () => {
     const game = start("kakeru", true);
     const key = "hoshiNoKiroku2Story";
     const record = G.StorySave.load().data;

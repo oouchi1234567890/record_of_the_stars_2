@@ -98,7 +98,7 @@ function createTitleScreen({ start, resume, load }) {
 
   function launch(mode) {
     writeSetting(OPERATOR_NAME_KEY, name.value.trim());
-    start(name.value.trim() || "GUEST", difficulty.value, mode, hangar.confirmSelection());
+    start(name.value.trim() || "ORBIT", difficulty.value, mode, hangar.confirmSelection());
   }
 
   for (const button of buttons) {

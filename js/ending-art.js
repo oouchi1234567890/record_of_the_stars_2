@@ -2,6 +2,7 @@
 // Copyright (c) 2026 Shinsuke Oouchi. See ../LICENSE.md.
 
 const drawEndingArt = (() => {
+  const sunriseX = 138;
   const tau = 2 * Math.PI;
   const layers = new Map();
   // 星や水面の並びは時刻に依存させず、戦闘で使う乱数も消費しない。
@@ -141,7 +142,7 @@ const drawEndingArt = (() => {
     for (let i = 0; i < 39; i++) {
       const x = rng() * 1080 - 60, y = 70 + rng() * 164;
       const size = (23 + rng() * 78) * (y > 185 ? .63 : 1);
-      if (Math.abs(x - (dawn ? 294 : 543)) < 136 && y < 180) continue;
+      if (Math.abs(x - (dawn ? sunriseX : 543)) < 136 && y < 180) continue;
       if (!dawn && Math.abs(x - 669) < 66 + size && y < 119) continue;
       c.globalAlpha = .09 + rng() * .39;
       const slope = .065 * Math.sin(i * 2.68);
@@ -164,7 +165,7 @@ const drawEndingArt = (() => {
       const color = (dawn ? ["#b07584", "#6b577a", "#353657"] : ["#5276a3", "#284677", "#0c2245"])[ridge];
       const coastLine = [0, 258];
       for (let x = 0; x <= 960; x += 2) {
-        const d = Math.abs(x - (dawn ? 302 : 547));
+        const d = Math.abs(x - (dawn ? sunriseX : 547));
         const h = Math.max(0, d - 100 - 94 * ridge)
           * (.13 + .053 * Math.sin(x / 59 + ridge * 3) + .024 * Math.cos(x / 19));
         const y = 251 - h - rng() * Math.min(h / 3, 5);
@@ -174,7 +175,7 @@ const drawEndingArt = (() => {
     }
     for (let i = 0; i < 170; i++) {
       const x = rng() * 960;
-      if (Math.abs(x - (dawn ? 302 : 547)) < 191) continue;
+      if (Math.abs(x - (dawn ? sunriseX : 547)) < 191) continue;
       c.fillStyle = i % 3 ? "#ffe198" : "#fda988";
       c.fillRect(x, 247 - rng() * 5, rng() * 2.4, 1);
     }
@@ -183,9 +184,9 @@ const drawEndingArt = (() => {
   function horizon(c, dawn) {
     sky(c, dawn ? "home" : "sea");
     if (dawn) {
-      light(c, 302, 214, 193, "#ffd66cbd");
-      light(c, 302, 214, 71, "#fff598db");
-      oval(c, 302, 214, 22, 22, "#fffde1");
+      light(c, sunriseX, 201, 193, "#ffd66cbd");
+      light(c, sunriseX, 201, 71, "#fff598db");
+      oval(c, sunriseX, 201, 22, 22, "#fffde1");
     } else {
       moon(c, 544, 128, 63, true);
       moon(c, 669, 75, 22, false);
@@ -201,7 +202,7 @@ const drawEndingArt = (() => {
       c.fillStyle = i % 2 ? "#b8f7ff2b" : "#02082925";
       c.fillRect(x, 249 + z * z * 245, 2 + z * rng() * 72, .5 + z);
     }
-    light(c, dawn ? 302 : 544, 249, 143, dawn ? "#fff39892" : "#96fcff65");
+    light(c, dawn ? sunriseX : 544, 249, 143, dawn ? "#fff39892" : "#96fcff65");
   }
 
   function water(c, t, dawn) {
@@ -209,7 +210,7 @@ const drawEndingArt = (() => {
     for (let i = 0; i < 610; i++) {
       const z = rng();
       const small = !dawn && i % 4 === 0;
-      const x = (small ? 669 : dawn ? 302 : 544) + (rng() + rng() - 1) * (small ? 43 : 75 + z * 87);
+      const x = (small ? 669 : dawn ? sunriseX : 544) + (rng() + rng() - 1) * (small ? 43 : 75 + z * 87);
       const y = 249 + 211 * z * z;
       const wave = Math.sin(2 * t + i * 94 + z * 12);
       c.globalAlpha = (.53 + .38 * wave) * (1 - z * .8);
@@ -300,13 +301,12 @@ const drawEndingArt = (() => {
     line(c, "#171329", 8, 591, 304, 832, 304);
 
     const ground = "#0c1225";
-    poly(c, shade(c, 287, 439, "#26213b", ground), 0, 424, 273, 396, 445, 338, 546, 328,
+    poly(c, shade(c, 287, 439, "#26213b", ground), 0, 406, 168, 358, 268, 347, 384, 340, 546, 328,
       633, 305, 805, 305, 960, 255, 960, 540, 0, 540);
     for (let i = 0; i < 1800; i++) {
       const x = rng() * 960;
-      const y = x < 273 ? 424 - x * .102 : x < 445 ? 396 - (x - 273) * .337 : Math.max(305, 338 - (x - 445) * .16);
-      const h = 4 + rng() * (x > 600 && x < 800 ? 4 : 17);
-      if (x > 420 && x < 548) continue;
+      const y = x < 168 ? 406 - x * .286 : x < 546 ? 358 - (x - 168) * .082 : Math.max(305, 328 - (x - 546) * .26);
+      const h = 4 + rng() * (x > 170 && x < 805 ? 4 : 17);
       const cy = y + rng() * 12;
       poly(c, rng() > .52 ? "#17182e" : "#26233c",
         x, cy, x + 2, cy, x - h * (rng() - .3), cy - h);
@@ -320,33 +320,143 @@ const drawEndingArt = (() => {
     }
   }
 
-  // 海を向いて腰を下ろすカケル。縁にだけ朝日を入れ、両脇の猫と一つの影にする。
-  function kakeru(c) {
-    c.save();
-    c.translate(472, 338);
-    const hair = "#211a30", coat = "#22213c", sun = "#ffbf72";
-    c.lineJoin = "round";
+  // 朝日のほうへ体を向けた一年生たち。足元を基準に、上体と顔の傾きを変える。
+  function classmates(c) {
     c.lineCap = "round";
-    oval(c, -17, -18, 11, 15, "#211c36");
-    oval(c, 0, -6, 21, 9, "#16182f");
-    poly(c, coat, -18, -3, -16, -34, -23, -20, -28, -25, -21, -47, -15, -51,
-      -8, -54, 6, -55, 18, -48, 26, -23, 20, -15, 15, -34, 19, -4);
-    line(c, sun, 1.6, -27, -26, -21, -47);
-    line(c, sun, 1.3, -21, -47, -11, -53);
-    poly(c, "#633342", -12, -51, -9, -58, 7, -59, 13, -52, 10, -46, 1, -39, -9, -45);
-    line(c, "#cd7047", 1.3, -10, -49, -4, -45);
-    line(c, "#59303a", 12, -1, -57, -3, -64);
-    oval(c, -5, -70, 13, 15, hair);
-    oval(c, -16, -68, 3, 5, "#763c41");
-    poly(c, hair, -18, -70, -22, -72, -18, -76, -21, -77, -14, -82, -16, -85,
-      -9, -84, -4, -89, -3, -85, 5, -86, 3, -83, 12, -77, 8, -76, 12, -68,
-      8, -69, 8, -61, 5, -63, 4, -57, 1, -59, -4, -56, -13, -65);
-    line(c, sun, 1.6, -18, -71, -21, -72);
-    line(c, sun, 1.6, -21, -77, -14, -82);
-    line(c, sun, 1.4, -15, -85, -9, -84);
-    line(c, sun, 1.3, -9, -84, -4, -89);
-    line(c, "#f88d60", 1.1, -18, -70, -17, -65);
-    c.restore();
+    c.lineJoin = "round";
+    const sun = "#ffcc7c", hair = "#251c35", navy = "#17182f";
+    function fill(color, path) {
+      c.fillStyle = color;
+      c.fill(new Path2D(path));
+    }
+    function edge(color, path, width = 1.3) {
+      c.strokeStyle = color;
+      c.lineWidth = width;
+      c.stroke(new Path2D(path));
+    }
+
+    function pupil(id, x, y, size, lean, tilt, coat, bag) {
+      c.save();
+      c.translate(x, y);
+      c.scale(size, size);
+      const stance = id === "kakeru" || id === "yumi" ? 5 : id === "minaho" ? -2 : 0;
+      const spacesuit = id === "yumi" || id === "sora";
+      const skin = "#a15a50";
+      // 足先やかばんにだけ反射光が残る。
+      for (const side of [-1, 1]) {
+        const shift = id === "sora" ? -4 : id === "okyou" ? 3 : 0;
+        const foot = (8 + stance) * side + shift;
+        line(c, navy, 12, 7 * side, -46, foot, -7);
+        line(c, "#864944", 1.1, 7 * side - 5.5, -39, foot - 5, -9);
+        if (spacesuit) line(c, "#41405a", 12, foot, -16, foot, -7);
+        oval(c, foot - 2, -4, 8, 4.5, "#15152a");
+        line(c, "#e5875b", 1, foot - 9, -4, foot - 6, -6);
+      }
+      oval(c, 0, -45, 14, 10, navy);
+      c.translate(0, -44);
+      c.rotate(lean);
+      c.translate(0, 44);
+      poly(c, coat, -16,-40, -14,-72, -18,-77, -9,-84, 8,-84, 16,-78, 14,-74, 16,-40);
+      const point = id === "kakeru";
+      if (point) {
+        // ゲームの外から見た、本物の朝日を指さす。
+        edge(skin, "M-39 -98 L-43 -103 L-49 -108", 4);
+        edge(sun, "M-40 -102 L-48 -110");
+        edge(coat, "M-12 -77 L-26 -85 L-39 -99", 11);
+        edge(sun, "M-39 -106 L-23 -90 L-14 -82");
+      }
+      for (const side of point ? [1] : [-1, 1]) {
+        const reach = (id === "sou" && side === 1) || (id === "okyou" && side === -1);
+        const wrist = (reach ? 25 : id === "yumi" ? 21 : 19) * side;
+        const drop = (id === "minaho" && side === 1) || (id === "ayumi" && side === -1) ? -6 : 0;
+        oval(c, wrist, -45 + drop, 3.8, 5, skin);
+        line(c, coat, 10, 14 * side, -76, wrist, -50 + drop);
+        if (side < 0) line(c, sun, 1, -19, -77, wrist - 5, -51 + drop);
+        if (spacesuit) line(c, "#252841", 10, wrist, -53, wrist, -50);
+      }
+      if (id === "okyou") fill("#513141", "M-15 -77 Q-22 -53 -18 -46 L20 -57 L16 -76 Z");
+      line(c, skin, 14, -2, -81, -4, -91);
+      if (spacesuit) line(c, "#3b3654", 8, -12, -83, 10, -83);
+
+      // ランドセルのかぶせと二つのびょう
+      c.save();
+      c.translate(2, -78);
+      c.rotate(tilt * .25);
+      fill("#15152b", "M-17 2 Q-16 -5 -1 -6 Q14 -6 15 1 L16 32 Q13 38 -15 35 Z");
+      fill(shade(c, -6, 33, bag, "#201a33"), "M-14 1 Q-12 -6 5 -5 Q14 -4 14 2 L13 28 Q1 32 -13 29 Z");
+      edge("#e69a70ab", "M-15 21 L-15 1 Q-13 -5 3 -5", 1);
+      edge("#dbadb055", "M-11 26 Q0 28 12 25", 1.3);
+      if (id === "minaho" || id === "sora") {
+        line(c, "#d5a36a", .9, 14, 6, 18, 14);
+        oval(c, 18, 15, 1.8, 2, "#ffc56b");
+      }
+      for (const dx of [-9, 10]) oval(c, dx, 22, 1.15, 1.15, "#d69773");
+      c.restore();
+
+      c.translate(-4, -101);
+      c.rotate(tilt);
+      oval(c, -2, 1, 15, 17, "#7a4143");
+      const blond = id === "yumi";
+      oval(c, 0, -1, 17, 17, blond ? "#b76e47" : hair);
+      edge(sun, "M-17 0 A17 17 0 0 1 0 -18");
+      if (id === "kakeru" || id === "sou") {
+        if (point) {
+          fill(hair, "M-18 -3 L-21 -6 L-15 -9 L-18 -12 L-9 -15 L-11 -18 L-4 -17 L1 -22 L1 -17 L9 -19 L7 -13 L19 -6 L14 -6 L19 3 L12 6 L7 5 Z");
+          edge(sun, "M-21 -6 L-15 -9 M-18 -12 L-9 -15 M-11 -18 L-4 -17 L1 -22");
+        }
+        fill(hair, "M-12 5 L16 1 L13 13 L10 11 L7 16 L5 14 L1 17 L-1 15 L-6 17 L-13 10 Z");
+        oval(c, -12, 6, 3, 4, skin);
+        if (point) {
+          line(c, navy, 2, -19, 0, -12, 3);
+          line(c, sun, 1, -20, 0, -19, 5);
+        }
+      } else if (blond) {
+        for (const side of [-1, 1]) {
+          c.save();
+          c.scale(side, 1);
+          fill("#975448", "M10 -7 C23 -13 26 -4 23 4 Q21 11 26 13 Q14 11 17 2 L13 4 Z");
+          edge(sun, "M15 -8 Q26 -10 24 4 Q21 11 26 13");
+          edge("#ffda8b", "M20 -6 Q30 -4 26 1 Q24 7 29 9 M19 4 Q17 8 21 10", .9);
+          edge("#ad6545", "M15 -6 Q19 -15 24 -12 Q29 -9 25 -8", 2);
+          line(c, "#5f3441", 3, 14, -7, 16, -1);
+          c.restore();
+        }
+        edge("#e5aa66", "M-7 -15 Q-7 -29 4 -18 Q10 -22 11 -18", 2);
+        edge("#ffd997", "M-15 -5 Q-11 -13 -4 -14 M-9 11 Q-4 16 3 14", 1);
+      } else if (id === "minaho") {
+        fill(hair, "M1 10 C18 4 11 26 21 31 Q14 31 12 28 Q11 32 5 35 Q8 28 1 10");
+        line(c, "#c4675f", 3, 2, 14, 10, 11);
+        edge(sun, "M-18 -5 Q-15 -15 -5 -17 M-15 5 L-15 10", 1);
+      } else {
+        if (id === "ayumi") {
+          fill("#322039", "M-16 -4 Q-21 5 -17 18 Q-15 24 -22 28 Q-16 29 -12 25 Q-13 29 -16 32 Q-9 31 -6 27 Q-3 31 3 31 L1 28 Q9 33 19 29 Q15 27 15 24 Q18 26 23 24 Q16 21 18 13 L16 -6 Z");
+          edge(sun, "M-16 -6 Q-20 7 -17 16 Q-15 24 -22 28");
+        } else {
+          fill(hair, "M-17 -3 Q-20 9 -17 17 L-14 21 L-13 16 L-10 20 Q-2 22 8 20 L11 17 L12 19 Q20 13 17 -2 Z");
+          edge(sun, "M-17 -3 Q-20 9 -17 17");
+        }
+        if (id === "sora") edge("#89655d", "M-12 13 Q-15 17 -15 21 M16 6 Q17 13 19 14", 1);
+        if (id === "okyou") {
+          fill("#743648", "M-23 1 L-19 -5 Q-18 -17 -11 -20 Q-2 -24 10 -21 Q18 -19 19 -8 L23 2 Q1 -5 -23 1");
+          edge(sun, "M-23 1 L-19 -5 Q-18 -17 -11 -20 Q-4 -23 5 -22");
+          edge("#401f37", "M-22 1 Q-2 -6 22 2", 3);
+        }
+      }
+      if (id === "okyou" || id === "sou") {
+        oval(c, -16, 5, 2, 4, skin);
+        line(c, navy, 1.6, -22, 1, -15, 4);
+        line(c, sun, .9, -22, 1, -21, 5);
+      }
+      c.restore();
+    }
+
+    pupil("kakeru", 215, 356, 1.05, -.04, -.13, "#282640", "#47364e");
+    pupil("minaho", 265, 351, .96, -.09, -.18, "#80565b", "#8c3446");
+    pupil("sou", 310, 348, 1, .04, -.03, "#231e37", "#284064");
+    pupil("okyou", 359, 347, .93, -.04, -.12, "#593448", "#71344f");
+    pupil("yumi", 413, 342, 1.05, -.02, .12, "#3c4563", "#815339");
+    pupil("sora", 465, 337, .97, .07, -.13, "#70617a", "#304263");
+    pupil("ayumi", 513, 333, 1.02, -.06, -.26, "#655175", "#713650");
   }
 
   function cat(c, x, y, size, gold, t) {
@@ -467,9 +577,9 @@ const drawEndingArt = (() => {
       water(ctx, time, dawn);
       if (dawn) {
         layer(ctx, "cottage", cottage);
-        layer(ctx, "kakeru", kakeru);
-        cat(ctx, 442, 342, 1.14, true, time);
-        cat(ctx, 501, 335, 1, false, time + 2);
+        layer(ctx, "classmates", classmates);
+        cat(ctx, 192, 358, 1.04, true, time);
+        cat(ctx, 534, 334, .96, false, time + 2);
       }
     }
     ctx.restore();
