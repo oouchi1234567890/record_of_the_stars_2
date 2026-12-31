@@ -1,5 +1,11 @@
 # Update Log
 
+## Hoshi no Kiroku 2 · Our Orbit
+
+- “Our Orbit” (ぼくたちの軌道) replaces the previous battle track at the same 110 BPM. The film in the Archive keeps its original audio.
+- Both READMEs now show the title screen, pilot selection, combat, ECHO, archive, pause menu, phone controls and a boss battle. The enemy guide describes the glowing outlines used in battle.
+- The README and license now state that game streams, gameplay videos and rebroadcasts of music or video need no separate permission from the game’s author. Third-party materials retain their own terms.
+
 ## Hoshi no Kiroku 2 · Shorter Story battles
 
 - Story battles now run at 1.5× speed, including boss fights. The six stages have 302 scheduled drones before their bosses, down from 453. Splitters and Carriers can produce up to 46 extra Minis in total, down from 69.

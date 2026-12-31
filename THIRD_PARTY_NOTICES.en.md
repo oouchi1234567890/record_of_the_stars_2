@@ -2,13 +2,19 @@
 
 [日本語](THIRD_PARTY_NOTICES.md) | **English**
 
-This document identifies third-party material used in "Hoshi no Kiroku" ("星のきろく").
+This document identifies third-party material used in "Hoshi no Kiroku 2" ("星のきろく2").
 
 The project's custom [English License](LICENSE.en.md) does not apply to third-party material. Each item must be used in accordance with the terms established by its respective rights holder.
 
-## Pixabay Audio
+## Battle music
 
-The title-screen intro video and audio material in this project include audio used under the Pixabay Content License.
+The battle theme “Our Orbit” (ぼくたちの軌道) runs at 110 BPM and loops every 52 bars. It was generated with ElevenLabs Music and adjusted for volume and looping in the game.
+
+Created in collaboration with ElevenLabs. [ElevenLabs Music Terms](https://elevenlabs.io/music-terms)
+
+## Archive film and previous soundtrack
+
+The first game’s film in the Archive includes audio under the Pixabay Content License. The table also preserves the credit and certificate for “Sport Techno”, the previous battle track.
 
 | Track | Creator | Pixabay page | Certificate |
 | --- | --- | --- | --- |
@@ -19,7 +25,6 @@ The title-screen intro video and audio material in this project include audio us
 Related files:
 
 - `assets/move/星のきろく_フル.mp4`
-- `assets/move/watermello-sport-techno-477131.mp3`
 - `assets/move/pixabay.txt`
 - `assets/move/pixabay2.txt`
 - `assets/move/watermello.txt`

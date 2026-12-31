@@ -2,7 +2,11 @@
 
 [日本語](README.md) | **English**
 
-![The orbital station and Earth’s glowing Element](assets/images/earth-orbit-2188.png)
+![Title screen with the seven children and their cats Gokuu, Rei and Rin above Earth](docs/screenshots/en/title.jpg)
+
+Seven first graders defend the glowing Element that keeps Earth spinning in this browser shoot ’em up. Play with a keyboard or turn your phone sideways for touch controls.
+
+[How to run](#how-to-run) · [Controls](#controls) · [Battle visuals](#battle-visuals) · [Boss battles](#boss-battles) · [License](#license)
 
 In 2188, a first grader named Kakeru dreams of a glowing white sphere resting in his hands.
 
@@ -21,8 +25,8 @@ Use the up and down arrows and Enter, or click an item. Switch between Japanese 
 - **Boss Rush** pits you against all six bosses in a race against the clock.
 - **Training** lets you choose a formation or opponent and try different ships and weapons.
 - **Archive** lets you reread transmissions and relay records, meet the seven pilots, look up enemy tactics and replay unlocked endings.
-- **Settings** adjusts the team name, difficulty, music and effects volume.
-- **Continue** previews your story checkpoint before launch. Returning to the title from pause also lets you resume the exact moment you suspended within the same page.
+- **Settings** adjusts the team name, difficulty, music and effects volume. Both audio sliders start at zero. Turn up the music before launch to hear the battle theme, “Our Orbit”.
+- **Continue** appears when you have a save or a suspended battle. After the story ends, open **Results** to replay the ending. Returning to the title from pause also lets you resume the exact moment you suspended within the same page.
 
 ## Pilots and ships
 
@@ -30,7 +34,9 @@ Choose Kakeru (7), Minaho (6), Sou (7), Okyou (6), Yumi (7), Ayumi (6) or Sora (
 
 Click or tap a portrait at the top of the launch screen, or use the left and right arrow keys. A gold frame and check mark show your choice. On narrow screens the Launch button also shows the selected pilot’s face and name.
 
-Your pilot’s portrait, name and age appear with the team name during battle. Story saves remember the pilot. Older saves default to Kakeru and keep the previous name as your team name.
+![Launch screen with Sora selected from seven portraits and AQUA-01 selected as her ship](docs/screenshots/en/pilots-panel.jpg)
+
+The battle screen shows your pilot’s portrait, name and age. On desktop it also shows the team name. Story saves remember the pilot. Older saves default to Kakeru and keep the previous name as your team name.
 
 All three ships are available from the start. The game remembers your last choice for the next launch. Continue uses the ship in your story save. Older saves without a ship resume with AQUA-01.
 
@@ -54,6 +60,8 @@ The route travels from Earth to the Moon, Mars, Jupiter, Saturn and the Stellar 
 - One story slot lives in the current browser's `localStorage`. Use the same origin or local file path. Clearing site data removes the save. Retry failed saves from pause or the stage results screen.
 - After wave 30, Results shows the completed run. New Game requires confirmation to overwrite a save.
 - Endless leaves the story slot untouched. It only supports in-page resume. R starts Endless again from wave 1.
+
+![The first wave above Earth, with the six stages across the top and Kakeru and core health on the right](docs/screenshots/en/story.jpg)
 
 ## Boss Rush and Training
 
@@ -89,6 +97,8 @@ The collection uses its own `localStorage` key, `hoshiNoKiroku2Memory`, and carr
 
 If records seem to be missing, keep your site data intact and check that you are using the same browser and origin or local file path as before. If saving fails, newly collected entries remain available while the page stays open. Check browser storage permissions and free space before reloading.
 
+![Rin’s profile in the Friends tab of the Archive](docs/screenshots/en/archive.jpg)
+
 ## Two endings
 
 After the last Story battle, the game plays the ending determined by your collection.
@@ -104,6 +114,8 @@ With all 18 entries, TRUE END plays automatically. If you recover your last miss
 
 In every mode, the Element records your last eight seconds of movement and attacks. When the mission panel shows **Ready**, press **Q** or click **ECHO**. Try firing a spread on the left flank, moving right, then activating ECHO when another formation arrives from the left.
 
+![A green ECHO to the right of the blue player ship replays earlier shots](docs/screenshots/echo.jpg)
+
 - A green hologram of your ship repeats your movement, dashes and attacks. Vertical marks on the timeline show when you fired. The white cursor tracks playback.
 - Normal, spread and Bit shots keep their original positions, angles and speeds. ECHO repeats the shots the Bits fired. Lasers follow their original lines and EMP repeats at its original center.
 - Missiles launch from the recorded position and direction, then seek current enemies. ECHO skips the gravity field and JADE-02’s repair and barrier.
@@ -114,11 +126,21 @@ In every mode, the Element records your last eight seconds of movement and attac
 
 Each location has its own backdrop. Endless cycles through Earth, the Moon, Mars, Jupiter, Saturn and the Stellar Archive every five waves.
 
+![Training battle with a blue ship below the Element, red Scouts on the left and a purple Shielder on the right](docs/screenshots/battle.jpg)
+
+- Glowing outlines let you see the background through your ship and the enemies. Look for your triangle in blue for AQUA-01, teal for JADE-02 or orange for FLARE-03.
 - Twin trails show your dash path. A blue-white shield indicates invincibility.
 - Normal and spread shots are cyan, incoming fire is amber. EMP releases a cyan electrical pulse. The outer arc of the violet gravity field shows its remaining duration.
 - The ring around the core shows its health. At 25% or below, the armor turns red around the white sphere and the mission panel displays a critical alert.
-- Switching tabs or windows during battle pauses the game. Press Esc or P to resume when you return.
 - Enable **Reduce motion and flashes in battles and endings** in Settings to reduce background movement, trails and flashes. It follows the operating system's reduced-motion preference until you choose a setting.
+
+### Pause and resume
+
+Press **Esc** or **P**, or use the **Pause** button. Switching tabs or windows also pauses the game.
+
+![Pause menu with Resume selected between Archive and Back to Title](docs/screenshots/en/pause.jpg)
+
+**Resume** is selected by default. Press Enter to jump back into battle. Use the left and right arrows to select Archive or Back to Title, then press Enter. You can also click or tap each button directly.
 
 ## How to Run
 
@@ -135,6 +157,8 @@ Supported browsers: the latest versions of Google Chrome, Microsoft Edge, and Fi
 ### Phones in landscape
 
 The game detects touch devices at startup. Turn your phone sideways to place the controls on either side of the field.
+
+![Training on a phone in landscape with Move on the left and Fire and Missiles on the right](docs/screenshots/en/mobile.jpg)
 
 - **Move** with the lower left pad. Slide to change direction and lift to stop.
 - **Fire** at the lower right shoots the current weapon. Hold to repeat while steering with your other thumb.
@@ -153,7 +177,7 @@ The game detects touch devices at startup. Turn your phone sideways to place the
 | Deploy gravity field   | E                                | - (10-second cooldown)       |
 | Replay last 8 seconds  | Q or ECHO button                 | - (30-second cooldown)       |
 | Pause / Resume         | Esc or P                         | -                            |
-| Select menu item       | Enter (title screen)             | -                            |
+| Select menu item       | Enter (title or pause menu)             | -                            |
 | Retry                  | R (game over or paused)          | -                            |
 
 ## Weapons and unlocks
@@ -188,25 +212,31 @@ Bits cost energy once per deployment. Switch to another weapon to fire alongside
 
 ## Enemy Types
 
-| Enemy    | Shape                          | Behavior                                                    |
+Open **Archive → Enemies** to see the artwork and tactics for each enemy. Use the outlines below to recognize them during battle.
+
+![GATEKEEPER selected in the Enemies tab of the Archive](docs/screenshots/en/catalog.jpg)
+
+| Enemy    | Battle outline                          | Behavior                                                    |
 | -------- | ------------------------------ | ----------------------------------------------------------- |
-| Scout    | Orange triangle                | Approaches along a curved path and fires at the player      |
-| Shielder | Purple hexagon with armor ring | Slow and durable; moves directly toward the core            |
-| Driller  | Long red diamond               | Rushes the core at high speed and deals the most core damage |
-| Splitter | Purple sphere with three arms  | Weaves forward and splits into two mini drones when destroyed |
-| Mini     | Small triangle                 | Fast drone released by a Splitter or Carrier                |
-| Sniper | Pink twin rails | Locks its laser onto the dashed line. Move aside before it fires |
+| Scout    | Red triangle                   | Approaches along a curved path and fires at the player      |
+| Shielder | Purple square with a bright edge showing remaining HP | Slow, armored drone that moves directly toward the core            |
+| Driller  | Long red triangle               | Rushes the core at high speed and deals the most core damage |
+| Splitter | Dashed purple triangle  | Weaves forward and splits into two mini drones when destroyed |
+| Mini     | Small coral triangle           | Fast drone released by a Splitter or Carrier                |
+| Sniper | Pink pentagon | Locks its laser onto the dashed line. Move aside before it fires |
 | Repairer | Lime cross | Repairs one damaged drone nearby at a time |
-| Stealth | Blue-violet wedge | Slips past auto-aim while only a dashed outline is visible |
-| Carrier | Gold hangar | Releases up to two Minis in Story and up to three in other modes |
-| Jammer | Pink signal arcs | Disrupts auto-aim inside its circle. EMP interrupts the signal |
-| Mirror | Blue fighter with a red sensor | Mirrors your horizontal movement and follows your vertical movement before heading for the core |
+| Stealth | Blue-violet triangle | Slips past auto-aim while only a dashed outline is visible |
+| Carrier | Orange rectangle with one white tick per remaining Mini | Releases up to two Minis in Story and up to three in other modes |
+| Jammer | Pink ellipse | Disrupts auto-aim inside its circle. EMP interrupts the signal |
+| Mirror | Pink-red triangle | Mirrors your horizontal movement and follows your vertical movement before heading for the core |
 
 Each story stage introduces one of the six special drones on wave 3, in the order listed from Sniper to Mirror. They return in mixed formations on wave 4. Endless cycles through the same six drones starting on wave 4. Difficulty affects enemy speed and durability.
 
 ## Boss battles
 
-During boss battles, the top bar shows the boss’s name and HP. The mission panel shows incoming attacks and tactical tips. Dodge the red dashed lines and fire when the weak point glows gold after an attack. **All attacks deal double damage while the weak point is exposed.** The tactics below also deal double damage. These bonuses do not stack.
+![Earth’s GATEKEEPER firing its sweeping laser in Boss Rush](docs/screenshots/en/boss.jpg)
+
+The top bar shows the boss’s name and HP. On desktop the mission panel also shows attack warnings and tactical tips. Move clear of the red dashed line and concentrate fire when the gold arc appears after the attack. **All attacks deal double damage while the weak point is exposed.** The tactics below also deal double damage. These bonuses do not stack.
 
 At half HP, each boss briefly shields itself while switching to phase 2. Watch for stronger attacks after the next warning.
 
@@ -237,16 +267,19 @@ record_of_the_stars_2/
 │  ├─ hangar.css
 │  ├─ modes.css
 │  ├─ ending.css
+│  ├─ touch.css
 │  └─ title.css
 ├─ js/
 │  ├─ i18n.js
 │  ├─ title.js
 │  ├─ main.js
+│  ├─ touch.js
 │  ├─ game.js
 │  ├─ boss-rush.js
 │  ├─ training.js
 │  ├─ mode-ui.js
 │  ├─ battle-view.js
+│  ├─ battle-art.js
 │  ├─ echo.js
 │  ├─ player.js
 │  ├─ loadout.js
@@ -273,6 +306,11 @@ record_of_the_stars_2/
 │  ├─ collision.js
 │  ├─ audio.js
 │  └─ config.js
+├─ docs/
+│  └─ screenshots/
+│     ├─ *.jpg
+│     ├─ ja/
+│     └─ en/
 ├─ assets/
 │  ├─ images/
 │  │  ├─ earth-orbit-2188.png
@@ -297,10 +335,11 @@ record_of_the_stars_2/
 │  │     └─ kakeJ.jpeg
 │  └─ move/
 │     ├─ 星のきろく_フル.mp4
-│     ├─ watermello-sport-techno-477131.mp3
+│     ├─ bokutachi-no-kido.mp3
 │     └─ *.txt
 ├─ tests/
 │  ├─ logic-test.js
+│  ├─ balance-test.js
 │  ├─ special-enemy-test.js
 │  ├─ boss-test.js
 │  ├─ memory-test.js
@@ -327,7 +366,7 @@ The automated tests mock browser APIs such as Canvas and `localStorage` and veri
 - The title backdrop, the portrait of all seven children and three cats (`title-cast.png`), and the six battle backdrops in `assets/images/orbits/*.png` use artwork generated for this game. The fighter, enemies, projectiles, core and visual effects are drawn with Canvas. Each backdrop loads upon entering its location. If an image fails to load, combat continues against a star field.
 - In-game sound effects are synthesized in real time with Web Audio API oscillators.
 - The original film in the Archive, `assets/move/星のきろく_フル.mp4`, uses audio provided under the Pixabay Content License. License certificates are stored in `assets/move/*.txt`.
-- `assets/move/watermello-sport-techno-477131.mp3` is provided under the Pixabay Content License. It is managed as a project asset and may not be redistributed or sold as a standalone asset.
+- The battle theme “Our Orbit” (ぼくたちの軌道) runs at 110 BPM and loops every 52 bars. The game loads `assets/move/bokutachi-no-kido.mp3`. Created in collaboration with ElevenLabs. [ElevenLabs Music Terms](https://elevenlabs.io/music-terms)
 - No external libraries are used. The game is implemented in Vanilla JavaScript.
 
 ## Origins of the First Game
@@ -351,7 +390,11 @@ The following uses are permitted:
 - Publication of gameplay screenshots for non-commercial purposes
 - Running, projecting, and using the game as teaching material in regular school classes, including modifications for programming education
 
-Commercial use and public distribution or redistribution of the original or modified work are prohibited. Game streaming, gameplay videos, and redistribution of music or video require separate permission from the copyright holder.
+Commercial use of the game and public distribution of the original or modified game are prohibited.
+
+### Streaming, gameplay videos and rebroadcasts
+
+You do not need permission to stream the game, publish gameplay videos, or rebroadcast music or video. Thank you for playing!
 
 For the complete terms, see the [Japanese License](LICENSE.md) or [English License](LICENSE.en.md). You can switch languages using the links at the top of either file.
 

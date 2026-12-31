@@ -26,7 +26,9 @@ An individual may perform the following acts solely for private, personal, and n
 3. Modify the source code for learning or personal use
 4. Use a modified version on devices controlled by that individual without providing it to any third party
 
-## 3. Screenshots
+## 3. Screenshots and streaming
+
+### Screenshots
 
 Screenshots of gameplay may be created and published on websites, social media, learning records, introductory articles, reviews, or similar media only when all of the following conditions are met:
 
@@ -36,7 +38,11 @@ Screenshots of gameplay may be created and published on websites, social media, 
 4. Game assets are not extracted and used or distributed separately
 5. The use is not unlawful or contrary to public order and morality
 
-This permission applies only to still screenshots. Unless separately authorized by the copyright holder, it does not include live streaming, gameplay videos, or retransmission of music or video.
+### Streaming, gameplay videos and rebroadcasts
+
+You do not need permission to stream the game, publish gameplay videos, or rebroadcast music or video. Thank you for playing!
+
+As described in Section 6, third-party materials remain subject to their respective license terms.
 
 ## 4. Use in School Classes
 

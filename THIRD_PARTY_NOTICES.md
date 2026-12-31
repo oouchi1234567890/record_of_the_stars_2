@@ -2,13 +2,19 @@
 
 **日本語** | [English](THIRD_PARTY_NOTICES.en.md)
 
-この文書は、「星のきろく」で利用している第三者素材を示すものです。
+この文書は、「星のきろく2」で利用している第三者素材を示すものです。
 
 第三者素材には、プロジェクト独自の [LICENSE.md](LICENSE.md) は適用されません。各素材は、それぞれの権利者が定めるライセンス条件に従って利用してください。
 
-## Pixabay 音源
+## 戦闘BGM
 
-「星の記録」に収録した前作の動画およびプロジェクト内の音声素材には、Pixabay Content Licenseに基づく音源が含まれています。
+戦闘BGM「ぼくたちの軌道」は110 BPMのインストゥルメンタル曲です。52小節でループします。ElevenLabs Musicで制作し、ゲーム用に音量とループ位置を調整しました。
+
+Created in collaboration with ElevenLabs. [ElevenLabs Music Terms](https://elevenlabs.io/music-terms)
+
+## 前作動画と旧版の音源
+
+「星の記録」に収録した前作動画には、Pixabay Content Licenseに基づく音源が含まれています。旧版の戦闘BGM「Sport Techno」の出典と証明書も掲載しています。
 
 | 音源 | 作者 | Pixabayページ | 証明書 |
 | --- | --- | --- | --- |
@@ -19,7 +25,6 @@
 関連ファイル:
 
 - `assets/move/星のきろく_フル.mp4`
-- `assets/move/watermello-sport-techno-477131.mp3`
 - `assets/move/pixabay.txt`
 - `assets/move/pixabay2.txt`
 - `assets/move/watermello.txt`

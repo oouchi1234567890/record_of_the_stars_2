@@ -199,7 +199,7 @@ const AudioFX = (function () {
 
 // 戦闘中にループ再生するBGM。効果音とは別の音量で管理する
 const BackgroundMusic = (function () {
-  const TRACK_URL = "assets/move/watermello-sport-techno-477131.mp3";
+  const TRACK_URL = "assets/move/bokutachi-no-kido.mp3";
   let track = null;
   let volume = 0;
 
