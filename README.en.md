@@ -2,6 +2,8 @@
 
 [日本語](README.md) | **English**
 
+**[▶ Play Hoshi no Kiroku 2 in your browser](https://oouchi1234567890.github.io/record_of_the_stars_2/)**
+
 ![Title screen with the seven children and their cats Gokuu, Rei and Rin above Earth](docs/screenshots/en/title.jpg)
 
 Seven first graders defend the glowing Element that keeps Earth spinning in this browser shoot ’em up. Play with a keyboard or turn your phone sideways for touch controls.
@@ -144,13 +146,18 @@ Press **Esc** or **P**, or use the **Pause** button. Switching tabs or windows a
 
 ## How to Run
 
-Run the game using any of the following methods:
+[Open the game](https://oouchi1234567890.github.io/record_of_the_stars_2/), select **New Game**, choose a pilot and ship, then select **Launch**. No installation is needed. On a phone, turn the screen sideways.
 
-- Open `index.html` directly in a browser
-- Launch it with the VS Code Live Server or Five Server extension
-- Publish it with GitHub Pages
+Your browser stores progress separately for the online game and a local copy.
 
-Supported browsers: the latest versions of Google Chrome, Microsoft Edge, and Firefox.
+To run the game locally, open `index.html` directly or use the Live Server or Five Server extension in VS Code. The game supports the latest versions of Chrome, Edge and Firefox.
+
+### GitHub Pages setup
+
+1. Open **Settings → Pages** in the repository.
+2. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
+3. Select **main** and **/ (root)**, then select **Save**. The site opens `index.html` at the repository root.
+4. Each push to `main` updates the site automatically. Check **Actions** for deployment progress.
 
 ## Controls
 

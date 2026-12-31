@@ -2,6 +2,8 @@
 
 **日本語** | [English](README.en.md)
 
+**[▶ ブラウザで「星のきろく2」をプレイ](https://oouchi1234567890.github.io/record_of_the_stars_2/)**
+
 ![地球の上空を背景に、七人の子どもたちとゴクウさん、レイ、リンが並ぶタイトル画面](docs/screenshots/ja/title.jpg)
 
 七人の小学生が、地球の自転を支える白い球「エレメント」を守るブラウザシューティングゲームです。PCのキーボードと横向きスマホのタッチ操作に対応しています。
@@ -144,13 +146,18 @@
 
 ## 実行方法
 
-以下のいずれかの方法で実行できます。
+[ゲームを開く](https://oouchi1234567890.github.io/record_of_the_stars_2/) → **はじめから** → パイロットと機体を選んで **出撃する**。インストールは不要です。スマホでは横向きにしてください。
 
-- `index.html` をブラウザで直接開く
-- VS Code の Live Server / Five Server 拡張機能で起動する
-- GitHub Pages に公開する
+セーブデータはブラウザに保存されます。公開版と、パソコンで直接開いたローカル版のセーブデータは別々です。
 
-対象ブラウザ: Google Chrome / Microsoft Edge / Firefox の最新版。
+手元で動かす場合は、`index.html` を直接開くか、VS Code の Live Server / Five Server 拡張機能で起動できます。Google Chrome、Microsoft Edge、Firefox の最新版に対応しています。
+
+### GitHub Pages の公開設定
+
+1. リポジトリの **Settings → Pages** を開きます。
+2. **Build and deployment** の **Source** で **Deploy from a branch** を選びます。
+3. **main** と **/ (root)** を選び、**Save** を押します。トップページは直下の `index.html` です。
+4. 以降は `main` に変更をプッシュすると自動で公開されます。進行状況は **Actions** で確認できます。
 
 ## 操作方法
 
