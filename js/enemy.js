@@ -141,7 +141,7 @@ class Enemy {
     ctx.restore();
   }
 
-  // 図鑑の模型は以前の装甲・センサーを表示する。
+  // 旧デザインの装甲・センサーを描く。
   drawModel(ctx, reducedMotion = false) {
     ctx.save();
     ctx.translate(this.x, this.y);

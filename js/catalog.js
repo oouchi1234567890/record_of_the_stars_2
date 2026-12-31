@@ -6,7 +6,7 @@ const { renderCatalog, catalogName, catalogArt } = (() => {
   const local = (ja, en) => I18n.language === "ja" ? ja : en;
   const drones = {
     scout: ["スカウト", "Scout", "蛇行しながら発砲する。弾を撃ち消しながら編隊の先頭を狙おう。", "Weaves and fires as it approaches. Shoot down its bullets and target the lead drone."],
-    shielder: ["シールド機", "Shielder", "厚い装甲でコアに直進する。外周の耐久リングを見ながら早めに集中攻撃しよう。", "Slow and heavily armored. Watch the outer health ring and focus fire before it reaches the core."],
+    shielder: ["シールド機", "Shielder", "紫の正方形の明るい部分が残りの耐久を示す。コアに直進するので、早めに集中攻撃しよう。", "The bright part of the purple square shows remaining HP. Focus fire before it reaches the core."],
     driller: ["ドリル機", "Driller", "コアへ一気に突進する。接触時の損害が最も大きい。近くに移動して優先的に狙おう。", "Rushes the core and deals the most damage on contact. Move closer so your weapons lock on."],
     splitter: ["分裂機", "Splitter", "撃破すると小型機が2機飛び出す。コアから離れた位置で倒し、拡散弾で追撃しよう。", "Splits into two small drones on destruction. Engage far from the core, then switch to spread shots."],
     mini: ["小型機", "Mini", "分裂機やキャリアから現れる。小さく素早いので、近くに集まったところでEMPを放とう。", "Emerges from a Splitter or Carrier. Use EMP when these fast drones bunch up nearby."],
@@ -15,7 +15,7 @@ const { renderCatalog, catalogName, catalogArt } = (() => {
     stealth: ["ステルス", "Stealth", "潜伏すると自動照準から外れる。破線の輪郭を追い、接近されたらEMPで姿を暴こう。", "Drops out of auto-aim while cloaked. Follow the dashed outline and use EMP at close range."],
     carrier: ["キャリア", "Carrier", "小型機はストーリーで最大2機、ほかのモードで最大3機。白い目盛りが残りの機数を示す。放出前に仕留めよう。", "Launches up to two Minis in Story and three in other modes. The white marks show how many remain. Strike before launch."],
     jammer: ["ジャマー", "Jammer", "ピンクの円内では照準が乱れ、弾は機首の方向へ飛ぶ。円外に離れるかEMPで妨害を止めよう。", "Inside its pink field your shots fire straight ahead. Leave the field or use EMP to restore auto-aim."],
-    mirror: ["ミラー", "Mirror", "こちらの動きを左右反転して追い、やがてコアへ向かう。赤いセンサーが目印。", "Copies your movement with left and right reversed, then heads for the core. Look for the red sensor."],
+    mirror: ["ミラー", "Mirror", "赤みの強いピンクの三角形が目印。こちらの動きを左右反転して追い、やがてコアへ向かう。", "Look for a rose-red triangle. It mirrors your movement left to right, then heads for the core."],
   };
 
   function element(tag, className, text) {
@@ -32,23 +32,25 @@ const { renderCatalog, catalogName, catalogArt } = (() => {
     const ctx = canvas.getContext("2d");
     ctx.scale(canvas.width / 100, canvas.height / 100);
     ctx.translate(50, 50);
-    if (BOSS_TYPES[id]) {
-      const twin = id === "luna" ? { x: 20, y: 0, radius: 28 } : null;
-      drawBossHull(ctx, {
-        id, x: twin ? -20 : 0, y: 0, radius: twin ? 28 : 43, twin,
-        phase: 1, age: 1, angle: id === "ignis" ? -0.34 : 0,
-      });
+    // 戦闘と同じ輪郭を静止した状態で描く。実体を作らず、出現音や乱数を発生させない。
+    const reduced = document.getElementById("reducedEffects").checked;
+    const boss = BOSS_TYPES[id];
+    if (boss) {
+      const bodies = id === "luna"
+        ? [{ x: -19, y: 0, radius: 24 }, { x: 19, y: 0, radius: 24 }]
+        : [{ x: 0, y: 0, radius: 42 }];
+      BattleArt.boss(ctx, {
+        id, bodies, color: boss.color, phase: 1, age: 0, angle: id === "ignis" ? -0.34 : 0,
+      }, reduced);
     } else {
-      // 生成時の乱数や警告音を避け、描画だけに必要な値を渡す。
-      const prototype = SPECIAL_ENEMIES[id] ? SpecialEnemy.prototype : Enemy.prototype;
-      const data = ENEMY_CONFIG[id];
-      const drone = Object.assign(Object.create(prototype), data, {
-        type: id, x: 0, y: 0, maxHp: data.hp, launched: 0, activeTime: 0,
-      });
-      const zoom = (id === "mini" ? 22 : 34) / drone.radius;
+      // 左下からコアに向かう姿。戦闘用の機体座標は半径12を基準とする。
+      const zoom = (id === "mini" ? 22 : 34) / 12;
       ctx.scale(zoom, zoom);
-      ctx.rotate(-Math.atan2(CORE_CONFIG.y, CORE_CONFIG.x) - 0.38);
-      drone.drawModel(ctx, true);
+      const hp = ENEMY_CONFIG[id].hp;
+      BattleArt.drone(ctx, {
+        type: id, x: 0, y: CANVAS_HEIGHT, hp, maxHp: hp, spin: 0,
+        miniCapacity: 2, launched: 0,
+      }, reduced);
     }
     return canvas;
   }

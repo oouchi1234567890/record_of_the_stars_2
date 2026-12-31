@@ -91,7 +91,7 @@ Open the Archive from the title menu to explore five tabs. You can also check th
 - **Friends** introduces the seven first graders, the three cats Gokuu, Rei and Rin, and a recording of young Kakeru kept by the Element. Open any profile to see the original character sheet.
 - **Enemies** shows standard drones, special drones and bosses. Select one to see its appearance, base HP and tactical tips.
 - **Endings** shows the requirements for both endings and lets you replay the ones you’ve unlocked.
-- **Files** includes Minaho’s picture diary, the Element’s voice, Sou’s game notebook and the film from [the original game](https://oouchi1234567890.github.io/record_of_the_stars/).
+- **Files** includes Minaho’s picture diary, the Element’s voice and Sou’s game notebook. Select **03** to [watch the film on YouTube](https://www.youtube.com/watch?v=xx4ktCNrGfQ). You can also [play the original game](https://oouchi1234567890.github.io/record_of_the_stars/).
 
 The collection uses its own `localStorage` key, `hoshiNoKiroku2Memory`, and carries over when you start a new game. The game restores transmissions for waves cleared in earlier story saves. Those saves lack drone kill history, so defeat the matching drones to collect their relay records.
 
@@ -212,9 +212,9 @@ Bits cost energy once per deployment. Switch to another weapon to fire alongside
 
 ## Enemy Types
 
-Open **Archive → Enemies** to see the artwork and tactics for each enemy. Use the outlines below to recognize them during battle.
+**Archive → Enemies** shows all 17 enemies with the same glowing outlines and colors you see in battle. Select a drone or boss for a larger view, base HP and tactical tips.
 
-![GATEKEEPER selected in the Enemies tab of the Archive](docs/screenshots/en/catalog.jpg)
+![All 17 enemy outlines in the Archive, with Earth’s boss GATEKEEPER shown as an orange hexagon](docs/screenshots/en/catalog.jpg)
 
 | Enemy    | Battle outline                          | Behavior                                                    |
 | -------- | ------------------------------ | ----------------------------------------------------------- |
@@ -365,7 +365,7 @@ The automated tests mock browser APIs such as Canvas and `localStorage` and veri
 
 - The title backdrop, the portrait of all seven children and three cats (`title-cast.png`), and the six battle backdrops in `assets/images/orbits/*.png` use artwork generated for this game. The fighter, enemies, projectiles, core and visual effects are drawn with Canvas. Each backdrop loads upon entering its location. If an image fails to load, combat continues against a star field.
 - In-game sound effects are synthesized in real time with Web Audio API oscillators.
-- The original film in the Archive, `assets/move/星のきろく_フル.mp4`, uses audio provided under the Pixabay Content License. License certificates are stored in `assets/move/*.txt`.
+- The local copy of the original film, `assets/move/星のきろく_フル.mp4`, uses audio provided under the Pixabay Content License. License certificates are stored in `assets/move/*.txt`.
 - The battle theme “Our Orbit” (ぼくたちの軌道) runs at 110 BPM and loops every 52 bars. The game loads `assets/move/bokutachi-no-kido.mp3`. Created in collaboration with ElevenLabs. [ElevenLabs Music Terms](https://elevenlabs.io/music-terms)
 - No external libraries are used. The game is implemented in Vanilla JavaScript.
 

@@ -1,4 +1,4 @@
-// 星のきろく2 — 戦闘専用の輪郭。格納庫・図鑑の機体イラストとは独立して描く。
+// 星のきろく2 — 戦闘と敵機図鑑で使う機体の輪郭。
 // Copyright (c) 2026 Shinsuke Oouchi. See ../LICENSE.md.
 
 const BattleArt = (() => {

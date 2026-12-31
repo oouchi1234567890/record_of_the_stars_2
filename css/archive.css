@@ -119,7 +119,7 @@
   backdrop-filter: blur(6px);
 }
 #archiveDialog :is(button, summary), #sheetDialog button { cursor: pointer; }
-#archiveDialog :is(button, summary):focus-visible,
+#archiveDialog :is(button, summary, a):focus-visible,
 #sheetDialog button:focus-visible, .radio-controls button:focus-visible, .recovered button:focus-visible {
   outline: 2px solid #ffe8b0;
   outline-offset: -2px;
@@ -275,6 +275,26 @@
 .record-target:hover span { text-decoration: underline; }
 #filesPage { padding-inline: 5% 7%; }
 #filesPage blockquote { font-family: var(--mincho); color: var(--gold); }
+.film-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-bottom: 16px;
+  padding: 8px 14px;
+  border: 1px solid #739aba;
+  border-radius: 6px;
+  background: #183857;
+  color: #ecf7ff;
+  font-size: 14px;
+  text-decoration: none;
+}
+.film-link::before {
+  content: "";
+  border-block: 6px solid transparent;
+  border-left: 10px solid var(--gold);
+}
+.film-link:hover { background: #245480; border-color: var(--gold); }
 #peoplePage { grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); }
 .people-list {
   display: grid;

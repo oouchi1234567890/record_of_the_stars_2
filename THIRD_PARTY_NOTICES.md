@@ -14,7 +14,7 @@ Created in collaboration with ElevenLabs. [ElevenLabs Music Terms](https://eleve
 
 ## 前作動画と旧版の音源
 
-「星の記録」に収録した前作動画には、Pixabay Content Licenseに基づく音源が含まれています。旧版の戦闘BGM「Sport Techno」の出典と証明書も掲載しています。
+リポジトリに保管している前作の動画ファイルには、Pixabay Content Licenseに基づく音源が含まれています。旧版の戦闘BGM「Sport Techno」の出典と証明書も掲載しています。
 
 | 音源 | 作者 | Pixabayページ | 証明書 |
 | --- | --- | --- | --- |

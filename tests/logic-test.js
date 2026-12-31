@@ -165,7 +165,7 @@ function newGame() {
 
 console.log("Hoshi no Kiroku logic tests\n");
 
-test("battle hulls use hollow outlines for every ship, drone, boss and ECHO", () => {
+test("combat and archive use hollow outlines for ships, drones, bosses and ECHO", () => {
   const game = newGame();
   const art = vm.runInContext("BattleArt", sandbox);
   let strokes = 0;
@@ -198,6 +198,18 @@ test("battle hulls use hollow outlines for every ship, drone, boss and ECHO", ()
     outlined(bossId, () => boss.draw(ctx));
   }
   outlined("bits", () => art.bit(ctx, "#da9eff", false));
+
+  const catalogArt = vm.runInNewContext(fs.readFileSync(path.join(jsDir, "catalog.js"), "utf8") + "\ncatalogArt", {
+    ...G, BattleArt: art, CANVAS_HEIGHT: vm.runInContext("CANVAS_HEIGHT", sandbox),
+    document: {
+      getElementById: () => ({ checked: false }),
+      createElement: () => ({ setAttribute() {}, getContext: () => ctx }),
+    },
+  });
+  for (const id of [...Object.keys(G.ENEMY_CONFIG), ...Object.keys(G.BOSS_TYPES)]) {
+    outlined("thumbnail " + id, () => catalogArt(id));
+    outlined("portrait " + id, () => catalogArt(id, true));
+  }
 });
 
 test("the touch pad moves diagonally at the ship's speed and never fires by itself", () => {

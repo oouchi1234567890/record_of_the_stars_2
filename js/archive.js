@@ -4,7 +4,6 @@
 const { openArchive, renderTransmission, renderReportMemories, portrait } = (() => {
   const dialog = document.getElementById("archiveDialog");
   const sheet = document.getElementById("sheetDialog");
-  const intro = document.getElementById("previousIntro");
   const tabs = dialog.querySelectorAll("[data-book]");
   const list = dialog.querySelector(".record-list");
   const detail = dialog.querySelector(".record-detail");
@@ -227,7 +226,6 @@ const { openArchive, renderTransmission, renderReportMemories, portrait } = (() 
   }
 
   function switchBook(book, target) {
-    intro.pause();
     for (const tab of tabs) {
       const active = tab.dataset.book === book;
       tab.setAttribute("aria-pressed", active);
@@ -276,10 +274,6 @@ const { openArchive, renderTransmission, renderReportMemories, portrait } = (() 
     }
     updateProgress();
   });
-  intro.closest("details").addEventListener("toggle", event => {
-    if (!event.target.open) intro.pause();
-  });
-  dialog.addEventListener("close", () => intro.pause());
 
   return { openArchive, renderTransmission, renderReportMemories, portrait };
 })();

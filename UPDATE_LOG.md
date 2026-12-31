@@ -1,5 +1,10 @@
 # Update Log
 
+## Hoshi no Kiroku 2 · Archive
+
+- The enemy guide now uses the same glowing outlines as combat for all 17 enemies. The Japanese and English guides include new screenshots.
+- In Files, select **03　Hoshi no Kiroku · Original Film** to [watch on YouTube](https://www.youtube.com/watch?v=xx4ktCNrGfQ) in a new tab. The game no longer loads the local MP4.
+
 ## Hoshi no Kiroku 2 · Our Orbit
 
 - “Our Orbit” (ぼくたちの軌道) replaces the previous battle track at the same 110 BPM. The film in the Archive keeps its original audio.

@@ -14,7 +14,7 @@ Created in collaboration with ElevenLabs. [ElevenLabs Music Terms](https://eleve
 
 ## Archive film and previous soundtrack
 
-The first game’s film in the Archive includes audio under the Pixabay Content License. The table also preserves the credit and certificate for “Sport Techno”, the previous battle track.
+The local copy of the first game’s film includes audio under the Pixabay Content License. The table also preserves the credit and certificate for “Sport Techno”, the previous battle track.
 
 | Track | Creator | Pixabay page | Certificate |
 | --- | --- | --- | --- |

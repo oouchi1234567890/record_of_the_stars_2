@@ -404,7 +404,6 @@
 .records summary { padding: 16px 0; cursor: pointer; line-height: 1.5; }
 .records details[open] summary, .records summary:hover, .key-list dt { color: var(--gold); }
 .records details[open] summary { padding-bottom: 0; }
-.records video { display: block; width: 100%; aspect-ratio: 16/9; margin-bottom: 14px; }
 .key-list {
   display: grid;
   grid-template-columns: max-content 1fr;
