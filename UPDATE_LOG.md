@@ -1,5 +1,12 @@
 # Update Log
 
+## Hoshi no Kiroku 2 · Morning on Two Worlds
+
+- Rewrote the prologue, 18 records, family profiles and both endings in Japanese and English. Earth depends on its Element for stable rotation. Lyra needs power for drinking water and can use other sources.
+- Illustrated the Element as a glowing white sphere on the title screen, in battle and in the ending. The armor signals danger while the sphere stays white.
+- Gokuu and Rei appear in quiet scenes with the family. The Archive shows their portraits alongside narration.
+- Preserved the existing save format, collection progress and ending requirements.
+
 ## Hoshi no Kiroku 2 · Gameplay and stability update
 
 - Fast projectiles now resolve impacts in travel order, including shots crossing paths or leaving the screen. Corrected rear hits on IGNIS and the immediate gravity field bonus on GRAVITON.

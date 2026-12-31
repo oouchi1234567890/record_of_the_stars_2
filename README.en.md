@@ -1,20 +1,22 @@
-# Hoshi no Kiroku 2 — Echoes of a Lost Star
+# Hoshi no Kiroku 2 — Morning on Two Worlds
 
 [日本語](README.md) | **English**
 
-![The orbital station and the Stellar Archive](assets/images/earth-orbit-2188.png)
+![The orbital station and Earth’s glowing Element](assets/images/earth-orbit-2188.png)
 
-2188. A year after we saved the orbital station, we heard waves breaking inside the crystal. It held the memories of a world lost long ago. Now the Stellar Archive is about to overwrite Earth with that world. Defend the core while we find a way to stop the restoration without erasing the memories.
+2188. Kakeru watches the sunrise cross the mark he cut in the kitchen post, then cross it again. A ship from Lyra is pulling on Earth’s Element, the glowing white sphere that keeps our planet spinning. If the ship takes it away, Earth’s rotation will falter and the planet will break apart.
+
+The people of Lyra need power to turn seawater into drinking water. Any world’s Element or another source of stored energy will do. Can we save Earth and still send the ship home with something in its hold?
 
 ## Title menu
 
 Use the up and down arrows and Enter, or click an item. Switch between Japanese and English in the upper right.
 
-- **New Game** opens the prologue, The Light Returns. Enter your name, choose a difficulty and select your ship. Clear the first wave to receive a transmission.
+- **New Game** opens the prologue, The Morning That Came Twice. Enter your name, choose a difficulty and select your ship. Clear the first wave to receive a transmission.
 - **Endless** lets you choose a ship and try all six weapons from the first wave.
 - **Boss Rush** pits you against all six bosses in a race against the clock.
 - **Training** lets you choose a formation or opponent and try different ships and weapons.
-- **Archive** lets you reread transmissions and memory fragments, meet the family, look up enemy tactics and replay unlocked endings.
+- **Archive** lets you reread transmissions and relay records, meet the family, look up enemy tactics and replay unlocked endings.
 - **Settings** adjusts the operator name, difficulty, music and effects volume.
 - **Continue** previews your story checkpoint before launch. Returning to the title from pause also lets you resume the exact moment you suspended within the same page.
 
@@ -62,17 +64,17 @@ Switch ships or opponents from the battle screen. The drill repeats automaticall
 
 ## Family transmissions and the Archive
 
-Kakeru calls from Earth to report that he can hear the ocean through the receiver at home. Use **Previous** and **Next** to review conversations in the prologue and after clearing a wave. You can launch or choose an upgrade at any point in the conversation.
+Kakeru calls from Earth to report that the sunlight on the kitchen post has moved backwards. Use **Previous** and **Next** to review conversations in the prologue and after clearing a wave. You can launch or choose an upgrade at any point in the conversation.
 
 Open the Archive from the title menu to explore five tabs. You can also check the collection from the pause screen during battle.
 
-- **Records** holds 18 entries, three per stage. Clear waves 1 and 5 of each Story stage to receive 12 transmissions. Destroy each stage’s special drone to recover one of six memory fragments. You can also recover missed fragments in Endless.
-- **Family** introduces Grandpa Sousuke, Grandma Kyoko, Kakeru’s parents Shin and Miho, Kakeru, the guardian Gokuu and the yokai cat Rei. The eighth profile is a memory of young Kakeru preserved in the crystal. Each profile opens the full character artwork.
+- **Records** holds 18 entries, three per stage. Clear waves 1 and 5 of each Story stage to receive 12 transmissions. Destroy each stage’s special drone to recover one of six relay timing records. You can also recover missed records in Endless.
+- **Family** introduces Grandpa Sousuke, Grandma Kyoko, Kakeru’s parents Shin and Miho, Kakeru, and the two cats, Gokuu and Rei. The cats quietly nestle beside the family. The eighth profile is a recording of young Kakeru preserved in the Element. Each profile opens the full character artwork.
 - **Enemies** shows standard drones, special drones and bosses. Select one to see its appearance, base HP and tactical tips.
 - **Endings** shows the requirements for both endings and lets you replay the ones you’ve unlocked.
-- **Files** includes the memory of the sea, the signal report, the ECHO field test log and the film from [the original game](https://oouchi1234567890.github.io/record_of_the_stars/).
+- **Files** includes Kyoko’s recording diary, the recovery ship log, the ECHO field test log and the film from [the original game](https://oouchi1234567890.github.io/record_of_the_stars/).
 
-The collection uses its own `localStorage` key, `hoshiNoKiroku2Memory`, and carries over when you start a new game. The game restores transmissions for waves cleared in earlier story saves. Those saves lack drone kill history, so defeat the matching drones to collect their fragments.
+The collection uses its own `localStorage` key, `hoshiNoKiroku2Memory`, and carries over when you start a new game. The game restores transmissions for waves cleared in earlier story saves. Those saves lack drone kill history, so defeat the matching drones to collect their relay records.
 
 If records seem to be missing, keep your site data intact and check that you are using the same browser and origin or local file path as before. If saving fails, newly collected entries remain available while the page stays open. Check browser storage permissions and free space before reloading.
 
@@ -85,11 +87,11 @@ After the last Story battle, the game plays the ending determined by your collec
 | NORMAL END — Earth, Safely Home | Finish Story to receive transmission No. 018 |
 | TRUE END — A Record of the Stars | Collect all 18 entries, including No. 018 |
 
-With all 18 entries, TRUE END plays automatically. If you recover your last missing fragments in Endless after finishing Story, open **Archive → Endings** to watch TRUE END without fighting the final boss again. With a completed Story save, you can also replay the ending from **Results**. Move between scenes manually or select **Auto-play**. Press Esc to close.
+With all 18 entries, TRUE END plays automatically. If you recover your last missing records in Endless after finishing Story, open **Archive → Endings** to watch TRUE END without fighting the final boss again. With a completed Story save, you can also replay the ending from **Results**. Move between scenes manually or select **Auto-play**. Press Esc to close.
 
 ## ECHO memory replay
 
-In every mode, the crystal records your last eight seconds of movement and attacks. When the mission panel shows **Ready**, press **Q** or click **ECHO**. Try firing a spread on the left flank, moving right, then activating ECHO when another formation arrives from the left.
+In every mode, the Element records your last eight seconds of movement and attacks. When the mission panel shows **Ready**, press **Q** or click **ECHO**. Try firing a spread on the left flank, moving right, then activating ECHO when another formation arrives from the left.
 
 - A green hologram of your ship repeats your movement, dashes and attacks. Vertical marks on the timeline show when you fired. The white cursor tracks playback.
 - Normal, spread and Bit shots keep their original positions, angles and speeds. ECHO repeats the shots the Bits fired. Lasers follow their original lines and EMP repeats at its original center.
@@ -103,7 +105,7 @@ Each location has its own backdrop. Endless cycles through Earth, the Moon, Mars
 
 - Twin trails show your dash path. A blue-white shield indicates invincibility.
 - Normal and spread shots are cyan, incoming fire is amber. EMP releases a cyan electrical pulse. The outer arc of the violet gravity field shows its remaining duration.
-- The ring around the core shows its health. At 25% or below, the crystal turns red and the mission panel displays a critical alert.
+- The ring around the core shows its health. At 25% or below, the armor turns red around the white sphere and the mission panel displays a critical alert.
 - Switching tabs or windows during battle pauses the game. Press Esc or P to resume when you return.
 - Enable **Reduce motion and flashes in battles and endings** in Settings to reduce background movement, trails and flashes. It follows the operating system's reduced-motion preference until you choose a setting.
 
@@ -133,7 +135,7 @@ Supported browsers: the latest versions of Google Chrome, Microsoft Edge, and Fi
 
 ## Weapons and unlocks
 
-Select a weapon with a number key or weapon button, then press **Space** to fire or deploy it. In Story, collecting Archive records unlocks weapons. Even if you miss special drone fragments, clearing Earth and the Moon will unlock the last two weapons.
+Select a weapon with a number key or weapon button, then press **Space** to fire or deploy it. In Story, collecting Archive records unlocks weapons. Even if you miss special drone records, clearing Earth and the Moon will unlock the last two weapons.
 
 | Key | Weapon | Energy | Story unlock | How to use it |
 | --- | --- | ---: | --- | --- |
@@ -181,7 +183,7 @@ Each story stage introduces one of the six special drones on wave 3, in the orde
 
 ## Boss battles
 
-During boss battles, the top bar shows the boss’s name and HP. The mission panel shows incoming attacks and tactical tips. Dodge the red dashed lines and fire when the crystal turns gold after an attack. **All attacks deal double damage while the crystal is exposed.** The tactics below also deal double damage. These bonuses do not stack.
+During boss battles, the top bar shows the boss’s name and HP. The mission panel shows incoming attacks and tactical tips. Dodge the red dashed lines and fire when the weak point glows gold after an attack. **All attacks deal double damage while the weak point is exposed.** The tactics below also deal double damage. These bonuses do not stack.
 
 At half HP, each boss briefly shields itself while switching to phase 2. Watch for stronger attacks after the next warning.
 

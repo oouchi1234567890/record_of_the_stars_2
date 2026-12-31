@@ -1,26 +1,25 @@
-// 星のきろく2 — No.018「おかえり」のあとに続く二つの結末
+// 星のきろく2 — No.018「朝のきろく」のあとに続く二つの結末
 // Copyright (c) 2026 Shinsuke Oouchi. See ../LICENSE.md.
 
-// 最後の通信は物語クリア時のみ手に入る。別の周回やエンドレスで回収した断片も使える。
+// 最後の通信は物語クリア時のみ手に入る。別の周回やエンドレスで回収した記録も使える。
 function unlockedEnding(log = MemoryLog) {
   if (!log.has(CHRONICLE.length)) return null;
   return log.count === CHRONICLE.length ? "true" : "normal";
 }
 
-// 絵、話者、日本語、英語。幼いカケルと家族の返事は最後の通信と共有する。
-const LAST_REPLY = CHRONICLE.at(-1).lines.slice(0, 3).map(line => ["crystal", ...line]);
+// 絵、話者、日本語、英語。最後の通信から再生し、地球を守ったあとに分岐する。
+const LAST_REPLY = CHRONICLE.at(-1).lines.map(line => ["element", ...line]);
 const ENDINGS = {
   normal: {
     title: ["守られた地球", "Earth, Safely Home"],
-    cover: "crystal",
+    cover: "element",
     frames: [
       ...LAST_REPLY,
-      ["sea", "voice", "この声を拾った方へ。私たちの星には、海が……", "To whoever finds this message. Our world had a sea that…"],
-      ["sea", "sousuke", "ここで音が飛んどる。あの子、海の話をしてくれようとしたんじゃな。", "The sound cuts out here. That little one was going to tell us about the sea."],
-      ["crystal", "shin", "復元を止めたとき、記憶の一部が欠けたんだ。まだ外を飛んでる機体に、写しが残ってるかもしれない。", "Stopping the restoration cost us part of their archive. The drones still out there might be carrying copies."],
-      ["home", "kyoko", "じゃあ、テープはここで止めておきましょう。続きが届いたら、同じところから録れるように。", "Then let’s stop the tape right here. When the rest arrives, we can pick up where we left off."],
-      ["home", "kake", "うん。今度は僕が、窓を開けて待ってるよ。", "Okay. This time I’ll be the one waiting by the open window."],
-      ["home", null, "その朝も、地球の海はいつものように満ちていった。", "That morning, as on every other morning, the tide came in on Earth."],
+      ["sea", "voice", "地球の朝、こちらでも確認できました。……よかった。", "We can see the sun rising over Earth from here. What a relief."],
+      ["sea", "shin", "船倉の受電口はまだ開く。あとは、足りない時刻の記録を探そう。", "The cargo bay can still take power. We just need the missing relay times."],
+      ["home", "scene", "カケルが受信機を抱えて家の前に座ると、レイとゴクウさんが両脇に寄り添った。", "Kakeru sat outside with the receiver in his lap. Rei and Gokuu settled close against his sides."],
+      ["home", "kake", "セナさん、青い鍋、列からどけないでね。僕、まだここにいるから。", "Sena, keep your blue pot in line. I’m still here."],
+      ["home", null, "カケルはノートに『地球の朝』と書いた。隣のページは、リラのために空けておいた。", "Kakeru wrote “Morning on Earth” in his notebook. He left the facing page blank for Lyra."],
     ],
   },
   true: {
@@ -28,16 +27,15 @@ const ENDINGS = {
     cover: "sea",
     frames: [
       ...LAST_REPLY,
-      ["crystal", "sousuke", "十八の音が、ぴたりとつながった。ばあさん、最後の八秒を聞かせてくれ。", "All eighteen pieces fit. Kyoko, play us those last eight seconds."],
-      ["sea", "voice", "私たちは、自分たちの星を取り戻したかったのではない。", "We never wanted to take our world back."],
-      ["sea", "voice", "この宇宙に、私たちが生きていたことを、誰かに覚えていてほしかった。", "We wanted someone to remember that once, in this universe, we lived."],
-      ["sea", "voice", "あなたたちの星が、どうか、いつまでも美しくありますように。", "May your world stay beautiful for all the days to come."],
-      ["crystal", "shin", "オペレーター、書き換えを確認したよ。記憶庫はもう地球を上書きしない。二つの星の記録を、並べて残せるんだ。", "Operator, your rewrite worked. The archive can keep both worlds side by side. It will never overwrite Earth again."],
-      ["home", "kyoko", "録音、始めるわよ。波の音、森を抜ける風、街の夕方のチャイム……。あら、ゴクウさん？", "Recording now. The waves, the wind in the trees, the evening chimes in town… Oh, Gokuu?"],
-      ["home", "gokuu", "ごろごろ鳴るのは仕方なかろう。家にみんながそろったんじゃから。", "How am I supposed to stop purring? Everyone’s home."],
-      ["home", "rei", "しっ。……ふふっ。もう遅いな。みんなの笑い声まで入ったぞ。", "Shh… Heh. Too late. Now we’ve got everyone laughing on tape."],
-      ["sea", "kake", "窓を少し開けて、聞いててね。これが、僕たちの海の音だよ。", "Open your window just a little. Listen. This is what our sea sounds like."],
-      ["home", null, "クリスタルに、新しい八秒が刻まれた。星のきろくは、未来へと続いていく。", "Eight new seconds settled into the crystal. The record of the stars goes on."],
+      ["sea", "kake", "六つの時刻、そろったよ。おばあちゃん、僕の声が終わったら、また最初から流して。", "All six times are here. Grandma, when my voice stops, play the tape again from the start."],
+      ["element", "shin", "ECHO、八秒間の再生開始。時報に合わせて、遠い中継器から順に送電！", "ECHO, replay those eight seconds. Send the stored sunlight on the time signal, farthest relay first!"],
+      ["element", "sousuke", "おお、六つとも間に合った。どの中継器にも、今夜のぶんはちゃんと残っとる。", "All six made it in time. And every relay has enough left for the night."],
+      ["sea", "voice", "船倉に、新しいエネルギー体が一つ。これを港へ運びます。次は、私のほうから音を送りますね。", "There’s a new energy cell in the hold. We’ll take it to the port. Next time, I’ll send you a recording."],
+      ["sea", "miho", "カケル、起きて。リラから録音が届いたわ。ねえ、この、からん、からんって音……。", "Kakeru, wake up. A recording came in from Lyra. Listen to that hollow ringing sound…"],
+      ["sea", "kake", "わかった。セナさんの青い鍋に、水が当たってるんだ！", "I know! That’s water pouring into Sena’s blue pot!"],
+      ["sea", "voice", "ポンプが回りました。今はもう、リラの海の力で動いています。ほら、うちの鍋、もういっぱい。", "The pump started. Our own tides are powering it now. Listen. My pot’s full already."],
+      ["home", "scene", "海を見ているカケルの両脇に、ゴクウさんとレイが身を寄せた。三つの影が家のほうへ伸びた。", "As Kakeru watched the sea, Gokuu and Rei nestled on either side of him. Three shadows stretched back toward the house."],
+      ["home", null, "左のページに、朝日が柱を通った時刻。右には、青い鍋がいっぱいになった時刻。ふたつの星の、朝のきろく。", "On the left, the time sunlight crossed the post. On the right, the time a blue pot filled with water. A record of morning on two worlds."],
     ],
   },
 };

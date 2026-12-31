@@ -35,7 +35,7 @@ const { showEnding, endingOpen, renderEndingGallery } = (() => {
     if (last) setAuto(false);
     auto.hidden = last;
     el("endingSpeaker").textContent = last ? "FIN　·　© 2026 Shinsuke Oouchi" :
-      id === "voice" ? I18n.t("book.voice") : translated(FAMILY[id].name);
+      speakerName(id);
     el("endingText").textContent = translated(line);
     el("endingCount").textContent = (index + 1) + " / " + frames.length;
     el("endingTrack").firstElementChild.style.width = (index + 1) * 100 / frames.length + "%";

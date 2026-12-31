@@ -4,7 +4,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>星のきろく2 ― 消えた星からの応答 ―</title>
+    <title>星のきろく2 ― ふたつの星の朝 ―</title>
     <meta name="copyright" content="Copyright (c) 2026 Shinsuke Oouchi" />
     <link rel="license" href="LICENSE.md" hreflang="ja" />
     <link rel="alternate" href="LICENSE.en.md" hreflang="en" />
@@ -23,7 +23,7 @@
       <section id="titleScreen" class="screen active" aria-labelledby="gameTitle">
         <div class="orbital-sky" aria-hidden="true">
           <img src="assets/images/earth-orbit-2188.png" fetchpriority="high" alt="" />
-          <span class="crystal-glow"></span>
+          <span class="element-glow"></span>
           <span class="glints"></span>
         </div>
 
@@ -65,7 +65,7 @@
                 <circle cx="43" cy="91" r="2.2" fill="currentColor"/>
               </svg></span>
             </h1>
-            <div class="subtitle"><i></i><span data-i18n="title.subtitle">消えた星からの応答</span><i></i></div>
+            <div class="subtitle"><i></i><span data-i18n="title.subtitle">ふたつの星の朝</span><i></i></div>
           </div>
 
           <nav class="title-menu" aria-label="メニュー / Main menu">
@@ -403,7 +403,8 @@
 
             <!-- ゲームオーバー画面 -->
             <div id="gameOverScreen" class="overlay-screen">
-              <h2>CORE LOST</h2>
+              <h2 id="gameOverTitle">MISSION FAILED</h2>
+              <p id="elementLoss" data-i18n="gameOver.element" hidden></p>
               <p>
                 <span data-i18n="gameOver.wave">到達ウェーブ：</span
                 ><strong id="gameOverWave">1</strong>

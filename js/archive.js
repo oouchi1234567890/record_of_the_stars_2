@@ -36,7 +36,7 @@ const { openArchive, renderTransmission, renderReportMemories } = (() => {
   function portrait(id) {
     const frame = element("span", "family-portrait");
     if (id === "voice") {
-      frame.classList.add("crystal-voice");
+      frame.classList.add("lyra-signal");
       return frame;
     }
     const [x, y, size] = FAMILY[id].portrait;
@@ -50,8 +50,13 @@ const { openArchive, renderTransmission, renderReportMemories } = (() => {
     return frame;
   }
 
-  function speaker(id) {
-    return id === "voice" ? t("voice") : translated(FAMILY[id].name);
+  function renderLine(row, [id, ja, en, photo]) {
+    const message = element("div");
+    message.append(element("b", "", speakerName(id)), element("div", "", translated([ja, en])));
+    const picture = photo === "both" ? element("span", "cat-pair") : portrait(photo || id);
+    if (photo === "both") picture.append(portrait("gokuu"), portrait("rei"));
+    row.classList.toggle("quiet-scene", id === "scene");
+    row.replaceChildren(picture, message);
   }
 
   // 会話を読み終えなくても、出撃や次のウェーブにはいつでも進める。
@@ -73,10 +78,7 @@ const { openArchive, renderTransmission, renderReportMemories } = (() => {
 
     function showLine(n) {
       index = n;
-      const [who, ...words] = scene.lines[index];
-      const message = element("div");
-      message.append(element("b", "", speaker(who)), element("div", "", translated(words)));
-      body.replaceChildren(portrait(who), message);
+      renderLine(body, scene.lines[index]);
       count.textContent = (index + 1) + " / " + scene.lines.length;
       previous.disabled = index === 0;
       next.disabled = index === scene.lines.length - 1;
@@ -154,11 +156,9 @@ const { openArchive, renderTransmission, renderReportMemories } = (() => {
     }
     const scene = id ? CHRONICLE[id - 1] : PROLOGUE_CALL;
     heading.append(element("h3", "", translated(scene.title)));
-    for (const [who, ...words] of scene.lines) {
+    for (const line of scene.lines) {
       const row = element("div", "log-line");
-      const text = element("div");
-      text.append(element("b", "", speaker(who)), element("div", "", translated(words)));
-      row.append(portrait(who), text);
+      renderLine(row, line);
       detail.append(row);
     }
     if (!id) detail.append(element("p", "record-hint", t("help")));

@@ -84,6 +84,9 @@ function setupModes(game, canvas) {
       }
     }
     if (state === GameState.GAME_OVER) {
+      const coreLost = game.coreHp <= 0;
+      el("gameOverTitle").textContent = coreLost ? "CORE LOST" : "MISSION FAILED";
+      el("elementLoss").hidden = !(game.story && coreLost);
       el("gameOverWave").previousElementSibling.textContent = I18n.t(rush ? "rush.round" : "gameOver.wave");
       el("gameOverHighScore").previousElementSibling.textContent = I18n.t(rush ? "rush.clock" : "gameOver.highScore");
       if (rush) el("retryButton").textContent = I18n.t("rush.retry");

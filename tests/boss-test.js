@@ -89,7 +89,7 @@ module.exports = ({ G, test, assert, newGame, assertClose }) => {
     }
   });
 
-  test("GATEKEEPER sweeps the marked sector and exposes its crystal after firing", () => {
+  test("GATEKEEPER sweeps the marked sector and exposes its reactor after firing", () => {
     const { game, boss } = battle(1);
     advance(game, 2.5);
     const start = boss.angle;

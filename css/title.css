@@ -43,14 +43,14 @@
     linear-gradient(180deg, #01081a66, transparent 16%, transparent 74%, #020919ae),
     linear-gradient(90deg, #00081a38, transparent 60%);
 }
-.crystal-glow {
+.element-glow {
   position: absolute;
   width: 10%;
   aspect-ratio: 1;
   top: 38%;
   left: 73.8%;
   transform: translate(-50%, -50%);
-  background: radial-gradient(circle, #a3ffffbb, #36cbff48 27%, transparent 65%);
+  background: radial-gradient(circle, #ffffff60, #ddf5ff32 27%, transparent 65%);
   mix-blend-mode: screen;
   animation: breathe 4.5s ease-in-out infinite alternate;
 }
@@ -413,7 +413,7 @@
   }
   .orbital-sky img { object-position: 89% 50%; }
   .orbital-sky::after { background: linear-gradient(#010718aa, transparent 24%, transparent 64%, #020a19b0); }
-  .crystal-glow { display: none; }
+  .element-glow { display: none; }
   .title-body { margin: auto 0 5svh; align-self: center; }
   .title-menu { margin: 4svh auto 0; width: min(66vw, 348px); gap: 4px; }
   .title-body:has(#continueButton:not([hidden])) { margin-bottom: 2svh; }

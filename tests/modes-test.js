@@ -18,12 +18,14 @@ module.exports = ({ G, test, assert, newGame, storage }) => {
   });
 
   test("both endings use the recorded young Kakeru, known speakers, scenes and bilingual text", () => {
-    for (const { frames, title } of Object.values(G.ENDINGS)) {
+    const art = ["sea", "home", "element"];
+    for (const { cover, frames, title } of Object.values(G.ENDINGS)) {
       assert(title.length === 2 && title.every(Boolean));
+      assert(art.includes(cover) && frames.some(([scene]) => scene === "element"));
       assert(frames[0][1] === "kakeJ" && frames.at(-1)[1] === null);
       for (const [scene, speaker, ja, en] of frames) {
-        assert(["sea", "home", "crystal"].includes(scene));
-        assert(speaker === null || speaker === "voice" || G.FAMILY[speaker]);
+        assert(art.includes(scene));
+        assert(speaker === null || speaker === "voice" || speaker === "scene" || G.FAMILY[speaker]);
         assert(ja && en && ja !== en);
       }
     }

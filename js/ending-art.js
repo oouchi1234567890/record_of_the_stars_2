@@ -71,7 +71,7 @@ const drawEndingArt = (() => {
 
   function sky(c, scene) {
     const rng = random(817);
-    const space = scene === "crystal", dawn = scene === "home";
+    const space = scene === "element", dawn = scene === "home";
     c.fillStyle = space ? shade(c, 0, 540, "#050e24", "#0d2442", "#040815")
       : dawn ? shade(c, 0, 249, "#142446", "#504278", "#bf6b94", "#ffb17d", "#ffe7ac")
       : shade(c, 0, 249, "#040c20", "#102251", "#254e8a", "#5c9ed3", "#d5e8f0");
@@ -320,6 +320,35 @@ const drawEndingArt = (() => {
     }
   }
 
+  // 海を向いて腰を下ろすカケル。縁にだけ朝日を入れ、両脇の猫と一つの影にする。
+  function kakeru(c) {
+    c.save();
+    c.translate(472, 338);
+    const hair = "#211a30", coat = "#22213c", sun = "#ffbf72";
+    c.lineJoin = "round";
+    c.lineCap = "round";
+    oval(c, -17, -18, 11, 15, "#211c36");
+    oval(c, 0, -6, 21, 9, "#16182f");
+    poly(c, coat, -18, -3, -16, -34, -23, -20, -28, -25, -21, -47, -15, -51,
+      -8, -54, 6, -55, 18, -48, 26, -23, 20, -15, 15, -34, 19, -4);
+    line(c, sun, 1.6, -27, -26, -21, -47);
+    line(c, sun, 1.3, -21, -47, -11, -53);
+    poly(c, "#633342", -12, -51, -9, -58, 7, -59, 13, -52, 10, -46, 1, -39, -9, -45);
+    line(c, "#cd7047", 1.3, -10, -49, -4, -45);
+    line(c, "#59303a", 12, -1, -57, -3, -64);
+    oval(c, -5, -70, 13, 15, hair);
+    oval(c, -16, -68, 3, 5, "#763c41");
+    poly(c, hair, -18, -70, -22, -72, -18, -76, -21, -77, -14, -82, -16, -85,
+      -9, -84, -4, -89, -3, -85, 5, -86, 3, -83, 12, -77, 8, -76, 12, -68,
+      8, -69, 8, -61, 5, -63, 4, -57, 1, -59, -4, -56, -13, -65);
+    line(c, sun, 1.6, -18, -71, -21, -72);
+    line(c, sun, 1.6, -21, -77, -14, -82);
+    line(c, sun, 1.4, -15, -85, -9, -84);
+    line(c, sun, 1.3, -9, -84, -4, -89);
+    line(c, "#f88d60", 1.1, -18, -70, -17, -65);
+    c.restore();
+  }
+
   function cat(c, x, y, size, gold, t) {
     c.save();
     c.translate(x, y);
@@ -330,8 +359,9 @@ const drawEndingArt = (() => {
     c.lineWidth = 6;
     c.lineCap = "round";
     c.beginPath();
-    c.moveTo(6, -5);
-    c.bezierCurveTo(19, 0, 32, -4, 33, 6 + Math.sin(t * 1.5) * 3);
+    const side = gold ? -1 : 1;
+    c.moveTo(6 * side, -5);
+    c.bezierCurveTo(19 * side, 0, 32 * side, -4, 33 * side, 6 + Math.sin(t * 1.5) * 3);
     c.stroke();
     oval(c, 0, -14, 10, 16, fur);
     oval(c, 0, -5, 13, 7, fur);
@@ -343,71 +373,84 @@ const drawEndingArt = (() => {
     c.restore();
   }
 
-  function crystal(c, t) {
+  function element(c, t) {
     const rng = random(1123);
+    const pulse = Math.sin(t * 1.4);
+    const r = 92 + 1.5 * pulse;
     c.save();
     c.translate(480, 207 + Math.sin(t * .74) * 5);
-    light(c, 0, 0, 280, "#12d5b662");
-    light(c, 0, 0, 165, "#27fcf37d");
-    // 軌道を前後に分け、結晶を巡る欠片の奥行きを保つ。
+    light(c, 0, 0, 330, "#67aeff70");
+    light(c, 0, 0, 215 + pulse * 10, "#c5f3ffa8");
+    // 星の自転に重なるように光が巡る。奥側と手前側を分けて描く。
     function orbit(front) {
-      for (let i = 0; i < 4; i++) {
+      for (let i = 0; i < 3; i++) {
         c.save();
-        c.rotate([-0.29, -0.29, .47, 1.06][i]);
-        const a = [305, 285, 208, 164][i], b = [64, 57, 52, 66][i];
+        c.rotate([-.29, .42, -.29][i]);
+        const a = [313, 217, 282][i], b = [74, 63, 68][i];
         const start = front ? 0 : Math.PI;
-        c.strokeStyle = ["#74ffea70", "#66daf245", "#fdd99880", "#90efff47"][i];
+        c.strokeStyle = ["#b9f5ff9e", "#ffdb9b91", "#83ceff68"][i];
         c.lineWidth = i === 0 ? 1.25 : .85;
         c.beginPath();
         c.ellipse(0, 0, a, b, 0, start, start + Math.PI);
         c.stroke();
-        for (let j = 0; j < 7; j++) {
-          const phi = (t * (.12 + .032 * i) + j * tau / 7 + .7 * i) % tau;
+        for (let j = 0; j < 6; j++) {
+          const phi = (t * (.12 + .032 * i) + j * tau / 6 + .7 * i) % tau;
           if ((phi < Math.PI) !== front) continue;
           const x = a * Math.cos(phi), y = b * Math.sin(phi);
           if (j % 3 === 0) star(c, x, y, 5);
-          else oval(c, x, y, 2, 2, i === 2 ? "#ffdfa5" : "#9fffea");
+          else oval(c, x, y, 2, 2, i === 1 ? "#ffdfa5" : "#b6f7ff");
         }
         c.restore();
       }
     }
     orbit(false);
-    for (let i = 0; i < 69; i++) {
-      const a = rng() * tau + t * .04, r = 114 + rng() * 270;
-      const x = r * Math.cos(a), y = .63 * r * Math.sin(a);
-      const s = .9 + rng() ** 4 * 6;
-      poly(c, i % 5 ? "#73e8e796" : "#f8d6a8", x, y - s, x + s * .63, y,
-        x - s * .25, y + 1.7 * s, x - s * .76, y);
+    for (let i = 0; i < 90; i++) {
+      const a = rng() * tau + t * .04, d = 110 + rng() * 270;
+      const x = d * Math.cos(a), y = .63 * d * Math.sin(a);
+      const s = .6 + rng() ** 4 * 2;
+      oval(c, x, y, s, s, i % 5 ? "#d1f6ffc2" : "#ffe8bc");
     }
-    c.rotate(.12 + .045 * Math.sin(t / 2));
-    const ring = angle => [68 * Math.cos(angle), 15 * Math.sin(angle)];
-    function facet(b) {
-      const r = Math.round(223 * b ** 2.7);
-      const g = Math.round(38 + 216 * Math.sin(b * 1.56));
-      const blue = Math.round(112 + b * 134);
-      return "rgb(" + r + "," + g + "," + blue + ")";
+
+    // 白い球の縁から光がほどける。表面のゆらぎは経過時間だけで決める。
+    light(c, 0, 0, r * 1.62, "#fefffff5");
+    const aura = c.createRadialGradient(0, 0, r - 1, 0, 0, r + 28);
+    aura.addColorStop(0, "#ffffffed");
+    aura.addColorStop(.25, "#d6edffa0");
+    aura.addColorStop(1, "#93dfff00");
+    oval(c, 0, 0, r + 28, r + 28, aura);
+    const sphere = c.createRadialGradient(-28, -33, 8, 0, 0, r);
+    sphere.addColorStop(0, "#ffffff");
+    sphere.addColorStop(.42, "#fffffa");
+    sphere.addColorStop(.76, "#ebf6ff");
+    sphere.addColorStop(.95, "#bfdbff");
+    sphere.addColorStop(1, "#fdffff");
+    oval(c, 0, 0, r, r, sphere);
+    c.save();
+    c.clip();
+    light(c, 42, 60, 82, "#ffdfe77a");
+    light(c, -62, 36, 90, "#aeffff77");
+    c.restore();
+    for (let i = 0; i < 60; i++) {
+      const a = rng() * tau + t * .08;
+      const length = .3 + rng() * 1.1;
+      c.beginPath();
+      for (let j = 0; j <= 28; j++) {
+        const angle = a + length * j / 28;
+        const d = r - i % 15 + 3 * Math.sin(angle * 8 + t + i)
+          + 4 * Math.cos(angle * 3 + t * .61 + i * 2);
+        c.lineTo(d * Math.cos(angle), d * Math.sin(angle));
+      }
+      c.strokeStyle = "#ffffff65";
+      c.lineWidth = .4 + 1.4 * rng();
+      c.stroke();
     }
-    // 八角柱の可視面を、上端・肩・腰・下端に分けて投影する。
-    for (let i = 0; i < 8; i++) {
-      const phi = i * tau / 8 + t * .22 + .21;
-      const mid = phi + tau / 16;
-      if (Math.sin(mid) <= 0) continue;
-      const [x, y] = ring(phi), [u, v] = ring(phi + tau / 8);
-      const bright = .5 + .49 * Math.sin(mid * 3.7);
-      poly(c, shade(c, -119, -31, "#ffffff", facet(1 - .76 * bright)), 0, -119, x, y - 35, u, v - 35);
-      poly(c, shade(c, -38, 34, facet(.24 + .76 * bright), facet(.73 * bright)), x, y - 35, u, v - 35, u * .88, v + 28);
-      poly(c, shade(c, -30, 36, facet(.73 * (1 - bright)), facet(1 - .76 * bright)),
-        x, y - 35, u * .88, v + 28, x * .88, y + 28);
-      poly(c, shade(c, 32, 124, facet(.73 * bright), "#20ffe2"), x * .88, y + 28, u * .88, v + 28, 0, 124);
-      line(c, "#dafffbc0", 1.3, 0, -119, x, y - 35);
-      line(c, "#c3fff69e", 1, x, y - 35, u, v - 35);
-      line(c, "#91ffff9e", 1, x * .88, y + 28, 0, 124);
-    }
-    light(c, 0, 0, 60, "#adfff1bf");
-    star(c, 0, 0, 20 + Math.cos(t) * 2);
-    star(c, 0, -118, 9);
-    star(c, 0, 124, 7);
-    c.rotate(-.12 - .045 * Math.sin(t / 2));
+    c.beginPath();
+    c.arc(0, 0, r, 0, tau);
+    c.strokeStyle = "#ffffff";
+    c.lineWidth = 2.4;
+    c.stroke();
+    star(c, -.86 * r, -.51 * r, 12 + 2 * pulse);
+    star(c, .78 * r, .63 * r, 8 - pulse);
     orbit(true);
     c.restore();
   }
@@ -415,17 +458,18 @@ const drawEndingArt = (() => {
   return function drawEndingArt(ctx, scene, t = 0, reduced = false) {
     const time = reduced ? 1.5 : t;
     ctx.save();
-    if (scene === "crystal") {
+    if (scene === "element") {
       layer(ctx, "stars", c => sky(c, scene));
-      crystal(ctx, time);
+      element(ctx, time);
     } else {
       const dawn = scene === "home";
       layer(ctx, dawn ? "dawn" : "night", c => horizon(c, dawn));
       water(ctx, time, dawn);
       if (dawn) {
         layer(ctx, "cottage", cottage);
-        cat(ctx, 460, 338, 1.18, true, time);
-        cat(ctx, 492, 335, .96, false, time + 2);
+        layer(ctx, "kakeru", kakeru);
+        cat(ctx, 442, 342, 1.14, true, time);
+        cat(ctx, 501, 335, 1, false, time + 2);
       }
     }
     ctx.restore();

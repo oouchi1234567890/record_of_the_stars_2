@@ -13,15 +13,21 @@
   flex: none;
 }
 .family-portrait img { position: absolute; height: auto; max-width: none; }
-.crystal-voice { background: radial-gradient(ellipse, #3098b4, #081c3b 65%); }
-.crystal-voice::before {
+.lyra-signal {
+  background: radial-gradient(circle at 38% 32%, #fffeee, #7fdde8 20%, #224881 43%, #081c3b 55%);
+}
+.lyra-signal::before {
   content: "";
   position: absolute;
-  inset: 14% 30%;
-  background: conic-gradient(from 10deg, #36a3f0, #d0fcff, #4cd5f8, #164899, #f1ffff);
-  clip-path: polygon(52% 0, 100% 40%, 49% 100%, 0 42%);
-  transform: rotate(16deg);
+  inset: 36% 2%;
+  border: 2px solid #fff8ccbd;
+  border-radius: 50%;
+  transform: rotate(-30deg);
 }
+.cat-pair { position: relative; width: var(--face, 72px); aspect-ratio: 1; flex: none; }
+.cat-pair .family-portrait { position: absolute; width: 67%; top: 0; left: 0; }
+.cat-pair .family-portrait:last-child { inset: auto 0 0 auto; }
+.quiet-scene > div b { color: #ffd79b; }
 .transmission[hidden], .recovered[hidden], #archiveDialog [hidden] { display: none !important; }
 .transmission {
   display: grid;

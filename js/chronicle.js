@@ -1,4 +1,4 @@
-// 星のきろく2 — 家族の通信と、消えた星に暮らした人たちの記憶
+// 星のきろく2 — 地球と惑星リラをつなぐ通信、六つの中継器の記録
 // Copyright (c) 2026 Shinsuke Oouchi. See ../LICENSE.md.
 
 // 各項目は日本語・英語の順。portrait は設定画を幅300で表示したときの左上と一辺。
@@ -31,186 +31,187 @@ const FAMILY = {
   gokuu: {
     name: ["ゴクウさん", "Gokuu"], role: ["家の守護神", "Guardian of the house"],
     portrait: [26, 22, 87],
-    bio: ["玄関と窓辺を守る、茶色い猫の姿の守護神。知らない声には厳しいが、一度覚えた足音は決して忘れない。", "The guardian of the house takes the form of a brown cat. He distrusts strange voices but never forgets a familiar step."],
+    bio: ["家族が「家の守護神」と呼ぶ猫。玄関では荘介じいさんの足もとに、台所では京子おばあちゃんの椅子の下に丸くなる。", "The family calls this cat the guardian of the house. Gokuu curls up at Sousuke’s feet in the hallway or under Kyoko’s chair in the kitchen."],
   },
   rei: {
-    name: ["レイ", "Rei"], role: ["妖怪化した猫", "Yokai cat"],
+    name: ["レイ", "Rei"], role: ["家族の猫", "Family cat"],
     portrait: [27, 22, 85],
-    bio: ["いつの間にか妖怪化していた猫。南斗水鳥拳の使い手で、重なった二つの音の隙間にさえ、爪の先を通せる。", "A cat who quietly became a yokai. A master of Nanto Suichoken, Rei can slip a claw between two overlapping sounds."],
+    bio: ["カケルが宿題をするあいだ、机の端で前足をそろえて座っている。夜はゴクウさんと一緒に家族のそばで眠る。", "Rei sits with both paws together at the edge of Kakeru’s desk while he does his homework. At night, the two cats sleep beside the family."],
   },
   kakeJ: {
-    name: ["幼いカケル", "Young Kakeru"], role: ["クリスタルに残った記録", "A memory in the crystal"],
+    name: ["幼いカケル", "Young Kakeru"], role: ["エレメントに残った録音", "A recording in the Element"],
     portrait: [28, 21, 81],
-    bio: ["波の音を録った日にクリスタルが覚えた、幼い頃のカケル。あの日の八秒間が、何度も同じ順番でよみがえる。", "The crystal caught this younger Kakeru on the day he recorded the sea. The same eight seconds of his childhood play over and over."],
+    bio: ["幼い頃、朝日が柱の傷を通るたびに八秒だけ録音した。地球のエレメントに、ラジオの時報と小さな声が今も残っている。", "As a little boy, Kakeru recorded eight seconds whenever sunlight crossed a mark on the kitchen post. The radio chime and his small voice are still stored in Earth’s Element."],
   },
 };
 
 const PROLOGUE_CALL = {
-  title: ["窓辺の受信機", "The receiver by the window"],
+  title: ["二度来た朝", "The morning that came twice"],
   lines: [
-    ["kake", "オペレーター、こちらは地上のカケル。うちの受信機から、海が聞こえるんです。", "Operator, this is Kakeru on Earth. I can hear the ocean coming through our receiver."],
-    ["miho", "この子が小さい頃に録った波の音を、クリスタルのそばで再生したの。そしたら……", "We played a recording of waves that he made as a little boy. The crystal was right beside us. Then…"],
-    ["gokuu", "わしの寝床の下から、知らない海が返事をした。窓は閉まっていたぞ。", "A strange sea answered from under my bed. And I’ll have you know the window was shut."],
+    ["kake", "お父さん、朝日が柱の傷を通り過ぎたのに、また戻ってきたよ。ほら、二度目だ。", "Dad, the sunlight went past the scratch on the post. Now it’s coming back. Look, that’s twice!"],
+    ["miho", "カケルの背を測った傷ね。……シン、そっちから地球はどう見える？", "That’s where we marked your height. Shin… what does Earth look like from up there?"],
+    ["shin", "白い球が軌道を外れかけてる。オペレーター、回収船と球の間に入ってくれ！", "The white sphere is slipping out of orbit. Operator, get between it and that collection ship!"],
+    ["scene", "窓辺のカケルの足に、ゴクウさんとレイがぴたりと身を寄せた。", "By the window, Gokuu and Rei pressed close against Kakeru’s ankles.", "both"],
   ],
 };
 
-// 各航路の3件は、最初の通信・特殊機の断片・ボス戦後の通信の順。
+// 各航路で必ず届く通信の間に、特殊機から回収できる記録を一つずつ挟む。
+// scene の4項目目は地の文に添える写真。猫を話者にはしない。
 const CHRONICLE = [
   {
-    title: ["青い海の記憶", "Memory of a blue sea"],
+    title: ["柱の傷", "The mark on the post"],
     lines: [
-      ["kake", "聞こえましたか？　今、波の合間に誰かがこう言ったんです。", "Did you catch that? Someone spoke between the waves."],
-      ["voice", "聞こえますか。あなたの星にも、海はありますか？", "Can you hear me? Does your world have an ocean, too?"],
-      ["miho", "波が引くたびに、小石が鳴る。カケル、うちの浜にこんな音、あったかしら。", "I hear stones rattling every time the water recedes. Kakeru, did our beach ever sound like that?"],
-      ["kake", "ううん。あそこは砂浜だよ。……こっちの音も、向こうに届いたのかな。", "No. Our beach is all sand. I wonder if they heard our waves, too."],
+      ["kake", "おじいちゃんのラジオ、時報は一度しか鳴らなかったよ。朝日だけが戻ったんだ。", "Grandpa’s radio only played the time signal once. It was just the sunlight that went back."],
+      ["sousuke", "時計のほうが遅れたと思ってな。裏ぶたまで開けちまったよ。", "I thought the clock was running slow. I’d already taken the back off."],
+      ["shin", "カケル、その時刻を教えて。回収船がエレメントを引いた瞬間と、ぴったり重なる。", "Kakeru, tell me the time. I think it’s exactly when the ship first pulled on the Element."],
     ],
   },
   {
-    title: ["窓を指一本ぶん", "A finger’s width"],
+    title: ["消えない豆電球", "The little lamp"],
     lines: [
-      ["voice", "寝る時間になると、子どもたちは窓を指一本ぶん開けます。潮が満ちると、石の音が少しずつ高くなります。", "At bedtime the children open their windows a finger’s width. As the tide rises, the stones sing a little higher."],
-      ["voice", "末の子は眠りながら手を振ります。海が、おやすみを言いに来るのだそうです。", "My youngest waves in her sleep. She says the sea comes to wish her good night."],
-      ["kyoko", "あら、同じね。うちにも、窓を閉めると起きちゃう子がいたわ。", "Just like our house. We had a little boy who woke up whenever I closed the window."],
+      ["sousuke", "こりゃ、わしが若い頃に整備した地球の中継器だ。隅の豆電球、まだ点いとる。", "That’s the Earth relay I used to service as a young man. The little lamp in the corner is still on."],
+      ["kake", "横に字があるよ。『予備電源、満充電』。おじいちゃんの字だ。", "There’s a label. ‘Reserve power. Fully charged.’ Grandpa, that’s your handwriting."],
+      ["sousuke", "貯めといた太陽の光が、まだ残っとるんじゃ。横に出てる時刻も写しといてくれ。", "That lamp means it’s been storing spare solar power. Copy down the time beside it too."],
     ],
   },
   {
-    title: ["八秒遅れのただいま", "Eight seconds late"],
+    title: ["白い球の重み", "What the sphere holds"],
     lines: [
-      ["sousuke", "門番の音が消えた。今だ、受信機を月に向けてごらん。", "The gatekeeper’s gone quiet. Quick, point the receiver at the Moon."],
-      ["kakeJ", "ただいま！　ねえ、ぼくが帰ってきたら、なんて言うの？", "I’m home! Hey, what do you say when I come home?"],
-      ["kake", "これ、僕の声だ。子どもの頃の……。どうして月から聞こえるの？", "That’s me as a little boy. How can my voice be coming from the Moon?"],
-      ["shin", "クリスタルが拾った八秒が、月の裏側で繰り返されてる。中継器を探そう。", "The crystal captured eight seconds. Something on the Moon’s far side is playing them back. Let’s find the relay."],
+      ["shin", "地球の自転を支えているのは、あの白い光の球、エレメントなんだ。", "That glowing white sphere is Earth’s Element. It keeps our planet spinning steadily."],
+      ["kake", "あれを持っていかれたら、朝が来なくなるの？", "If they take it, will the sun stop coming up?"],
+      ["shin", "回り方が乱れて、最後には地球そのものが崩壊する。だから、どうしても渡せない。", "Earth’s rotation would go out of control. Eventually the whole planet would break apart. We have to keep it here."],
+      ["miho", "月の裏側から通信が来てるわ。今度は人の声よ。", "There’s a transmission from the far side of the Moon. This time it’s a person."],
     ],
   },
   {
-    title: ["二つの月", "Two moons"],
+    title: ["海の向こうの送電所", "The power station by the sea"],
     lines: [
-      ["miho", "窓に映った月をなぞっていたら、少しずれて、もう一つの月が見えたの。", "I was tracing the Moon in the window when I noticed a second one, just a little to the side."],
-      ["sousuke", "こっちは今の月。もう一つは、海の向こうの誰かが見上げた月じゃ。", "This one is ours. The other belongs to someone who looked up from the far side of that sea."],
-      ["rei", "にゃるほど。二枚重ねか。二つの光の継ぎ目なら、ひげに触る。", "Two images laid together, then. I can feel the seam in the light against my whiskers."],
+      ["voice", "こちら、惑星リラの送電所。担当のセナです。地球のエレメントを取りに、私たちが船を出しました。", "This is Sena at the power station on Lyra. We sent the ship to collect Earth’s Element."],
+      ["kake", "後ろで、じゃぶじゃぶって聞こえる。そっちにも海があるの？", "I hear water splashing behind you. Do you have a sea too?"],
+      ["voice", "ええ。海水を飲み水に変える工場が、今朝から止まっています。動かす電力がもうありません。", "Yes. This morning our plant stopped turning seawater into drinking water. We’ve run out of power to keep it going."],
     ],
   },
   {
-    title: ["月明かりの郵便局", "Moonlit post office"],
+    title: ["受け口の絵", "A sketch of the intake"],
     lines: [
-      ["voice", "二つの月が並ぶ晩は郵便の日。屋根の鏡を一度傾けると、丘の向こうへ光が飛びます。", "When our two moons line up, it’s mail night. Tip the mirror on the roof once and a flash sails over the hill."],
-      ["voice", "返事をするときは二度。あの子は張り切って、朝までに三百回も鏡を動かしました。", "Two flashes mean a reply. My daughter was so eager she tilted the mirror three hundred times before dawn."],
-      ["sousuke", "三百回か。そりゃ腕が疲れたろう。よっぽど待ち遠しかったんじゃな。", "Three hundred! Her arms must have ached. She must have wanted that reply very badly."],
+      ["miho", "月で拾った回収船の図面、受け口が不思議な形ね。丸くも、細長くもなる。", "Look at the ship plans we found near the Moon. Its intake can open into a circle or a long slit."],
+      ["shin", "どんな形のエネルギー体も載せられる造りだ。図面の端に、月の中継器が信号を受けた時刻も残ってる。", "It can carry energy in any form. The drawing also shows when the lunar relay received the signal."],
     ],
   },
   {
-    title: ["返事のない回線", "The silent channel"],
+    title: ["どうして地球を", "Why Earth?"],
     lines: [
-      ["shin", "LUNAの片方は記憶を送る機械。もう片方は、返事を受け取る機械だ。受信側だけ、ずっと空っぽだよ。", "One half of LUNA sent memories. The other listened for an answer. The receiving side has always been empty."],
-      ["kyoko", "おじいさん。いつも私の録音の最後を切っちゃだめって言ってるでしょう。そこ、聞かせて。", "Sousuke, remember how I always tell you to keep the silence at the end of my tapes? Play that part."],
-      ["kakeJ", "ただいま！　ねえ、ぼくが帰ってきたら、なんて言うの？", "I’m home! Hey, what do you say when I come home?"],
-      ["kyoko", "ここで切れちゃうのね。この先を覚えてる子が、火星にいるみたいよ。", "It cuts off right there. It looks like someone on Mars remembers what came next."],
+      ["kake", "水を作るのに、どうして地球の球がいるの？", "Why do you need our sphere to make water?"],
+      ["voice", "私たちの設備は、どの星のエレメントでも、ほかのエネルギー体でも動きます。いちばん近くで見つけたのが、地球の球でした。", "Our machines can use any planet’s Element, or any other energy source. Your sphere was the nearest one we could see."],
+      ["shin", "あの球は地球とつながってる。外したら、ここに暮らすみんなが星ごと失われる。", "That sphere is bound to Earth. Take it away and our planet will break apart with everyone on it."],
+      ["voice", "……待ってください。いま、船に引き返すよう伝えます。", "…Wait. I’ll tell the ship to turn back."],
     ],
   },
   {
-    title: ["氷の中の足音", "Footsteps in the ice"],
+    title: ["届かない停止命令", "The order that came too late"],
     lines: [
-      ["gokuu", "火星の氷の下を、誰かが走っとる。右足が二度、左が一度。こりゃ、うちの小さいのだ。", "Someone’s running under the ice on Mars. Two steps on the right, one on the left. That’s our little one."],
-      ["kake", "階段の最後の段だけ、いつも跳んでた。ゴクウさん、よく覚えてたね。", "I always jumped off the last step. You remember that, Gokuu?"],
-      ["gokuu", "毎日わしのしっぽに着地しておったからな。", "You landed on my tail every single day."],
-      ["shin", "火星の氷に保存されているのは音の順番だ。地球から届いた声を、ここで並べ直してる。", "The Martian ice stores the order of the sounds. This is where the voices from Earth get pieced back together."],
+      ["voice", "三度送りました。船はもう自動回収に入っています。こちらから止められる時間を過ぎてしまった。", "I’ve sent the order three times. The ship is already collecting on its own. We missed the cutoff for calling it back."],
+      ["shin", "船が地球の球を引くたび、火星の中継器が光る。どこを通って力が届くか、追えるぞ。", "Every time the ship pulls on the sphere, the Mars relay lights up. That gives us a path to follow."],
+      ["scene", "受信機の前で、レイが京子の膝に上がった。京子の手がゆっくり背中をなでた。", "Rei climbed into Kyoko’s lap beside the receiver. She slowly stroked the cat’s back.", "rei"],
     ],
   },
   {
-    title: ["最後の研究者", "The last researcher"],
+    title: ["赤い砂の下", "Under the red dust"],
     lines: [
-      ["voice", "観測所に残ったのは私一人。膨らんだ太陽が、海を沸かし始めました。今朝、最後の渡し船が丘に着きました。", "I’m alone at the observatory. Our swelling sun has begun to boil the sea. This morning the last ferry reached the hill."],
-      ["voice", "海を丸ごと運ぶ船はありません。せめて一日の音を、結晶に収めます。夜明けから、次の夜明けまで。", "No ship can carry an ocean. I’ll put a day of its sounds in a crystal instead. Dawn to dawn."],
-      ["miho", "遠くで一度だけ、船の笛が鳴った。最後の一人に、ここにいるよって。", "One whistle in the distance. Someone was telling that last person, ‘We’re still here.’"],
+      ["sousuke", "火星の集光板は砂だらけだ。ところが、こいつも満充電。いつから使っとらんのかね。", "The solar panels on Mars are buried in dust. Yet the reserve is full here too. How long has it been sitting idle?"],
+      ["kyoko", "日付なら読めますよ。カケルが初めて自分の背丈を柱に刻んだ年だわ。", "I can read the date. It’s the year Kakeru first marked his own height on the kitchen post."],
+      ["kake", "火星の時刻は僕が書くよ。日付の横の、小さな数字だね。", "I’ll write down the time for Mars. It’s the little numbers next to the date, right?"],
     ],
   },
   {
-    title: ["切られた言葉", "The missing words"],
+    title: ["そこにあるのは光", "The light at the center"],
     lines: [
-      ["rei", "熱線が止んだ。聞き分けたぞ。復元命令に、もう一つの声がぴたりと重なっている。", "The heat ray’s quiet. I can hear it now. Another voice lies exactly over the restoration order."],
-      ["kakeJ", "……あのね、おうちの声も、いっしょに……", "…and, um, the sound of home, too…"],
-      ["miho", "あの日、浜辺で録音したテープの裏に、家に帰ったときの声も入ってたんだわ。", "That day at the beach… We turned the tape over and recorded coming home, too."],
-      ["shin", "続きは木星の衛星を回ってる。オペレーター、次はあの大きな渦の向こうだ。", "The rest is circling Jupiter’s moons. Operator, take us past that great storm."],
+      ["kake", "お父さん、火星の画面にも白い球があるよ。地球のは、ちゃんとそこにある？", "Dad, I see the white sphere on the Mars screen too. Is ours still there?"],
+      ["shin", "あるよ。遠くの防衛コアに見えるのは、地球のエレメントの像だ。回収船はこの回線を通して本物を引き寄せてる。", "Yes. The remote defense cores show an image of Earth’s Element. The ship is pulling on the real one through that link."],
+      ["voice", "回線の起点は、太陽系の外れにある『星の記憶庫』です。あそこでなら切れます。私が案内します。", "The link begins at the Stellar Archive on the edge of your solar system. You can cut it there. I’ll guide you."],
     ],
   },
   {
-    title: ["木星の子守歌", "Jupiter’s lullaby"],
+    title: ["水を待つ列", "Waiting for water"],
     lines: [
-      ["kyoko", "低い音が、三つ。ひとつ休んで、また三つ。台所の時計に合わせて歌ってみましょう。", "Three low notes, a rest, then three more. Let me sing along with the kitchen clock."],
-      ["sousuke", "ばあさんが息をつぐたび、衛星の明かりがともる。空白にだけ、信号が通るんじゃ。", "Every time you take a breath, a moon lights up. The signal gets through only in the pauses."],
-      ["kake", "ECHOなら八秒前の音を重ねられる。おばあちゃん、もう一度、同じ速さでお願い。", "ECHO can play back those eight seconds. Grandma, once more, at the same speed."],
+      ["voice", "港では、家ごとに鍋を一つずつ並べています。うちのは、取っ手が片方ない青い鍋です。", "There’s a row of pots at the harbor, one per household. Ours is the blue one with a handle missing."],
+      ["kake", "……僕、さっきまで、船を追い返せばそれでいいって思ってた。", "…Until just now, all I wanted was to send your ship away."],
+      ["miho", "あの船、帰りに何か積んでいけないかしら。地球から離してもいいものを。", "Maybe it could take something back with it. Something we can spare."],
+      ["scene", "ゴクウさんがミホの椅子に上がり、脇腹に丸い背中を寄せた。", "Gokuu climbed onto Miho’s chair and nestled against her side.", "gokuu"],
     ],
   },
   {
-    title: ["空の巣箱", "An empty nest"],
+    title: ["夜のあいだも", "Through the night"],
     lines: [
-      ["voice", "私たちの探査船は、まだ海のない星に、空の記憶庫を埋めていきました。いつか庭を作るために。", "Our probes buried empty archives on planets that had no oceans yet. We thought we might grow gardens there one day."],
-      ["voice", "ところが、その星に先に花が咲いたら？　娘にそう聞かれて、私は庭師に伝言を残しました。", "‘What if flowers grow there first?’ my daughter asked. So I left a message for the gardener."],
-      ["shin", "庭師……地球の地下で目を覚ました、あの装置のことか。", "The gardener… Is that what woke up beneath Earth?"],
+      ["shin", "木星の陰に入っても中継器は動いてる。昼のうちに貯めた光を少しずつ使うんだ。", "The relay keeps running in Jupiter’s shadow. It draws a little at a time from the sunlight it stored during the day."],
+      ["sousuke", "ここに二本、目盛りがあるじゃろ。夜を越すのに要る分は下の線までだ。", "See those two marks? Everything below the lower one keeps it going through the night."],
+      ["kake", "上の線まで、こんなに余ってる。木星の時刻も書いておこう。", "Look how much is left above it. I’ll write down Jupiter’s time too."],
     ],
   },
   {
-    title: ["庭師の約束", "The gardener’s promise"],
+    title: ["空の船倉", "An empty hold"],
     lines: [
-      ["sousuke", "木星の雑音が引いた。古い声じゃ。『誰かが住んでいるなら、庭には手を触れないこと』", "Jupiter’s static has cleared. An old voice says, ‘If anyone lives there, leave their garden untouched.’"],
-      ["shin", "地下の装置は、地球を空き家だと思ってる。採掘ドローンは、庭造りの材料を運んでいたんだ。", "The machine under Earth thinks this home is empty. The mining drones were fetching materials for the garden."],
-      ["gokuu", "失礼な。わしはずっと、玄関におったぞ。", "How rude. I’ve been on the doorstep the entire time."],
-      ["kyoko", "挨拶が届かなかったのね。土星の環に、返事が引っかかってるわ。", "Our greeting never reached them. The answer is caught in Saturn’s rings."],
+      ["voice", "船倉の中に、空の容器があります。そこへ電力を送れば、運べるエネルギー体に固められます。", "There’s an empty vessel in the hold. Feed it power and it can form a stable energy source for the trip home."],
+      ["sousuke", "六つの中継器には太陽の光が貯めてある。余りを持ち寄れば、あの工場を回せんかね。", "The six relays store sunlight. Could their spare power run that water plant of yours?"],
+      ["voice", "水門を開くポンプを一度回せたら、潮力発電を再開できます。あとはリラの海でまかなえます。", "We just need to power the pump that opens the floodgate. Once the tidal generators restart, our sea can take it from there."],
     ],
   },
   {
-    title: ["環に絡んだ二本の糸", "Two tangled threads"],
+    title: ["八秒のすきま", "An eight-second window"],
     lines: [
-      ["rei", "赤い糸が命令。青い糸が声。爪でまとめて切れば、あの海の子も消える。", "The red thread carries the command. The blue one carries the voice. Cut both and we lose the child by the sea."],
-      ["kake", "レイ、二本の間に隙間を作るよ。僕の声が二度聞こえたら、その間を狙って。", "Rei, I’ll make a gap. When you hear my voice twice, aim between the two."],
-      ["rei", "南斗水鳥拳の出番だな。……その前に、ちょっとだけ耳の後ろをかいてくれ。", "Time for Nanto Suichoken. But first… a little scratch behind the ears, please."],
+      ["shin", "船倉の受電口が一度に開くのは、八秒間。その間に六か所の電力が船倉に届けばいい。", "The intake opens for eight seconds at a time. We need the power from all six relays to reach the hold in that window."],
+      ["kake", "同時に送ったら、遠くの分だけ遅れちゃうね。", "If we send it all at once, the power from farther away will get there late."],
+      ["kyoko", "ほら、運動会のかけっこみたいに、出発する場所ごとに合図を変えたら？", "What if we give each runner a different starting signal, like a staggered race at school?"],
+      ["shin", "そうか。特殊機は時報が届いた時刻を記録してる。時報とのずれを測ればいいんだ。", "That’s it. The special drones logged when each relay heard the chime. We can measure the delay on every link."],
     ],
   },
   {
-    title: ["昨日の天気", "Yesterday’s weather"],
+    title: ["輪の影を通るとき", "Crossing the rings"],
     lines: [
-      ["voice", "記憶庫に収める最後の一日は、晴れた日にしようと思っていました。でも、子どもたちが雨の日を選びました。", "I wanted to save a sunny day as our last day in the archive. The children chose a rainy one."],
-      ["voice", "水たまりに二つの月が映るから。足を入れると、月がいくつにも増えるから。", "Both moons fit in a puddle. And when you step in, the moons multiply."],
-      ["kake", "僕もそっちがいい。聞いて、長靴の音がする。", "I’d pick that one, too. Listen. You can hear their boots."],
+      ["miho", "土星の環の影が集光板を横切る映像よ。地球の時報と、土星で受けた音を重ねてみるわ。", "Watch the shadow cross the solar panel. I’ll play Earth’s time signal alongside the one recorded at Saturn."],
+      ["kyoko", "カチッ。……カチッ。二つ目の音が、ずいぶん遅いわねえ。", "Click… click. The second one comes quite a bit later."],
+      ["kake", "その差が土星のぶんだ。おばあちゃん、もう一度だけ巻き戻して。", "That gap is Saturn’s delay. Grandma, can you rewind it one more time?"],
     ],
   },
   {
-    title: ["水鳥の一閃", "A waterbird’s stroke"],
+    title: ["先に切って", "Cut the line first"],
     lines: [
-      ["kake", "ただいま！　……今だよ、レイ！", "I’m home! …Now, Rei!"],
-      ["rei", "切れたぞ。命令の糸だけだ。青い方には、ひげ一本ぶんの傷もない。", "There. Just the command thread. Not a whisker’s scratch on the blue one."],
-      ["kakeJ", "ねえ、ぼくが帰ってきたら、なんて言うの？", "Hey, what do you say when I come home?"],
-      ["miho", "やっと聞こえたわ。この子は、私たちの返事を待ってたのね。記憶庫の奥で、ずっと。", "Now I hear him clearly. He’s been waiting for us to answer, all this time, deep inside the archive."],
+      ["voice", "私たちが出した船です。送電の準備が間に合わなくても、先に地球を放してください。", "We’re the ones who sent that ship. Even if the power isn’t ready, please free Earth first."],
+      ["shin", "約束する。引き寄せる回線を切っても、船倉につながる受電口は開けておくよ。", "I promise. We’ll cut the tow line and keep the intake to the hold open."],
+      ["scene", "カケルが床に座った。右の膝にゴクウさんが、左の膝にレイが顎をのせた。", "Kakeru sat down on the floor. Gokuu rested his chin on Kakeru’s right knee and Rei rested her chin on his left.", "both"],
     ],
   },
   {
-    title: ["帰る場所", "A place to come home to"],
+    title: ["最後の中継器", "The last relay"],
     lines: [
-      ["shin", "ARCHIVE ZEROが、返事を受け取るまで何度でも命令を結び直す。残された時間は八秒だ。", "ARCHIVE ZERO keeps reconnecting the command until it hears a reply. We have eight seconds."],
-      ["sousuke", "わしが送信機を押さえる。ばあさん、あの録音機を持ってきてくれ。", "I’ll hold the transmitter open. Kyoko, bring that little recorder."],
-      ["kyoko", "はい、みんな窓辺へ。ゴクウさんも、レイも。あの日と同じ声でね。", "Everyone by the window. Gokuu, Rei, you too. Just as we sounded that day."],
-      ["kake", "オペレーター、僕らの声が届くまで、コアをお願いします！", "Operator, please keep the core safe until our voices get through!"],
+      ["shin", "星の記憶庫に着いた。最後の防衛コアが破られたら、地球の球が船倉へ引き込まれる。", "We’ve reached the Stellar Archive. If the last defense core falls, Earth’s sphere will be pulled into the hold."],
+      ["miho", "柱の光が、また少し戻った。カケル、ここから一緒に見ていよう。", "The sunlight on the post just slipped back again. Kakeru, come sit here and watch with me."],
+      ["kake", "オペレーター、僕が合図するよ。八秒前の自分を、もう一度呼んで！", "Operator, I’ll give the signal. Bring back the you from eight seconds ago!"],
     ],
   },
   {
-    title: ["海の宛先", "Where to send a sea"],
+    title: ["六つ目の時刻", "The sixth time stamp"],
     lines: [
-      ["voice", "この声を拾った方へ。私たちの太陽は、もうすぐこの観測所をのみ込みます。娘が最後に、宛先を書き換えました。", "To whoever finds this. Our sun will soon swallow the observatory. My daughter changed the address on our last message."],
-      ["voice", "『海のある星へ』。知らない誰かと一度でいいから、波の音を交換したいのだそうです。", "‘To a world with an ocean.’ Just once, she wanted to trade the sound of waves with someone she’d never met."],
-      ["kake", "僕の砂浜と、あの子の小石の浜。交換しよう。", "My sandy beach for her beach of singing stones. It’s a deal."],
+      ["sousuke", "記憶庫に時報が届いた時刻が残っとった。ほれ、ちょうど八秒ぶんの録音もあるぞ。", "Here’s when the Archive heard the chime. Look, there’s an eight-second recording with it."],
+      ["kyoko", "この音、覚えてるわ。小さいカケルが、毎朝この音のあとに録音を始めてた。", "I know that chime. Little Kakeru used to wait for it every morning before he started recording."],
+      ["shin", "エレメントに残ったあの日の八秒を、基準に使えるぞ。", "We can use those eight seconds stored in the Element as our reference."],
     ],
   },
   {
-    title: ["おかえり", "Welcome home"],
+    title: ["朝のきろく", "A record of morning"],
     lines: [
-      ["kakeJ", "ただいま！　ねえ、ぼくが帰ってきたら、なんて言うの？", "I’m home! Hey, what do you say when I come home?"],
-      ["miho", "おかえり、カケル。……ほら、今度はちゃんと、みんなの声が入ったわ。", "Welcome home, Kakeru. …There. This time, we got everyone’s voices on the tape."],
-      ["shin", "応答受理。地球の復元は停止。……待って、あの星から、まだ何か届いてる。", "Reply accepted. Earth’s restoration has stopped. Wait… there’s one more signal from that world."],
-      ["kake", "海はあるよ。窓を少し開けて、聞いててね。今度は僕の番だ。", "Yes, we have an ocean. Open your window a little and listen. It’s my turn now."],
-      ["gokuu", "……さて、窓はそのままにしておけ。今夜は、二つの海が聞こえる。", "…Leave the window like that. Tonight I can hear two seas."],
+      ["kakeJ", "きょうの、あさのきろく。……おひさまが、ぼくのせのとこまで、きました。", "My morning record for today… The sun just reached the mark that’s as tall as me."],
+      ["kyoko", "あの日、背伸びしてつけた傷ね。録音の最後に、私が笑っちゃったところまで残ってる。", "You stood on tiptoe to make that mark. You can even hear me laughing at the end of the recording."],
+      ["shin", "オペレーター、切り離しを確認。地球のエレメントは、元の軌道に戻ったよ。", "Operator, the tow line is severed. Earth’s Element is back in its orbit."],
+      ["kake", "柱の光、今度はちゃんと通り過ぎた。もう、戻ってこないよ。", "The sunlight went past the mark this time. It’s still moving forward."],
     ],
   },
 ];
+
+function speakerName(id) {
+  if (id === "scene" || id === "voice") return I18n.t("book." + id);
+  return translated(FAMILY[id].name);
+}
 
 function translated(pair) {
   return pair[I18n.language === "en" ? 1 : 0];

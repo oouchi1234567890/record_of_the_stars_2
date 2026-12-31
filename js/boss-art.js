@@ -61,8 +61,8 @@ function drawBossHull(ctx, boss, reduced = false) {
     }
   }
 
-  // 中心の結晶。弱点露出時には発光色のほかに結晶の大きさと四方向の目印も変える。
-  function crystal(size, tint, shade, facets = 6) {
+  // 中央の発光部。装甲が開くと黄色く広がり、四方向の目印が現れる。
+  function reactor(size, tint, shade, segments = 6) {
     const open = boss.exposed;
     const r = open ? size * 1.24 : size;
     const light = open ? "#fff323" : tint;
@@ -70,14 +70,14 @@ function drawBossHull(ctx, boss, reduced = false) {
     disc(r + 3, dark);
     ring(r + 2, 1.6, hit ? "#fff" : light);
     glow(r * 2.1, light + (open ? "eb" : "8c"));
-    const a = turn / facets;
-    const colors = [light, edge, light, edge, "#fff3dd", light, edge, "#fff3dd"];
-    rotateParts(facets, -Math.PI / 2, i => {
-      panel([0, 0, r, 0, r * Math.cos(a), r * Math.sin(a)], colors[i % colors.length]);
+    disc(r, edge);
+    const a = turn / segments;
+    rotateParts(segments, -t * .6, () => {
+      ring(.85 * r, .22 * r, light, .1, a - .1);
     });
-    glow(r, "#ffffffe0");
-    panel([-r,0, 0,-r*0.18, r,0, 0,r*0.18], "#ffffff90");
-    disc(r * 0.34, "#ffffff");
+    disc(r * .64, light);
+    glow(r * .72, "#ffffffe0");
+    disc(r * .28, "#ffffff");
     if (open) {
       const x = r + 5 + 1.3 * Math.cos(6 * t);
       rotateParts(4, Math.PI / 4, () => {
@@ -112,7 +112,7 @@ function drawBossHull(ctx, boss, reduced = false) {
       ctx.fillRect(53, -1.6, 11, 3.2);
     });
     ring(22, 3, rim);
-    crystal(16, "#ff842c", "#bc3222");
+    reactor(16, "#ff842c", "#bc3222");
   }
 
   // 合体時は白銀の月と青い月が左右で噛み合い、分離時はそれぞれ独立する。
@@ -151,7 +151,7 @@ function drawBossHull(ctx, boss, reduced = false) {
       panel([32,0,43,-12,62,0,43,12], "#b5deff", dark, 3);
       panel([35,0,45,-6,56,0,45,6], lamp);
     }
-    crystal(17, twin ? "#99eaff" : "#6197ff", "#3455c7", 4);
+    reactor(17, twin ? "#99eaff" : "#6197ff", "#3455c7", 4);
   }
 
   // 突撃機。機首と左右の翼を進行方向に揃え、噴射炎は尾部だけに描く。
@@ -178,7 +178,7 @@ function drawBossHull(ctx, boss, reduced = false) {
       ctx.restore();
     }
     panel([64,0,27,-4,16,0,27,4], "#ffeb89");
-    crystal(14, "#ff6540", "#db2545", 6);
+    reactor(14, "#ff6540", "#db2545");
   }
 
   // 曲面装甲と逆回転の降着円盤。三枚の爪が重力源を囲む。
@@ -216,7 +216,7 @@ function drawBossHull(ctx, boss, reduced = false) {
     ctx.restore();
     disc(25, "#090522");
     ring(23, 2, "#ffcaff");
-    crystal(13, "#cd79ff", "#5331e6");
+    reactor(13, "#cd79ff", "#5331e6");
   }
 
   // 天球儀。各環の奥側と手前側を分け、交差と重なりを表現する。
@@ -251,10 +251,10 @@ function drawBossHull(ctx, boss, reduced = false) {
     });
     disc(23, "#1c2135");
     bands(true);
-    crystal(17, "#f89554", "#e24543", 8);
+    reactor(17, "#f89554", "#e24543", 8);
   }
 
-  // 記憶庫の中枢。白い結晶の周囲を虹色の破片が漂う。
+  // 記憶庫の中枢。発光部の周囲を虹色の破片が漂う。
   function zero() {
     const colors = ["#87fff4", "#a2ccff", "#ffa9f7", "#ffe5bb"];
     ring(51, 1, "#aeccffbd");
@@ -286,7 +286,7 @@ function drawBossHull(ctx, boss, reduced = false) {
     panel([0,-61,19,0,0,-12,0,58,-16,0], "#696dbf");
     panel([0,-43,12,0,0,43,-12,0], "#120c37");
     ring(23, 2, lamp);
-    crystal(16, "#59f6ff", "#e870ff", 4);
+    reactor(16, "#59f6ff", "#e870ff", 4);
   }
 
   function drawUnit(unit, twin) {

@@ -290,24 +290,23 @@ class BattleView {
     }
     ctx.restore();
 
-    // タイトル画面と同じ青い結晶を、色の違う四つの面で描く。
+    // エレメントは常に白い光の球。損傷時は装甲と外周のゲージで知らせる。
     ctx.save();
-    ctx.translate(0, 1.5 * Math.sin(2 * t));
-    ctx.shadowColor = critical ? "#f85b48" : "#21ccff";
-    ctx.shadowBlur = 12;
-    const facets = critical
-      ? ["#fff8e1", "#ff766e", "#ac372e", "#ffc088"]
-      : ["#eaffff", "#63eeff", "#2874e8", "#5ac9ff"];
-    const corners = [[0,-16], [8,0], [0,16], [-8,0]];
-    for (let i = 0; i < 4; i++) {
-      ctx.beginPath();
-      ctx.moveTo(-1, -1);
-      ctx.lineTo(...corners[i]);
-      ctx.lineTo(...corners[(i + 1) % 4]);
-      ctx.closePath();
-      ctx.fillStyle = facets[i];
-      ctx.fill();
-    }
+    ctx.translate(0, Math.sin(1.6 * t));
+    const r = 13.5 + .45 * Math.sin(2.4 * t);
+    this.glow(ctx, 34, "#68bdffc9");
+    this.glow(ctx, r + 6, "#fffffffa");
+    const sphere = ctx.createRadialGradient(-4, -5, 1, 0, 0, r);
+    sphere.addColorStop(0, "#ffffff");
+    sphere.addColorStop(.55, "#fffef8");
+    sphere.addColorStop(.87, "#d7ebff");
+    sphere.addColorStop(1, "#ffffff");
+    ctx.fillStyle = sphere;
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.fill();
+    this.ring(ctx, r, "#ffffff", 1);
+    this.ring(ctx, r + 2, "#e3fbffb0", .8, -t, Math.PI * .7);
     ctx.restore();
 
     const bar = radius + 8;
