@@ -15,6 +15,8 @@ The copyright in the source code, text, images, designs, characters, story, scre
 
 This License does not waive or transfer copyright. All rights not expressly granted under this License are reserved by the copyright holder.
 
+Under [Section 3](#streaming-and-gameplay-videos), **you may livestream your own gameplay and post gameplay videos on YouTube and other platforms.** You don’t need to contact us in advance or ask for separate permission, even if you monetize your streams or videos. We hope you enjoy playing Hoshi no Kiroku 2!
+
 This License does not apply to material owned by third parties. For third-party material, see [THIRD_PARTY_NOTICES.en.md](THIRD_PARTY_NOTICES.en.md) and the license documents accompanying the applicable material.
 
 ## 2. Personal Use
