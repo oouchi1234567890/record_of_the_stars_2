@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="css/hangar.css" />
     <link rel="stylesheet" href="css/modes.css" />
     <link rel="stylesheet" href="css/ending.css" />
+    <link rel="stylesheet" href="css/touch.css" />
   </head>
   <body>
     <div class="app">
@@ -187,6 +188,7 @@
             </div>
             <div data-panel="controls">
               <p data-i18n="instructions.goal"></p>
+              <p class="touch-tip" data-i18n="touch.help"></p>
               <dl class="key-list">
                 <dt>WASD / ↑ ← ↓ →</dt><dd data-i18n="instructions.move"></dd>
                 <dt>Space</dt><dd data-i18n="instructions.fire"></dd>
@@ -212,6 +214,7 @@
                 <input type="checkbox" id="replaceSave" />
                 <span data-i18n="save.replace"></span>
               </label>
+              <p class="touch-tip" data-i18n="touch.tip"></p>
               <p class="note" data-panel="mission" data-i18n="save.hint"></p>
               <p class="note" data-panel="rush" data-i18n="rush.intro"></p>
               <p class="note" data-panel="training" data-i18n="training.intro"></p>
@@ -315,6 +318,7 @@
               tabindex="-1"
             ></canvas>
 
+            <span id="touchTarget" aria-hidden="true" hidden></span>
             <div id="bossWarning" hidden role="status">
               <span data-i18n="boss.warning"></span>
               <strong id="incomingName"></strong>
@@ -464,7 +468,7 @@
               </p>
             </div>
 
-            <div class="mission-block">
+            <div class="mission-block core-status">
               <h3><span data-i18n="mission.coreHp">防衛コア耐久</span>
                 <span id="coreAlert" role="status" hidden data-i18n="mission.critical"></span>
               </h3>
@@ -508,6 +512,38 @@
                 <span id="echoTime"></span>
               </span>
             </button>
+
+            <div class="touch-actions">
+              <button type="button" id="touchGravity">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="3" fill="currentColor"/>
+                  <ellipse cx="12" cy="12" rx="11" ry="5" transform="rotate(-32 12 12)"/>
+                  <path d="M5 10a7.5 7.5 0 0 1 12-4m2 8a7.5 7.5 0 0 1-12 4"/>
+                </svg>
+                <span data-i18n="touch.gravity"></span>
+              </button>
+              <button type="button" id="touchDash">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 7 7-7 7m8-14 7 7-7 7"/></svg>
+                <span data-i18n="touch.dash"></span>
+              </button>
+              <button type="button" id="touchMissile" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 13 15 5q3-3 7-3 0 4-3 7l-8 8zM7 13H2l4-4 6-1m-1 9v5l4-4 1-6M6 17l-4 4m6-2-2 2"/>
+                  <path d="m14 6 4 4"/>
+                </svg>
+                <svg class="lock" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/>
+                </svg>
+                <span data-i18n="touch.missile"></span>
+              </button>
+              <button type="button" id="touchFire">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2" fill="currentColor"/>
+                  <path d="M12 1v5m0 12v5M1 12h5m12 0h5"/>
+                </svg>
+                <span data-i18n="touch.fire"></span>
+              </button>
+            </div>
 
             <div class="mission-block">
               <h3 data-i18n="mission.gravity">重力フィールド</h3>
@@ -562,6 +598,13 @@
             >[Shift] ダッシュ 消費15　[E] 重力フィールド</span
           >
         </footer>
+        <div id="touchStick" role="group" aria-labelledby="stickLabel">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-dasharray="1 5.15"/>
+            <path d="M41 16 50 7l9 9zM41 84l9 9 9-9zM16 41l-9 9 9 9zM84 41l9 9-9 9z"/>
+          </svg>
+          <span id="stickLabel" data-i18n="touch.move"></span>
+        </div>
       </section>
     </div>
 
@@ -689,6 +732,7 @@
     <script src="js/hangar.js"></script>
     <script src="js/title.js"></script>
     <script src="js/encounter-ui.js"></script>
+    <script src="js/touch.js"></script>
     <script src="js/main.js"></script>
   </body>
 </html>

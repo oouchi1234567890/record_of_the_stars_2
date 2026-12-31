@@ -164,6 +164,81 @@ function newGame() {
 
 console.log("Hoshi no Kiroku logic tests\n");
 
+test("the touch pad moves diagonally at the ship's speed and never fires by itself", () => {
+  const game = newGame();
+  const p = game.player;
+  const x = p.x, y = p.y;
+  game.input.stick = { x: 1, y: -1 };
+  game.update(1 / 30);
+  assertClose(Math.hypot(p.x - x, p.y - y), p.speed / 30);
+  assert(p.x > x && p.y < y);
+  game.input.stick = null;
+  game.update(1 / 30);
+  assertClose(p.x, p.prevX);
+  assertClose(p.y, p.prevY);
+  assert(!game.echo.attacks.length);
+});
+
+test("a field tap fires once and routes around the core to the opposite side", () => {
+  const game = newGame();
+  const p = game.player, core = G.CORE_CONFIG;
+  const target = p.destination(core.x, core.y - 120);
+  game.input.target = target;
+  game.input.tapFire = true;
+  for (let i = 0; i < 150; i++) {
+    game.update(1 / 60);
+    assert(Math.hypot(p.x - core.x, p.y - core.y) >= p.radius + core.radius - .001);
+  }
+  assert(!game.input.target);
+  assertClose(p.x, target.x);
+  assertClose(p.y, target.y);
+  assert(game.echo.attacks.length === 1);
+});
+
+test("touch targets stay reachable and the pad takes over from a field tap", () => {
+  const game = newGame();
+  const p = game.player, core = G.CORE_CONFIG;
+  const center = p.destination(core.x, core.y);
+  assertClose(center.y, core.y + core.radius + p.radius);
+  game.input.target = p.destination(-5, -5);
+  assertClose(game.input.target.x, p.radius);
+  assertClose(game.input.target.y, p.radius);
+  game.input.stick = { x: 1, y: 0 };
+  game.update(1 / 30);
+  assert(!game.input.target && p.x > p.prevX);
+});
+
+test("the dedicated missile button respects unlocks, cost and the equipped weapon", () => {
+  const game = newGame();
+  const p = game.player;
+  game.setWeapon(G.Weapon.SPREAD);
+  game.armory = 1;
+  game.input.tapMissile = true;
+  game.update(1 / 60);
+  assert(!game.echo.attacks.length && !game.input.tapMissile);
+  game.armory = 2;
+  game.input.tapMissile = true;
+  game.update(1 / 60);
+  assert(game.projectiles.playerShots.length === 3);
+  assert(game.echo.attacks[0].weapon === G.Weapon.MISSILE);
+  assert(p.weapon === G.Weapon.SPREAD);
+  assertClose(p.energy, p.energyMax - G.ENERGY_CONFIG.costs[G.Weapon.MISSILE]);
+});
+
+test("a missile tap during sustained fire uses the next shot and normal fire resumes", () => {
+  const game = newGame();
+  game.input.touchFire = true;
+  game.update(1 / 60);
+  game.input.tapMissile = true;
+  game.update(1 / 60);
+  assert(game.echo.attacks.length === 1 && game.input.tapMissile);
+  for (let i = 0; i < 120; i++) game.update(1 / 60);
+  const attacks = game.echo.attacks;
+  assert(attacks[0].weapon === G.Weapon.NORMAL && attacks[1].weapon === G.Weapon.MISSILE);
+  assert(attacks[2].weapon === G.Weapon.NORMAL && !game.input.tapMissile);
+  assert(attacks[2].time - attacks[1].time >= 4 * game.player.fireInterval / 1000 - 1 / 60);
+});
+
 test("60 seconds of updates do not throw", () => {
   const game = newGame();
   game.input.fire = true;

@@ -8,6 +8,7 @@
   MemoryLog.restore(StorySave.load().data);
   const game = new Game(canvas);
   const modes = setupModes(game, canvas);
+  const touch = setupTouchControls(game, canvas);
   let bgmPausedByEscape = false;
 
   const effectsOption = document.getElementById("reducedEffects");
@@ -185,6 +186,7 @@
     if (state !== GameState.PLAYING) {
       for (const key of Object.keys(game.input)) game.input[key] = false;
     }
+    touch.reset();
     for (const key in screens) screens[key].classList.remove("active");
     switch (state) {
       case GameState.TITLE:
@@ -314,6 +316,7 @@
 
   // 毎フレームのHUD更新
   function syncHud() {
+    touch.sync();
     syncEcho();
     syncEncounter(game);
     waveEl.textContent = String(game.waveInStage).padStart(2, "0");
@@ -358,6 +361,10 @@
 
     if (game.armory !== shownArmory) {
       renderLoadout(game, weaponButtons);
+      for (const button of weaponButtons) {
+        button.dataset.name = button.querySelector("span").textContent.replace(/^\[\d\]\s*/, "");
+        if (button.dataset.weapon === Weapon.MISSILE) button.dataset.short = I18n.t("touch.missile");
+      }
       shownArmory = game.armory;
     }
     syncSupport(game);

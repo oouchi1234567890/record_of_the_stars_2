@@ -95,24 +95,76 @@ class Player {
     return true;
   }
 
-  // input: { up, down, left, right }
+  // 画面端とコアの内側をタップした場合は、到達できる位置に補正する。
+  destination(x, y) {
+    const r = CORE_CONFIG.radius + this.radius;
+    if (distance(x, y, CORE_CONFIG.x, CORE_CONFIG.y) < r) {
+      if (x === CORE_CONFIG.x && y === CORE_CONFIG.y) {
+        x = this.x;
+        y = this.y;
+      }
+      const dir = unitVector(CORE_CONFIG.x, CORE_CONFIG.y, x, y);
+      return { x: CORE_CONFIG.x + dir.x * r, y: CORE_CONFIG.y + dir.y * r };
+    }
+    return {
+      x: clamp(x, this.radius, CANVAS_WIDTH - this.radius),
+      y: clamp(y, this.radius, CANVAS_HEIGHT - this.radius),
+    };
+  }
+
+  // コアの反対側を指定したとき、進路が塞がっている間だけ近い側の接線に沿う。
+  courseTo(target) {
+    const dx = target.x - this.x;
+    const dy = target.y - this.y;
+    const cx = CORE_CONFIG.x - this.x;
+    const cy = CORE_CONFIG.y - this.y;
+    const length = Math.hypot(dx, dy);
+    const r = CORE_CONFIG.radius + this.radius;
+    const along = dx * cx + dy * cy;
+    const cross = cx * dy - cy * dx;
+    if (along > 0 && along < length * length && Math.abs(cross) < r * length) {
+      const radiusSq = cx * cx + cy * cy;
+      const tangent = Math.sqrt(Math.max(0, radiusSq - r * r));
+      const side = cross < 0 ? -r : r;
+      return { x: (cx * tangent - cy * side) / radiusSq, y: (cy * tangent + cx * side) / radiusSq };
+    }
+    return unitVector(this.x, this.y, target.x, target.y);
+  }
+
+  // input: { up, down, left, right, stick, target }
   update(deltaTime, input, gravity = null) {
     this.prevX = this.x;
     this.prevY = this.y;
     // 移動方向の決定（ダッシュ中はダッシュ方向を優先）
+    let travel = this.speed * deltaTime;
     let mx = 0;
     let my = 0;
     if (input.left) mx -= 1;
     if (input.right) mx += 1;
     if (input.up) my -= 1;
     if (input.down) my += 1;
+    if (!mx && !my && input.stick) {
+      mx = input.stick.x;
+      my = input.stick.y;
+    }
 
     if (mx !== 0 || my !== 0) {
-      const len = Math.sqrt(mx * mx + my * my);
+      input.target = null;
+      const len = Math.hypot(mx, my);
       mx /= len;
       my /= len;
-      this.facing = { x: mx, y: my };
+    } else if (input.target && !this.isDashing) {
+      const target = input.target;
+      const remaining = distance(this.x, this.y, target.x, target.y);
+      if (remaining <= travel) {
+        travel = remaining;
+        input.target = null;
+      }
+      const dir = this.courseTo(target);
+      mx = dir.x;
+      my = dir.y;
     }
+    if (mx || my) this.facing = { x: mx, y: my };
 
     const dashing = this.isDashing;
     if (dashing) {
@@ -121,8 +173,8 @@ class Player {
       this.x += this.dashDir.x * dashSpeed * deltaTime;
       this.y += this.dashDir.y * dashSpeed * deltaTime;
     } else {
-      this.x += mx * this.speed * deltaTime;
-      this.y += my * this.speed * deltaTime;
+      this.x += mx * travel;
+      this.y += my * travel;
       if (gravity) {
         const dir = unitVector(this.x, this.y, gravity.x, gravity.y);
         this.x += dir.x * gravity.force * deltaTime;

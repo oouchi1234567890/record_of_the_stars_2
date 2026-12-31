@@ -131,6 +131,18 @@ Supported browsers: the latest versions of Google Chrome, Microsoft Edge, and Fi
 
 ## Controls
 
+### Phones in landscape
+
+The game detects touch devices at startup. Turn your phone sideways to place the controls on either side of the field.
+
+- **Move** with the lower left pad. Slide to change direction and lift to stop.
+- **Fire** at the lower right shoots the current weapon. Hold to repeat while steering with your other thumb.
+- **Missiles** launches three guided missiles for 18 energy without switching weapons. In Story, collect three records or clear Earth to unlock this button. Tap it while firing to use the next shot for missiles. Try it immediately in Training.
+- **Tap the field** to fly to a point and shoot once. Hold to keep firing, drag to steer and lift after a hold or drag to stop.
+- Tap the other controls to change weapons, use gravity, dash, activate ECHO or pause.
+
+### Keyboard
+
 | Action                 | Key                              | Energy Cost                  |
 | ---------------------- | -------------------------------- | ---------------------------- |
 | Move in all directions | WASD or Arrow keys               | -                            |

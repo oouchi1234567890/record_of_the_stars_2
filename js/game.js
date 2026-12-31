@@ -37,6 +37,12 @@ class Game {
       left: false,
       right: false,
       fire: false,
+      target: null,
+      stick: null,
+      touchMissile: false,
+      tapMissile: false,
+      touchFire: false,
+      tapFire: false,
     };
 
     // 重力フィールド（同時に1つだけ展開できる）
@@ -288,10 +294,11 @@ class Game {
     return true;
   }
 
-  tryFire(now, frameMs = 0) {
+  tryFire(now, frameMs = 0, weapon = this.player.weapon) {
+    if (!this.canEquip(weapon)) return;
     const p = this.player;
-    if (!p.canFire(now) || (p.weapon === Weapon.BIT && p.bitTime > 0)) return;
-    const cost = ENERGY_CONFIG.costs[p.weapon];
+    if (!p.canFire(now) || (weapon === Weapon.BIT && p.bitTime > 0)) return;
+    const cost = ENERGY_CONFIG.costs[weapon];
     if (p.energy < cost) {
       AudioFX.warning();
       return;
@@ -301,16 +308,16 @@ class Game {
     // 連射間隔の端数だけ次のフレームに繰り越す。入力を離した時間は貯めない。
     const late = now - p.lastFireTime - p.lastDelay;
     p.lastFireTime = late <= frameMs ? now - late : now;
-    const delay = p.weapon === Weapon.LASER ? 2.5 : p.weapon === Weapon.MISSILE ? 4 : 1;
+    const delay = weapon === Weapon.LASER ? 2.5 : weapon === Weapon.MISSILE ? 4 : 1;
     p.lastDelay = p.fireInterval * delay;
-    if (p.weapon === Weapon.BIT) {
+    if (weapon === Weapon.BIT) {
       p.bitTime = BIT_CONFIG.duration;
       p.bitCooldown = 0;
       AudioFX.bit();
       return;
     }
-    if (p.weapon === Weapon.EMP) {
-      this.echo.recordAttack({ weapon: p.weapon, x: p.x, y: p.y });
+    if (weapon === Weapon.EMP) {
+      this.echo.recordAttack({ weapon, x: p.x, y: p.y });
       this.fireEmp();
       return;
     }
@@ -323,7 +330,7 @@ class Game {
     const speed = PROJECTILE_CONFIG.player.speed * p.bulletSpeedMult;
     let angle;
     if (target) {
-      angle = p.weapon === Weapon.NORMAL || p.weapon === Weapon.SPREAD
+      angle = weapon === Weapon.NORMAL || weapon === Weapon.SPREAD
         ? this.aimShot(origin, target, speed)
         : Math.atan2(target.y - origin.y, target.x - origin.x);
     } else {
@@ -331,13 +338,13 @@ class Game {
     }
 
     const attack = {
-      weapon: p.weapon, ...origin, angle, speed,
+      weapon, ...origin, angle, speed,
     };
     this.echo.recordAttack(attack);
     this.fireVolley(attack);
-    if (p.weapon === Weapon.LASER) AudioFX.laser();
-    else if (p.weapon === Weapon.MISSILE) AudioFX.missile();
-    else if (p.weapon === Weapon.SPREAD) AudioFX.spread();
+    if (weapon === Weapon.LASER) AudioFX.laser();
+    else if (weapon === Weapon.MISSILE) AudioFX.missile();
+    else if (weapon === Weapon.SPREAD) AudioFX.spread();
     else AudioFX.shoot();
   }
 
@@ -546,7 +553,18 @@ class Game {
       if (attack.weapon === Weapon.EMP) this.fireEmp(attack, true);
       else this.fireVolley(attack, true);
     });
-    if (this.input.fire && !boss?.dead) this.tryFire(this.player.flightTime * 1000, deltaTime * 1000);
+    const now = this.player.flightTime * 1000;
+    const input = this.input;
+    // 連射中のミサイルは次に撃てるときに優先。装備を変えず同じ発射タイマーを使う。
+    if (!boss?.dead && this.player.canFire(now)) {
+      if ((input.touchMissile || input.tapMissile) && this.canEquip(Weapon.MISSILE)) {
+        this.tryFire(now, deltaTime * 1000, Weapon.MISSILE);
+      } else if (input.fire || input.touchFire || input.tapFire) {
+        this.tryFire(now, deltaTime * 1000);
+      }
+      input.tapMissile = false;
+    }
+    input.tapFire = false;
     if (boss?.dead) return;
     this.updateBits(deltaTime);
     this.training?.refillEnergy(this.player);

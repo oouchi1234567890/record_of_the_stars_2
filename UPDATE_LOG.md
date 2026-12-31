@@ -1,5 +1,11 @@
 # Update Log
 
+## Hoshi no Kiroku 2 · Landscape touch controls
+
+- Phones now show a movement pad on the left and Fire and Missiles on the right. Move and shoot at the same time or tap a destination on the field to fly there and shoot.
+- The dedicated missile button respects story unlocks, energy costs and firing intervals. It keeps your current weapon selected.
+- A pause, screen rotation or interrupted touch clears the controls.
+
 ## Hoshi no Kiroku 2 · Pilot Selection
 
 - All four modes now open with seven large portraits at the top of the launch screen. Choose a pilot by clicking, tapping or pressing the left and right arrow keys.
