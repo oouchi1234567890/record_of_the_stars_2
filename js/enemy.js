@@ -27,6 +27,7 @@ class Enemy {
     this.maxHp = this.hp;
 
     this.stunTimer = 0;
+    this.hitTimer = 0;
     this.age = Math.random() * Math.PI * 2; // 蛇行の位相
     this.spin = 0;
 
@@ -57,6 +58,7 @@ class Enemy {
   // ダメージを与える。撃破したら true
   hit(damage) {
     this.hp -= damage;
+    this.hitTimer = 0.1;
     return this.hp <= 0;
   }
 
@@ -70,6 +72,7 @@ class Enemy {
   }
 
   update(deltaTime, game) {
+    if (this.hitTimer > 0) this.hitTimer = Math.max(0, this.hitTimer - deltaTime);
     if (this.isStunned) {
       this.stunTimer -= deltaTime;
       return;
@@ -125,129 +128,173 @@ class Enemy {
     }
   }
 
-  draw(ctx) {
+  draw(ctx, reducedMotion = false) {
     ctx.save();
     ctx.translate(this.x, this.y);
-    if (this.isStunned) {
-      ctx.globalAlpha = 0.45;
-    }
-    ctx.shadowColor = this.color;
-    ctx.shadowBlur = 10;
-
+    // 機体は半径12のローカル座標で描き、当たり判定に合わせて拡縮する。
+    ctx.scale(this.radius / 12, this.radius / 12);
+    ctx.lineJoin = "round";
+    ctx.save();
+    if (this.isStunned) ctx.globalAlpha *= 0.55;
+    const armor = this.hitTimer > 0 && !reducedMotion ? "#fff8e4" : this.color;
     switch (this.type) {
-      case "scout":
-      case "mini":
-        this.drawScout(ctx);
-        break;
       case "shielder":
-        this.drawShielder(ctx);
+        this.drawShielder(ctx, armor, reducedMotion);
         break;
       case "driller":
-        this.drawDriller(ctx);
+        this.drawDriller(ctx, armor);
         break;
       case "splitter":
-        this.drawSplitter(ctx);
+        this.drawSplitter(ctx, armor, reducedMotion);
         break;
       default:
-        this.drawScout(ctx);
+        this.drawScout(ctx, armor);
         break;
     }
-
+    ctx.restore();
+    if (this.isStunned) this.drawStun(ctx, reducedMotion);
     ctx.restore();
   }
 
-  // 三角形＋中央に青い発光部
-  drawScout(ctx) {
-    const angle = Math.atan2(CORE_CONFIG.y - this.y, CORE_CONFIG.x - this.x);
-    ctx.rotate(angle + Math.PI / 2);
-    ctx.fillStyle = this.color;
-    ctx.beginPath();
-    ctx.moveTo(0, -this.radius);
-    ctx.lineTo(this.radius * 0.85, this.radius * 0.9);
-    ctx.lineTo(-this.radius * 0.85, this.radius * 0.9);
+  // 暗い輪郭を装甲の外側に残し、明るい星や惑星の前でも視認できるようにする。
+  fillArmor(ctx, color) {
     ctx.closePath();
-    ctx.fill();
+    ctx.lineWidth = 2.6;
+    ctx.strokeStyle = "#140e24";
+    ctx.shadowColor = this.color;
+    ctx.shadowBlur = 6;
+    ctx.stroke();
     ctx.shadowBlur = 0;
-    ctx.fillStyle = "#60a5fa";
-    ctx.beginPath();
-    ctx.arc(0, 0, this.radius * 0.28, 0, Math.PI * 2);
+    ctx.fillStyle = color;
     ctx.fill();
   }
 
-  // 六角形＋外周リング。耐久が減るとリングが欠ける
-  drawShielder(ctx) {
-    ctx.fillStyle = this.color;
+  drawSensor(ctx, color) {
+    ctx.beginPath();
+    ctx.arc(0, 0, 3.2, 0, Math.PI * 2);
+    ctx.strokeStyle = "#241630";
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+    ctx.fillStyle = color;
+    ctx.fill();
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(-1.5, -1.8, 2.3, 1.8);
+  }
+
+  // 掃引翼のスカウト。分裂後の小型機にも同じ意匠を使う。
+  drawScout(ctx, armor) {
+    ctx.rotate(Math.atan2(CORE_CONFIG.y - this.y, CORE_CONFIG.x - this.x) + Math.PI / 2);
+    ctx.beginPath();
+    ctx.moveTo(0, -12);
+    ctx.lineTo(11, 9);
+    ctx.lineTo(3, 6);
+    ctx.lineTo(0, 9);
+    ctx.lineTo(-3, 6);
+    ctx.lineTo(-11, 9);
+    this.fillArmor(ctx, armor);
+    ctx.fillStyle = "#c44822";
+    ctx.beginPath();
+    ctx.moveTo(0, -6);
+    ctx.lineTo(8, 6);
+    ctx.lineTo(0, 3);
+    ctx.lineTo(-8, 6);
+    ctx.fill();
+    ctx.strokeStyle = "#ffe4aa";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(-9, 7);
+    ctx.lineTo(0, -11);
+    ctx.lineTo(4, -3);
+    ctx.stroke();
+    this.drawSensor(ctx, "#5bcbff");
+  }
+
+  // 六角形の装甲と残耐久に応じて欠ける外周リング。
+  drawShielder(ctx, armor, reducedMotion) {
+    ctx.save();
+    if (!reducedMotion) ctx.rotate(this.spin * 0.3);
     ctx.beginPath();
     for (let i = 0; i < 6; i++) {
-      const a = (Math.PI / 3) * i + this.spin * 0.3;
-      const px = Math.cos(a) * this.radius * 0.72;
-      const py = Math.sin(a) * this.radius * 0.72;
-      if (i === 0) ctx.moveTo(px, py);
-      else ctx.lineTo(px, py);
+      const a = (Math.PI / 3) * i;
+      ctx.lineTo(Math.cos(a) * 9, Math.sin(a) * 9);
     }
-    ctx.closePath();
-    ctx.fill();
-
-    // 残耐久に応じた半透明リング
-    const ratio = this.hp / this.maxHp;
-    ctx.shadowBlur = 0;
-    ctx.strokeStyle = "rgba(196, 181, 253, 0.75)";
-    ctx.lineWidth = 3;
+    this.fillArmor(ctx, armor);
+    ctx.fillStyle = "#573baa";
+    for (let i = 0; i < 6; i++) {
+      ctx.fillRect(-0.7, -8, 1.4, 5);
+      ctx.rotate(Math.PI / 3);
+    }
+    ctx.restore();
+    this.drawSensor(ctx, "#f6d5ff");
     ctx.beginPath();
-    ctx.arc(
-      0,
-      0,
-      this.radius,
-      -Math.PI / 2,
-      -Math.PI / 2 + Math.PI * 2 * ratio,
-    );
+    ctx.arc(0, 0, 11.7, -Math.PI / 2, Math.PI * (2 * this.hp / this.maxHp - 0.5));
+    ctx.lineWidth = 3.5;
+    ctx.strokeStyle = "#261942";
+    ctx.stroke();
+    ctx.lineWidth = 1.9;
+    ctx.strokeStyle = "#d1bdff";
     ctx.stroke();
   }
 
-  // 細長い菱形。コアへの直進を強調
-  drawDriller(ctx) {
-    const angle = Math.atan2(CORE_CONFIG.y - this.y, CORE_CONFIG.x - this.x);
-    ctx.rotate(angle);
-    ctx.fillStyle = this.color;
+  // ドリル機の赤い二股の尾と、コアに向く白熱した先端。
+  drawDriller(ctx, armor) {
+    ctx.rotate(Math.atan2(CORE_CONFIG.y - this.y, CORE_CONFIG.x - this.x));
     ctx.beginPath();
-    ctx.moveTo(this.radius * 1.5, 0);
-    ctx.lineTo(-this.radius * 0.6, -this.radius * 0.65);
-    ctx.lineTo(-this.radius * 1.1, 0);
-    ctx.lineTo(-this.radius * 0.6, this.radius * 0.65);
-    ctx.closePath();
-    ctx.fill();
-    ctx.shadowBlur = 0;
-    ctx.fillStyle = "#fecaca";
+    ctx.moveTo(16, 0);
+    ctx.lineTo(-11, -8);
+    ctx.lineTo(-7, 0);
+    ctx.lineTo(-11, 8);
+    this.fillArmor(ctx, armor);
+    ctx.fillStyle = "#a4123a";
     ctx.beginPath();
-    ctx.arc(this.radius * 0.5, 0, 2.5, 0, Math.PI * 2);
+    ctx.moveTo(-8, -5);
+    ctx.lineTo(8, 0);
+    ctx.lineTo(-8, 5);
+    ctx.lineTo(-4, 0);
     ctx.fill();
+    ctx.fillStyle = "#fff1c4";
+    ctx.fillRect(-3, -1, 15, 2);
   }
 
-  // 球体＋回転する3本アーム
-  drawSplitter(ctx) {
-    ctx.fillStyle = this.color;
+  // 分裂機の3つの鉤状ブレード。
+  drawSplitter(ctx, armor, reducedMotion) {
+    if (!reducedMotion) ctx.rotate(this.spin);
     ctx.beginPath();
-    ctx.arc(0, 0, this.radius * 0.6, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = this.color;
-    ctx.lineWidth = 3;
+    ctx.arc(0, 0, 6.7, 0, Math.PI * 2);
     for (let i = 0; i < 3; i++) {
-      const a = this.spin + ((Math.PI * 2) / 3) * i;
+      ctx.moveTo(5, -2);
+      ctx.lineTo(13, -4);
+      ctx.lineTo(10, 6);
+      ctx.lineTo(9, 1);
+      ctx.lineTo(5, 2);
+      ctx.closePath();
+      ctx.rotate(Math.PI * 2 / 3);
+    }
+    this.fillArmor(ctx, armor);
+    this.drawSensor(ctx, "#ff8ee4");
+  }
+
+  drawStun(ctx, reducedMotion) {
+    ctx.strokeStyle = "#91faff";
+    ctx.lineWidth = 1.5;
+    const offset = reducedMotion ? 0 : this.stunTimer * 2;
+    for (let i = 0; i < 3; i++) {
+      const a = offset + i * (Math.PI * 2 / 3);
       ctx.beginPath();
-      ctx.moveTo(
-        Math.cos(a) * this.radius * 0.6,
-        Math.sin(a) * this.radius * 0.6,
-      );
-      ctx.lineTo(
-        Math.cos(a) * this.radius * 1.25,
-        Math.sin(a) * this.radius * 1.25,
-      );
+      ctx.arc(0, 0, 14.5, a, a + 1.5);
       ctx.stroke();
     }
-    ctx.shadowBlur = 0;
-    ctx.fillStyle = "#f3e8ff";
+    ctx.fillStyle = "#ddffff";
     ctx.beginPath();
-    ctx.arc(0, 0, this.radius * 0.22, 0, Math.PI * 2);
+    ctx.moveTo(3, -9);
+    ctx.lineTo(-5, 1);
+    ctx.lineTo(0, 1);
+    ctx.lineTo(-3, 9);
+    ctx.lineTo(5, -1);
+    ctx.lineTo(0, -1);
+    ctx.closePath();
+    ctx.strokeStyle = "#0a4367";
+    ctx.stroke();
     ctx.fill();
   }
 }
@@ -297,9 +344,9 @@ class EnemyManager {
     this.enemies = this.enemies.filter((e) => !e.dead);
   }
 
-  draw(ctx) {
+  draw(ctx, reducedMotion = false) {
     for (const enemy of this.enemies) {
-      if (!enemy.dead) enemy.draw(ctx);
+      if (!enemy.dead && enemy.isOnScreen()) enemy.draw(ctx, reducedMotion);
     }
   }
 }

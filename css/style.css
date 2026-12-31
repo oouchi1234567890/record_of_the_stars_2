@@ -473,3 +473,17 @@ canvas {
   text-align: center;
   font-size: 14px;
 }
+
+.reduce-effects {
+  display: flex;
+  align-items: center;
+  gap: .6em;
+  cursor: pointer;
+}
+.reduce-effects input { width: 17px; height: 17px; accent-color: #ffdfa0; }
+#coreAlert {
+  float: right;
+  color: #ff9787;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}

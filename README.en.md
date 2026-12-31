@@ -26,6 +26,15 @@ The route travels from Earth to the Moon, Mars, Jupiter, Saturn and the Stellar 
 - After wave 30, Results shows the completed run. New Game requires confirmation to overwrite a save.
 - Endless leaves the story slot untouched. It only supports in-page resume. R starts Endless again from wave 1.
 
+## Battle visuals
+
+Each location has its own backdrop. Endless cycles through Earth, the Moon, Mars, Jupiter, Saturn and the Stellar Archive every five waves.
+
+- Twin trails show your dash path. A blue-white shield indicates invincibility.
+- Friendly plasma is cyan, incoming fire is amber. EMP releases a cyan electrical pulse. The outer arc of the violet gravity field shows its remaining duration.
+- The ring around the core shows its health. At 25% or below, the crystal turns red and the mission panel displays a critical alert.
+- Enable **Reduce battle motion and flashes** in Settings to reduce background movement, trails and flashes. It follows the operating system's reduced-motion preference until you choose a setting.
+
 ## How to Run
 
 Run the game using any of the following methods:
@@ -92,6 +101,7 @@ record_of_the_stars_2/
 │  ├─ title.js
 │  ├─ main.js
 │  ├─ game.js
+│  ├─ battle-view.js
 │  ├─ player.js
 │  ├─ enemy.js
 │  ├─ stage.js
@@ -103,6 +113,7 @@ record_of_the_stars_2/
 │  └─ config.js
 ├─ assets/
 │  ├─ images/
+│  │  └─ orbits/
 │  └─ move/
 │     ├─ 星のきろく_フル.mp4
 │     ├─ watermello-sport-techno-477131.mp3
@@ -123,7 +134,7 @@ The automated tests mock browser APIs such as Canvas and `localStorage` and veri
 
 ## Assets
 
-- The title screen uses new artwork in `assets/images/earth-orbit-2188.png`. The fighter, enemies, projectiles, and battle background are all drawn with Canvas API shapes.
+- The title and six battle backdrops in `assets/images/orbits/` use artwork generated for this game. The fighter, enemies, projectiles, core and visual effects are drawn with Canvas. Each backdrop loads upon entering its location. If an image fails to load, combat continues against a star field.
 - In-game sound effects are synthesized in real time with Web Audio API oscillators.
 - The original film in the Archive, `assets/move/星のきろく_フル.mp4`, uses audio provided under the Pixabay Content License. License certificates are stored in `assets/move/*.txt`.
 - `assets/move/watermello-sport-techno-477131.mp3` is provided under the Pixabay Content License. It is managed as a project asset and may not be redistributed or sold as a standalone asset.

@@ -15,8 +15,10 @@ class Player {
     this.lives = PLAYER_CONFIG.initialLives;
     this.lastFireTime = -Infinity;
     this.invincibleTimer = 0;
-    this.blinkVisible = true;
-    this.blinkTimer = 0;
+    this.flightTime = 0;
+    this.thrust = 0;
+    this.shotGlow = 0;
+    this.wake = [];
     this.facing = { x: 0, y: -1 };
     this.weapon = Weapon.NORMAL;
 
@@ -53,7 +55,7 @@ class Player {
     return now - this.lastFireTime >= this.fireInterval;
   }
 
-  // 機体の向いている方向にある三角形の先端座標
+  // 機首の発射口
   getNosePosition() {
     return {
       x: this.x + this.facing.x * this.radius,
@@ -61,11 +63,16 @@ class Player {
     };
   }
 
+  flashShot() {
+    this.shotGlow = 1;
+  }
+
   startDash() {
     if (this.isDashing) return false;
     if (!this.spendEnergy(this.dashCost)) return false;
     this.dashTimer = DASH_CONFIG.duration;
     this.dashDir = { x: this.facing.x, y: this.facing.y };
+    this.wake = [{ x: this.x, y: this.y, time: this.flightTime }];
     this.invincibleTimer = Math.max(
       this.invincibleTimer,
       DASH_CONFIG.invincibleDuration,
@@ -97,7 +104,8 @@ class Player {
       this.facing = { x: mx, y: my };
     }
 
-    if (this.isDashing) {
+    const dashing = this.isDashing;
+    if (dashing) {
       this.dashTimer -= deltaTime;
       const dashSpeed = PLAYER_CONFIG.speed * DASH_CONFIG.speedMultiplier;
       this.x += this.dashDir.x * dashSpeed * deltaTime;
@@ -126,59 +134,144 @@ class Player {
       this.energy + this.energyRegen * deltaTime,
     );
 
-    // 無敵時間と点滅
-    if (this.invincibleTimer > 0) {
-      this.invincibleTimer -= deltaTime;
-      this.blinkTimer += deltaTime;
-      if (this.blinkTimer >= 0.1) {
-        this.blinkTimer = 0;
-        this.blinkVisible = !this.blinkVisible;
-      }
-      if (this.invincibleTimer <= 0) {
-        this.invincibleTimer = 0;
-        this.blinkVisible = true;
-      }
+    this.invincibleTimer = Math.max(0, this.invincibleTimer - deltaTime);
+    this.flightTime += deltaTime;
+    this.shotGlow = Math.max(0, this.shotGlow - deltaTime / 0.075);
+    const power = dashing ? 2 : (mx || my) ? 1 : 0;
+    this.thrust += (power - this.thrust) * (1 - Math.exp(-deltaTime * 24));
+
+    // 画面端・コアで補正された後の座標を残し、実際の移動経路に沿わせる。
+    if (dashing) {
+      this.wake.push({ x: this.x, y: this.y, time: this.flightTime });
+    }
+    while (this.wake.length && (this.wake.length > 32 || this.flightTime - this.wake[0].time > 0.14)) {
+      this.wake.shift();
     }
   }
 
-  draw(ctx) {
-    if (this.isInvincible && !this.blinkVisible) return;
+  drawWake(ctx) {
+    const dir = this.dashDir;
+    ctx.save();
+    ctx.lineCap = "round";
+    for (let i = 1; i < this.wake.length; i++) {
+      const a = this.wake[i - 1];
+      const b = this.wake[i];
+      const fade = 1 - (this.flightTime - b.time) / 0.14;
+      ctx.beginPath();
+      for (const side of [-5, 5]) {
+        ctx.moveTo(a.x - dir.y * side, a.y + dir.x * side);
+        ctx.lineTo(b.x - dir.y * side, b.y + dir.x * side);
+      }
+      ctx.globalAlpha = 0.32 * fade;
+      ctx.strokeStyle = "#008dff";
+      ctx.lineWidth = 7 * fade;
+      ctx.stroke();
+      ctx.globalAlpha = 0.86 * fade;
+      ctx.strokeStyle = "#74faff";
+      ctx.lineWidth = 2 * fade;
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
 
-    const angle = Math.atan2(this.facing.y, this.facing.x);
+  draw(ctx, reducedMotion = false) {
+    if (!reducedMotion && this.wake.length > 1) this.drawWake(ctx);
     ctx.save();
     ctx.translate(this.x, this.y);
-    ctx.rotate(angle + Math.PI / 2);
+    ctx.rotate(Math.atan2(this.facing.y, this.facing.x) + Math.PI / 2);
+    ctx.lineJoin = "round";
 
-    // ダッシュ中は残光を描く
-    if (this.isDashing) {
-      ctx.strokeStyle = "rgba(103, 232, 249, 0.4)";
-      ctx.lineWidth = 3;
+    // 無敵中も機体は常に表示。薄い防護膜で状態を示す。
+    if (this.isInvincible) {
+      const pulse = reducedMotion ? 0 : Math.sin(this.flightTime * 12);
       ctx.beginPath();
-      ctx.moveTo(-8, this.radius + 6);
-      ctx.lineTo(0, this.radius + 18);
-      ctx.lineTo(8, this.radius + 6);
+      ctx.arc(0, 0, this.radius + 4 + pulse, 0, Math.PI * 2);
+      ctx.fillStyle = "#7befff24";
+      ctx.fill();
+      ctx.strokeStyle = "#aeffffcc";
+      ctx.lineWidth = 1.25;
       ctx.stroke();
     }
 
-    // 機体（水色の三角形ドローン）
-    ctx.shadowColor = "#67e8f9";
-    ctx.shadowBlur = 12;
-    ctx.fillStyle = "#22d3ee";
+    // 双発エンジンの噴射と左右対称の後退翼
+    const flicker = reducedMotion ? 1 : 1 + 0.09 * Math.sin(this.flightTime * 38);
+    const length = (4 + this.thrust * (reducedMotion ? 3 : 7)) * flicker;
+    for (const side of [-1, 1]) {
+      ctx.save();
+      ctx.scale(side, 1);
+      ctx.shadowColor = "#1accff";
+      ctx.shadowBlur = 8;
+      ctx.beginPath();
+      ctx.moveTo(2.8, 8);
+      ctx.lineTo(5, 8 + length);
+      ctx.lineTo(7.2, 8);
+      ctx.fillStyle = "#13dfff";
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.beginPath();
+      ctx.moveTo(3.6, 8);
+      ctx.lineTo(5, 8 + length * 0.57);
+      ctx.lineTo(6.4, 8);
+      ctx.fillStyle = "#f1ffff";
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(2, -6);
+      ctx.lineTo(11.5, 4);
+      ctx.lineTo(12, 9);
+      ctx.lineTo(7, 7);
+      ctx.lineTo(7, 9);
+      ctx.lineTo(3, 9);
+      ctx.lineTo(0, 3);
+      ctx.closePath();
+      ctx.strokeStyle = "#052445";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = "#21dbff";
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(2, -6);
+      ctx.lineTo(11.5, 4);
+      ctx.lineTo(5, 1.5);
+      ctx.fillStyle = "#eafeff";
+      ctx.fill();
+      ctx.fillStyle = "#106598";
+      ctx.fillRect(3, 3, 4, 5);
+      ctx.fillStyle = "#aaffff";
+      ctx.fillRect(3.2, 8, 3.6, 1);
+      ctx.fillStyle = "#ffe4a2";
+      ctx.fillRect(9, 4.5, 2.5, 1.6);
+      ctx.restore();
+    }
+
+    // 白い機首と紺のキャノピー
     ctx.beginPath();
     ctx.moveTo(0, -this.radius);
-    ctx.lineTo(this.radius * 0.9, this.radius * 0.8);
-    ctx.lineTo(0, this.radius * 0.35);
-    ctx.lineTo(-this.radius * 0.9, this.radius * 0.8);
+    ctx.lineTo(4, 0);
+    ctx.lineTo(0, 8);
+    ctx.lineTo(-4, 0);
     ctx.closePath();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "#159fd6";
+    ctx.stroke();
+    ctx.fillStyle = "#f5ffff";
     ctx.fill();
-
-    // 中央コクピットの発光
-    ctx.shadowBlur = 0;
-    ctx.fillStyle = "#f0fdff";
     ctx.beginPath();
-    ctx.arc(0, -1, 3.2, 0, Math.PI * 2);
+    ctx.ellipse(0, -1.5, 2.15, 4.1, 0, 0, Math.PI * 2);
+    ctx.fillStyle = "#05254c";
     ctx.fill();
+    ctx.fillStyle = "#78f6ff";
+    ctx.fillRect(-1.25, -3, 1.4, 3);
 
+    if (this.shotGlow > 0 && !reducedMotion) {
+      ctx.globalAlpha = this.shotGlow;
+      ctx.fillStyle = "#eeffff";
+      ctx.shadowColor = "#45f5ff";
+      ctx.shadowBlur = 7;
+      ctx.beginPath();
+      ctx.ellipse(0, -this.radius, 5, 1.7, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
     ctx.restore();
   }
 }

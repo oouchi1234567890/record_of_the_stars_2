@@ -7,6 +7,22 @@
   const game = new Game(canvas);
   let bgmPausedByEscape = false;
 
+  const effectsOption = document.getElementById("reducedEffects");
+  const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const motionKey = "hoshiNoKiroku2ReducedEffects";
+  let preference = readSetting(motionKey);
+  function applyMotionPreference() {
+    game.view.reduced = preference === null ? motionPreference.matches : preference === "true";
+    effectsOption.checked = game.view.reduced;
+  }
+  effectsOption.addEventListener("change", () => {
+    preference = String(effectsOption.checked);
+    writeSetting(motionKey, preference);
+    applyMotionPreference();
+  });
+  motionPreference.addEventListener("change", applyMotionPreference);
+  applyMotionPreference();
+
   AudioFX.setVolume(loadVolume());
   BackgroundMusic.setVolume(loadBgmVolume());
 
@@ -27,6 +43,7 @@
   const livesEl = document.getElementById("livesDisplay");
   const energyFillEl = document.getElementById("energyFill");
   const energyTextEl = document.getElementById("energyText");
+  const coreAlert = document.getElementById("coreAlert");
   const coreHpFillEl = document.getElementById("coreHpFill");
   const coreHpTextEl = document.getElementById("coreHpText");
   const enemiesLeftEl = document.getElementById("enemiesLeft");
@@ -237,7 +254,8 @@
 
     const coreRatio = game.coreHp / CORE_CONFIG.maxHp;
     coreHpFillEl.style.width = Math.round(coreRatio * 100) + "%";
-    coreHpFillEl.classList.toggle("low", coreRatio < 0.3);
+    coreHpFillEl.classList.toggle("low", coreRatio <= 0.25);
+    coreAlert.hidden = coreRatio > 0.25;
     coreHpTextEl.textContent = game.coreHp + " / " + CORE_CONFIG.maxHp;
 
     enemiesLeftEl.textContent = game.enemyManager.remainingCount;

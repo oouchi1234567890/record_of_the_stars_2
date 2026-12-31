@@ -13,6 +13,12 @@ function makeUniversalMock() {
   return new Proxy(fn, {
     get(_target, prop) {
       if (prop === Symbol.toPrimitive) return () => 0;
+      if (prop === "addColorStop") return (offset, color) => {
+        assert(offset >= 0 && offset <= 1);
+        if (color.startsWith("#")) {
+          assert(/^#[0-9a-f]{6}([0-9a-f]{2})?$/i.test(color), "Invalid gradient " + color);
+        }
+      };
       return makeUniversalMock();
     },
     set() {
@@ -57,6 +63,7 @@ for (const file of [
   "enemy.js",
   "stage.js",
   "save.js",
+  "battle-view.js",
   "game.js"
 ]) {
   const code = fs.readFileSync(path.join(jsDir, file), "utf8");
@@ -562,6 +569,93 @@ test("storage denied or full does not stop gameplay or erase a valid save", () =
   } finally {
     sandbox.localStorage = localStorageMock;
   }
+});
+
+test("each story stage has artwork and endless cycles at five-wave intervals", () => {
+  const game = newGame();
+  for (let i = 0; i <= 30; i++) {
+    const stage = G.STORY_STAGES[Math.floor(i / 5) % G.STORY_STAGES.length];
+    assert(game.view.location === stage.id);
+    assert(fs.existsSync(path.join(jsDir, "../assets/images/orbits", stage.id + ".png")));
+    game.startNextWave();
+  }
+  const story = startStory();
+  for (const [index, stage] of G.STORY_STAGES.entries()) {
+    story.loadStory({
+      ...story.checkpoint, wave: index * 5 + 1,
+      upgrades: Array(index * 4).fill("bulletSpeed"),
+    });
+    assert(story.view.location === stage.id);
+    story.draw(); // Image がない環境での代替背景
+  }
+});
+
+test("the dash wake follows the craft, expires and resets without extending invincibility", () => {
+  const game = newGame();
+  const player = game.player;
+  game.tryDash();
+  game.update(0.04, 40);
+  assert(player.wake.length === 2 && player.wake[1].y === player.y);
+  assert(player.isInvincible);
+  for (let i = 2; i <= 10; i++) game.update(0.04, i * 40);
+  assert(!player.isInvincible && !player.isDashing && player.wake.length === 0);
+  game.tryFire(500);
+  assert(player.shotGlow > 0);
+  game.restart();
+  assert(player.shotGlow === 0 && player.thrust === 0 && player.wake.length === 0);
+});
+
+test("pause freezes EMP, gravity, hits and dash, and effects expire on resume", () => {
+  const game = newGame();
+  game.deployGravityField();
+  game.fireEmp();
+  game.hitPlayer();
+  game.tryDash();
+  game.update(0.02, 20);
+  game.togglePause();
+  const before = JSON.stringify(game);
+  game.update(1, 1020);
+  game.draw();
+  assert(JSON.stringify(game) === before);
+  assert(game.view.pulses.length === 1 && game.view.pilotHit > 0);
+  game.togglePause();
+  game.update(0.6, 1620);
+  assert(game.view.pulses.length === 0 && game.view.bursts.length === 0);
+  assert(game.view.pilotHit === 0 && game.gravityField.timer > 0);
+});
+
+test("reduced effects and repeated drawing never change combat state", () => {
+  const game = newGame();
+  game.coreHp = 24;
+  game.deployGravityField();
+  game.fireEmp();
+  for (const type of Object.keys(G.ENEMY_CONFIG)) {
+    const enemy = new G.Enemy(type, 100, 150, 2, game.getScaling());
+    enemy.stun(1);
+    game.enemyManager.addEnemy(enemy);
+  }
+  game.tryFire(500);
+  game.projectiles.fireEnemyShot(125, 250, 500, 400, 160);
+  game.update(0.016, 516);
+  for (const reduced of [true, false]) {
+    game.view.reduced = reduced;
+    const before = JSON.stringify(game);
+    game.draw();
+    game.draw();
+    assert(JSON.stringify(game) === before);
+  }
+});
+
+test("effects stay bounded and clear on the next wave", () => {
+  const game = newGame();
+  for (let i = 0; i < 100; i++) {
+    game.view.burst(100, 100, "#ffbbcc", "core");
+    game.view.emp(100, 100);
+  }
+  assert(game.view.bursts.length <= 32 && game.view.pulses.length <= 4);
+  assert(game.view.coreHit > 0);
+  game.startNextWave();
+  assert(!game.view.coreHit && !game.view.bursts.length && !game.view.pulses.length);
 });
 
 test("every title and HUD text is present in both languages", () => {

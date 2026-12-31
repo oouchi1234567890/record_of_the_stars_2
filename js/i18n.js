@@ -9,6 +9,8 @@ const I18n = (function () {
 
   const translations = {
     ja: {
+      "menu.reduceEffects": "戦闘中の動きと発光を抑える",
+      "mission.critical": "危険",
       "save.load": "記録から出撃",
       "save.replace": "現在のストーリー記録を上書きして始める",
       "save.hint": "ストーリーは全6ステージ。各ウェーブの開始地点を自動で保存します。",
@@ -143,6 +145,8 @@ const I18n = (function () {
       "upgrades.fireRate.desc": "発射間隔 -15%",
     },
     en: {
+      "menu.reduceEffects": "Reduce battle motion and flashes",
+      "mission.critical": "Critical",
       "save.load": "Launch from save",
       "save.replace": "Replace the existing story save and start over",
       "save.hint": "Six stages. The game saves at the start of each wave.",

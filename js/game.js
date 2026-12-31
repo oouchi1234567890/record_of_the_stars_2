@@ -40,37 +40,13 @@ class Game {
     this.combo = 0;
     this.comboTimer = 0;
 
-    // 演出
-    this.explosions = []; // { x, y, timer, max, color }
-    this.empPulses = []; // { x, y, timer }
-    this.stars = this.createStars();
+    this.view = new BattleView();
 
     // ウェーブクリア時のアップグレード候補
     this.upgradeChoices = [];
     this.lastWaveBonus = 0;
 
     this.onStateChange = null;
-  }
-
-  createStars() {
-    const layers = [
-      { count: 60, speed: 6, size: 1, alpha: 0.35 },
-      { count: 35, speed: 12, size: 1.6, alpha: 0.55 },
-      { count: 16, speed: 22, size: 2.2, alpha: 0.8 },
-    ];
-    const stars = [];
-    for (const layer of layers) {
-      for (let i = 0; i < layer.count; i++) {
-        stars.push({
-          x: Math.random() * CANVAS_WIDTH,
-          y: Math.random() * CANVAS_HEIGHT,
-          speed: layer.speed,
-          size: layer.size,
-          alpha: layer.alpha,
-        });
-      }
-    }
-    return stars;
   }
 
   getScaling() {
@@ -131,8 +107,7 @@ class Game {
     this.gravityCooldown = 0;
     this.combo = 0;
     this.comboTimer = 0;
-    this.explosions = [];
-    this.empPulses = [];
+    this.resetView();
     this.upgradeChoices = [];
     this.lastWaveBonus = 0;
     if (this.story) {
@@ -196,8 +171,15 @@ class Game {
     if (this.state === GameState.STAGE_CLEAR) this.beginWave(this.checkpoint);
   }
 
+  resetView() {
+    // エンドレスも5ウェーブごとに航路を巡る。敵の生成と難易度は独立。
+    const index = (this.stageNumber - 1) % STORY_STAGES.length;
+    this.view.reset(STORY_STAGES[index].id);
+  }
+
   startNextWave() {
     this.wave += 1;
+    this.resetView();
     this.projectiles.reset();
     this.enemyManager = new EnemyManager(this.wave, this.getScaling());
     this.gravityField = null;
@@ -246,7 +228,7 @@ class Game {
       return;
     }
 
-    // 発射位置は機体中心ではなく、三角形の先端
+    p.flashShot();
     const origin = p.getNosePosition();
 
     // 照準：最も近い画面内の敵。いなければ機体の向き
@@ -286,7 +268,7 @@ class Game {
 
   fireEmp() {
     const p = this.player;
-    this.empPulses.push({ x: p.x, y: p.y, timer: 0.45 });
+    this.view.emp(p.x, p.y);
     this.projectiles.clearEnemyShotsWithin(p.x, p.y, EMP_CONFIG.radius);
     for (const enemy of this.enemyManager.aliveEnemies) {
       if (distance(enemy.x, enemy.y, p.x, p.y) <= EMP_CONFIG.radius) {
@@ -346,7 +328,7 @@ class Game {
 
   destroyEnemy(enemy, awardScore = true) {
     enemy.dead = true;
-    this.spawnExplosion(enemy.x, enemy.y, enemy.color);
+    this.view.burst(enemy.x, enemy.y, enemy.color);
     if (awardScore) this.registerKill(enemy);
 
     // 分裂機：撃破時に小型機2体へ分かれる
@@ -368,21 +350,11 @@ class Game {
 
   onEnemyReachedCore(enemy) {
     this.coreHp = Math.max(0, this.coreHp - enemy.coreDamage);
-    this.spawnExplosion(enemy.x, enemy.y, "#93c5fd");
+    this.view.burst(enemy.x, enemy.y, "#ff955f", "core");
     AudioFX.coreDamage();
     if (this.coreHp <= 0) {
       this.gameOver();
     }
-  }
-
-  spawnExplosion(x, y, color) {
-    this.explosions.push({
-      x,
-      y,
-      timer: 0.3,
-      max: 0.3,
-      color: color || "#fbbf24",
-    });
   }
 
   gameOver() {
@@ -393,16 +365,8 @@ class Game {
   // ===== メインループ =====
 
   update(deltaTime, now) {
-    // 星空は常に流す（タイトル背景と共用）
-    for (const star of this.stars) {
-      star.y += star.speed * deltaTime;
-      if (star.y > CANVAS_HEIGHT) {
-        star.y = 0;
-        star.x = Math.random() * CANVAS_WIDTH;
-      }
-    }
-
     if (this.state !== GameState.PLAYING) return;
+    this.view.update(deltaTime);
 
     // プレイヤー
     this.player.update(deltaTime, this.input);
@@ -429,12 +393,6 @@ class Game {
 
     const fields = this.gravityField ? [this.gravityField] : [];
     this.projectiles.update(deltaTime, fields);
-
-    // 演出
-    for (const ex of this.explosions) ex.timer -= deltaTime;
-    this.explosions = this.explosions.filter((ex) => ex.timer > 0);
-    for (const pulse of this.empPulses) pulse.timer -= deltaTime;
-    this.empPulses = this.empPulses.filter((p) => p.timer > 0);
 
     this.handleCollisions();
     if (this.state !== GameState.PLAYING) return;
@@ -509,7 +467,7 @@ class Game {
         if (circlesCollide(playerShot, enemyShot)) {
           playerShot.dead = true;
           enemyShot.dead = true;
-          this.spawnExplosion(enemyShot.x, enemyShot.y, "#dbeafe");
+          this.view.burst(enemyShot.x, enemyShot.y, "#dbeafe", "clash");
           AudioFX.shotClash();
           break;
         }
@@ -529,7 +487,7 @@ class Game {
       if (circlesCollide(shot, CORE_CONFIG)) {
         shot.dead = true;
         this.coreHp = Math.max(0, this.coreHp - shot.damage);
-        this.spawnExplosion(shot.x, shot.y, "#bae6fd");
+        this.view.burst(shot.x, shot.y, "#ffb17b", "core");
         AudioFX.enemyShotHitCore();
         if (this.coreHp <= 0) {
           this.gameOver();
@@ -564,7 +522,7 @@ class Game {
   hitPlayer() {
     const wasHit = this.player.hit();
     if (wasHit) {
-      this.spawnExplosion(this.player.x, this.player.y, "#67e8f9");
+      this.view.burst(this.player.x, this.player.y, "#90ebff", "pilot");
       this.combo = 0;
       this.comboTimer = 0;
       AudioFX.playerHit();
@@ -577,149 +535,7 @@ class Game {
   // ===== 描画 =====
 
   draw() {
-    const ctx = this.ctx;
-
-    // 背景：濃紺から紫へのグラデーション
-    const bg = ctx.createLinearGradient(0, 0, 0, CANVAS_HEIGHT);
-    bg.addColorStop(0, "#141433");
-    bg.addColorStop(0.6, "#1a1040");
-    bg.addColorStop(1, "#241245");
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
-
-    // 多層スクロールの星
-    for (const star of this.stars) {
-      ctx.globalAlpha = star.alpha;
-      ctx.fillStyle = "#e0e7ff";
-      ctx.fillRect(star.x, star.y, star.size, star.size);
-    }
-    ctx.globalAlpha = 1;
-
-    if (this.state === GameState.TITLE) return;
-
-    this.drawCore(ctx);
-    this.drawGravityField(ctx);
-    this.enemyManager.draw(ctx);
-    this.projectiles.draw(ctx);
-    this.player.draw(ctx);
-    this.drawEffects(ctx);
-  }
-
-  drawCore(ctx) {
-    const { x, y, radius } = CORE_CONFIG;
-    const pulse = 1 + Math.sin(Date.now() / 400) * 0.08;
-
-    ctx.save();
-
-    // 発光
-    ctx.shadowColor = "#93c5fd";
-    ctx.shadowBlur = 24;
-
-    // 外殻（六角形）
-    ctx.strokeStyle = "#93c5fd";
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    for (let i = 0; i < 6; i++) {
-      const a = (Math.PI / 3) * i - Math.PI / 6;
-      const px = x + Math.cos(a) * radius * pulse;
-      const py = y + Math.sin(a) * radius * pulse;
-      if (i === 0) ctx.moveTo(px, py);
-      else ctx.lineTo(px, py);
-    }
-    ctx.closePath();
-    ctx.stroke();
-
-    // 中心の発光球
-    ctx.fillStyle = "#dbeafe";
-    ctx.beginPath();
-    ctx.arc(x, y, radius * 0.45 * pulse, 0, Math.PI * 2);
-    ctx.fill();
-
-    // 耐久リング
-    ctx.shadowBlur = 0;
-    const ratio = this.coreHp / CORE_CONFIG.maxHp;
-    ctx.strokeStyle =
-      ratio > 0.5 ? "#4ade80" : ratio > 0.25 ? "#facc15" : "#f87171";
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.arc(x, y, radius + 9, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ratio);
-    ctx.stroke();
-
-    ctx.restore();
-  }
-
-  drawGravityField(ctx) {
-    if (!this.gravityField) return;
-    const f = this.gravityField;
-    const fade = Math.min(1, f.timer / 0.6);
-    ctx.save();
-    ctx.globalAlpha = 0.25 * fade;
-    const grad = ctx.createRadialGradient(
-      f.x,
-      f.y,
-      8,
-      f.x,
-      f.y,
-      GRAVITY_FIELD_CONFIG.radius,
-    );
-    grad.addColorStop(0, "#c084fc");
-    grad.addColorStop(1, "rgba(192, 132, 252, 0)");
-    ctx.fillStyle = grad;
-    ctx.beginPath();
-    ctx.arc(f.x, f.y, GRAVITY_FIELD_CONFIG.radius, 0, Math.PI * 2);
-    ctx.fill();
-
-    // 渦を思わせる回転リング
-    ctx.globalAlpha = 0.5 * fade;
-    ctx.strokeStyle = "#d8b4fe";
-    ctx.lineWidth = 1.5;
-    const spin = Date.now() / 600;
-    for (let i = 0; i < 3; i++) {
-      const r = GRAVITY_FIELD_CONFIG.radius * (0.35 + i * 0.25);
-      ctx.beginPath();
-      ctx.arc(f.x, f.y, r, spin + i * 2, spin + i * 2 + Math.PI * 1.3);
-      ctx.stroke();
-    }
-    ctx.restore();
-  }
-
-  drawEffects(ctx) {
-    // 撃破の爆発（広がるリング＋粒子）
-    for (const ex of this.explosions) {
-      const progress = 1 - ex.timer / ex.max;
-      const r = 6 + progress * 26;
-      ctx.save();
-      ctx.globalAlpha = 1 - progress;
-      ctx.strokeStyle = ex.color;
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.arc(ex.x, ex.y, r, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.fillStyle = ex.color;
-      for (let i = 0; i < 6; i++) {
-        const a = (Math.PI * 2 * i) / 6 + progress * 2;
-        ctx.fillRect(
-          ex.x + Math.cos(a) * r * 0.8 - 1.5,
-          ex.y + Math.sin(a) * r * 0.8 - 1.5,
-          3,
-          3,
-        );
-      }
-      ctx.restore();
-    }
-
-    // EMPの放射パルス
-    for (const pulse of this.empPulses) {
-      const progress = 1 - pulse.timer / 0.45;
-      ctx.save();
-      ctx.globalAlpha = 0.7 * (1 - progress);
-      ctx.strokeStyle = "#67e8f9";
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.arc(pulse.x, pulse.y, EMP_CONFIG.radius * progress, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.restore();
-    }
+    if (this.state !== GameState.TITLE) this.view.draw(this.ctx, this);
   }
 }
 

@@ -1,5 +1,11 @@
 # Update Log
 
+## Hoshi no Kiroku 2 · Phase 3
+
+- Added six orbital backdrops, animated dust, aurora and satellite details. Endless cycles through the same locations.
+- Rebuilt the fighter, drone armor, projectile trails and crystal core. Added impact debris, EMP arcs, gravity currents and critical core feedback.
+- Added a persistent reduced-effects option, paused visual timers and battle rendering tests.
+
 ## Hoshi no Kiroku 2 · Phase 2
 
 - Added a six-stage story route with 30 waves, distinct formations, stage repairs and final results.

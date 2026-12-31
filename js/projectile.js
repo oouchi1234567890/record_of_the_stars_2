@@ -13,6 +13,7 @@ class Projectile {
     this.damage = damage;
     this.color = color;
     this.dead = false;
+    this.trailLength = 0;
   }
 
   update(deltaTime, gravityFields) {
@@ -32,6 +33,11 @@ class Projectile {
 
     this.x += this.vx * deltaTime;
     this.y += this.vy * deltaTime;
+    // 発射点より後ろに尾を出さず、自機弾と敵弾の形を区別する。
+    this.trailLength = Math.min(
+      this.friendly ? 18 : 8,
+      this.trailLength + Math.hypot(this.vx, this.vy) * deltaTime,
+    );
 
     const margin = 40;
     if (
@@ -44,13 +50,37 @@ class Projectile {
     }
   }
 
-  draw(ctx) {
+  draw(ctx, reducedMotion = false) {
     ctx.save();
-    ctx.shadowColor = this.color;
-    ctx.shadowBlur = 8;
-    ctx.fillStyle = this.color;
+    ctx.translate(this.x, this.y);
+    ctx.rotate(Math.atan2(this.vy, this.vx));
+    const tail = reducedMotion ? Math.min(this.trailLength, this.radius * 2) : this.trailLength;
+    const r = this.radius;
+    // 軌道が曲がっても進行方向を読めるように、尾を現在の速度に合わせる。
     ctx.beginPath();
-    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+    ctx.moveTo(-tail, 0);
+    ctx.lineTo(0, -r);
+    ctx.arc(0, 0, r, -Math.PI / 2, Math.PI / 2);
+    ctx.closePath();
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = this.friendly ? "#042342" : "#441721";
+    ctx.lineWidth = this.friendly ? 1.5 : 2.5;
+    ctx.shadowColor = this.friendly ? "#00dcff" : "#ff7a1a";
+    ctx.shadowBlur = 7;
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = this.color;
+    ctx.fill();
+    // 自機弾は細いプラズマ光、敵弾は白熱した丸い核。
+    ctx.fillStyle = this.friendly ? "#f1ffff" : "#fffce0";
+    ctx.beginPath();
+    if (this.friendly) {
+      ctx.moveTo(-tail * 0.78, 0);
+      ctx.lineTo(0, -1.4);
+      ctx.arc(0, 0, 1.4, -Math.PI / 2, Math.PI / 2);
+    } else {
+      ctx.arc(0, 0, r * 0.58, 0, Math.PI * 2);
+    }
     ctx.fill();
     ctx.restore();
   }
@@ -121,8 +151,8 @@ class ProjectileManager {
     this.enemyShots = this.enemyShots.filter((s) => !s.dead);
   }
 
-  draw(ctx) {
-    for (const shot of this.playerShots) shot.draw(ctx);
-    for (const shot of this.enemyShots) shot.draw(ctx);
+  draw(ctx, reducedMotion = false) {
+    for (const shot of this.playerShots) shot.draw(ctx, reducedMotion);
+    for (const shot of this.enemyShots) shot.draw(ctx, reducedMotion);
   }
 }

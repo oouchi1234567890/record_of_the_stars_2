@@ -140,6 +140,10 @@
                 <input id="titleSfx" type="range" min="0" max="100" value="0"/>
                 <output for="titleSfx">0%</output>
               </label>
+              <label class="reduce-effects">
+                <input type="checkbox" id="reducedEffects" />
+                <span data-i18n="menu.reduceEffects"></span>
+              </label>
               <p class="note" data-i18n="menu.settingsNote"></p>
             </div>
             <div data-panel="archive" class="records">
@@ -374,7 +378,9 @@
             </p>
 
             <div class="mission-block">
-              <h3 data-i18n="mission.coreHp">防衛コア耐久</h3>
+              <h3><span data-i18n="mission.coreHp">防衛コア耐久</span>
+                <span id="coreAlert" role="status" hidden data-i18n="mission.critical"></span>
+              </h3>
               <div class="bar core-bar">
                 <div id="coreHpFill" class="bar-fill"></div>
               </div>
@@ -460,6 +466,7 @@
     <script src="js/enemy.js"></script>
     <script src="js/stage.js"></script>
     <script src="js/save.js"></script>
+    <script src="js/battle-view.js"></script>
     <script src="js/game.js"></script>
     <script src="js/story-ui.js"></script>
     <script src="js/title.js"></script>
