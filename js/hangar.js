@@ -4,6 +4,17 @@
 const SHIP_KEY = "hoshiNoKiroku2Ship";
 const PILOT_KEY = "hoshiNoKiroku2Pilot";
 
+// 出撃画面は横幅300換算で、設定画の見出しを除いた正面の顔を並べる。
+const PILOT_CROPS = {
+  kakeru: [28, 26, 74],
+  minaho: [33, 26, 70],
+  sou: [36, 26, 67],
+  okyou: [33, 26, 71],
+  yumi: [24, 26, 72],
+  ayumi: [11, 25, 138],
+  sora: [36, 26, 63],
+};
+
 function pilotLabel(id) {
   const pilot = FAMILY[id];
   return I18n.t("hangar.pilotName", { name: translated(pilot.name), age: pilot.age });
@@ -32,9 +43,13 @@ function createHangar() {
   function selectPilot(id) {
     pilot = id;
     for (const button of pilots.children) {
-      button.setAttribute("aria-pressed", button.dataset.pilot === id);
+      const selected = button.dataset.pilot === id;
+      button.setAttribute("aria-pressed", selected);
+      button.tabIndex = selected ? 0 : -1;
     }
     document.getElementById("pilotName").textContent = pilotLabel(id);
+    document.getElementById("pilotRole").textContent = translated(FAMILY[id].role);
+    document.getElementById("launchPilot").replaceChildren(portrait(id), translated(FAMILY[id].name));
   }
 
   function select(id) {
@@ -63,7 +78,7 @@ function createHangar() {
       button.type = "button";
       button.dataset.pilot = id;
       button.setAttribute("aria-label", pilotLabel(id));
-      button.append(portrait(id), node("span", translated(FAMILY[id].name)));
+      button.append(portrait(id, PILOT_CROPS[id]), node("span", translated(FAMILY[id].name)));
       button.addEventListener("click", () => selectPilot(id));
       pilots.append(button);
     }
@@ -103,17 +118,23 @@ function createHangar() {
     });
   }
 
+  function moveSelection(group, event) {
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    if (!step || event.altKey || event.ctrlKey || event.metaKey) return;
+    event.preventDefault();
+    const buttons = Array.from(group.children);
+    const current = buttons.findIndex(button => button.getAttribute("aria-pressed") === "true");
+    const next = buttons[(current + step + buttons.length) % buttons.length];
+    next.click();
+    next.focus();
+  }
+
+  // 出撃画面を開いた直後は、見出しにフォーカスがあっても左右で選べる。
+  document.getElementById("panelTitle").addEventListener("keydown", event => {
+    if (!pilots.closest("[hidden]")) moveSelection(pilots, event);
+  });
   for (const group of [pilots, choices]) {
-    group.addEventListener("keydown", event => {
-      const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
-      if (!step) return;
-      event.preventDefault();
-      const buttons = Array.from(group.children);
-      const current = buttons.findIndex(button => button.getAttribute("aria-pressed") === "true");
-      const next = buttons[(current + step + buttons.length) % buttons.length];
-      next.click();
-      next.focus();
-    });
+    group.addEventListener("keydown", event => moveSelection(group, event));
   }
   return {
     open,

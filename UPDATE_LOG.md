@@ -1,5 +1,10 @@
 # Update Log
 
+## Hoshi no Kiroku 2 · Pilot Selection
+
+- All four modes now open with seven large portraits at the top of the launch screen. Choose a pilot by clicking, tapping or pressing the left and right arrow keys.
+- On narrow screens the Launch button also shows the selected pilot’s portrait and name.
+
 ## Hoshi no Kiroku 2 · Together Under the Stars
 
 - The seven children now appear with Gokuu, Rei and Rin on the title screen. The group sits beside the menu on wide screens and above the logo on narrow screens.

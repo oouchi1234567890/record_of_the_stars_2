@@ -109,6 +109,15 @@
             </button>
             <div class="panel-kicker" id="panelKicker"></div>
             <h2 id="panelTitle" tabindex="-1" autofocus></h2>
+            <section id="pilotPanel" data-panel="mission endless rush training" aria-labelledby="pilotTitle">
+              <div class="pilot-summary">
+                <h3 id="pilotTitle" data-i18n="hangar.pilot"></h3>
+                <b id="pilotName" aria-live="polite"></b>
+                <span id="pilotRole"></span>
+              </div>
+              <div id="pilotChoices" role="group" aria-labelledby="pilotTitle" aria-keyshortcuts="ArrowLeft ArrowRight"></div>
+            </section>
+
             <ol id="titleRoute" class="route" data-panel="mission load"></ol>
 
             <div data-panel="load">
@@ -129,14 +138,6 @@
               <p data-i18n="story.objective"></p>
               <div id="prologueCall" class="transmission"></div>
             </div>
-
-            <section id="pilotPanel" data-panel="mission endless rush training" aria-labelledby="pilotTitle">
-              <div class="hangar-heading">
-                <h3 id="pilotTitle" data-i18n="hangar.pilot"></h3>
-                <b id="pilotName" aria-live="polite"></b>
-              </div>
-              <div id="pilotChoices"></div>
-            </section>
 
             <section id="hangar" data-panel="mission endless rush training" aria-labelledby="hangarTitle">
               <div class="hangar-heading">
@@ -215,7 +216,10 @@
               <p class="note" data-panel="rush" data-i18n="rush.intro"></p>
               <p class="note" data-panel="training" data-i18n="training.intro"></p>
               <p class="note" data-panel="endless" data-i18n="hangar.endless"></p>
-              <button class="panel-action" type="submit" id="startButton" data-i18n="action.start">出撃する</button>
+              <button class="panel-action" type="submit" id="startButton">
+                <span id="launchPilot"></span>
+                <span data-i18n="action.start">出撃する</span>
+              </button>
             </div>
             <button class="panel-action" type="submit" data-panel="settings controls" data-i18n="action.back">タイトルに戻る</button>
           </form>

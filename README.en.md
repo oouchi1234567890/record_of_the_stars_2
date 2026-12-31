@@ -28,6 +28,8 @@ Use the up and down arrows and Enter, or click an item. Switch between Japanese 
 
 Choose Kakeru (7), Minaho (6), Sou (7), Okyou (6), Yumi (7), Ayumi (6) or Sora (7) in every mode. The seven first graders fly together. Each child can pilot any ship. Ship choice determines performance.
 
+Click or tap a portrait at the top of the launch screen, or use the left and right arrow keys. A gold frame and check mark show your choice. On narrow screens the Launch button also shows the selected pilot’s face and name.
+
 Your pilot’s portrait, name and age appear with the team name during battle. Story saves remember the pilot. Older saves default to Kakeru and keep the previous name as your team name.
 
 All three ships are available from the start. The game remembers your last choice for the next launch. Continue uses the ship in your story save. Older saves without a ship resume with AQUA-01.

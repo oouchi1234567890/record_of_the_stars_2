@@ -32,16 +32,17 @@ const { openArchive, renderTransmission, renderReportMemories, portrait } = (() 
     return el;
   }
 
-  // 設定画はそのまま保持し、会話のときだけ指定された正方形を見せる。
-  function portrait(id) {
+  // 設定画はそのまま保持し、用途に合わせて顔の表示範囲だけを変える。
+  function portrait(id, crop = FAMILY[id]?.portrait) {
     const frame = element("span", "family-portrait");
     if (id === "voice" || id === "element") {
       frame.classList.add(id === "voice" ? "lyra-signal" : "element-light");
       return frame;
     }
-    const [x, y, size] = FAMILY[id].portrait;
+    const [x, y, size] = crop;
     const img = element("img");
     img.alt = "";
+    img.draggable = false;
     img.src = imagePath(id);
     img.style.width = 300 / size * 100 + "%";
     img.style.left = -x / size * 100 + "%";
@@ -54,7 +55,7 @@ const { openArchive, renderTransmission, renderReportMemories, portrait } = (() 
     const message = element("div");
     message.append(element("b", "", speakerName(id)), element("div", "", translated([ja, en])));
     const picture = photo === "cats" ? element("span", "cat-group") : portrait(photo || id);
-    if (photo === "cats") picture.append(...CAT_IDS.map(portrait));
+    if (photo === "cats") picture.append(...CAT_IDS.map(id => portrait(id)));
     row.classList.toggle("quiet-scene", id === "scene");
     row.replaceChildren(picture, message);
   }

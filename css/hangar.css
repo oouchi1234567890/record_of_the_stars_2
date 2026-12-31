@@ -7,19 +7,19 @@
 #titleDialog:is([data-view="mission"], .quick-launch) #titleForm {
   display: grid;
   grid-template-columns: minmax(0, .98fr) minmax(0, 1fr);
-  grid-template-rows: auto auto auto 1fr auto;
+  grid-template-rows: auto auto auto auto 1fr auto;
   column-gap: 36px;
   padding: 32px 36px;
 }
 #titleDialog[data-view="mission"] #titleForm > :is(#panelKicker, #panelTitle, #titleRoute, .mission-story) {
   grid-column: 1;
 }
-#titleDialog[data-view="mission"] #pilotPanel { grid-column: 2; grid-row: 1/3; }
-#titleDialog[data-view="mission"] #hangar { grid-column: 2; grid-row: 3/5; }
-#titleDialog.quick-launch .pilot-options { margin-block: 10px; }
-#titleDialog.quick-launch #hangar { grid-column: 2; grid-row: 1/6; }
-#titleDialog[data-view="mission"] .pilot-options { grid-row: 5; margin: 0; align-self: end; }
-#titleDialog[data-view="mission"] .launch-panel { grid-column: 2; grid-row: 5; align-self: end; }
+#titleDialog[data-view="mission"] #hangar { grid-column: 2; grid-row: 2 / 6; }
+#titleDialog.quick-launch #titleForm { grid-template-rows: auto auto auto 1fr auto; }
+#titleDialog.quick-launch .pilot-options { margin-block: 10px; align-self: center; }
+#titleDialog.quick-launch #hangar { grid-column: 2; grid-row: 2 / -1; }
+#titleDialog[data-view="mission"] .pilot-options { grid-row: 6; margin: 0; align-self: end; }
+#titleDialog[data-view="mission"] .launch-panel { grid-column: 2; grid-row: 6; align-self: end; }
 #titleDialog[data-view="mission"] #titleRoute { width: 100%; }
 #titleDialog[data-view="mission"] .mission-story p { font-size: 14px; line-height: 1.85; }
 #titleDialog[data-view="mission"] .mission-story blockquote { font-size: 15px; }
@@ -44,55 +44,72 @@
   letter-spacing: .1em;
 }
 .hangar-heading span { letter-spacing: .25em; color: var(--gold); font-size: 10px; }
-#pilotName { margin-right: 9px; font-size: 14px; color: var(--gold); }
-#pilotChoices {
+/* どのモードでも最初に七人の顔を見比べられるようにする。 */
+#pilotPanel {
+  grid-column: 1 / -1;
+  grid-row: 1;
   display: grid;
-  gap: 5px;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  margin: 6px 0 14px;
+  grid-template-columns: max(155px, 17%) minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding: 0 15px 16px 0;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #9fbed24d;
+}
+#launchPilot { display: none; }
+#pilotTitle {
+  margin: 0;
+  font: 500 20px/1.45 var(--mincho);
+  letter-spacing: .06em;
+}
+.pilot-summary { display: grid; gap: 3px; }
+#pilotName { color: var(--gold); font-size: 17px; margin-top: 9px; }
+#pilotRole { font-size: 13px; color: #aec8e8; }
+#pilotChoices {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
 }
 #pilotChoices button {
-  color: #c5d5ec;
-  font-size: 12px;
-  display: grid;
-  justify-items: center;
-  gap: 7px;
-  padding: 7px 0 4px;
-  border-radius: 4px;
-  min-width: 0;
   position: relative;
-  line-height: 1.45;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  border: 2px solid #426184;
+  border-radius: 5px;
+  background: #102540;
+  color: #e2edff;
+  font: 600 14px/2 "Segoe UI", Meiryo, sans-serif;
 }
 #pilotChoices .family-portrait {
-  width: min(80%, 49px);
-  border: 2px solid #8299b9;
-  box-shadow: 0 0 0 2px #172c49;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  user-select: none;
 }
 #pilotChoices button:hover, #pilotChoices button:focus-visible {
-  background-color: #39537d88;
-  color: #fff;
+  border-color: #a3deff;
+  background: #234568;
+  color: white;
 }
-#pilotChoices button:focus-visible { outline: 2px solid white; }
 #pilotChoices button[aria-pressed="true"] {
-  color: var(--gold);
-  font-weight: 700;
-  background: linear-gradient(#ffca6e15, #ffcc7425);
-  box-shadow: inset 0 -2px var(--gold);
-}
-#pilotChoices button[aria-pressed="true"] .family-portrait {
   border-color: var(--gold);
-  box-shadow: 0 0 0 2px #3c3123, 0 0 10px #ffd67780;
+  background: linear-gradient(#ffeab9, #e9b968);
+  color: #14233c;
+  box-shadow: 0 0 14px #ffd27642;
 }
 #pilotChoices button[aria-pressed="true"]::after {
   content: "✓";
   position: absolute;
-  top: 3px;
-  right: 3px;
-  font: 700 11px/16px sans-serif;
-  width: 16px;
-  color: #0e1f39;
-  background: var(--gold);
+  top: 4px;
+  right: 4px;
+  width: 19px;
   border-radius: 50%;
+  background: var(--gold);
+  color: #112541;
+  font: bold 14px/19px sans-serif;
+  box-shadow: 0 0 0 1px #65431680, 0 1px 5px #08172d66;
 }
 #shipChoices, #shipStats {
   display: grid;
@@ -216,17 +233,46 @@ html[lang="en"] #pilotDisplay { font-size: 12px; }
 }
 @media (max-width: 940px) {
   #titleDialog:is([data-view="mission"], .quick-launch) { width: min(660px, 96vw); }
-  #titleDialog:is([data-view="mission"], .quick-launch) #titleForm { display: block; }
-  #titleDialog:is([data-view="mission"], .quick-launch) .pilot-options { margin: 12px 0; }
-  #pilotPanel { margin-top: 14px; }
+  #titleDialog:is([data-view="mission"], .quick-launch) #titleForm { display: flex; flex-direction: column; }
+  #titleDialog:is([data-view="mission"], .quick-launch) .pilot-options { margin: 12px 0; align-self: stretch; }
+  #titleDialog[data-view="mission"] .launch-panel { align-self: stretch; }
+  #pilotPanel { order: -1; grid-template-columns: 1fr; padding: 0 0 14px; gap: 10px; margin-bottom: 14px; }
+  .pilot-summary { display: flex; align-items: baseline; gap: 12px; padding-right: 30px; }
+  #pilotName { margin: 0 0 0 auto; font-size: 15px; }
+  #pilotChoices { gap: 6px; }
+  #pilotChoices button { font-size: 13px; }
   #hangar { margin-top: 18px; }
+  /* 一覧から下にスクロールしても、出撃時に選んだ子を確認できる。 */
+  #titleDialog #startButton {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+  }
+  #launchPilot {
+    --face: 30px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-right: 16px;
+    border-right: 1px solid #dcbe7866;
+    font: 600 14px/1.4 "Segoe UI", Meiryo, sans-serif;
+    letter-spacing: .03em;
+  }
 }
 @media (max-width: 900px) {
   #gameScreen .weapon-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   #gameScreen .weapon-label { display: none; }
 }
-@media (max-width: 480px) {
-  #pilotChoices { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 620px) {
+  #pilotChoices button { font-size: 12px; }
+  #pilotChoices button[aria-pressed="true"]::after { width: 15px; font: bold 11px/15px sans-serif; top: 2px; right: 2px; }
+  #pilotRole { display: none; }
+  #pilotTitle { font-size: 17px; letter-spacing: .02em; }
+}
+@media (max-width: 620px) and (orientation: portrait), (max-width: 479px) {
+  #pilotChoices { flex-wrap: wrap; }
+  #pilotChoices button { flex: 0 0 calc((100% - 18px) / 4); }
 }
 @media (max-width: 580px) {
   #titleDialog[data-view="mission"] #titleForm, #titleDialog.quick-launch #titleForm { padding: 20px 15px; }
@@ -243,8 +289,7 @@ html[lang="en"] #pilotDisplay { font-size: 12px; }
 }
 @media (max-height: 860px) {
   #gameScreen .crew { margin-bottom: 7px; }
-  #pilotChoices { margin: 3px 0 9px; }
-  #pilotChoices .family-portrait { width: min(80%, 42px); }
+  #pilotPanel { padding-bottom: 11px; margin-bottom: 12px; }
   #shipChoices { margin-top: 7px; }
   #shipChoices canvas { max-width: 113px; }
   #shipChoices button { padding-block: 5px 7px; }
@@ -252,13 +297,28 @@ html[lang="en"] #pilotDisplay { font-size: 12px; }
   #shipStats { padding-block: 6px; }
   #armoryGuide > div { padding-block: 5px; }
 }
-@media (min-width: 941px) and (max-height: 790px) {
-  #titleDialog[data-view="mission"] #titleForm { padding-block: 19px; }
+@media (min-width: 941px) and (max-height: 860px) {
+  #titleDialog[data-view="mission"] .launch-panel {
+    display: grid;
+    grid-template-columns: 1fr 32%;
+    align-items: center;
+    column-gap: 14px;
+  }
+  #titleDialog[data-view="mission"] #startButton {
+    grid-area: 1 / 2 / 3;
+    align-self: stretch;
+  }
+  #titleDialog[data-view="mission"] #titleForm { padding-block: 15px; }
+  #titleDialog[data-view="mission"] #panelTitle { margin-block: 0 .1em; font-size: 26px; }
+  #titleDialog[data-view="mission"] #prologueCall .radio-body { min-height: 62px; }
+  #titleDialog[data-view="mission"] .mission-story blockquote { line-height: 1.55; }
+  #pilotChoices button { font-size: 13px; }
+  #pilotChoices .family-portrait { aspect-ratio: 1.12; }
   #titleForm #overwriteLabel { margin-top: 2px; }
   #armoryGuide { margin-bottom: 4px; }
-  #titleDialog[data-view="mission"] #titleRoute { margin-block: 5px; }
+  #titleDialog[data-view="mission"] #titleRoute { margin-block: 4px; }
   #titleDialog[data-view="mission"] .mission-story p { line-height: 1.62; }
-  #titleDialog[data-view="mission"] #prologueCall { min-height: 125px; margin-block: 8px; }
+  #titleDialog[data-view="mission"] #prologueCall { min-height: 0; padding-block: 5px; margin-block: 8px; }
 }
 @media (max-width: 940px) and (max-height: 830px) {
   #titleDialog.quick-launch #titleForm { padding-block: 18px; }
