@@ -33,6 +33,7 @@ module.exports = ({ G, test, assert, newGame, storage }) => {
 
   test("rush fights all six bosses, freezes outside combat and keeps only its own best time", () => {
     const game = newGame();
+    game.difficulty = "normal";
     const before = new Map(storage);
     const high = game.highScore;
     game.startNewGame({ mode: "rush", ship: "kakeru", pilot: "minaho" });

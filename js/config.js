@@ -22,6 +22,8 @@ const Difficulty = Object.freeze({
   HARD: "hard",
 });
 
+const DEFAULT_DIFFICULTY = Difficulty.EASY;
+
 // 難易度ごとの敵補正（速度・耐久・射撃間隔）
 const DIFFICULTY_SETTINGS = {
   [Difficulty.EASY]: { speedScale: 0.8, hpScale: 0.8, fireIntervalScale: 1.4 },

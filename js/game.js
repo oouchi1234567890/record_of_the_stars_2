@@ -66,7 +66,7 @@ class Game {
   getScaling() {
     return (
       DIFFICULTY_SETTINGS[this.difficulty] ||
-      DIFFICULTY_SETTINGS[Difficulty.NORMAL]
+      DIFFICULTY_SETTINGS[DEFAULT_DIFFICULTY]
     );
   }
 
@@ -739,7 +739,7 @@ function saveHighScore(value) {
 
 function loadDifficulty() {
   const saved = readSetting(DIFFICULTY_KEY);
-  return Object.values(Difficulty).includes(saved) ? saved : Difficulty.NORMAL;
+  return Object.values(Difficulty).includes(saved) ? saved : DEFAULT_DIFFICULTY;
 }
 
 function saveDifficulty(value) {

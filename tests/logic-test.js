@@ -137,6 +137,20 @@ test("unsupported UI language is rejected", () => {
   assert(G.I18n.language === "ja", "language is unchanged");
 });
 
+test("difficulty defaults to Easy and preserves saved choices", () => {
+  const key = "hoshiNoKiroku2Difficulty";
+  storage.delete(key);
+  const game = newGame();
+  assert(game.difficulty === "easy", "first launch");
+  for (const difficulty of ["normal", "hard", "easy"]) {
+    game.setDifficulty(difficulty);
+    assert(newGame().difficulty === difficulty, "reload " + difficulty);
+  }
+  storage.set(key, "invalid");
+  assert(newGame().difficulty === "easy", "invalid saved difficulty");
+  storage.delete(key);
+});
+
 test("battle volume defaults, saves, and stays within range", () => {
   storage.delete("hoshiNoKiroku2VolumeV3");
   assertClose(G.loadVolume(), 0, 0.001, "default volume is muted");
