@@ -69,6 +69,30 @@
 }
 @keyframes breathe { from { opacity: .14; } to { opacity: .92; } }
 
+/* 子どもたちと三匹をステーションの手前に。下端を暗くしてスコアを読みやすくする。 */
+.title-cast {
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  bottom: max(3.6svh, 16px);
+  width: min(60vw, 116svh);
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  mask-image: linear-gradient(#000 84%, transparent),
+    linear-gradient(90deg, transparent, #000 3%);
+  mask-composite: intersect;
+}
+#titleScreen::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  height: max(12svh, 45px);
+  background: linear-gradient(transparent, #01091adb 67%);
+  pointer-events: none;
+}
+
 #titleScreen button {
   color: inherit;
   background: transparent;
@@ -398,23 +422,36 @@
     mask-image: linear-gradient(#000 80%, transparent);
   }
 }
-/* 縦長の画面では上部に軌道ステーション、その下にロゴとメニューを配置 */
+/* 縦長の画面では集合絵をロゴとメニューの上へ移す */
 @media (max-aspect-ratio: 6/5) {
   #titleScreen {
-    --logo: min(10.1vw, 7.4svh);
+    height: 100svh;
+    overflow-y: auto;
+    --logo: min(10.1vw, 7svh);
     --row: clamp(42px, 5.7svh, 70px);
     --edge: 5.5vw;
     padding-block: 2svh;
   }
   .orbital-sky {
     width: 100%;
-    height: 53%;
+    height: clamp(30%, 60svh - 35vw, 43%);
     mask-image: linear-gradient(#000 64%, transparent);
   }
   .orbital-sky img { object-position: 89% 50%; }
   .orbital-sky::after { background: linear-gradient(#010718aa, transparent 24%, transparent 64%, #020a19b0); }
   .element-glow { display: none; }
-  .title-body { margin: auto 0 5svh; align-self: center; }
+  .title-cast {
+    position: static;
+    align-self: center;
+    width: auto;
+    height: min(100vw / 2.25, 25svh);
+    min-height: min(100vw / 2.25, 18svh);
+    margin: auto calc(-1 * var(--edge)) 0;
+    mask-image: linear-gradient(#000 82%, transparent),
+      linear-gradient(90deg, transparent, #000 3% 97%, transparent);
+  }
+  #titleScreen::after { display: none; }
+  .title-body { margin: 1svh 0 4svh; align-self: center; flex: none; }
   .title-menu { margin: 4svh auto 0; width: min(66vw, 348px); gap: 4px; }
   .title-body:has(#continueButton:not([hidden])) { margin-bottom: 2svh; }
   #titleScreen .title-menu button {
@@ -447,10 +484,18 @@
 }
 @media (max-height: 480px) and (orientation: landscape) {
   #titleScreen { --edge: 3vw; }
-  .title-menu { width: 39vw; margin-top: 3vh; }
+  .title-menu { width: 34vw; margin-top: 3vh; }
   .title-top, .title-bottom { font-size: 11px; }
   .key-guide > span { display: none; }
   #titleScreen .location svg { height: 2.5em; width: 2.5em; }
+}
+@media (max-aspect-ratio: 6/5) and (max-height: 700px) {
+  #titleScreen .title-menu { gap: 1px; margin-top: 1.5svh; }
+  #titleScreen .title-body { margin-block: .5svh 1svh; }
+}
+@media (max-aspect-ratio: 6/5) and (max-height: 540px) {
+  #titleScreen { --logo: 5.8svh; padding-block: 1svh; }
+  #titleScreen .title-menu button { height: 6svh; font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) {
   #titleScreen *, #titleScreen *::after { animation: none; transition: none; }

@@ -96,6 +96,7 @@ const I18n = (function () {
       "title.name": "星のきろく",
       "title.subtitle": "ぼくたちだけの地球防衛",
       "title.orbit": "地球軌道",
+      "title.cast": "ミナホ、ソウ、ユミ、カケル、ソラ、おキョウ、アユミが星を見上げる。ミナホの腕にはゴクウさん、カケルの腕にはリン、アユミの腕にはレイ。",
       "title.highScore": "最高スコア",
       "title.operatorName": "隊名",
       "title.difficulty": "難易度",
@@ -372,6 +373,7 @@ const I18n = (function () {
       "title.name": "Hoshi no Kiroku",
       "title.subtitle": "Earth’s Young Defenders",
       "title.orbit": "Earth Orbit",
+      "title.cast": "Minaho, Sou, Yumi, Kakeru, Sora, Okyou and Ayumi look up at the stars. Minaho holds Gokuu, Kakeru holds Rin and Ayumi holds Rei.",
       "title.highScore": "High Score",
       "title.operatorName": "Team name",
       "title.difficulty": "Difficulty",
@@ -596,6 +598,9 @@ const I18n = (function () {
 
     document.querySelectorAll("[data-i18n]").forEach((element) => {
       element.textContent = t(element.dataset.i18n);
+    });
+    document.querySelectorAll("[data-i18n-alt]").forEach((element) => {
+      element.alt = t(element.dataset.i18nAlt);
     });
     document.querySelectorAll("[data-i18n-html]").forEach((element) => {
       element.innerHTML = t(element.dataset.i18nHtml);

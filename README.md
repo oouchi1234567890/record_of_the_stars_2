@@ -260,6 +260,8 @@ record_of_the_stars_2/
 │  └─ config.js
 ├─ assets/
 │  ├─ images/
+│  │  ├─ earth-orbit-2188.png
+│  │  ├─ title-cast.png
 │  │  └─ orbits/
 │  │     ├─ *.png
 │  │     ├─ kakeru.jpeg
@@ -307,7 +309,7 @@ node tests/logic-test.js
 
 ## 素材について
 
-- タイトル背景と `assets/images/orbits/` の戦闘背景6枚は本作向けに生成した画像です。自機、敵、弾、コア、戦闘演出はCanvas APIで描きます。各航路に入ったときにその背景だけを読み込みます。画像の読み込みに失敗しても星空で戦闘を継続できます。
+- タイトルの背景、七人と三匹の集合絵（`title-cast.png`）、`assets/images/orbits/` の戦闘背景6枚は本作向けに生成した画像です。自機、敵、弾、コア、戦闘演出はCanvas APIで描きます。各航路に入ったときにその背景だけを読み込みます。画像の読み込みに失敗しても星空で戦闘を継続できます。
 - ゲーム本体の効果音は、Web Audio API のオシレーターでリアルタイム合成しています。
 - 星の記録に収録した前作の動画 `assets/move/星のきろく_フル.mp4` には、Pixabay Content License の音源を利用しています。ライセンス証明書は `assets/move/*.txt` に保管しています。
 - `assets/move/watermello-sport-techno-477131.mp3` は Pixabay Content License の音源です。単体素材として再配布・販売する用途ではなく、プロジェクト素材として管理しています。

@@ -908,9 +908,28 @@ require("./boss-test.js")({ G, test, assert, newGame, assertClose });
 
 require("./memory-test.js")({ G, test, assert });
 
+test("the title artwork includes a description of all seven pilots and three cats in both languages", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
+  const image = html.match(/<img\b[^>]*data-i18n-alt="title\.cast"[^>]*>/);
+  assert(image && image[0].includes('src="assets/images/title-cast.png"'), "title cast image");
+  assert(fs.existsSync(path.join(__dirname, "..", "assets", "images", "title-cast.png")));
+  const previous = G.I18n.language;
+  try {
+    for (const lang of ["ja", "en"]) {
+      G.I18n.setLanguage(lang);
+      const description = G.I18n.t("title.cast");
+      for (const id of [...G.PILOT_IDS, ...G.CAT_IDS]) {
+        assert(description.includes(G.speakerName(id)), lang + " missing " + id);
+      }
+    }
+  } finally {
+    G.I18n.setLanguage(previous);
+  }
+});
+
 test("every title and HUD text is present in both languages", () => {
   const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
-  const keys = Array.from(html.matchAll(/data-i18n="([^"]+)"/g), match => match[1]);
+  const keys = Array.from(html.matchAll(/data-i18n(?:-alt)?="([^"]+)"/g), match => match[1]);
   keys.push(...["recording", "ready", "playing", "cooldown", "replay", "seconds", "progress"]
     .map(id => "echo." + id));
   keys.push(...Object.keys(G.SPECIAL_ENEMIES).map(id => "enemy." + id));

@@ -260,6 +260,8 @@ record_of_the_stars_2/
 │  └─ config.js
 ├─ assets/
 │  ├─ images/
+│  │  ├─ earth-orbit-2188.png
+│  │  ├─ title-cast.png
 │  │  └─ orbits/
 │  │     ├─ *.png
 │  │     ├─ kakeru.jpeg
@@ -307,7 +309,7 @@ The automated tests mock browser APIs such as Canvas and `localStorage` and veri
 
 ## Assets
 
-- The title backdrop and the six battle backdrops in `assets/images/orbits/*.png` use artwork generated for this game. The fighter, enemies, projectiles, core and visual effects are drawn with Canvas. Each backdrop loads upon entering its location. If an image fails to load, combat continues against a star field.
+- The title backdrop, the portrait of all seven children and three cats (`title-cast.png`), and the six battle backdrops in `assets/images/orbits/*.png` use artwork generated for this game. The fighter, enemies, projectiles, core and visual effects are drawn with Canvas. Each backdrop loads upon entering its location. If an image fails to load, combat continues against a star field.
 - In-game sound effects are synthesized in real time with Web Audio API oscillators.
 - The original film in the Archive, `assets/move/星のきろく_フル.mp4`, uses audio provided under the Pixabay Content License. License certificates are stored in `assets/move/*.txt`.
 - `assets/move/watermello-sport-techno-477131.mp3` is provided under the Pixabay Content License. It is managed as a project asset and may not be redistributed or sold as a standalone asset.

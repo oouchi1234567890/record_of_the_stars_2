@@ -1,5 +1,9 @@
 # Update Log
 
+## Hoshi no Kiroku 2 · Together Under the Stars
+
+- The seven children now appear with Gokuu, Rei and Rin on the title screen. The group sits beside the menu on wide screens and above the logo on narrow screens.
+
 ## Hoshi no Kiroku 2 · Rin
 
 - Added Rin alongside Gokuu and Rei in the prologue and both endings, including the seaside illustration. Rin’s portrait and full character sheet are available in the Friends tab.
