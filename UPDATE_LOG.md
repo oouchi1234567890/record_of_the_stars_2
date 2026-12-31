@@ -1,5 +1,10 @@
 # Update Log
 
+## Hoshi no Kiroku 2 · Gameplay videos and livestreams
+
+- License 1.1 explicitly welcomes livestreams, edited videos and archived gameplay, with or without commentary. Creators may monetize their own gameplay without requesting separate permission from the game’s copyright holder.
+- The Japanese and English guides explain how to adjust music and sound effects independently and where to find the terms for third-party materials. The restrictions on redistribution of the game and extracted assets remain in place.
+
 ## Hoshi no Kiroku 2 · Typography
 
 - Japanese and English screens now use Hoshi Maru, a bundled WOFF2 subset of Kiwi Maru Medium. The font license and streaming guidance are included in both languages.

@@ -21,7 +21,15 @@ The battle theme “Our Orbit” (ぼくたちの軌道) runs at 110 BPM and loo
 
 Created in collaboration with ElevenLabs. [ElevenLabs Music Terms](https://elevenlabs.io/music-terms)
 
+**For streamers and video creators**
+
+- This is the only music track that plays in the game. The game synthesizes its sound effects. To leave music out of a recording, open **Settings** on the title screen and set **BGM** to **0%**. You can adjust **SFX** independently. Check both levels before going live because the game remembers your settings.
+- If you include the music, check the music terms above and your platform’s rules. YouTube lists AI-generated music as an example that requires disclosure. Follow [YouTube’s disclosure guidance](https://support.google.com/youtube/answer/14328491?hl=en).
+- [Permission to stream the game](LICENSE.en.md#streaming-and-gameplay-videos) does not grant the right to extract and distribute the track on its own.
+
 ## Archive film and previous soundtrack
+
+**Archive → Files → 03** opens the [original film](https://www.youtube.com/watch?v=xx4ktCNrGfQ) in a separate tab. Neither the film nor the former battle track plays during Hoshi no Kiroku 2 gameplay. If you include footage or audio from that video, check its terms separately.
 
 The local copy of the first game’s film includes audio under the Pixabay Content License. The table also preserves the credit and certificate for “Sport Techno”, the previous battle track.
 

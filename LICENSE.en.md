@@ -1,11 +1,11 @@
-# Hoshi no Kiroku Personal and Non-Commercial Use License Version 1.0
+# Hoshi no Kiroku 2 License Version 1.1
 
 [日本語](LICENSE.md) | **English**
 
 Copyright (c) 2026 Shinsuke Oouchi  
 All rights reserved.
 
-Effective date: August 30, 2026
+First issued August 30, 2026. Revised December 31, 2026.
 
 > This document is an English translation provided for convenience. The Japanese version in [LICENSE.md](LICENSE.md) is the controlling version. If this translation conflicts with the Japanese version, the Japanese version prevails.
 
@@ -33,16 +33,26 @@ An individual may perform the following acts solely for private, personal, and n
 Screenshots of gameplay may be created and published on websites, social media, learning records, introductory articles, reviews, or similar media only when all of the following conditions are met:
 
 1. The use is non-commercial
-2. The game title "Hoshi no Kiroku" or "星のきろく" is displayed where reasonably possible
+2. The game title "Hoshi no Kiroku 2" or "星のきろく2" is displayed where reasonably possible
 3. The publication does not falsely imply that it is an official version or a version endorsed by the copyright holder
 4. Game assets are not extracted and used or distributed separately
 5. The use is not unlawful or contrary to public order and morality
 
-### Streaming, gameplay videos and rebroadcasts
+### Streaming and gameplay videos
 
-You do not need permission to stream the game, publish gameplay videos, or rebroadcast music or video. Thank you for playing!
+Thank you for playing Hoshi no Kiroku 2 and sharing your adventures. We welcome gameplay with or without commentary.
 
-As described in Section 6, third-party materials remain subject to their respective license terms.
+To the extent that the copyright holder controls the relevant rights, the following uses are permitted free of charge. No prior contact or separate permission is required.
+
+1. Livestream your own gameplay on YouTube or other platforms.
+2. Record and edit your gameplay and publish videos, highlights and archived streams.
+3. Monetize these streams and videos, including through advertising and viewer tips.
+
+This permission includes running the game for these purposes and recording and sharing the visuals, dialogue, effects and audio encountered during play. The non-commercial condition in Section 2 and the restrictions in Section 5 do not apply to uses authorized by this subsection.
+
+No separate permission is needed to rebroadcast music or video that the copyright holder has the right to license. This permission does not cover redistributing the game or modified versions, or extracting and separately distributing asset files.
+
+Section 6 and the [Third-Party Notices](THIRD_PARTY_NOTICES.en.md) apply to third-party materials. Each platform makes its own decisions about monetization eligibility.
 
 ## 4. Use in School Classes
 
@@ -68,7 +78,7 @@ Even in a school class, the following acts are prohibited:
 
 ## 5. Prohibited Uses
 
-Unless expressly permitted under this License or authorized in advance in writing by the copyright holder, the following acts are prohibited:
+The following restrictions do not apply to uses expressly permitted under this License, including monetized streams and gameplay videos under Section 3. Other uses listed below require prior written permission from the copyright holder.
 
 1. Using the Work for commercial or for-profit purposes
 2. Using the Work in connection with business operations, advertising, promotion, paid services, sales, monetized content, or any other economic benefit
@@ -81,7 +91,7 @@ Nothing in this provision restricts viewing, forking, or other functionality dir
 
 ## 6. Third-Party Material
 
-This repository includes music used under the Pixabay Content License, the bundled Hoshi Maru font under the [SIL Open Font License 1.1](assets/fonts/OFL.txt), and other third-party material.
+The game uses a battle theme created with ElevenLabs Music and the Hoshi Maru font under the [SIL Open Font License 1.1](assets/fonts/OFL.txt). The copy of the original film stored in the repository includes audio under the Pixabay Content License.
 
 Copyright in third-party material belongs to its respective rights holders. This License does not grant any rights in third-party material, and each such item remains subject to its own license terms.
 
@@ -97,7 +107,7 @@ Any permission granted under this License terminates automatically if the user v
 
 ## 9. Separate Permission
 
-Anyone seeking commercial use, redistribution, publication, or any other use not permitted under this License must contact the copyright holder in advance and obtain written permission.
+Uses beyond the scope of this License, including other commercial uses, redistribution or publication, require prior written permission from the copyright holder.
 
 ## 10. Governing Law
 

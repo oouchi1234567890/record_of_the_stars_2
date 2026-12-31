@@ -12,7 +12,7 @@ Scan the QR code with your phone and turn it sideways to play.
 
 Seven first graders defend the glowing Element that keeps Earth spinning in this browser shoot ’em up. Play with a keyboard or turn your phone sideways for touch controls.
 
-[How to run](#how-to-run) · [Controls](#controls) · [Battle visuals](#battle-visuals) · [Boss battles](#boss-battles) · [License](#license)
+[How to run](#how-to-run) · [Controls](#controls) · [Battle visuals](#battle-visuals) · [Boss battles](#boss-battles) · **[Stream the game](#streaming-and-gameplay-videos)** · [License](#license)
 
 In 2188, a first grader named Kakeru dreams of a glowing white sphere resting in his hands.
 
@@ -392,25 +392,28 @@ After someone pointed out a copyright issue, I rebuilt the game in JavaScript. I
 
 I am very grateful to my wife, miho, for the design, and to my son, kakeru, for helping debug the game. I hope you enjoy playing it.
 
+## Streaming and gameplay videos
+
+**Thank you for playing Hoshi no Kiroku 2!**
+
+We’d love to see which pilot you chose and how you defended Earth.
+
+You’re welcome to livestream or post your gameplay on YouTube and other platforms, with or without commentary. **You can monetize your streams and videos without contacting us or asking for separate permission.** Feel free to edit your footage into highlights or keep a replay of your stream online.
+
+- To record with sound effects only, open **Settings** on the title screen, set **BGM** to **0%** and adjust **SFX** to taste.
+- [Section 3 of the license](LICENSE.en.md#streaming-and-gameplay-videos) explains the rights we grant. Please also check the [terms for music and other materials](THIRD_PARTY_NOTICES.en.md#battle-music) and your platform’s rules, including [YouTube’s monetization guidelines](https://support.google.com/youtube/answer/138161?hl=en).
+
 ## License
 
 Copyright (c) 2026 Shinsuke Oouchi. All rights reserved.
 
-The copyright in this work has not been waived. This work is not open-source software.
-
-The following uses are permitted:
+This game is not open-source software. In addition to streams and gameplay videos, the license allows the following uses.
 
 - Personal, non-commercial use
 - Private personal modifications that are not published or distributed to third parties
 - Publication of gameplay screenshots for non-commercial purposes
 - Running, projecting, and using the game as teaching material in regular school classes, including modifications for programming education
 
-Commercial use of the game and public distribution of the original or modified game are prohibited.
+Publishing or redistributing the game itself or a modified version, and any commercial use outside the license, require prior written permission from the copyright holder.
 
-### Streaming, gameplay videos and rebroadcasts
-
-You do not need permission to stream the game, publish gameplay videos, or rebroadcast music or video. Thank you for playing!
-
-For the complete terms, see the [Japanese License](LICENSE.md) or [English License](LICENSE.en.md). You can switch languages using the links at the top of either file.
-
-Third-party materials—including Pixabay music—are governed by their respective owners' licenses rather than this project's license. See the [Japanese Third-Party Notices](THIRD_PARTY_NOTICES.md), [English Third-Party Notices](THIRD_PARTY_NOTICES.en.md), and `assets/move/*.txt` for details.
+[English License](LICENSE.en.md) · [Third-Party Notices](THIRD_PARTY_NOTICES.en.md) · [日本語ライセンス](LICENSE.md) · [第三者素材の利用条件](THIRD_PARTY_NOTICES.md)

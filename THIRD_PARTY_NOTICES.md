@@ -21,7 +21,15 @@ Copyright 2020 The Kiwi Maru Project Authors (https://github.com/Kiwi-KawagotoKa
 
 Created in collaboration with ElevenLabs. [ElevenLabs Music Terms](https://elevenlabs.io/music-terms)
 
+**配信する方へ**
+
+- ゲーム内で流れる楽曲はこの1曲です。効果音はゲーム内で合成しています。楽曲を収録しない場合は、タイトル画面の「設定」で「BGM」を **0%** にします。「効果音」は別に調整できます。前回の設定が保存されるため、配信前にご確認ください。
+- BGMを含める場合は、上記の楽曲の利用条件と配信先のルールをご確認ください。YouTubeはAI生成音楽を開示が必要な例に挙げています。[YouTubeの開示ガイド](https://support.google.com/youtube/answer/14328491?hl=ja)に従ってください。
+- [ゲームの配信許可](LICENSE.md#ゲーム実況とプレイ動画)は、楽曲を取り出して音源単体で配布する権利を付与するものではありません。
+
 ## 前作動画と旧版の音源
+
+「星の記録」→「資料」→「03」から開く[前作の記録映像](https://www.youtube.com/watch?v=xx4ktCNrGfQ)は別タブで再生されます。前作動画と旧版のBGMは『星のきろく2』のプレイ中には流れません。リンク先の映像や音楽を配信に取り込む場合は、別途その利用条件をご確認ください。
 
 リポジトリに保管している前作の動画ファイルには、Pixabay Content Licenseに基づく音源が含まれています。旧版の戦闘BGM「Sport Techno」の出典と証明書も掲載しています。
 
