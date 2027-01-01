@@ -15,6 +15,23 @@ Copyright 2020 The Kiwi Maru Project Authors (https://github.com/Kiwi-KawagotoKa
 - The [SIL Open Font License 1.1](assets/fonts/OFL.txt) permits commercial game and web use. When redistributing the font file, retain its copyright notice, the full license and the same licensing terms. The font may not be sold on its own.
 - Showing the font in a YouTube stream or monetized gameplay video requires no additional font permission or attribution. See sections 1.1, 1.1.2 and 1.4 of the [official SIL FAQ](https://openfontlicense.org/ofl-faq/). The game and other assets have their own terms.
 
+## Japanese voices
+
+ElevenLabs’ **Eleven v4** text-to-speech model generated the Japanese dialogue for the prologue, transmissions, relay records, both endings, homecoming and diary quotes. The game uses 101 MP3s in `assets/voice/ja/`, edited from 114 source clips including individual voices for the group replies. Both endings reuse the audio from transmission No. 018.
+
+| Character | ElevenLabs voice |
+| --- | --- |
+| Earth’s Element | Izayoi - Serene & Soft & Whispery |
+| Kakeru | Nana Hanabusa - Dynamic Character |
+| Minaho | Koto - Anime Cute Voice |
+| Sou | chinyaku – Cute Japanese Voice Actress |
+| Okyou | Suzu – Cute Japanese Anime Girl |
+| Yumi | Rin - Bright & Energetic Anime |
+| Ayumi | Koume – Sweet & Playful Girl |
+| Sora | Yuki - Calm Anime Narrator |
+| Sena (Lyra) | kanata - Bright & Expressive Japanese |
+| Young Kakeru | Pico – Kawaii Anime & Cute AI Mascot |
+
 ## Battle music
 
 The seven instrumental themes that play during pilot selection and battle were created with ElevenLabs Music. The files are in `assets/music/`.
@@ -33,7 +50,7 @@ Created in collaboration with ElevenLabs. [ElevenLabs Music Terms](https://eleve
 
 **For streamers and video creators**
 
-- The game synthesizes its sound effects. To leave music out of a recording, open **Settings** on the title screen and set **BGM** to **0%** before opening the launch screen. You can adjust **SFX** independently. Check both levels before going live because the game remembers your settings.
+- The game synthesizes its sound effects. Before opening the launch screen, check the music, sound effects and voice levels in **Settings** on the title screen. Set any you want to leave out of the recording to **0%**. The game remembers all three levels.
 - If you include the music, check the music terms above and your platform’s rules. YouTube lists AI-generated music as an example that requires disclosure. Follow [YouTube’s disclosure guidance](https://support.google.com/youtube/answer/14328491?hl=en).
 - [Permission to stream the game](LICENSE.en.md#streaming-and-gameplay-videos) does not grant the right to extract and distribute individual tracks.
 

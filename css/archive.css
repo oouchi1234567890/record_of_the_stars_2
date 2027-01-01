@@ -65,6 +65,63 @@
 .radio-body { grid-column: 1 / -1; grid-row: 2; margin: 4px 2px; min-height: 74px; }
 .radio-body b, .log-line b { color: #91e4ff; font-size: 13px; }
 .radio-controls { display: flex; gap: 7px; align-items: center; font-size: 12px; color: #b7c9e3; }
+.voice-slot { display: flex; width: 34px; }
+.radio-controls > span:not(.voice-slot) { min-width: 42px; text-align: center; font-variant-numeric: tabular-nums; }
+.voice-key, :is(#prologueCall, .transmission) .radio-controls .voice-key,
+#endingDialog #endingSpeaker .voice-key, #titleScreen .signal-quote .voice-key,
+:is(#titleScreen, #gameScreen, #archiveDialog) .inline-voice .voice-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  padding: 0;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #71bde39e;
+  border-radius: 50%;
+  color: #a8e8ff;
+  background: #0c2946;
+  font: 13px/1.4 var(--game-font);
+}
+.voice-key::before {
+  content: "";
+  border: solid transparent;
+  border-width: 6px 0 6px 10px;
+  border-left-color: currentColor;
+  margin-left: 3px;
+}
+.voice-key[aria-pressed="true"]::before {
+  margin: 0;
+  border: 0;
+  width: 10px;
+  height: 10px;
+  background: currentColor;
+}
+.voice-key:enabled:hover, .voice-key[aria-pressed="true"],
+#titleScreen .signal-quote .voice-key:is(:enabled:hover, [aria-pressed="true"]),
+:is(#titleScreen, #gameScreen, #archiveDialog) .inline-voice .voice-key:is(:enabled:hover, [aria-pressed="true"]),
+:is(#prologueCall, .transmission) .radio-controls .voice-key:is(:enabled:hover, [aria-pressed="true"]),
+#endingDialog #endingSpeaker .voice-key:is(:enabled:hover, [aria-pressed="true"]) {
+  background: #394059;
+  border-color: #ffda93;
+  color: #ffe7b1;
+}
+#archiveDialog .voice-key:disabled, #titleScreen .signal-quote .voice-key:disabled { cursor: default; opacity: .45; }
+.voice-error { display: block; color: #ffd69b; font: 12px/1.5 var(--game-font); }
+.record-banner:has(.voice-all) { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
+.record-banner .archive-code { width: 100%; }
+.record-banner .voice-all { margin-left: auto; border-radius: 18px; gap: 8px; width: auto; min-width: 8em; padding-inline: 12px; }
+.signal-quote { display: flex; align-items: center; gap: 12px; }
+.inline-voice { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.inline-voice.voice-playing { color: #ffe7b1; }
+.inline-voice .voice-key:disabled { cursor: default; opacity: .45; }
+.inline-voice .voice-key:focus-visible { outline: 2px solid #ffe8b0; outline-offset: 2px; }
+#filesPage .inline-voice { justify-content: space-between; }
+#filesPage .inline-voice.voice-playing { color: #ffe7b1; }
+#endingsPage .inline-voice { grid-column: 1 / -1; margin: 0; color: #ffdfa0; font: 14px/1.6 var(--game-font); }
+.signal-quote .voice-key, .log-line .voice-key { margin-left: auto; }
+.log-line.voice-playing { background: #17365980; box-shadow: 0 0 0 6px #17365980; }
+.radio-body.voice-playing b, .log-line.voice-playing b { color: #ffdfa0; }
 .transmission .radio-controls button,
 #prologueCall .radio-controls button, .recovered button {
   background: #153557;
@@ -375,6 +432,8 @@
   .record-banner { padding: 10px 14px; }
   .record-banner h3, .profile h3 { font-size: 20px; }
   .log-line { margin: 0 13px; --face: 39px; font-size: 13px; gap: 12px; }
+  .signal-quote { margin-inline: 2px; }
+  .record-banner .voice-all { margin-left: 0; }
   .record-hint { margin: 13px; font-size: 13px; }
   .profile { --face: 86px; padding: 16px; gap: 14px; }
   .profile-text p { font-size: 13px; }

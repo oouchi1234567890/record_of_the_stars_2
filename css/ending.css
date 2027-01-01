@@ -69,6 +69,8 @@
   padding: 9% 8% 77px;
 }
 #endingSpeaker { color: var(--gold); letter-spacing: .12em; font: 500 15px/1.6 var(--game-font); }
+#endingDialog #endingSpeaker .voice-key { margin-left: 12px; min-height: 34px; vertical-align: middle; }
+#endingSpeaker .voice-error { letter-spacing: normal; }
 #endingText {
   min-height: 3.5em;
   margin: 7px 0 0;

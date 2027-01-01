@@ -9,8 +9,10 @@ const { showEnding, endingOpen, renderEndingGallery } = (() => {
   const next = el("endingNext");
   const prev = el("endingPrev");
   const auto = el("endingAuto");
+  const script = dialog.querySelector(".ending-script");
   const t = key => I18n.t("ending." + key);
   let frames, index, clock, autoplay, animation, started, previous, reduced;
+  let onReturn;
   const label = key => key.toUpperCase() + " END";
 
   function setAuto(active) {
@@ -21,6 +23,7 @@ const { showEnding, endingOpen, renderEndingGallery } = (() => {
   }
 
   function displayFrame(n) {
+    DialogueVoice.stop();
     index = n;
     started = clock;
     const [scene, id, ...line] = frames[n];
@@ -37,6 +40,13 @@ const { showEnding, endingOpen, renderEndingGallery } = (() => {
     el("endingSpeaker").textContent = last ? "FIN　·　© 2026 Shinsuke Oouchi" :
       speakerName(id);
     el("endingText").textContent = translated(line);
+    const key = endingClip(dialog.dataset.ending, n);
+    if (key) {
+      const name = key === "common_01" ? t("reply") : key === "true_final" ? t("eight") : speakerName(id);
+      const cue = clipCue(key, name, script);
+      el("endingSpeaker").append(cue.control);
+      cue.play();
+    }
     el("endingCount").textContent = (index + 1) + " / " + frames.length;
     el("endingTrack").firstElementChild.style.width = (index + 1) * 100 / frames.length + "%";
     drawEndingArt(ctx, scene, clock, reduced);
@@ -46,15 +56,17 @@ const { showEnding, endingOpen, renderEndingGallery } = (() => {
     if (!dialog.open) return;
     clock += clamp((now - previous) / 1000, 0, 0.1);
     previous = now;
-    if (autoplay && clock - started >= 6) displayFrame(index + 1);
+    // 幼いカケルの8秒の声などを自動送りで途中で切らない。
+    if (autoplay && clock - started >= 6 && !script.classList.contains("voice-playing")) displayFrame(index + 1);
     else if (!reduced) drawEndingArt(ctx, frames[index][0], clock, false);
     animation = requestAnimationFrame(animate);
   }
 
-  function showEnding(kind = unlockedEnding()) {
+  function showEnding(kind = unlockedEnding(), afterClose) {
     const available = unlockedEnding();
     if (dialog.open || !available || (kind !== "normal" && kind !== available)) return;
     frames = ENDINGS[kind].frames;
+    onReturn = afterClose;
     dialog.dataset.ending = kind;
     el("endingKind").textContent = label(kind);
     el("endingTitle").textContent = translated(ENDINGS[kind].title);
@@ -75,7 +87,14 @@ const { showEnding, endingOpen, renderEndingGallery } = (() => {
   });
   auto.addEventListener("click", () => setAuto(!autoplay));
   el("endingClose").addEventListener("click", () => dialog.close());
-  dialog.addEventListener("close", () => cancelAnimationFrame(animation));
+  dialog.addEventListener("close", () => {
+    if (dialog.open) return;
+    cancelAnimationFrame(animation);
+    if (script.classList.contains("voice-playing")) DialogueVoice.stop();
+    const callback = onReturn;
+    onReturn = null;
+    callback?.();
+  });
   dialog.addEventListener("keydown", event => {
     if (event.isComposing) return;
     if (event.repeat && ["Space", "Enter", "ArrowLeft", "ArrowRight"].includes(event.code)) {
@@ -116,6 +135,13 @@ const { showEnding, endingOpen, renderEndingGallery } = (() => {
         card.addEventListener("click", () => showEnding(kind));
       }
       page.append(card);
+    }
+    if (available) {
+      const home = document.createElement("p");
+      home.className = "inline-voice";
+      home.textContent = t("home");
+      addInlineVoice(home, "home", t("home"));
+      page.append(home);
     }
   }
 

@@ -30,6 +30,19 @@
   AudioFX.setVolume(loadVolume());
   BackgroundMusic.setVolume(loadBgmVolume());
 
+  const voiceSlider = document.getElementById("titleVoice");
+  function showVoiceVolume() {
+    voiceSlider.value = Math.round(DialogueVoice.getVolume() * 100);
+    const percent = voiceSlider.value + "%";
+    voiceSlider.nextElementSibling.value = percent;
+    voiceSlider.setAttribute("aria-valuetext", percent);
+  }
+  voiceSlider.addEventListener("input", () => {
+    DialogueVoice.setVolume(voiceSlider.value / 100);
+    showVoiceVolume();
+  });
+  showVoiceVolume();
+
   const screens = {
     title: document.getElementById("titleScreen"),
     game: document.getElementById("gameScreen"),
@@ -171,6 +184,7 @@
   }
 
   function showScreen(state) {
+    DialogueVoice.stop();
     if (state !== GameState.TITLE) {
       renderStoryHud(game);
       modes.render();
@@ -216,7 +230,11 @@
         screens[state].querySelector("#nextStageButton, .report-home").focus({ preventScroll: true });
         if (state === GameState.STORY_CLEAR) {
           document.getElementById("playEnding").textContent = I18n.t("ending.replay");
-          showEnding();
+          const home = addInlineVoice(document.getElementById("homeVoices"), "home", I18n.t("ending.home"));
+          // 最終戦の直後だけ、結末を閉じて結果に戻ったときに七人の声を流す。
+          showEnding(unlockedEnding(), () => {
+            if (game.state === GameState.STORY_CLEAR && !archive.open) home.play();
+          });
         }
         break;
       case GameState.RUSH_CLEAR:

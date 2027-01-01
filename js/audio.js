@@ -197,16 +197,10 @@ const AudioFX = (function () {
   };
 })();
 
-// パイロット選択と戦闘で同じ再生位置を引き継ぐ。選ばれた曲だけを読み込む。
-const BackgroundMusic = (function () {
-  let track = null;
-  let activePilot = null;
-  let loadedPilot = null;
-  let volume = 0;
+// 曲と台詞に独立した音量を持たせる。再生要素とゲインは使い回す。
+function mediaVolumeControl(track) {
   let gain = null;
-
-  function updateVolume() {
-    const level = volume * volume;
+  return function (level) {
     if (!gain) {
       track.volume = level;
       if (Math.abs(track.volume - level) < 0.0001) return true;
@@ -226,6 +220,20 @@ const BackgroundMusic = (function () {
     gain.gain.value = level;
     if (gain.context.state === "suspended") gain.context.resume().catch(() => {});
     return true;
+  };
+}
+
+// パイロット選択と戦闘で同じ再生位置を引き継ぐ。選ばれた曲だけを読み込む。
+const BackgroundMusic = (function () {
+  let track = null;
+  let activePilot = null;
+  let loadedPilot = null;
+  let volume = 0;
+  let setLevel;
+  let ducked = false;
+
+  function updateVolume() {
+    return setLevel(volume * volume * (ducked ? 0.35 : 1));
   }
 
   function sync() {
@@ -237,6 +245,7 @@ const BackgroundMusic = (function () {
     if (!track) {
       track = new Audio();
       track.loop = true;
+      setLevel = mediaVolumeControl(track);
     }
     if (loadedPilot !== activePilot) {
       track.pause();
@@ -251,6 +260,11 @@ const BackgroundMusic = (function () {
   if (typeof document !== "undefined") document.addEventListener("visibilitychange", sync);
 
   return {
+    setDucked(active) {
+      if (ducked === active) return;
+      ducked = active;
+      if (track && !track.paused) updateVolume();
+    },
     setVolume(v) {
       volume = clamp(Number(v) || 0, 0, 1);
       sync();

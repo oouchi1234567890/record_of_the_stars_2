@@ -146,7 +146,7 @@
 
             <div data-panel="mission" class="mission-story">
               <p data-i18n="story.body1"></p>
-              <blockquote data-i18n="story.signal"></blockquote>
+              <blockquote class="signal-quote"><span data-i18n="story.signal"></span></blockquote>
               <p data-i18n="story.objective"></p>
               <div id="prologueCall" class="transmission"></div>
             </div>
@@ -190,6 +190,11 @@
                 <span data-i18n="hud.volume">効果音</span>
                 <input id="titleSfx" type="range" min="0" max="100" value="0"/>
                 <output for="titleSfx">0%</output>
+              </label>
+              <label class="title-audio">
+                <span data-i18n="hud.voice">ボイス</span>
+                <input id="titleVoice" type="range" min="0" max="100" value="70"/>
+                <output for="titleVoice">70%</output>
               </label>
               <label class="reduce-effects">
                 <input type="checkbox" id="reducedEffects" />
@@ -400,7 +405,7 @@
                 <div class="transmission" hidden></div>
                 <div class="recovered" hidden></div>
                 <ol class="route"></ol>
-                <p data-i18n="stage.final"></p>
+                <p id="homeVoices" class="inline-voice"><span data-i18n="stage.final"></span></p>
                 <button id="playEnding" class="btn btn-primary" data-i18n="ending.play"></button>
                 <p class="save-status" role="status"></p>
                 <button class="btn retry-save" hidden data-i18n="save.retry"></button>
@@ -647,13 +652,13 @@
       <section id="filesPage" class="records" hidden>
         <details open>
           <summary data-i18n="archive.memory"></summary>
-          <p data-i18n="archive.sea"></p>
-          <p data-i18n="archive.sea2"></p>
+          <p id="diaryBoy" class="inline-voice"><span data-i18n="archive.sea"></span></p>
+          <p id="diaryMinaho" class="inline-voice"><span data-i18n="archive.sea2"></span></p>
         </details>
         <details>
           <summary data-i18n="archive.signal"></summary>
           <p data-i18n="archive.report"></p>
-          <blockquote data-i18n="story.signal"></blockquote>
+          <blockquote class="signal-quote"><span data-i18n="story.signal"></span></blockquote>
           <p data-i18n="archive.risk"></p>
         </details>
         <details>
@@ -728,6 +733,7 @@
     <script src="js/ending-art.js"></script>
     <script src="js/ending-ui.js"></script>
     <script src="js/mode-ui.js"></script>
+    <script src="js/voice.js"></script>
     <script src="js/archive.js"></script>
     <script src="js/hangar.js"></script>
     <script src="js/title.js"></script>

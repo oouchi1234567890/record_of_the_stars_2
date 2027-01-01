@@ -1,7 +1,7 @@
 // 星のきろく2 — 通信再生と記録図鑑
 // Copyright (c) 2026 Shinsuke Oouchi. See ../LICENSE.md.
 
-const { openArchive, renderTransmission, renderReportMemories, portrait } = (() => {
+const { openArchive, renderTransmission, renderReportMemories, portrait, clipCue, addInlineVoice } = (() => {
   const dialog = document.getElementById("archiveDialog");
   const sheet = document.getElementById("sheetDialog");
   const tabs = dialog.querySelectorAll("[data-book]");
@@ -29,6 +29,89 @@ const { openArchive, renderTransmission, renderReportMemories, portrait } = (() 
     el.type = "button";
     el.addEventListener("click", action);
     return el;
+  }
+
+  function markVoice(control, active) {
+    const label = active ? t("stopVoice") : control.dataset.label;
+    control.title = control.disabled ? t("voiceOff") : label;
+    control.setAttribute("aria-label", control.title);
+    control.setAttribute("aria-pressed", String(active));
+    if (control.classList.contains("voice-all")) control.textContent = label;
+  }
+
+  function voiceControl(label, play, all = false) {
+    const control = button(all ? "voice-key voice-all" : "voice-key", "", () => {
+      const playing = control.getAttribute("aria-pressed") === "true";
+      DialogueVoice.stop();
+      if (!playing) play();
+    });
+    control.dataset.label = label;
+    control.disabled = !DialogueVoice.getVolume();
+    markVoice(control, false);
+    return control;
+  }
+
+  // 後半は地の文も含む台本の行番号。file:// でも再生できるよう相対パスにする。
+  function dialogueCue(id, index, row, offset = 0) {
+    const scene = id ? CHRONICLE[id - 1] : PROLOGUE_CALL;
+    const speaker = scene.lines[index][0];
+    if (speaker === "scene") return null;
+    const prefix = id ? String(id).padStart(3, "0") : "pro";
+    const key = prefix + "_" + String(index + 1).padStart(2, "0");
+    return clipCue(key, speakerName(speaker), row, offset);
+  }
+
+  function clipCue(key, name, row, offset = 0) {
+    const file = "assets/voice/ja/" + key + ".mp3";
+    const control = voiceControl(t("playVoice", { name }), () => play());
+    function play(done) {
+      if (control.disabled) return;
+      row.querySelector(".voice-error")?.remove();
+      markVoice(control, true);
+      row.classList.add("voice-playing");
+      DialogueVoice.play(file, (ended, failed) => {
+        markVoice(control, false);
+        row.classList.remove("voice-playing");
+        if (failed) {
+          const note = element("small", "voice-error", t("voiceError"));
+          note.setAttribute("role", "status");
+          (row.querySelector(":scope > div, :scope > [data-i18n]") || row).append(note);
+        }
+        if (done) done(ended);
+      }, offset);
+    }
+    return { row, control, play };
+  }
+
+  function addInlineVoice(row, key, name) {
+    row.querySelector(".voice-error")?.remove();
+    row.querySelector(".voice-key")?.remove();
+    const cue = clipCue(key, name, row);
+    row.append(cue.control);
+    return cue;
+  }
+
+  function addQuoteControl(quote) {
+    // 導入と資料02は3行目の「ほかの星の人たちが…」からを引用している。
+    quote.querySelector(".voice-error")?.remove();
+    quote.querySelector("button")?.remove();
+    quote.append(dialogueCue(0, 2, quote, 2.6).control);
+  }
+
+  function playAllControl(cues) {
+    const control = voiceControl(t("playAll"), () => {
+      markVoice(control, true);
+      function next(index) {
+        const cue = cues[index];
+        cue.row.scrollIntoView({ block: "nearest" });
+        cue.play(ended => {
+          if (ended && index + 1 < cues.length) next(index + 1);
+          else markVoice(control, false);
+        });
+      }
+      next(0);
+    }, true);
+    return control;
   }
 
   // 設定画はそのまま保持し、用途に合わせて顔の表示範囲だけを変える。
@@ -60,7 +143,7 @@ const { openArchive, renderTransmission, renderReportMemories, portrait } = (() 
   }
 
   // 会話を読み終えなくても、出撃や次のウェーブにはいつでも進める。
-  function renderTransmission(el, scene, id) {
+  function renderTransmission(el, scene, id, playFirst = true) {
     el.hidden = !scene;
     el.replaceChildren();
     if (!scene) return;
@@ -73,24 +156,36 @@ const { openArchive, renderTransmission, renderReportMemories, portrait } = (() 
     const previous = button("line-prev", "‹ " + t("previous"), () => showLine(index - 1));
     const next = button("line-next", t("next") + " ›", () => showLine(index + 1));
     const count = element("span");
-    controls.append(previous, count, next);
+    const voice = element("span", "voice-slot");
+    if (scene === PROLOGUE_CALL) {
+      addQuoteControl(el.parentElement.querySelector(".signal-quote"));
+    }
+    controls.append(voice, previous, count, next);
     el.append(heading, body, controls);
 
-    function showLine(n) {
+    function showLine(n, play = true) {
+      DialogueVoice.stop();
       index = n;
       renderLine(body, scene.lines[index]);
       count.textContent = (index + 1) + " / " + scene.lines.length;
       previous.disabled = index === 0;
       next.disabled = index === scene.lines.length - 1;
+      const cue = dialogueCue(id, index, body);
+      voice.replaceChildren();
+      if (cue) {
+        voice.append(cue.control);
+        if (play) cue.play();
+      }
     }
-    showLine(0);
+    showLine(0, playFirst);
   }
 
   function renderReportMemories(screen, game) {
     const el = screen.querySelector(".transmission");
     screen.scrollTop = 0;
     const id = game.story && chapterEntry(game.stageNumber, game.waveInStage);
-    if (el) renderTransmission(el, id && CHRONICLE[id - 1], id);
+    // 最終通信の1行目は直後に開く結末で再生する。背後のリザルトでは手動再生のみ。
+    if (el) renderTransmission(el, id && CHRONICLE[id - 1], id, game.state !== GameState.STORY_CLEAR);
     const links = screen.querySelector(".recovered");
     links.replaceChildren();
     if (game.armory > game.initialArmory) {
@@ -124,6 +219,7 @@ const { openArchive, renderTransmission, renderReportMemories, portrait } = (() 
   }
 
   function selectEntry(id) {
+    DialogueVoice.stop();
     selectedEntry = id;
     const number = Math.ceil(id / 3) || 1;
     const stage = STORY_STAGES[number - 1];
@@ -156,11 +252,18 @@ const { openArchive, renderTransmission, renderReportMemories, portrait } = (() 
     }
     const scene = id ? CHRONICLE[id - 1] : PROLOGUE_CALL;
     heading.append(element("h3", "", translated(scene.title)));
-    for (const line of scene.lines) {
+    const cues = [];
+    for (const [index, line] of scene.lines.entries()) {
       const row = element("div", "log-line");
       renderLine(row, line);
+      const cue = dialogueCue(id, index, row);
+      if (cue) {
+        cues.push(cue);
+        row.append(cue.control);
+      }
       detail.append(row);
     }
+    if (cues.length) heading.append(playAllControl(cues));
     if (!id) detail.append(element("p", "record-hint", t("help")));
   }
 
@@ -225,7 +328,16 @@ const { openArchive, renderTransmission, renderReportMemories, portrait } = (() 
     selectPerson(selectedPerson);
   }
 
+  const quote = dialog.querySelector(".signal-quote");
+  for (const file of dialog.querySelectorAll("#filesPage details")) {
+    file.addEventListener("toggle", () => {
+      if (!file.open && file.querySelector(".voice-playing")) DialogueVoice.stop();
+    });
+  }
+  dialog.addEventListener("close", () => { if (!dialog.open) DialogueVoice.stop(); });
+
   function switchBook(book, target) {
+    DialogueVoice.stop();
     for (const tab of tabs) {
       const active = tab.dataset.book === book;
       tab.setAttribute("aria-pressed", active);
@@ -235,6 +347,11 @@ const { openArchive, renderTransmission, renderReportMemories, portrait } = (() 
     if (book === "people") renderPeople();
     if (book === "catalog") renderCatalog(target);
     if (book === "endings") renderEndingGallery();
+    if (book === "files") {
+      addQuoteControl(quote);
+      addInlineVoice(document.getElementById("diaryBoy"), "diary_01", speakerName("kakeru"));
+      addInlineVoice(document.getElementById("diaryMinaho"), "diary_02", speakerName("minaho"));
+    }
     dialog.scrollTop = 0;
   }
 
@@ -275,5 +392,5 @@ const { openArchive, renderTransmission, renderReportMemories, portrait } = (() 
     updateProgress();
   });
 
-  return { openArchive, renderTransmission, renderReportMemories, portrait };
+  return { openArchive, renderTransmission, renderReportMemories, portrait, clipCue, addInlineVoice };
 })();

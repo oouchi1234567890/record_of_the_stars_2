@@ -69,6 +69,19 @@
   }
   .touch-actions button:disabled { opacity: .6; }
   /* 横向きのスマホは左右に操作パネルを置き、中央の16:9を確保する。 */
+  /* 縦画面でも再生中の通信と操作ボタンを戦闘枠の高さで切らない。 */
+  @media (orientation: portrait) and (max-width: 740px) {
+    body:has(#gameScreen.active .overlay-screen.active .transmission:not([hidden])) { overflow: hidden; }
+    #gameScreen .overlay-screen.active:has(.transmission:not([hidden])) {
+      position: fixed;
+      z-index: 4;
+      inset: 0;
+      padding: 16px 10px;
+      overscroll-behavior: contain;
+      touch-action: pan-y;
+      background-color: #030b19f5;
+    }
+  }
   @media (orientation: landscape) and (max-height: 680px) {
     body:has(#gameScreen.active) { overflow: hidden; overscroll-behavior: none; }
     #gameScreen.active {

@@ -31,7 +31,7 @@ Use the up and down arrows and Enter, or click an item. Switch between Japanese 
 - **Boss Rush** pits you against all six bosses in a race against the clock.
 - **Training** lets you choose a formation or opponent and try different ships and weapons.
 - **Archive** lets you reread transmissions and relay records, meet the seven pilots, look up enemy tactics and replay unlocked endings.
-- **Settings** adjusts the team name, difficulty, music and effects volume. Music starts at **20%** and sound effects at **0%**. The game remembers your settings, including a volume of 0%.
+- **Settings** lets you change the team name and difficulty and adjust each volume from 0% to 100%. The defaults are **20%** for music, **0%** for sound effects and **70%** for voices. Muting sound effects leaves voices on. Set the voice volume to **0%** to mute dialogue. The game remembers all three levels.
 - **Continue** appears when you have a save or a suspended battle. After the story ends, open **Results** to replay the ending. Returning to the title from pause also lets you resume the exact moment you suspended within the same page.
 
 ## Pilots and ships
@@ -91,7 +91,12 @@ Switch ships or opponents from the battle screen. The drill repeats automaticall
 
 ## Crew transmissions and the Archive
 
-The Archive lets you reread the prologue, The Next Swing, at any time. Use **Previous** and **Next** to review conversations in the prologue and after clearing a wave. You can launch or choose an upgrade at any point in the conversation.
+The prologue, *The Next Swing*, has 16 spoken lines. Transmissions and relay records (Nos. 001–018) add 68 more. You can hear the seven children, Earth’s Element, Sena from Lyra and young Kakeru in Japanese with either Japanese or English text. The five narration lines in the prologue are silent, as are the three cats. The music automatically gets quieter during dialogue.
+
+- **New Game and Story transmissions** play each line as it appears. You can stop or replay a line. Selecting **Previous** or **Next**, launching, choosing an upgrade or leaving the screen stops the current line.
+- **Archive → Records** lets you play individual lines or listen to one entry from start to finish. You can replay the prologue and any unlocked entry, including relay records recovered from special drones.
+- **Earth’s Element** speaks the opening quote when you select the play button beside it in **New Game** or **Archive → Files → 02**.
+- **Minaho’s picture diary** has two play buttons in **Archive → Files → 01**. Hear Kakeru say he saw it too, then listen to Minaho repeat “Me too!” three times.
 
 Open the Archive from the title menu to explore five tabs. You can also check the collection from the pause screen during battle.
 
@@ -109,7 +114,9 @@ If records seem to be missing, keep your site data intact and check that you are
 
 ## Two endings
 
-After the last Story battle, the game plays the ending determined by your collection.
+After the last Story battle, the game plays the ending determined by your collection. Both endings open with the four lines from transmission No. 018, followed by Okyou’s cue and the seven children’s reply. The dialogue in both branches has Japanese audio. Autoplay waits for each line to finish.
+
+Close the ending after the last battle to hear all seven children call “I’m home!” one by one. Replay their greetings on the results screen, from the completed save on the title screen, or in **Archive → Endings**.
 
 | Ending | How to unlock it |
 | --- | --- |
@@ -318,6 +325,7 @@ record_of_the_stars_2/
 │  ├─ projectile.js
 │  ├─ collision.js
 │  ├─ audio.js
+│  ├─ voice.js
 │  └─ config.js
 ├─ docs/
 │  └─ screenshots/
@@ -351,6 +359,9 @@ record_of_the_stars_2/
 │  │  └─ OFL.txt
 │  ├─ music/
 │  │  └─ *.mp3
+│  ├─ voice/ja/
+│  │  ├─ manifest.json
+│  │  └─ *.mp3
 │  └─ move/
 │     ├─ 星のきろく_フル.mp4
 │     ├─ bokutachi-no-kido.mp3
@@ -383,6 +394,7 @@ The automated tests mock browser APIs such as Canvas and `localStorage` and veri
 
 - The title backdrop, the portrait of all seven children and three cats (`title-cast.png`), and the six battle backdrops in `assets/images/orbits/*.png` use artwork generated for this game. The fighter, enemies, projectiles, core and visual effects are drawn with Canvas. Each backdrop loads upon entering its location. If an image fails to load, combat continues against a star field.
 - In-game sound effects are synthesized in real time with Web Audio API oscillators.
+- The [Japanese voices](THIRD_PARTY_NOTICES.en.md#japanese-voices) were generated with ElevenLabs’ Eleven v4. The game plays the files in `assets/voice/ja/` whether you open `index.html` directly or serve the game through GitHub Pages.
 - The game includes Hoshi Maru, a lightweight subset of Kiwi Maru Medium. It loads directly from the game files. See the [font license and usage notes](THIRD_PARTY_NOTICES.en.md#font).
 - The local copy of the original film, `assets/move/星のきろく_フル.mp4`, uses audio provided under the Pixabay Content License. License certificates are stored in `assets/move/*.txt`.
 - The [seven pilot themes](THIRD_PARTY_NOTICES.en.md#battle-music) were created with ElevenLabs Music and are stored in `assets/music/`. Created in collaboration with ElevenLabs. [ElevenLabs Music Terms](https://elevenlabs.io/music-terms)
@@ -404,7 +416,7 @@ We’d love to see which pilot you chose and how you defended Earth.
 
 You’re welcome to livestream or post your gameplay on YouTube and other platforms, with or without commentary. **You can monetize your streams and videos without contacting us or asking for separate permission.** Feel free to edit your footage into highlights or keep a replay of your stream online.
 
-- To record with sound effects only, open **Settings** on the title screen, set **BGM** to **0%** and adjust **SFX** to taste.
+- To record sound effects only, open **Settings** on the title screen, set both music and voice volume to **0%** and adjust **SFX** to taste.
 - [Section 3 of the license](LICENSE.en.md#streaming-and-gameplay-videos) explains the rights we grant. Please also check the [terms for music and other materials](THIRD_PARTY_NOTICES.en.md#battle-music) and your platform’s rules, including [YouTube’s monetization guidelines](https://support.google.com/youtube/answer/138161?hl=en).
 
 ## License

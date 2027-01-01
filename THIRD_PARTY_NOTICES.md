@@ -15,6 +15,23 @@ Copyright 2020 The Kiwi Maru Project Authors (https://github.com/Kiwi-KawagotoKa
 - 書体には [SIL Open Font License 1.1](assets/fonts/OFL.txt) が適用されます。商用ゲームへの同梱やウェブでの利用が認められています。フォントファイルを再配布する際は著作権表示とライセンス全文を添付し、同じライセンスを維持してください。フォント単体の販売はできません。
 - YouTube などで文字の映ったゲーム画面を配信したり、プレイ動画を収益化したりする際、フォントについての追加許諾やクレジット表記は不要です。[SIL 公式 FAQ](https://openfontlicense.org/ofl-faq/) の 1.1、1.1.2、1.4 を参照してください。ゲーム本体やその他の素材には、各利用条件が適用されます。
 
+## 日本語ボイス
+
+プロローグ、通信、中継器の記録、両エンディング、帰還時の声と絵日記の引用には、ElevenLabsの音声合成モデル **Eleven v4** で生成した日本語音声を使用しています。114本の素材から、個別の台詞や複数人の返事など101本のMP3を制作し、`assets/voice/ja/` に収録しています。両エンディングの冒頭では通信 No.018 の音声を再使用しています。
+
+| 登場人物 | ElevenLabsのボイス名 |
+| --- | --- |
+| 地球のエレメント | Izayoi - Serene & Soft & Whispery |
+| カケル | Nana Hanabusa - Dynamic Character |
+| ミナホ | Koto - Anime Cute Voice |
+| ソウ | chinyaku – Cute Japanese Voice Actress |
+| おキョウ | Suzu – Cute Japanese Anime Girl |
+| ユミ | Rin - Bright & Energetic Anime |
+| アユミ | Koume – Sweet & Playful Girl |
+| ソラ | Yuki - Calm Anime Narrator |
+| セナ（惑星リラ） | kanata - Bright & Expressive Japanese |
+| 幼いカケル | Pico – Kawaii Anime & Cute AI Mascot |
+
 ## 戦闘BGM
 
 パイロット選択時と戦闘中に流れる七人のテーマ曲は、ElevenLabs Musicで制作したインストゥルメンタル曲です。音源は `assets/music/` に収録しています。
@@ -33,7 +50,7 @@ Created in collaboration with ElevenLabs. [ElevenLabs Music Terms](https://eleve
 
 **配信する方へ**
 
-- 効果音はゲーム内で合成しています。楽曲を収録しない場合は、出撃準備を開く前にタイトル画面の「設定」で「BGM」を **0%** にします。「効果音」は別に調整できます。前回の設定が保存されるため、配信前にご確認ください。
+- 効果音はゲーム内で合成しています。出撃準備を開く前に、タイトル画面の「設定」で「BGM」「効果音」「ボイス」の音量をご確認ください。収録しない音はそれぞれ **0%** にできます。次回も各音量を引き継ぎます。
 - BGMを含める場合は、上記の楽曲の利用条件と配信先のルールをご確認ください。YouTubeはAI生成音楽を開示が必要な例に挙げています。[YouTubeの開示ガイド](https://support.google.com/youtube/answer/14328491?hl=ja)に従ってください。
 - [ゲームの配信許可](LICENSE.md#ゲーム実況とプレイ動画)は、楽曲を取り出して音源単体で配布する権利を付与するものではありません。
 

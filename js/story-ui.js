@@ -41,6 +41,9 @@ function renderLoadRecord(record) {
     wave === WAVES_PER_STAGE ? I18n.t("boss.load", { boss: BOSS_TYPES[STORY_STAGES[stage - 1].boss].name })
       + "　" + I18n.t("boss." + STORY_STAGES[stage - 1].boss + ".hint") :
     stageText(stage, "brief");
+  const brief = document.getElementById("loadBrief");
+  brief.classList.toggle("inline-voice", record.complete);
+  if (record.complete) addInlineVoice(brief, "home", I18n.t("ending.home"));
   document.getElementById("loadNote").textContent =
     record.complete ? "" : I18n.t("save.restartNote");
   document.getElementById("loadButton").textContent =

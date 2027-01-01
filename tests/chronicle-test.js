@@ -49,6 +49,103 @@ module.exports = ({ G, test, assert, newGame, startStory, finishWave, storage })
     assert(speakers.has("voice") && speakers.has("scene") && speakers.has("element"));
   });
 
+  test("the Japanese prologue has one matching local MP3 per spoken line, none for narration", () => {
+    const root = path.join(__dirname, "..");
+    const folder = path.join(root, "assets/voice/ja");
+    const { language, clips } = JSON.parse(fs.readFileSync(path.join(folder, "manifest.json"), "utf8"));
+    assert(language === "ja");
+    let count = 0;
+    G.PROLOGUE_CALL.lines.forEach(([speaker, text], index) => {
+      const id = "pro_" + String(index + 1).padStart(2, "0");
+      const file = "assets/voice/ja/" + id + ".mp3";
+      if (speaker === "scene") {
+        assert(!clips[id] && !fs.existsSync(path.join(root, file)), id + " must stay silent");
+        return;
+      }
+      const clip = clips[id];
+      assert(clip && clip.speaker === speaker && clip.ja === text, id + " dialogue");
+      assert(clip.file === file && clip.seconds > 0 && fs.statSync(path.join(root, file)).size > 0, file);
+      count++;
+    });
+    assert(count === 16 && Object.keys(clips).filter(id => id.startsWith("pro_")).length === count);
+  });
+
+  test("all 18 transmissions and relay records match their Japanese MP3s and speakers", () => {
+    const root = path.join(__dirname, "..");
+    const { clips } = JSON.parse(fs.readFileSync(path.join(root, "assets/voice/ja/manifest.json"), "utf8"));
+    let calls = 0, relays = 0;
+    G.CHRONICLE.forEach((record, i) => {
+      const prefix = String(i + 1).padStart(3, "0");
+      record.lines.forEach(([speaker, text], j) => {
+        const id = prefix + "_" + String(j + 1).padStart(2, "0");
+        if (speaker === "scene") return assert(!clips[id], id + " is narration");
+        const clip = clips[id];
+        const file = "assets/voice/ja/" + id + ".mp3";
+        assert(clip && clip.speaker === speaker && clip.ja === text, id + " dialogue");
+        assert(clip.file === file && clip.seconds > 0 && fs.statSync(path.join(root, file)).size > 0, file);
+        if ((i + 1) % 3 === 2) relays++;
+        else calls++;
+      });
+    });
+    assert(calls === 50 && relays === 18);
+    assert(Object.keys(clips).filter(id => /^\d{3}_\d{2}$/.test(id)).length === calls + relays);
+    assert(clips["018_01"].seconds === 8);
+    for (const ending of Object.values(G.ENDINGS)) {
+      G.CHRONICLE.at(-1).lines.forEach(([speaker, text], i) => {
+        const [, id, ja] = ending.frames[i];
+        assert(id === speaker && ja === text, "shared last transmission " + i);
+      });
+    }
+  });
+
+  test("both endings play their spoken lines, keep narration silent and share the last call", () => {
+    const root = path.join(__dirname, "..");
+    const { clips } = JSON.parse(fs.readFileSync(path.join(root, "assets/voice/ja/manifest.json"), "utf8"));
+    const played = new Set();
+    for (const [kind, ending] of Object.entries(G.ENDINGS)) {
+      ending.frames.forEach(([, speaker, ja], index) => {
+        const key = G.endingClip(kind, index);
+        const lastReply = kind === "true" && index === ending.frames.length - 1;
+        if (!lastReply && (!speaker || speaker === "scene")) {
+          assert(key === null, "narration " + kind + index);
+          return;
+        }
+        const clip = clips[key];
+        assert(clip && clip.ja === ja, kind + " text at " + index);
+        if (index < 4) assert(key === "018_0" + (index + 1));
+        if (index === 4) assert(key === "common_01" && clip.performers.length === 7);
+        else if (lastReply) assert(key === "true_final" && clip.performers.at(-1) === "voice" && clip.performers.length === 8);
+        else assert(clip.speaker === speaker, "speaker " + key);
+        played.add(key);
+      });
+    }
+    assert(played.size === 18, "four reused lines, two group replies and twelve solo lines");
+    for (const id of played) {
+      const clip = clips[id];
+      assert(clip.file === "assets/voice/ja/" + id + ".mp3" && clip.seconds > 0);
+      assert(fs.statSync(path.join(root, clip.file)).size > 0, clip.file);
+    }
+  });
+
+  test("the seven home greetings and the two diary quotes match their Japanese captions", () => {
+    const root = path.join(__dirname, "..");
+    const { clips } = JSON.parse(fs.readFileSync(path.join(root, "assets/voice/ja/manifest.json"), "utf8"));
+    const previous = G.I18n.language;
+    try {
+      G.I18n.setLanguage("ja");
+      for (const [id, key] of [["home", "stage.final"], ["diary_01", "archive.sea"], ["diary_02", "archive.sea2"]]) {
+        const clip = clips[id];
+        assert(clip.ja === G.I18n.t(key) && clip.ja.includes(clip.utterance), id + " quote");
+        assert(clip.file === "assets/voice/ja/" + id + ".mp3" && fs.statSync(path.join(root, clip.file)).size > 0);
+      }
+      assert(clips.home.performers.join() === pilots.join());
+      assert(clips.diary_01.speaker === "kakeru" && clips.diary_02.speaker === "minaho");
+      assert(clips.diary_02.repetitions === 3);
+    } finally {
+      G.I18n.setLanguage(previous);
+    }
+  });
+
   test("children meet after hearing Earth's warning in a dream and fly using a game they already know", () => {
     const voices = G.PROLOGUE_CALL.lines.map(([id]) => id);
     assert(voices[0] === "element" && pilots.every(id => voices.includes(id)));

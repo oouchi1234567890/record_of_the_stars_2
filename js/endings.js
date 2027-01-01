@@ -12,6 +12,18 @@ const LAST_REPLY = [
   ["sea", "okyou", "せーのっ。……『聞こえてるよ！』", "One, two, three… “We hear you!”"],
   ["sea", "scene", "七つの声が重なった。最後の「よ」だけ、ひとり、少し遅れた。", "Seven voices rang out together. One last “you” came a little late."],
 ];
+// 台本の行番号は地の文も含む。最後の引用は、地の文を読まず声だけ流す。
+function endingClip(kind, index) {
+  const count = CHRONICLE.at(-1).lines.length;
+  if (index < count) return String(CHRONICLE.length).padStart(3, "0") + "_" + String(index + 1).padStart(2, "0");
+  if (index === count) return "common_01";
+  const { frames } = ENDINGS[kind];
+  if (kind === "true" && index === frames.length - 1) return "true_final";
+  const speaker = frames[index][1];
+  if (!speaker || speaker === "scene") return null;
+  return kind + "_" + String(index - LAST_REPLY.length + 1).padStart(2, "0");
+}
+
 const ENDINGS = {
   normal: {
     title: ["守られた地球", "Earth, Safely Home"],

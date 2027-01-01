@@ -97,6 +97,7 @@ function createTitleScreen({ start, resume, load }) {
   }
 
   function launch(mode) {
+    DialogueVoice.stop();
     writeSetting(OPERATOR_NAME_KEY, name.value.trim());
     start(name.value.trim() || "ORBIT", difficulty.value, mode, hangar.confirmSelection());
   }
@@ -179,7 +180,8 @@ function createTitleScreen({ start, resume, load }) {
   });
   dialog.addEventListener("close", () => {
     // 出撃直後にも close が届く。タイトルに戻ったときだけ試聴を終了する。
-    if (!root.classList.contains("active") || dialog.open) return;
+    if (!root.classList.contains("active") || dialog.open || endingOpen()) return;
+    DialogueVoice.stop();
     BackgroundMusic.stop();
     refresh();
   });

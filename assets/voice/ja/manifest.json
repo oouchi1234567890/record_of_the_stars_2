@@ -1,0 +1,778 @@
+{
+  "language": "ja",
+  "clips": {
+    "pro_01": {
+      "speaker": "element",
+      "take": "B",
+      "ja": "ねえ、聞こえる？　目はつぶったままでいいよ。手を、すこしだけ、ひらいてみて。",
+      "file": "assets/voice/ja/pro_01.mp3",
+      "seconds": 6.96
+    },
+    "pro_02": {
+      "speaker": "kakeru",
+      "take": "A",
+      "ja": "……おかしいな。目、つぶってるのに、手の中の白いまるが見える。",
+      "file": "assets/voice/ja/pro_02.mp3",
+      "seconds": 5.36
+    },
+    "pro_03": {
+      "speaker": "element",
+      "take": "A",
+      "ja": "わたしは、地球のエレメント。ほかの星の人たちが、わたしをちがう星に移そうとしているよ。",
+      "file": "assets/voice/ja/pro_03.mp3",
+      "seconds": 7.12
+    },
+    "pro_04": {
+      "speaker": "element",
+      "take": "A",
+      "ja": "わたしがはなれたら、地球はうまく回れなくなる。どうか、たすけて。",
+      "file": "assets/voice/ja/pro_04.mp3",
+      "seconds": 5.44
+    },
+    "pro_05": {
+      "speaker": "kakeru",
+      "take": "A",
+      "ja": "お母さん、起きて。地球がこわれちゃう。……ちがうよ。こわい夢を見ただけじゃないんだよ。",
+      "file": "assets/voice/ja/pro_05.mp3",
+      "seconds": 6.72
+    },
+    "pro_09": {
+      "speaker": "kakeru",
+      "take": "A",
+      "ja": "ねえ。……きみも、なんかあったの？",
+      "file": "assets/voice/ja/pro_09.mp3",
+      "seconds": 3.12
+    },
+    "pro_10": {
+      "speaker": "minaho",
+      "take": "B",
+      "ja": "白いまんまるがね、ゆめで、たすけてって。何回お話ししても、大人はだれも……。",
+      "file": "assets/voice/ja/pro_10.mp3",
+      "seconds": 7.2
+    },
+    "pro_11": {
+      "speaker": "kakeru",
+      "take": "A",
+      "ja": "『わたしをちがう星に』って言った？",
+      "file": "assets/voice/ja/pro_11.mp3",
+      "seconds": 2.8
+    },
+    "pro_12": {
+      "speaker": "minaho",
+      "take": "A",
+      "ja": "……なんで、つづき、知ってるの？",
+      "file": "assets/voice/ja/pro_12.mp3",
+      "seconds": 2.96
+    },
+    "pro_13": {
+      "speaker": "kakeru",
+      "take": "A",
+      "ja": "ぼくも聞いたよ。ぼく、きみのこと、しんじるよ。",
+      "file": "assets/voice/ja/pro_13.mp3",
+      "seconds": 4.08
+    },
+    "pro_15": {
+      "speaker": "sou",
+      "take": "A",
+      "ja": "ぼくも先生に言ったよ。『もうその話はおしまい』だって。……じゃあ、ぼくらで行こうよ。",
+      "file": "assets/voice/ja/pro_15.mp3",
+      "seconds": 7.577
+    },
+    "pro_16": {
+      "speaker": "sora",
+      "take": "A",
+      "ja": "見て。白い丸から出た光、宇宙港までつづいてる！",
+      "file": "assets/voice/ja/pro_16.mp3",
+      "seconds": 4.48
+    },
+    "pro_18": {
+      "speaker": "yumi",
+      "take": "A",
+      "ja": "この船、いつもの宇宙船のゲームとおんなじだ。右のレバーで曲がって、ここのボタンで、ぴゅん！",
+      "file": "assets/voice/ja/pro_18.mp3",
+      "seconds": 7.04
+    },
+    "pro_19": {
+      "speaker": "okyou",
+      "take": "B",
+      "ja": "いす、ひとつ、ふたつ……七つある。みんな、乗れるよ。",
+      "file": "assets/voice/ja/pro_19.mp3",
+      "seconds": 5.76
+    },
+    "pro_20": {
+      "speaker": "ayumi",
+      "take": "A",
+      "ja": "手、つないで乗ろ。……わたし、ひとりだと、ちょっとこわいもん。",
+      "file": "assets/voice/ja/pro_20.mp3",
+      "seconds": 5.6
+    },
+    "pro_21": {
+      "speaker": "kakeru",
+      "take": "A",
+      "ja": "ぼくもこわいよ。……でも、七人だ。ぼくたちだけの地球防衛、はじめよう！",
+      "file": "assets/voice/ja/pro_21.mp3",
+      "seconds": 7.2
+    },
+    "001_01": {
+      "speaker": "sou",
+      "take": "A",
+      "ja": "曲がれた！　ゲームで何回もここにぶつかって、やっと覚えたんだ。",
+      "file": "assets/voice/ja/001_01.mp3",
+      "seconds": 5.127
+    },
+    "001_02": {
+      "speaker": "sora",
+      "take": "A",
+      "ja": "さっきのスイッチで、七つの席のどこからでも操縦できるよ。順番にやろうね。",
+      "file": "assets/voice/ja/001_02.mp3",
+      "seconds": 5.6
+    },
+    "001_03": {
+      "speaker": "yumi",
+      "take": "A",
+      "ja": "ね、音を消してるのに、どくどく聞こえる。",
+      "file": "assets/voice/ja/001_03.mp3",
+      "seconds": 3.28
+    },
+    "001_04": {
+      "speaker": "ayumi",
+      "take": "A",
+      "ja": "……わたしのだ。ユミちゃん、わたしの手、ぎゅってしすぎ。",
+      "file": "assets/voice/ja/001_04.mp3",
+      "seconds": 4.8
+    },
+    "001_05": {
+      "speaker": "yumi",
+      "take": "A",
+      "ja": "ごめん。……もうちょっとだけ、つないでていい？",
+      "file": "assets/voice/ja/001_05.mp3",
+      "seconds": 3.68
+    },
+    "002_01": {
+      "speaker": "minaho",
+      "take": "A",
+      "ja": "地球の中継器、すみっこにお日さまの絵がある。黄色が、はみ出しそう。",
+      "file": "assets/voice/ja/002_01.mp3",
+      "seconds": 6
+    },
+    "002_02": {
+      "speaker": "sou",
+      "take": "A",
+      "ja": "ゲームだと、太陽の光がいっぱいたまったしるしだよ。",
+      "file": "assets/voice/ja/002_02.mp3",
+      "seconds": 3.99
+    },
+    "002_03": {
+      "speaker": "sora",
+      "take": "A",
+      "ja": "絵のとなりの数字も地図に写そう。ピッて鳴った時刻だ。",
+      "file": "assets/voice/ja/002_03.mp3",
+      "seconds": 4.24
+    },
+    "003_01": {
+      "speaker": "kakeru",
+      "take": "A",
+      "ja": "真ん中の白く光る球だ。ほら、手のひらが、夢のときみたいにあったかい。",
+      "file": "assets/voice/ja/003_01.mp3",
+      "seconds": 6.24
+    },
+    "003_02": {
+      "speaker": "element",
+      "take": "A",
+      "ja": "聞こえた。七人とも、来てくれたんだね。",
+      "file": "assets/voice/ja/003_02.mp3",
+      "seconds": 3.6
+    },
+    "003_03": {
+      "speaker": "sora",
+      "take": "A",
+      "ja": "地球が回るの、自転っていうんだよね。エレメントを取られたら、どうなるの？",
+      "file": "assets/voice/ja/003_03.mp3",
+      "seconds": 5.44
+    },
+    "003_04": {
+      "speaker": "element",
+      "take": "A",
+      "ja": "自転がだんだん乱れて、しまいには地球が崩壊する。海も、きみたちの学校も、ばらばらになってしまう。",
+      "file": "assets/voice/ja/003_04.mp3",
+      "seconds": 8.8
+    },
+    "004_01": {
+      "speaker": "okyou",
+      "take": "A",
+      "ja": "しっ。月のうしろで、だれかが何回も『もしもし』って。",
+      "file": "assets/voice/ja/004_01.mp3",
+      "seconds": 5.04
+    },
+    "004_02": {
+      "speaker": "voice",
+      "take": "A",
+      "ja": "もしもし。わたし、リラのセナ。うちの星から出た船、そっちにいる？",
+      "file": "assets/voice/ja/004_02.mp3",
+      "seconds": 5.52
+    },
+    "004_03": {
+      "speaker": "yumi",
+      "take": "A",
+      "ja": "いるよ！　白い球に、光のひもをくっつけてる。早くはずして！",
+      "file": "assets/voice/ja/004_03.mp3",
+      "seconds": 4.64
+    },
+    "004_04": {
+      "speaker": "voice",
+      "take": "A",
+      "ja": "でも、あれがないと、お水が……。",
+      "file": "assets/voice/ja/004_04.mp3",
+      "seconds": 3.04
+    },
+    "005_01": {
+      "speaker": "ayumi",
+      "take": "A",
+      "ja": "あの船のおなか、さっきまでまんまるだったのに、しかくくなった。",
+      "file": "assets/voice/ja/005_01.mp3",
+      "seconds": 4.88
+    },
+    "005_02": {
+      "speaker": "minaho",
+      "take": "A",
+      "ja": "ねんどみたい。どんな形のものでも入るんだね。",
+      "file": "assets/voice/ja/005_02.mp3",
+      "seconds": 3.84
+    },
+    "005_03": {
+      "speaker": "sora",
+      "take": "B",
+      "ja": "月の中継器もピッて鳴った。ここの時刻は、青で書いとくね。",
+      "file": "assets/voice/ja/005_03.mp3",
+      "seconds": 5.04
+    },
+    "006_01": {
+      "speaker": "voice",
+      "take": "A",
+      "ja": "海の水を飲める水にする工場が止まったの。動かす力がいるから、みんなで回収船を出したんだ。",
+      "file": "assets/voice/ja/006_01.mp3",
+      "seconds": 7.36
+    },
+    "006_02": {
+      "speaker": "kakeru",
+      "take": "A",
+      "ja": "どうして、地球のエレメントじゃなきゃだめなの？",
+      "file": "assets/voice/ja/006_02.mp3",
+      "seconds": 3.04
+    },
+    "006_03": {
+      "speaker": "voice",
+      "take": "A",
+      "ja": "どの星のエレメントでも、ほかのエネルギー体でもいいよ。いちばん近くに見つかったのが、地球のだったの。",
+      "file": "assets/voice/ja/006_03.mp3",
+      "seconds": 7.28
+    },
+    "006_04": {
+      "speaker": "minaho",
+      "take": "A",
+      "ja": "あれを取ったら、地球がこわれるんだよ。……おねがい。わたしたちの話、聞いて。",
+      "file": "assets/voice/ja/006_04.mp3",
+      "seconds": 6.48
+    },
+    "006_05": {
+      "speaker": "voice",
+      "take": "A",
+      "ja": "……聞いてるよ。今、船に『もどれ』って送ったよ。",
+      "file": "assets/voice/ja/006_05.mp3",
+      "seconds": 4.08
+    },
+    "007_01": {
+      "speaker": "voice",
+      "take": "A",
+      "ja": "船、自動で集めるところまで進んじゃった。もう、こっちから止められないよ。",
+      "file": "assets/voice/ja/007_01.mp3",
+      "seconds": 6.24
+    },
+    "007_02": {
+      "speaker": "sora",
+      "take": "A",
+      "ja": "あの光のひも、火星を通ってる。ゲームで見つけた近道が使えるかも。",
+      "file": "assets/voice/ja/007_02.mp3",
+      "seconds": 5.36
+    },
+    "007_03": {
+      "speaker": "ayumi",
+      "take": "A",
+      "ja": "ねえ、赤い線は？　こんなとこ、通ってないよ。",
+      "file": "assets/voice/ja/007_03.mp3",
+      "seconds": 4.08
+    },
+    "007_04": {
+      "speaker": "sora",
+      "take": "A",
+      "ja": "帰り道。行きの道だけだと、わたし、こわくって。",
+      "file": "assets/voice/ja/007_04.mp3",
+      "seconds": 4.64
+    },
+    "008_01": {
+      "speaker": "sou",
+      "take": "A",
+      "ja": "火星の中継器、砂だらけ。光をためるところ、からっぽかな。",
+      "file": "assets/voice/ja/008_01.mp3",
+      "seconds": 5.702
+    },
+    "008_02": {
+      "speaker": "yumi",
+      "take": "A",
+      "ja": "見えた！　砂が動いたとこ、黄色でいっぱい。",
+      "file": "assets/voice/ja/008_02.mp3",
+      "seconds": 3.2
+    },
+    "008_03": {
+      "speaker": "okyou",
+      "take": "A",
+      "ja": "ピッ。……いまの音のところで、止めて。時刻が読めるよ。",
+      "file": "assets/voice/ja/008_03.mp3",
+      "seconds": 4.4
+    },
+    "009_01": {
+      "speaker": "minaho",
+      "take": "A",
+      "ja": "火星にも白い球がある。ねえ、ふたついるの？",
+      "file": "assets/voice/ja/009_01.mp3",
+      "seconds": 4
+    },
+    "009_02": {
+      "speaker": "element",
+      "take": "A",
+      "ja": "わたしは地球にいるよ。遠くの防衛コアに映るのは、わたしの姿。あの光のひもで、ここから引っぱられてる。",
+      "file": "assets/voice/ja/009_02.mp3",
+      "seconds": 9.28
+    },
+    "009_03": {
+      "speaker": "sora",
+      "take": "A",
+      "ja": "ひもの根もと、地図のはしっこだ。『星の記憶庫』って書いてある。",
+      "file": "assets/voice/ja/009_03.mp3",
+      "seconds": 5.28
+    },
+    "009_04": {
+      "speaker": "yumi",
+      "take": "A",
+      "ja": "じゃあ、そこまで飛んで、ほどこう。ソウ、あの曲がり方、もういっかい！",
+      "file": "assets/voice/ja/009_04.mp3",
+      "seconds": 5.28
+    },
+    "010_01": {
+      "speaker": "voice",
+      "take": "A",
+      "ja": "港には、おなべがずらっと並んでる。おうちに一つ。取っ手が片っぽない、青いのが、うちのだよ。",
+      "file": "assets/voice/ja/010_01.mp3",
+      "seconds": 8.48
+    },
+    "010_02": {
+      "speaker": "ayumi",
+      "take": "A",
+      "ja": "……セナちゃんも、お水、待ってるの？",
+      "file": "assets/voice/ja/010_02.mp3",
+      "seconds": 2.8
+    },
+    "010_03": {
+      "speaker": "voice",
+      "take": "A",
+      "ja": "うん。でも、もう船を帰して。地球がこわれるのは、いやだよ。",
+      "file": "assets/voice/ja/010_03.mp3",
+      "seconds": 6.08
+    },
+    "010_04": {
+      "speaker": "ayumi",
+      "take": "A",
+      "ja": "空っぽで帰すの、いやだなあ。なにか、半分こにできないかな。",
+      "file": "assets/voice/ja/010_04.mp3",
+      "seconds": 6.08
+    },
+    "011_01": {
+      "speaker": "minaho",
+      "take": "A",
+      "ja": "木星のお日さまの絵、黄色の中に、ちっちゃい三日月が描いてある。",
+      "file": "assets/voice/ja/011_01.mp3",
+      "seconds": 5.28
+    },
+    "011_02": {
+      "speaker": "sou",
+      "take": "A",
+      "ja": "ゲームでそこより下まで使うと、夜に電気が消えちゃうんだ。",
+      "file": "assets/voice/ja/011_02.mp3",
+      "seconds": 4.639
+    },
+    "011_03": {
+      "speaker": "ayumi",
+      "take": "B",
+      "ja": "じゃあ、三日月の上だけ、ちょうだい。時刻もいっしょにね。",
+      "file": "assets/voice/ja/011_03.mp3",
+      "seconds": 4.08
+    },
+    "012_01": {
+      "speaker": "ayumi",
+      "take": "A",
+      "ja": "ビスケット、一人が一枚あげたら、その子のがなくなっちゃう。でも、みんなが、はしっこをちょっとずつなら？",
+      "file": "assets/voice/ja/012_01.mp3",
+      "seconds": 8.24
+    },
+    "012_02": {
+      "speaker": "minaho",
+      "take": "A",
+      "ja": "それだ！　六つの中継器にたまってる太陽の光、あまったぶんを少しずつ！",
+      "file": "assets/voice/ja/012_02.mp3",
+      "seconds": 6
+    },
+    "012_03": {
+      "speaker": "voice",
+      "take": "A",
+      "ja": "船のおなかで一つのエネルギー体にできるよ。水門が一度開けば、あとは海の力で電気がつくれる。",
+      "file": "assets/voice/ja/012_03.mp3",
+      "seconds": 8
+    },
+    "012_04": {
+      "speaker": "kakeru",
+      "take": "A",
+      "ja": "じゃあ、地球のは、ここにいられるんだね。",
+      "file": "assets/voice/ja/012_04.mp3",
+      "seconds": 3.28
+    },
+    "013_01": {
+      "speaker": "voice",
+      "take": "A",
+      "ja": "船のふたが開くのは、一回に八秒だけ。六つの光が、そのあいだに入らないといけないの。",
+      "file": "assets/voice/ja/013_01.mp3",
+      "seconds": 7.6
+    },
+    "013_02": {
+      "speaker": "yumi",
+      "take": "A",
+      "ja": "いっしょに出たら、遠い子は間に合わないよ。",
+      "file": "assets/voice/ja/013_02.mp3",
+      "seconds": 2.88
+    },
+    "013_03": {
+      "speaker": "okyou",
+      "take": "A",
+      "ja": "なわとびとおんなじ！　遠くの子から『いまだよ』って、ひとりずつ呼ぶんだよ。",
+      "file": "assets/voice/ja/013_03.mp3",
+      "seconds": 5.92
+    },
+    "013_04": {
+      "speaker": "sou",
+      "take": "B",
+      "ja": "特殊機のきろくに、ピッて音が届いた時刻があるよ。どのくらい遅れるか、わかる！",
+      "file": "assets/voice/ja/013_04.mp3",
+      "seconds": 6.08
+    },
+    "014_01": {
+      "speaker": "okyou",
+      "take": "A",
+      "ja": "土星の音、聞いて。地球のピッ。……土星のピッ。",
+      "file": "assets/voice/ja/014_01.mp3",
+      "seconds": 4.96
+    },
+    "014_02": {
+      "speaker": "yumi",
+      "take": "A",
+      "ja": "そんなに待つの？　わたし、さっきので三回なわに引っかかってるよ。",
+      "file": "assets/voice/ja/014_02.mp3",
+      "seconds": 4.56
+    },
+    "014_03": {
+      "speaker": "okyou",
+      "take": "B",
+      "ja": "だいじょうぶ。入れるまで、となりで数えるから。",
+      "file": "assets/voice/ja/014_03.mp3",
+      "seconds": 3.28
+    },
+    "015_01": {
+      "speaker": "minaho",
+      "take": "A",
+      "ja": "あの日、大人に何べん言っても、わたしがしゃべりだすと、みんな向こうを向いたの。",
+      "file": "assets/voice/ja/015_01.mp3",
+      "seconds": 5.44
+    },
+    "015_02": {
+      "speaker": "minaho",
+      "take": "A",
+      "ja": "だから、さっきセナちゃんが『聞いてるよ』って言ってくれて、うれしかった。",
+      "file": "assets/voice/ja/015_02.mp3",
+      "seconds": 4.8
+    },
+    "015_03": {
+      "speaker": "voice",
+      "take": "A",
+      "ja": "わたしも、青いなべの話、さいごまで聞いてくれてうれしかった。……先に地球のひもを切ってね。",
+      "file": "assets/voice/ja/015_03.mp3",
+      "seconds": 7.28
+    },
+    "015_04": {
+      "speaker": "sora",
+      "take": "A",
+      "ja": "うん。光を送る道は、地図に残しとく。",
+      "file": "assets/voice/ja/015_04.mp3",
+      "seconds": 3.44
+    },
+    "016_01": {
+      "speaker": "sora",
+      "take": "A",
+      "ja": "星の記憶庫についたよ。光のひも、あの大きな輪っかから出てる！",
+      "file": "assets/voice/ja/016_01.mp3",
+      "seconds": 5.344
+    },
+    "016_02": {
+      "speaker": "yumi",
+      "take": "A",
+      "ja": "輪っかがひらくよ。右のすきま、見えた！",
+      "file": "assets/voice/ja/016_02.mp3",
+      "seconds": 3.157
+    },
+    "016_03": {
+      "speaker": "sou",
+      "take": "A",
+      "ja": "左は八秒前のぼくらにまかせよう。ゲームで練習したよね。せーの、ECHO！",
+      "file": "assets/voice/ja/016_03.mp3",
+      "seconds": 6.84
+    },
+    "016_04": {
+      "speaker": "kakeru",
+      "take": "A",
+      "ja": "エレメント、もうちょっとだよ。ぼくらの声、聞こえてる？",
+      "file": "assets/voice/ja/016_04.mp3",
+      "seconds": 3.92
+    },
+    "017_01": {
+      "speaker": "sora",
+      "take": "A",
+      "ja": "記憶庫にピッて音が届いた時刻、ここだ。……あれ、このあとに、だれかの声が入ってる。",
+      "file": "assets/voice/ja/017_01.mp3",
+      "seconds": 7.76
+    },
+    "017_02": {
+      "speaker": "element",
+      "take": "A",
+      "ja": "ずっと前に、きみが初めてゲームで飛ぼうとした日の声だよ。八秒だけ、わたしの中に残ってる。",
+      "file": "assets/voice/ja/017_02.mp3",
+      "seconds": 7.84
+    },
+    "017_03": {
+      "speaker": "kakeru",
+      "take": "A",
+      "ja": "ぼく？　やだなあ。あの日、いっぺんも飛べなくて、泣いたんだよ。",
+      "file": "assets/voice/ja/017_03.mp3",
+      "seconds": 5.92
+    },
+    "018_01": {
+      "speaker": "kakeJ",
+      "take": "A",
+      "ja": "もしもし。……だれか、きこえてる？　ぼく、ひとりじゃ、とべないよ。",
+      "file": "assets/voice/ja/018_01.mp3",
+      "seconds": 8
+    },
+    "018_02": {
+      "speaker": "kakeru",
+      "take": "A",
+      "ja": "小さいころの、ぼくの声だ。エレメント、きみが聞いててくれたの？",
+      "file": "assets/voice/ja/018_02.mp3",
+      "seconds": 5.04
+    },
+    "018_03": {
+      "speaker": "element",
+      "take": "A",
+      "ja": "うん。あのときも、いまも。……あっ、ひもが、とけた。地球がちゃんと回ってる！",
+      "file": "assets/voice/ja/018_03.mp3",
+      "seconds": 7.36
+    },
+    "018_04": {
+      "speaker": "minaho",
+      "take": "A",
+      "ja": "ね、小さいカケルくんにも、おへんじしようよ。七人いっしょに。",
+      "file": "assets/voice/ja/018_04.mp3",
+      "seconds": 4.48
+    },
+    "common_01": {
+      "speaker": "group",
+      "take": "mix",
+      "ja": "せーのっ。……『聞こえてるよ！』",
+      "file": "assets/voice/ja/common_01.mp3",
+      "seconds": 2.915,
+      "performers": [
+        "kakeru",
+        "minaho",
+        "sou",
+        "okyou",
+        "yumi",
+        "ayumi",
+        "sora"
+      ],
+      "sources": [
+        "call_okyou",
+        "reply_kakeru",
+        "reply_minaho",
+        "reply_sou",
+        "reply_okyou",
+        "reply_yumi",
+        "reply_ayumi",
+        "reply_sora"
+      ]
+    },
+    "normal_01": {
+      "speaker": "sora",
+      "take": "A",
+      "ja": "セナちゃん、まだ時刻が足りないよ。でも、光を送る道は消してないからね。",
+      "file": "assets/voice/ja/normal_01.mp3",
+      "seconds": 6
+    },
+    "normal_02": {
+      "speaker": "voice",
+      "take": "A",
+      "ja": "うん。わたし、ここで待ってる。……ねえ、またお話ししてもいい？",
+      "file": "assets/voice/ja/normal_02.mp3",
+      "seconds": 6.08
+    },
+    "normal_03": {
+      "speaker": "minaho",
+      "take": "A",
+      "ja": "もちろん。今度はわたしから、もしもしって言うね。",
+      "file": "assets/voice/ja/normal_03.mp3",
+      "seconds": 3.84
+    },
+    "normal_05": {
+      "speaker": "ayumi",
+      "take": "A",
+      "ja": "きょうの放課後、ブランコに集合ね。こんどは、あの子のお水のばん。",
+      "file": "assets/voice/ja/normal_05.mp3",
+      "seconds": 5.28
+    },
+    "true_01": {
+      "speaker": "ayumi",
+      "take": "B",
+      "ja": "あっ、遅れたの、わたし。……でもね、いっしょに聞こえたよ。",
+      "file": "assets/voice/ja/true_01.mp3",
+      "seconds": 4.96
+    },
+    "true_02": {
+      "speaker": "sora",
+      "take": "A",
+      "ja": "六つの時刻、ぜんぶある！　この順番に、遠いところから呼んで。",
+      "file": "assets/voice/ja/true_02.mp3",
+      "seconds": 4.8
+    },
+    "true_03": {
+      "speaker": "okyou",
+      "take": "A",
+      "ja": "ECHO、いまの八秒、もう一回ね。わたし、ひざで拍子をとるよ。いち、にい……はい、いまだよ！",
+      "file": "assets/voice/ja/true_03.mp3",
+      "seconds": 8.72
+    },
+    "true_04": {
+      "speaker": "sou",
+      "take": "B",
+      "ja": "夜のぶんは残して、あとはちょっとずつ。ほら、ぜんぶ入った！",
+      "file": "assets/voice/ja/true_04.mp3",
+      "seconds": 5.375
+    },
+    "true_05": {
+      "speaker": "voice",
+      "take": "A",
+      "ja": "船のおなかで、光が一つになったよ。港についたら、いちばんに、みんなを呼ぶね。",
+      "file": "assets/voice/ja/true_05.mp3",
+      "seconds": 6.56
+    },
+    "true_07": {
+      "speaker": "voice",
+      "take": "A",
+      "ja": "もしもし。水門、開いたよ！　もう、リラの海で電気をつくってる。……この音、なんだかわかる？",
+      "file": "assets/voice/ja/true_07.mp3",
+      "seconds": 8.88
+    },
+    "true_08": {
+      "speaker": "yumi",
+      "take": "A",
+      "ja": "からん、からん。……わかった！　セナちゃんの青いおなべに、お水が入る音！",
+      "file": "assets/voice/ja/true_08.mp3",
+      "seconds": 5.68
+    },
+    "true_09": {
+      "speaker": "kakeru",
+      "take": "A",
+      "ja": "セナちゃんも、いっしょに録ろうよ。ちょっとぐらい遅れても、だいじょうぶだから。",
+      "file": "assets/voice/ja/true_09.mp3",
+      "seconds": 4.96
+    },
+    "home": {
+      "speaker": "group",
+      "take": "mix",
+      "ja": "白い球が地球に戻った。七つの操縦席から、ひとりずつ「ただいま」の声がした。",
+      "file": "assets/voice/ja/home.mp3",
+      "seconds": 6.7,
+      "performers": [
+        "kakeru",
+        "minaho",
+        "sou",
+        "okyou",
+        "yumi",
+        "ayumi",
+        "sora"
+      ],
+      "sources": [
+        "home_kakeru",
+        "home_minaho",
+        "home_sou",
+        "home_okyou",
+        "home_yumi",
+        "home_ayumi",
+        "home_sora"
+      ],
+      "utterance": "ただいま",
+      "revised": [
+        "home_okyou",
+        "home_sora"
+      ]
+    },
+    "true_final": {
+      "speaker": "group",
+      "take": "mix",
+      "ja": "『聞こえてるよ！』　七人の声のあとに、海の向こうから、八つ目の声。カケルは、録音に「星のきろく」と名前をつけた。",
+      "file": "assets/voice/ja/true_final.mp3",
+      "seconds": 2.605,
+      "performers": [
+        "kakeru",
+        "minaho",
+        "sou",
+        "okyou",
+        "yumi",
+        "ayumi",
+        "sora",
+        "voice"
+      ],
+      "sources": [
+        "reply_kakeru",
+        "reply_minaho",
+        "reply_sou",
+        "reply_okyou",
+        "reply_yumi",
+        "reply_ayumi",
+        "reply_sora",
+        "reply_voice"
+      ],
+      "utterance": "聞こえてるよ！"
+    },
+    "diary_01": {
+      "speaker": "kakeru",
+      "take": "A",
+      "ja": "白いクレヨンで白い紙に描いたら、誰にも見えなかった。だから、黒い紙に描いた。そしたら、となりの子が「それ、ぼくも見た」って言った。",
+      "file": "assets/voice/ja/diary_01.mp3",
+      "seconds": 1.76,
+      "utterance": "それ、ぼくも見た"
+    },
+    "diary_02": {
+      "speaker": "minaho",
+      "take": "A",
+      "ja": "その子の名前を聞くのを忘れてた。先に「わたしも」って、三回も言っちゃった。　――ミナホの絵日記",
+      "file": "assets/voice/ja/diary_02.mp3",
+      "seconds": 3.12,
+      "utterance": "わたしも",
+      "repetitions": 3
+    }
+  }
+}
