@@ -228,6 +228,7 @@ const BackgroundMusic = (function () {
   let track = null;
   let activePilot = null;
   let loadedPilot = null;
+  let muted = true;
   let volume = 0;
   let setLevel;
   let ducked = false;
@@ -236,8 +237,12 @@ const BackgroundMusic = (function () {
     return setLevel(volume * volume * (ducked ? 0.35 : 1));
   }
 
+  function shouldPlay() {
+    return !muted && activePilot && volume > 0 && (typeof document === "undefined" || !document.hidden);
+  }
+
   function sync() {
-    if (!activePilot || volume === 0 || (typeof document !== "undefined" && document.hidden)) {
+    if (!shouldPlay()) {
       track?.pause();
       return;
     }
@@ -245,6 +250,8 @@ const BackgroundMusic = (function () {
     if (!track) {
       track = new Audio();
       track.loop = true;
+      // 再生要求の後でミュートやタブの切り替えが入ることがある。
+      track.onplay = () => { if (!shouldPlay()) track.pause(); };
       setLevel = mediaVolumeControl(track);
     }
     if (loadedPilot !== activePilot) {
@@ -260,6 +267,14 @@ const BackgroundMusic = (function () {
   if (typeof document !== "undefined") document.addEventListener("visibilitychange", sync);
 
   return {
+    // ミュートでは選曲や再生位置、スライダーの音量を変更しない。
+    setMuted(value) {
+      muted = Boolean(value);
+      sync();
+    },
+    isMuted() {
+      return muted;
+    },
     setDucked(active) {
       if (ducked === active) return;
       ducked = active;

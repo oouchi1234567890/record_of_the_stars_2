@@ -28,7 +28,28 @@
   applyMotionPreference();
 
   AudioFX.setVolume(loadVolume());
+  // ミュート設定が未保存なら、既存の音量を保ったままBGMだけを消音する。
+  const muteKey = "hoshiNoKiroku2BgmMuted";
+  const muteControls = document.querySelectorAll(".bgm-mute input");
+  const syncMute = () => {
+    for (const box of muteControls) box.checked = BackgroundMusic.isMuted();
+  };
+  BackgroundMusic.setMuted(readSetting(muteKey) !== "false");
   BackgroundMusic.setVolume(loadBgmVolume());
+  syncMute();
+  for (const box of muteControls) {
+    box.addEventListener("change", () => {
+      const muted = box.checked;
+      BackgroundMusic.setMuted(muted);
+      syncMute();
+      writeSetting(muteKey, muted);
+      // 「はじめから」ではパイロット未操作でも、解除すると選択中の曲を試聴できる。
+      if (!muted && box.id === "pilotBgmMute") {
+        const selected = document.querySelector('#pilotChoices [aria-pressed="true"]');
+        if (selected) BackgroundMusic.play(selected.dataset.pilot);
+      }
+    });
+  }
 
   const voiceSlider = document.getElementById("titleVoice");
   function showVoiceVolume() {
@@ -177,6 +198,11 @@
       canvas.focus({ preventScroll: true });
     });
   }
+
+  // 戦闘中にマウスでミュートを切り替えた後は、スペースキーで射撃できるようにする。
+  document.getElementById("bgmMute").addEventListener("click", (event) => {
+    if (event.detail > 0) returnFocusToBattle(event);
+  });
 
   for (const slider of volumeSliders) {
     slider.addEventListener("pointerup", returnFocusToBattle);
@@ -390,9 +416,10 @@
     }
   }
 
-  // 設定、パイロット選択、戦闘画面で同じ音量を使用する。
+  // 設定、パイロット選択、戦闘、一時停止の各画面で音量を同期する。
   for (const [id, battleSlider] of [
-    ["titleBgm", bgmVolumeSlider], ["pilotBgm", bgmVolumeSlider], ["titleSfx", volumeSlider],
+    ["titleBgm", bgmVolumeSlider], ["pilotBgm", bgmVolumeSlider],
+    ["pauseBgm", bgmVolumeSlider], ["titleSfx", volumeSlider],
   ]) {
     const slider = document.getElementById(id);
     const output = slider.nextElementSibling;
@@ -431,6 +458,10 @@
 
   window.addEventListener("keydown", (event) => {
     if (game.state === GameState.TITLE || archive.open || endingOpen() || event.isComposing) return;
+    if (event.target.closest?.(".bgm-mute") && event.code === "Space") {
+      if (event.repeat) event.preventDefault();
+      return;
+    }
     if (event.target.closest?.("#trainingBar") && event.code !== "Escape") return;
     if (event.repeat && ["Escape", "KeyP", "KeyR"].includes(event.code)) return;
     // 音量スライダーの矢印キー操作を自機移動として扱わない

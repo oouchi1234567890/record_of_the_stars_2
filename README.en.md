@@ -36,7 +36,7 @@ Use the up and down arrows and Enter, or click an item. The game remembers your 
 - **Boss Rush** pits you against all six bosses in a race against the clock.
 - **Training** lets you choose a formation or opponent and try different ships and weapons.
 - **Archive** lets you reread transmissions and relay records, meet the seven pilots, look up enemy tactics and replay unlocked endings.
-- **Settings** lets you change the team name and difficulty and adjust each volume from 0% to 100%. The defaults are **20%** for music, **0%** for sound effects and **70%** for voices. Muting sound effects leaves voices on. Set the voice volume to **0%** to mute dialogue. The game remembers all three levels.
+- **Settings** lets you change the team name and difficulty and adjust each volume from 0% to 100%. Music starts muted with its volume set to **20%**. Sound effects start at **0%** and voices at **70%**. Muting sound effects leaves voices on. Set the voice volume to **0%** to mute dialogue. The game remembers all three levels.
 - **Continue** appears when you have a save or a suspended battle. After the story ends, open **Results** to replay the ending. Returning to the title from pause also lets you resume the exact moment you suspended within the same page.
 
 ## Pilots and ships
@@ -45,7 +45,7 @@ Choose Kakeru (7), Minaho (6), Sou (7), Okyou (6), Yumi (7), Ayumi (6) or Sora (
 
 Click or tap a portrait at the top of the launch screen, or use the left and right arrow keys. A gold frame and check mark show your choice. On narrow screens the Launch button also shows the selected pilot’s face and name.
 
-**New Game** opens quietly. Select a pilot to preview their theme. In the other modes, the theme starts on the launch screen. Changing ships keeps the same music. The selected pilot’s theme plays in battle. **Continue** uses the saved pilot’s theme. The **BGM** slider on the launch screen shares its setting with the battle screen and **Settings**.
+When you first open **New Game**, the box to the left of **BGM** is checked and **Muted** appears in gold. Uncheck it to hear the selected pilot’s theme. Check it again to mute the music without changing its volume. You can also change these settings in **Settings** or on the pause screen. The game remembers both. If the volume is at 0%, raise it after unmuting.
 
 ![Launch screen with Sora selected from seven portraits and AQUA-01 selected as her ship](docs/screenshots/en/pilots-panel.jpg)
 
@@ -67,6 +67,7 @@ The route travels from Earth to the Moon, Mars, Jupiter, Saturn and the Stellar 
 
 - Story battles, including bosses, run at 1.5× speed. ECHO and gravity field timers use in-game seconds. The six stages have a combined 302 scheduled drones before their bosses. Splitters and Carriers can generate extra Minis during combat.
 - Choose an upgrade after waves 1–4. Face a different boss on wave 5 of each stage. The next stage starts with full core HP and lives. Your ship, score, weapon and upgrades carry over.
+- After you beat the boss in stages 1–5, **Next stage** and **Back to title** appear directly below the transmission. Any weapon unlocks appear below the buttons.
 - Resupply on Easy brings you up to at least two lives and 40 core HP when you pick an upgrade. On Normal this happens only before a boss, with a minimum of two lives and 25 core HP. Hard has no automatic mid-stage resupply.
 - The game saves on launch, after each upgrade and on stage clear. Reloading or retrying with R while paused or after game over restarts the saved wave. Mid-wave enemy positions and shots are not stored.
 - If a different tab saves first, the older tab stops saving and displays a warning. Continue in the tab with the latest checkpoint or reload the page and choose **Continue**. Reloading loses any unsaved progress.
@@ -183,6 +184,8 @@ Press **Esc** or **P**, or use the **Pause** button. Switching tabs or windows a
 [Open the game](https://oouchi1234567890.github.io/record_of_the_stars_2/), select **New Game**, choose a pilot and ship, then select **Launch**. No installation is needed. On a phone, turn the screen sideways.
 
 Your browser stores progress separately for the online game and a local copy.
+
+The loading bar shows the percentage and the amount of data loaded for the title screen, along with the total size. Music and voices load when you play them.
 
 To run the game locally, open `index.html` directly or use the Live Server or Five Server extension in VS Code. The game supports the latest versions of Chrome, Edge and Firefox.
 

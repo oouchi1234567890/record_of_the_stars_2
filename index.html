@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <!-- Copyright (c) 2026 Shinsuke Oouchi. See LICENSE.md. -->
 <html lang="ja">
   <head>
@@ -8,22 +8,90 @@
     <meta name="copyright" content="Copyright (c) 2026 Shinsuke Oouchi" />
     <link rel="license" href="LICENSE.md" hreflang="ja" />
     <link rel="alternate" href="LICENSE.en.md" hreflang="en" />
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/title.css" />
-    <link rel="stylesheet" href="css/story.css" />
-    <link rel="stylesheet" href="css/encounter.css" />
-    <link rel="stylesheet" href="css/archive.css" />
-    <link rel="stylesheet" href="css/catalog.css" />
-    <link rel="stylesheet" href="css/hangar.css" />
-    <link rel="stylesheet" href="css/modes.css" />
-    <link rel="stylesheet" href="css/ending.css" />
-    <link rel="stylesheet" href="css/touch.css" />
+    <!-- ゲームのCSSが届く前に読み込み状況を表示する。 -->
+    <style>
+      #startupScreen {
+        position: fixed;
+        inset: 0;
+        box-sizing: border-box;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        max-height: none;
+        margin: 0;
+        border: 0;
+        padding: 12px 24px;
+        background:
+          radial-gradient(1px 1px at 7px 30px, #bbdaffab 65%, transparent) 0 0 / 121px 149px,
+          radial-gradient(1px 1px at 55px 12px, #9cccff70 65%, transparent) 0 0 / 89px 73px,
+          radial-gradient(ellipse at 50% 36%, #183a5c, #081a33 52%, #040d1c);
+        color: #d7edff;
+        text-align: center;
+        font: 500 clamp(14px, 3.7vmin, 17px)/1.5 system-ui, sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      #startupScreen:focus { outline: none; }
+      #startupScreen[open] { display: grid; place-items: center; }
+      #startupScreen::backdrop { background: #040d1c; }
+      #startupScreen > div { width: min(100%, 390px); }
+      #startupScreen svg { width: clamp(44px, 17vmin, 88px); color: #ffdfa0; }
+      #startupTitle { color: #fff7de; font: 500 1.5em/1.5 var(--game-font, system-ui); letter-spacing: .055em; margin: 4px 0 1em; }
+      .startup-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+      #startupBar {
+        appearance: none;
+        display: block;
+        width: 100%;
+        height: 9px;
+        margin: 9px 0;
+        border: none;
+        border-radius: 6px;
+        overflow: hidden;
+        background: #294565;
+        accent-color: #ffdfa0;
+      }
+      #startupBar::-webkit-progress-bar { background: #294565; }
+      #startupBar::-webkit-progress-value { background: #ffdfa0; border-radius: 6px; }
+      #startupBar::-moz-progress-bar { background: #ffdfa0; border-radius: 6px; }
+      #startupPercent { color: #ffdfa0; }
+      #startupBytes { color: #bed8f3; font-size: .92em; }
+      #startupRetry { margin-top: 12px; padding: 8px 22px; border: 0; border-radius: 6px; background: #ffdfa0; color: #14223a; }
+    </style>
   </head>
   <body>
+    <dialog id="startupScreen" aria-labelledby="startupTitle" aria-describedby="startupMessage">
+      <div>
+        <svg viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <circle cx="36" cy="36" r="22"/>
+          <ellipse cx="36" cy="36" rx="37" ry="10" transform="rotate(-35 36 36)"/>
+          <path stroke="none" fill="currentColor" d="M36 21Q37 35 50 36Q37 37 36 51Q35 37 22 36Q35 35 36 21"/>
+          <circle cx="55" cy="21" r="3.2" fill="currentColor"/>
+        </svg>
+        <div id="startupTitle">星のきろく2</div>
+        <div class="startup-row">
+          <span id="startupMessage" role="status">読み込み中…</span>
+          <span id="startupPercent"></span>
+        </div>
+        <progress id="startupBar" aria-labelledby="startupMessage" aria-describedby="startupBytes"></progress>
+        <div id="startupBytes"></div>
+        <button type="button" id="startupRetry" hidden></button>
+      </div>
+    </dialog>
+    <script id="startupSizes" type="application/json">{"index.html":43330,"js/startup.js":5785,"css/style.css":11493,"assets/fonts/hoshi-maru-medium.woff2":285340,"css/title.css":18345,"css/story.css":6976,"css/encounter.css":2536,"css/archive.css":17302,"css/catalog.css":3448,"css/hangar.css":14563,"css/modes.css":5432,"css/ending.css":5440,"css/touch.css":13797,"js/i18n.js":79948,"js/config.js":6084,"js/collision.js":2411,"js/audio.js":12401,"js/projectile.js":6501,"js/loadout.js":1520,"js/ship-art.js":7482,"js/ordnance.js":6350,"js/player.js":8330,"js/enemy.js":10825,"js/special-enemy.js":9354,"js/boss-art.js":11254,"js/boss-effects.js":5756,"js/boss.js":12040,"js/stage.js":10247,"js/save.js":3914,"js/chronicle.js":47341,"js/memory.js":2954,"js/battle-art.js":7098,"js/battle-view.js":14265,"js/echo.js":3312,"js/training.js":2026,"js/boss-rush.js":2107,"js/endings.js":9372,"js/game.js":25581,"js/story-ui.js":4552,"js/catalog.js":10835,"js/ending-art.js":24707,"js/ending-ui.js":6545,"js/mode-ui.js":5057,"js/voice.js":2148,"js/archive.js":18923,"js/hangar.js":7227,"js/title.js":9554,"js/encounter-ui.js":2837,"js/touch.js":6577,"js/main.js":23775,"assets/images/earth-orbit-2188.png":1982532,"assets/images/title-cast.png":2878241}</script>
+    <script src="js/startup.js?v=c83486fc3eb3"></script>
+    <link rel="stylesheet" href="css/style.css?v=ca815455c0ae" />
+    <link rel="stylesheet" href="css/title.css?v=417ef6c89acf" />
+    <link rel="stylesheet" href="css/story.css?v=a8a0e46002b7" />
+    <link rel="stylesheet" href="css/encounter.css?v=8c604d455c79" />
+    <link rel="stylesheet" href="css/archive.css?v=74078609075f" />
+    <link rel="stylesheet" href="css/catalog.css?v=34636af6b8ff" />
+    <link rel="stylesheet" href="css/hangar.css?v=3552444a9ff9" />
+    <link rel="stylesheet" href="css/modes.css?v=a07953a2dcbf" />
+    <link rel="stylesheet" href="css/ending.css?v=22e56975dd5c" />
+    <link rel="stylesheet" href="css/touch.css?v=1b0836ac7d6f" />
     <div class="app">
       <section id="titleScreen" class="screen active" aria-labelledby="gameTitle">
         <div class="orbital-sky" aria-hidden="true">
-          <img src="assets/images/earth-orbit-2188.png" fetchpriority="high" alt="" />
+          <img data-src="assets/images/earth-orbit-2188.png" fetchpriority="high" alt="" />
           <span class="element-glow"></span>
           <span class="glints"></span>
         </div>
@@ -60,7 +128,7 @@
           </div>
         </header>
 
-        <img class="title-cast" src="assets/images/title-cast.png" width="1881" height="836"
+        <img class="title-cast" data-src="assets/images/title-cast.png" width="1881" height="836"
              fetchpriority="high" draggable="false" data-i18n-alt="title.cast"
              alt="ミナホ、ソウ、ユミ、カケル、ソラ、おキョウ、アユミが星を見上げる。ミナホの腕にはゴクウさん、カケルの腕にはリン、アユミの腕にはレイ。" />
 
@@ -126,11 +194,18 @@
                   <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 14V5l10-2v10M7 8l10-2"/><ellipse cx="4.5" cy="14.5" rx="2.5" ry="2"/><ellipse cx="14.5" cy="13" rx="2.5" ry="2"/></svg>
                   <span id="pilotTheme" aria-live="polite"></span>
                 </span>
-                <label class="title-audio">
-                  <span data-i18n="hud.bgm">BGM</span>
-                  <input id="pilotBgm" type="range" min="0" max="100" value="20"/>
+                <div class="title-audio bgm-row">
+                  <label class="bgm-mute">
+                    <input id="pilotBgmMute" type="checkbox" checked autocomplete="off" data-i18n-aria="aria.muteMusic" aria-label="BGMをミュート"/>
+                    <span data-i18n="hud.bgm">BGM</span>
+                    <span class="mute-state" aria-hidden="true">
+                      <span data-i18n="bgm.mute">ミュート</span>
+                      <span data-i18n="bgm.muted">ミュート中</span>
+                    </span>
+                  </label>
+                  <input id="pilotBgm" type="range" min="0" max="100" value="20" data-i18n-aria="aria.musicVolume" aria-label="BGM音量"/>
                   <output for="pilotBgm">20%</output>
-                </label>
+                </div>
               </div>
             </section>
 
@@ -188,11 +263,18 @@
               </label>
             </div>
             <div data-panel="settings">
-              <label class="title-audio">
-                <span data-i18n="hud.bgm">BGM</span>
-                <input id="titleBgm" type="range" min="0" max="100" value="20"/>
+              <div class="title-audio bgm-row">
+                <label class="bgm-mute">
+                  <input id="titleBgmMute" type="checkbox" checked autocomplete="off" data-i18n-aria="aria.muteMusic" aria-label="BGMをミュート"/>
+                  <span data-i18n="hud.bgm">BGM</span>
+                  <span class="mute-state" aria-hidden="true">
+                    <span data-i18n="bgm.mute">ミュート</span>
+                    <span data-i18n="bgm.muted">ミュート中</span>
+                  </span>
+                </label>
+                <input id="titleBgm" type="range" min="0" max="100" value="20" data-i18n-aria="aria.musicVolume" aria-label="BGM音量"/>
                 <output for="titleBgm">20%</output>
-              </label>
+              </div>
               <label class="title-audio">
                 <span data-i18n="hud.volume">効果音</span>
                 <input id="titleSfx" type="range" min="0" max="100" value="0"/>
@@ -297,8 +379,15 @@
             ><span data-i18n="hud.lives">残機</span>
             <strong id="livesDisplay">3</strong></span
           >
-          <label class="volume-control bgm-control" for="bgmVolumeSlider">
-            <span data-i18n="hud.bgm">BGM</span>
+          <div class="volume-control bgm-control">
+            <label class="bgm-mute">
+              <input id="bgmMute" type="checkbox" checked autocomplete="off" data-i18n-aria="aria.muteMusic" aria-label="BGMをミュート"/>
+              <span data-i18n="hud.bgm">BGM</span>
+              <span class="mute-state" aria-hidden="true">
+                <span data-i18n="bgm.mute">ミュート</span>
+                <span data-i18n="bgm.muted">ミュート中</span>
+              </span>
+            </label>
             <input
               id="bgmVolumeSlider"
               type="range"
@@ -310,7 +399,7 @@
               aria-label="戦闘中のBGM音量 / Battle music volume"
             />
             <output id="bgmVolumeValue" for="bgmVolumeSlider">20%</output>
-          </label>
+          </div>
           <label class="volume-control" for="battleVolumeSlider">
             <span data-i18n="hud.volume">効果音</span>
             <input
@@ -355,6 +444,18 @@
               <h2 data-i18n="pause.heading">PAUSE（一時停止中）</h2>
               <p id="pauseStory" hidden></p>
               <button id="retrySave" class="btn retry-save" hidden data-i18n="save.retry"></button>
+              <div class="title-audio bgm-row">
+                <label class="bgm-mute">
+                  <input id="pauseBgmMute" type="checkbox" checked autocomplete="off" data-i18n-aria="aria.muteMusic" aria-label="BGMをミュート"/>
+                  <span data-i18n="hud.bgm">BGM</span>
+                  <span class="mute-state" aria-hidden="true">
+                    <span data-i18n="bgm.mute">ミュート</span>
+                    <span data-i18n="bgm.muted">ミュート中</span>
+                  </span>
+                </label>
+                <input id="pauseBgm" type="range" min="0" max="100" value="20" data-i18n-aria="aria.musicVolume" aria-label="BGM音量"/>
+                <output for="pauseBgm">20%</output>
+              </div>
               <div class="pause-actions">
                 <button id="pauseArchive" class="btn" data-i18n="menu.archive">星の記録</button>
                 <button id="resumeButton" class="btn btn-primary" data-i18n="action.resume">再開</button>
@@ -392,6 +493,10 @@
                 <h2 id="clearedName"></h2>
                 <p class="report-score"></p>
                 <div class="transmission" hidden></div>
+                <div class="report-actions">
+                  <button id="nextStageButton" class="btn btn-primary" data-i18n="stage.next"></button>
+                  <button class="btn report-home" data-i18n="action.toTitle"></button>
+                </div>
                 <div class="recovered" hidden></div>
                 <ol class="route"></ol>
                 <p id="nextLocation"></p>
@@ -399,10 +504,6 @@
                 <p data-i18n="stage.repair"></p>
                 <p class="save-status" role="status"></p>
                 <button class="btn retry-save" hidden data-i18n="save.retry"></button>
-                <div class="report-actions">
-                  <button id="nextStageButton" class="btn btn-primary" data-i18n="stage.next"></button>
-                  <button class="btn report-home" data-i18n="action.toTitle"></button>
-                </div>
               </div>
             </div>
 
@@ -712,42 +813,42 @@
       </footer>
     </dialog>
 
-    <script src="js/i18n.js"></script>
-    <script src="js/config.js"></script>
-    <script src="js/collision.js"></script>
-    <script src="js/audio.js"></script>
-    <script src="js/projectile.js"></script>
-    <script src="js/loadout.js"></script>
-    <script src="js/ship-art.js"></script>
-    <script src="js/ordnance.js"></script>
-    <script src="js/player.js"></script>
-    <script src="js/enemy.js"></script>
-    <script src="js/special-enemy.js"></script>
-    <script src="js/boss-art.js"></script>
-    <script src="js/boss-effects.js"></script>
-    <script src="js/boss.js"></script>
-    <script src="js/stage.js"></script>
-    <script src="js/save.js"></script>
-    <script src="js/chronicle.js"></script>
-    <script src="js/memory.js"></script>
-    <script src="js/battle-art.js"></script>
-    <script src="js/battle-view.js"></script>
-    <script src="js/echo.js"></script>
-    <script src="js/training.js"></script>
-    <script src="js/boss-rush.js"></script>
-    <script src="js/endings.js"></script>
-    <script src="js/game.js"></script>
-    <script src="js/story-ui.js"></script>
-    <script src="js/catalog.js"></script>
-    <script src="js/ending-art.js"></script>
-    <script src="js/ending-ui.js"></script>
-    <script src="js/mode-ui.js"></script>
-    <script src="js/voice.js"></script>
-    <script src="js/archive.js"></script>
-    <script src="js/hangar.js"></script>
-    <script src="js/title.js"></script>
-    <script src="js/encounter-ui.js"></script>
-    <script src="js/touch.js"></script>
-    <script src="js/main.js"></script>
+    <script src="js/i18n.js?v=6a19b0bd8c5c"></script>
+    <script src="js/config.js?v=cf320563f28d"></script>
+    <script src="js/collision.js?v=9fb922d116db"></script>
+    <script src="js/audio.js?v=6df01c18ebfa"></script>
+    <script src="js/projectile.js?v=76a4015fbf11"></script>
+    <script src="js/loadout.js?v=f8a4a5e80fa4"></script>
+    <script src="js/ship-art.js?v=d542f272a64a"></script>
+    <script src="js/ordnance.js?v=632cf592c373"></script>
+    <script src="js/player.js?v=e01c77b95331"></script>
+    <script src="js/enemy.js?v=2b043977a44f"></script>
+    <script src="js/special-enemy.js?v=4fff291f0bcb"></script>
+    <script src="js/boss-art.js?v=4e1143755dfd"></script>
+    <script src="js/boss-effects.js?v=c39fd1b146bb"></script>
+    <script src="js/boss.js?v=da827654bc2f"></script>
+    <script src="js/stage.js?v=7ce5c2b6bc22"></script>
+    <script src="js/save.js?v=38ebfec0cf48"></script>
+    <script src="js/chronicle.js?v=340cc1800da9"></script>
+    <script src="js/memory.js?v=80a082ffc718"></script>
+    <script src="js/battle-art.js?v=b0e827a728e1"></script>
+    <script src="js/battle-view.js?v=5f5e0f91b548"></script>
+    <script src="js/echo.js?v=c4dd0ba91b12"></script>
+    <script src="js/training.js?v=1246d2c945e4"></script>
+    <script src="js/boss-rush.js?v=f2036a3623be"></script>
+    <script src="js/endings.js?v=7ebf6e979960"></script>
+    <script src="js/game.js?v=6d02413cef7b"></script>
+    <script src="js/story-ui.js?v=c5211d75a8da"></script>
+    <script src="js/catalog.js?v=962b1b388286"></script>
+    <script src="js/ending-art.js?v=a98c0f148a0d"></script>
+    <script src="js/ending-ui.js?v=b2e267985021"></script>
+    <script src="js/mode-ui.js?v=ab07d5b3790e"></script>
+    <script src="js/voice.js?v=4ecfef1f637c"></script>
+    <script src="js/archive.js?v=65e0d08b31db"></script>
+    <script src="js/hangar.js?v=f0a595c5020a"></script>
+    <script src="js/title.js?v=a4138c0a5d12"></script>
+    <script src="js/encounter-ui.js?v=e42e3391e298"></script>
+    <script src="js/touch.js?v=80e9c2eb2b69"></script>
+    <script src="js/main.js?v=f72da3964939"></script>
   </body>
 </html>

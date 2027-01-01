@@ -1,5 +1,13 @@
 # Update Log
 
+## Hoshi no Kiroku 2 · Loading screen, music and stage results
+
+- The loading bar shows the percentage and data size for the title screen in all four languages. Local files count as they finish loading. On the web, the two large title images also report partial downloads.
+- Background music starts muted. A gold label and a checked box show the current state. Unchecking the box in New Game plays the selected theme. The browser remembers the mute setting and volume separately.
+- After the bosses in stages 1–5, the next stage and title buttons appear between the transmission and weapon unlocks.
+
+When updating startup files, run `node tools/startup-sizes.cjs` and include the resulting `index.html` in the same release. Use `node tools/startup-sizes.cjs --check` to verify it.
+
 ## Hoshi no Kiroku 2 · French and Spanish
 
 - The title screen now switches text and voices together in Japanese, English, French and Spanish. Choose **Français → Nouvelle partie** or **Español → Nueva partida** and press **▶** in the prologue to listen.

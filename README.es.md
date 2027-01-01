@@ -36,7 +36,7 @@ Usa las flechas arriba y abajo para elegir una opción y pulsa Enter para confir
 - **Reto de jefes** te enfrenta a los seis jefes seguidos en una carrera contra el reloj.
 - **Entrenamiento** te permite elegir una formación enemiga o un rival y probar distintas naves y armas.
 - **Archivo** reúne las transmisiones y los registros de los repetidores, las fichas de los siete pilotos y las tácticas para enfrentarte a cada enemigo. También puedes volver a ver los finales que hayas desbloqueado.
-- En **Ajustes** puedes cambiar el nombre del equipo y la dificultad, además de regular cada volumen del 0 al 100 %. Los valores iniciales son **20 %** para **Música**, **0 %** para **Efectos** y **70 %** para **Voz**. Aunque silencies los efectos, seguirás oyendo las voces. Para silenciar los diálogos, baja **Voz** al **0 %**. El juego recuerda los tres niveles.
+- En **Ajustes** puedes cambiar el nombre del equipo y la dificultad, además de regular cada volumen del 0 al 100 %. Al principio, la música está silenciada y su volumen está al **20 %**. Los efectos están al **0 %** y las voces al **70 %**. Aunque silencies los efectos, seguirás oyendo las voces. Para silenciar los diálogos, baja **Voz** al **0 %**. El juego recuerda los tres niveles.
 - **Continuar** aparece si tienes una partida guardada o un combate en pausa. Tras completar la historia, abre **Resultados** para volver a ver el final. Si regresas al inicio desde la pausa y mantienes abierta la misma página, podrás retomar el combate justo donde lo dejaste.
 
 ## Pilotos y naves
@@ -45,7 +45,7 @@ En todos los modos puedes elegir a Kakeru (7 años), Minaho (6), Sou (7), Okyou 
 
 Toca uno de los siete retratos de la parte superior de la pantalla de preparación o haz clic sobre él. También puedes usar las flechas izquierda y derecha. Un marco dorado y una marca de verificación indican tu selección. En pantallas estrechas, el botón **Despegar** también muestra la cara y el nombre del piloto.
 
-La pantalla de preparación de **Nueva partida** se abre en silencio. Selecciona un piloto para escuchar su tema musical. En los demás modos, la música empieza al abrir la pantalla de preparación. Si cambias de nave, la música sigue sonando. Durante el combate se oye el tema del piloto que elegiste. Al pulsar **Continuar**, se oye el del piloto de la partida guardada. El control de **Música** de la pantalla de preparación comparte el volumen con la pantalla de combate y con **Ajustes**.
+Al abrir **Nueva partida** por primera vez, verás marcada la casilla a la izquierda de **Música** y la palabra **Silenciada** en dorado. Desmarca la casilla para escuchar el tema del piloto elegido. Vuelve a marcarla para silenciar solo la música sin cambiar el volumen. También puedes cambiar ambas opciones en **Ajustes** o en la pantalla de pausa. El juego recuerda tu elección. Si el volumen está al 0 %, súbelo después de desmarcar la casilla.
 
 ![Pantalla de preparación con Sora seleccionada entre los siete retratos y AQUA-01 como nave](docs/screenshots/es/pilots-panel.jpg)
 
@@ -67,6 +67,7 @@ La ruta tiene seis etapas de cinco oleadas cada una. Empiezas en la Tierra (*Nue
 
 - En el modo historia, los combates avanzan a una velocidad de 1,5×, incluidos los enfrentamientos con los jefes. Los tiempos de ECHO y del campo gravitatorio se miden en segundos del juego. Las seis etapas suman 302 drones programados antes de los combates contra los jefes. Según cómo luches, los divisores y los portadores pueden soltar más drones Mini.
 - Elige una mejora al terminar cada una de las cuatro primeras oleadas. En la quinta te espera un jefe distinto en cada etapa. Al pasar a la siguiente etapa recuperas todas las vidas y todos los PV del núcleo. Conservas la nave, los puntos, el arma y las mejoras.
+- Al derrotar al jefe de las etapas 1 a 5, verás **Siguiente etapa** y **Volver al inicio** justo debajo de la transmisión. Las armas desbloqueadas aparecen debajo de los botones.
 - En **FÁCIL**, si te faltan vidas o PV del núcleo, al elegir una mejora tras cada oleada normal recuperarás lo necesario para tener al menos dos vidas y 40 PV de núcleo. En **NORMAL** solo recibes este apoyo antes de cada jefe, hasta alcanzar un mínimo de dos vidas y 25 PV de núcleo. En **DIFÍCIL** no hay reabastecimiento automático durante la etapa.
 - El juego guarda la partida al despegar, tras elegir cada mejora y al completar cada etapa. Si recargas la página o pulsas **R** en pausa o después de perder, vuelves al inicio de la oleada guardada. Las posiciones de los enemigos y los disparos a mitad de la oleada no se guardan.
 - Si otra pestaña guarda antes la partida, la pestaña con datos antiguos deja de guardar y muestra un aviso. Sigue jugando en la pestaña con el progreso más reciente o recarga la página y elige **Continuar**. Al recargar, perderás los avances que no se hayan guardado.
@@ -183,6 +184,8 @@ La opción central **REANUDAR** aparece seleccionada al abrir el menú. Pulsa En
 [Abre el juego](https://oouchi1234567890.github.io/record_of_the_stars_2/), selecciona **Nueva partida**, elige piloto y nave y pulsa **Despegar**. No hace falta instalar nada. Si juegas en un teléfono, ponlo en horizontal.
 
 El navegador guarda por separado el progreso de la versión en línea y el de la copia local.
+
+Al iniciar el juego, la barra indica el porcentaje de carga, la cantidad de datos ya cargados y el total necesario para la pantalla de inicio. La música y las voces se cargan al reproducirse.
 
 Para jugar en tu computadora con una copia local, abre `index.html` directamente o usa la extensión Live Server o Five Server de VS Code. El juego es compatible con las versiones más recientes de Google Chrome, Microsoft Edge y Firefox.
 

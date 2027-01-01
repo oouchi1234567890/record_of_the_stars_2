@@ -36,7 +36,7 @@ Utilise les flèches haut et bas pour choisir, puis appuie sur Entrée pour vali
 - **Boss Rush** te met au défi de vaincre les six boss à la suite le plus vite possible.
 - **Entraînement** te permet de choisir une formation ou un adversaire et d’essayer différents vaisseaux et armes.
 - **Archives** rassemble les transmissions et les relevés des relais, les portraits des sept pilotes et des conseils pour vaincre les ennemis. Tu peux aussi y revoir les fins débloquées.
-- **Réglages** permet de changer le nom de l’équipe et la difficulté et de régler chaque volume de 0 à 100 %. Au premier lancement, **Musique** est à **20 %**, **Bruitages** à **0 %** et **Voix** à **70 %**. Tu peux couper les bruitages et continuer à entendre les dialogues. Pour les couper aussi, mets **Voix** à **0 %**. Le jeu mémorise les trois volumes.
+- **Réglages** permet de changer le nom de l’équipe et la difficulté et de régler chaque volume de 0 à 100 %. Au premier lancement, la musique est coupée et son volume est réglé à **20 %**. Les bruitages sont à **0 %** et les voix à **70 %**. Tu peux couper les bruitages et continuer à entendre les dialogues. Pour les couper aussi, mets **Voix** à **0 %**. Le jeu mémorise les trois volumes.
 - **Continuer** apparaît si tu as une sauvegarde ou un combat en pause. Une fois l’histoire terminée, ouvre **Résultats** pour revoir la fin. Si tu reviens au titre depuis le menu de pause et gardes la page ouverte, tu peux reprendre le combat à l’instant précis où tu l’as interrompu.
 
 ## Pilotes et vaisseaux
@@ -45,7 +45,7 @@ Dans tous les modes, tu peux choisir Kakeru (7 ans), Minaho (6 ans), Sou (7 ans)
 
 Clique ou appuie sur l’un des sept portraits en haut de l’écran de préparation. Tu peux aussi utiliser les flèches gauche et droite. Un cadre doré et une coche indiquent ton choix. Sur les petits écrans, le bouton **Décoller** affiche aussi le portrait et le nom du pilote.
 
-Avec **Nouvelle partie**, l’écran de préparation s’ouvre en silence. Choisis un pilote pour écouter son thème musical. Dans les autres modes, la musique démarre dès l’ouverture de cet écran. Tu peux changer de vaisseau sans changer de morceau. En combat, tu entends le thème du pilote choisi. Avec **Continuer**, tu retrouves celui du pilote de ta sauvegarde. Le curseur **Musique** de l’écran de préparation commande le même volume qu’en combat et dans les **Réglages**.
+Quand tu ouvres **Nouvelle partie** pour la première fois, la case à gauche de **Musique** est cochée et la mention **Coupée** apparaît en doré. Décoche la case pour écouter le thème du pilote choisi. Recoche-la pour couper uniquement la musique sans changer son volume. Tu peux aussi modifier ces deux réglages dans **Réglages** ou sur l’écran de pause. Le jeu les mémorise. Si le volume est à 0 %, augmente-le après avoir décoché la case.
 
 ![Écran de préparation avec Sora sélectionnée parmi les sept portraits et son vaisseau AQUA-01](docs/screenshots/fr/pilots-panel.jpg)
 
@@ -67,6 +67,7 @@ Chaque niveau compte cinq vagues. Tu pars de la Terre (« Notre premier vol »),
 
 - Dans l’histoire, les combats se déroulent à vitesse ×1,5, boss compris. Les durées d’ECHO et du champ de gravité sont exprimées en secondes de jeu. Au total, les six niveaux prévoient 302 drones avant les combats de boss. Les Diviseurs et les Porte-drones peuvent libérer des Minis supplémentaires selon le déroulement du combat.
 - Après chacune des vagues 1 à 4, choisis une amélioration. À la vague 5, tu affrontes le boss du niveau. Au niveau suivant, tu récupères toutes tes vies et le cœur retrouve tous ses PV. Tu gardes ton vaisseau, ton score, ton arme et tes améliorations.
+- Après ta victoire contre le boss des niveaux 1 à 5, **Niveau suivant** et **Retour au titre** apparaissent juste sous la transmission. Les armes débloquées sont indiquées sous les boutons.
 - En difficulté **FACILE**, chaque choix d’amélioration te garantit au moins deux vies et 40 PV pour le cœur. En **NORMAL**, ce ravitaillement n’a lieu que juste avant le boss, avec un minimum de deux vies et de 25 PV pour le cœur. En **DIFFICILE**, il n’y a pas de ravitaillement automatique en cours de niveau.
 - Le jeu sauvegarde ta progression au premier décollage, après chaque amélioration et à la fin de chaque niveau. Si tu recharges la page ou appuies sur **R** pendant une pause ou après une défaite, tu repars du début de la vague sauvegardée. Les positions des ennemis et des projectiles en cours de vague ne sont pas enregistrées.
 - Si un autre onglet sauvegarde en premier, l’onglet le plus ancien suspend les sauvegardes et affiche un avertissement. Continue dans l’onglet qui contient la sauvegarde la plus récente ou recharge la page et choisis **Continuer**. Attention, tu perdras toute progression non sauvegardée en rechargeant la page.
@@ -183,6 +184,8 @@ Le bouton central **REPRENDRE** est sélectionné par défaut. Appuie sur Entré
 [Ouvre le jeu](https://oouchi1234567890.github.io/record_of_the_stars_2/), sélectionne **Nouvelle partie**, choisis ton pilote et ton vaisseau, puis appuie sur **Décoller**. Tu n’as rien à installer. Sur téléphone, tourne l’écran à l’horizontale.
 
 Le navigateur conserve des sauvegardes distinctes pour la version en ligne et la copie locale du jeu.
+
+Au démarrage, la barre indique le pourcentage de chargement, le volume de données déjà chargé et le volume total nécessaire à l’écran titre. La musique et les voix se chargent au moment de l’écoute.
 
 Pour jouer en local, ouvre directement `index.html` ou lance le jeu avec l’extension Live Server ou Five Server de VS Code. Le jeu prend en charge les versions récentes de Google Chrome, Microsoft Edge et Firefox.
 

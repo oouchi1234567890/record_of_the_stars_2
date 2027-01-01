@@ -200,6 +200,8 @@ test("pilot themes loop, follow the pilot and keep their position at launch", ()
   music.play("kakeru");
   assert(!tracks.length, "do not download music while muted");
   music.setVolume(0.2);
+  assert(music.isMuted() && !tracks.length, "default BGM must stay muted even at 20%");
+  music.setMuted(false);
   const [track] = tracks;
   assertClose(track.volume, 0.04);
   music.setDucked(true);
@@ -228,6 +230,52 @@ test("pilot themes loop, follow the pilot and keep their position at launch", ()
   music.stop();
   music.setVolume(0.5);
   assert(track.paused && track.currentTime === 0 && tracks.length === 1, "silent title");
+});
+
+test("BGM mute preserves the slider and preview and never overrides a pause", () => {
+  const tracks = [];
+  class MockAudio {
+    constructor() { this.paused = true; tracks.push(this); }
+    play() { this.paused = false; return Promise.resolve(); }
+    pause() { this.paused = true; }
+  }
+  const document = { hidden: false, addEventListener(type, fn) { this[type] = fn; } };
+  const source = fs.readFileSync(path.join(jsDir, "audio.js"), "utf8");
+  const music = vm.runInNewContext(source + "\nBackgroundMusic", {
+    Audio: MockAudio, PILOT_IDS: G.PILOT_IDS, document, clamp: (v, lo, hi) => Math.min(hi, Math.max(lo, v)),
+  });
+  music.setVolume(0.37);
+  music.play("kakeru");
+  music.play("sou");
+  assert(!tracks.length && music.isMuted());
+  music.setMuted(false);
+  const [track] = tracks;
+  assert(!track.paused && track.src.endsWith("/sou.mp3"));
+  track.currentTime = 8;
+  music.setMuted(true);
+  assert(track.paused && music.getVolume() === 0.37);
+  track.paused = false;
+  track.onplay();
+  assert(track.paused, "ignore a delayed play event while muted");
+  music.setVolume(0.5);
+  music.setDucked(true);
+  assert(track.paused, "moving a muted slider must not play music");
+  music.setMuted(false);
+  assert(!track.paused && track.currentTime === 8 && tracks.length === 1);
+  assertClose(track.volume, 0.25 * 0.35);
+  document.hidden = true;
+  document.visibilitychange();
+  music.setMuted(true);
+  music.play("minaho");
+  music.setMuted(false);
+  assert(track.paused);
+  document.hidden = false;
+  document.visibilitychange();
+  assert(!track.paused && track.src.endsWith("/minaho.mp3"));
+  music.setMuted(true);
+  music.pause();
+  music.setMuted(false);
+  assert(track.paused, "unmuting after Escape must not resume music");
 });
 
 function newGame() {

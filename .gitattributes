@@ -1,0 +1,5 @@
+# Keep the byte totals for the loading bar identical on Windows and GitHub Pages.
+index.html text eol=lf
+css/*.css text eol=lf
+js/*.js text eol=lf
+tools/startup-sizes.cjs text eol=lf
