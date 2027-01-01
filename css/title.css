@@ -137,7 +137,7 @@
   height: 1px;
   background: #fff9;
 }
-.languages { gap: .85em; }
+.languages { gap: .85em; white-space: nowrap; }
 .utilities {
   position: relative;
   isolation: isolate;
@@ -184,7 +184,7 @@
   text-shadow: 0 0 22px #96c3ff52, 0 1px 6px #091425;
 }
 .name { letter-spacing: .055em; }
-:lang(en) > .name {
+:not(:lang(ja)) > .name {
   font: normal .77em/1.55 var(--game-font);
   letter-spacing: -.04em;
   margin-right: .28em;
@@ -221,6 +221,7 @@
 }
 .subtitle span { margin-right: -.32em; }
 .subtitle:lang(en) { letter-spacing: .19em; }
+.subtitle:is(:lang(fr), :lang(es)) { letter-spacing: .08em; }
 .subtitle i { height: 1px; background: linear-gradient(90deg, transparent, #f8d698); flex: 1; }
 .subtitle i::after {
   content: "";
@@ -254,7 +255,7 @@
   text-shadow: 0 1px 5px #000;
   transition: color .18s;
 }
-#titleScreen .title-menu button:lang(en) {
+#titleScreen .title-menu button:not(:lang(ja)) {
   letter-spacing: .09em;
 }
 #titleScreen .title-menu button::before {
@@ -385,6 +386,7 @@
   align-items: center;
 }
 .title-audio input { accent-color: var(--gold); width: 100%; min-width: 0; }
+.title-audio:is(:lang(fr), :lang(es)) { grid-template-columns: 5.5em 1fr 3em; }
 .title-audio output { text-align: right; font-variant-numeric: tabular-nums; }
 #titleDialog .note { font-size: 13px; color: #c3d7f1; }
 #titleScreen .panel-action {
@@ -459,8 +461,10 @@
   .key-guide > span { display: none; }
   .wordmark { margin-inline: auto; }
 }
-@media (max-width: 640px) {
+@media (max-width: 740px) {
   .location i, .location span:last-child, .languages svg { display: none; }
+}
+@media (max-width: 640px) {
   .location, .languages { gap: .65em; }
   #titleScreen .location svg { width: 2.4em; height: 2.4em; }
   #titleScreen #fullscreenButton { margin-left: .9em; padding-left: .9em; }
@@ -471,6 +475,17 @@
   #titleDialog p { font-size: 14px; line-height: 1.75; }
   .key-list { font-size: 13px; gap: 10px 14px; }
   .pilot-options { grid-template-columns: 1fr; }
+}
+@media (max-width: 500px) {
+  .location { display: none; }
+  .utilities { width: 100%; }
+  .languages { flex: 1; justify-content: space-between; gap: .25em; }
+  #titleScreen .languages button { letter-spacing: 0; }
+  #titleScreen .title-menu button:is(:lang(fr), :lang(es)) { padding-left: 12%; }
+}
+@media (max-width: 360px) {
+  .key-list:not(:lang(ja)) { grid-template-columns: 1fr; gap: 4px; }
+  .key-list:not(:lang(ja)) dt { margin-top: 6px; }
 }
 @media (min-aspect-ratio: 6/5) and (max-height: 620px) {
   #titleScreen { --row: clamp(30px, 8vh, 48px); --logo: min(6vw, 10vh); padding-block: 2vh; }
@@ -485,6 +500,14 @@
   .title-top, .title-bottom { font-size: 11px; }
   .key-guide > span { display: none; }
   #titleScreen .location svg { height: 2.5em; width: 2.5em; }
+}
+@media (min-aspect-ratio: 6/5) and (max-width: 840px) {
+  #titleScreen .title-menu button:is(:lang(fr), :lang(es)) {
+    font-size: clamp(13px, min(2.35vw, 3.9vh), 19px);
+    letter-spacing: .05em;
+    gap: 1em;
+    padding-left: 1em;
+  }
 }
 @media (max-aspect-ratio: 6/5) and (max-height: 700px) {
   #titleScreen .title-menu { gap: 1px; margin-top: 1.5svh; }

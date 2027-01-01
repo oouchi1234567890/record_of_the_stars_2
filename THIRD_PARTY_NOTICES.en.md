@@ -15,11 +15,13 @@ Copyright 2020 The Kiwi Maru Project Authors (https://github.com/Kiwi-KawagotoKa
 - The [SIL Open Font License 1.1](assets/fonts/OFL.txt) permits commercial game and web use. When redistributing the font file, retain its copyright notice, the full license and the same licensing terms. The font may not be sold on its own.
 - Showing the font in a YouTube stream or monetized gameplay video requires no additional font permission or attribution. See sections 1.1, 1.1.2 and 1.4 of the [official SIL FAQ](https://openfontlicense.org/ofl-faq/). The game and other assets have their own terms.
 
-## Japanese and English voices
+## Voices in four languages
 
-ElevenLabs’ **Eleven v4** text-to-speech model generated the Japanese and English dialogue and narration for the prologue, transmissions, relay records, both endings, homecoming and diary quotes. Each character uses the same voice in both languages, as listed below.
+ElevenLabs’ **Eleven v4** text-to-speech model generated the dialogue and narration for the prologue, transmissions, relay records, both endings, homecoming and diary quotes. The same 11 voices listed below perform the same roles in all four languages.
 
-Each language has 109 MP3s, edited from 122 Japanese and 123 English source clips, including individual voices for the group replies. The Japanese files are in `assets/voice/ja/` and the English files are in `assets/voice/en/`. Both endings reuse the audio from transmission No. 018.
+Each language has 109 MP3s. Japanese files are in `assets/voice/ja/`, English in `assets/voice/en/`, French in `assets/voice/fr/` and Spanish in `assets/voice/es/`. The Japanese, French and Spanish editions each use 122 source clips. The English edition uses 123.
+
+In all four languages, both endings open with the audio from transmission No. 018. The last frame of the normal ending is silent. Only the quoted dialogue is voiced in the final frame of the true ending and in the picture diary.
 
 | Character | ElevenLabs voice |
 | --- | --- |

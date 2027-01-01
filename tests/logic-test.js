@@ -90,6 +90,7 @@ const G = vm.runInContext(
 );
 
 const fakeCanvas = { getContext: () => makeUniversalMock() };
+const languages = ["ja", "en", "fr", "es"];
 let passed = 0;
 let failed = 0;
 
@@ -116,24 +117,35 @@ function assertClose(actual, expected, epsilon = 0.001, message = "") {
 
 require("./loadout-test.js")({ G, test, assert, newGame, assertClose, storage });
 
-require("./chronicle-test.js")({ G, test, assert, newGame, startStory, finishWave, storage });
+require("./chronicle-test.js")({ G, test, assert, newGame, startStory, finishWave, storage, languages });
 
-test("UI language defaults to Japanese and switches to English", () => {
+test("UI language defaults to Japanese and restores all four choices on reload", () => {
   storage.clear();
-  G.I18n.setLanguage("ja");
-  assert(G.I18n.t("page.title") === "星のきろく2 ― ぼくたちだけの地球防衛 ―", "Japanese title");
-  assert(G.I18n.setLanguage("en"), "English is supported");
-  assert(G.I18n.t("page.title") === "Hoshi no Kiroku 2 — Earth’s Young Defenders", "English title");
-  assert(
-    G.I18n.t("status.combo", { count: 4, multiplier: "1.3" }) === "4 HITS ×1.3",
-    "dynamic text is translated"
-  );
-  G.I18n.setLanguage("ja");
+  const source = fs.readFileSync(path.join(jsDir, "i18n.js"), "utf8");
+  const reload = () => vm.runInNewContext(source + "\nI18n", { localStorage: localStorageMock });
+  assert(reload().language === "ja", "Japanese by default");
+  try {
+    for (const [index, lang] of languages.entries()) {
+      assert(G.I18n.setLanguage(lang), lang + " is supported");
+      const saved = reload();
+      assert(saved.language === lang && saved.languageIndex === index, lang + " restored");
+      assert(G.I18n.language === lang && G.I18n.languageIndex === index, lang + " active");
+      const title = G.I18n.t("page.title");
+      assert(title === saved.t("page.title"), lang + " title restored");
+      if (lang === "ja") assert(title === "星のきろく2 ― ぼくたちだけの地球防衛 ―", "Japanese title");
+      if (lang === "en") assert(title === "Hoshi no Kiroku 2 — Earth’s Young Defenders", "English title");
+      const combo = G.I18n.t("status.combo", { count: 4, multiplier: "1.3" });
+      assert(combo.includes("4") && combo.includes("1.3") && !combo.includes("{"), lang + " combo");
+      if (lang === "en") assert(combo === "4 HITS ×1.3", "English combo");
+    }
+  } finally {
+    G.I18n.setLanguage("ja");
+  }
 });
 
 test("unsupported UI language is rejected", () => {
   G.I18n.setLanguage("ja");
-  assert(!G.I18n.setLanguage("fr"), "unsupported language rejected");
+  assert(!G.I18n.setLanguage("de"), "unsupported language rejected");
   assert(G.I18n.language === "ja", "language is unchanged");
 });
 
@@ -197,7 +209,7 @@ test("pilot themes loop, follow the pilot and keep their position at launch", ()
   assertClose(track.volume, 0.04);
   for (const pilot of G.PILOT_IDS) {
     music.play(pilot);
-    assert(G.FAMILY[pilot].theme.length === 2 && G.FAMILY[pilot].theme.every(Boolean));
+    assert(G.FAMILY[pilot].theme.length === languages.length && G.FAMILY[pilot].theme.every(Boolean));
     assert(track.url === "assets/music/" + pilot + ".mp3" && track.loop && !track.paused, pilot);
     assert(fs.statSync(path.join(jsDir, "..", track.url)).size > 0, track.url);
     track.currentTime = 12;
@@ -647,7 +659,7 @@ test("story has six distinct routes of five waves with valid enemy events", () =
     assert(events.length > 0 && events.every(e => (e.type === "boss" ? G.BOSS_TYPES[e.bossId] : G.ENEMY_CONFIG[e.type]) &&
       Number.isFinite(e.x) && Number.isFinite(e.y) && Number.isFinite(e.delay) && e.delay >= 0));
   }
-  for (const lang of ["ja", "en"]) {
+  for (const lang of languages) {
     G.I18n.setLanguage(lang);
     for (const { id } of G.STORY_STAGES) {
       for (const field of ["place", "name", "brief"]) {
@@ -1092,14 +1104,14 @@ require("./boss-test.js")({ G, test, assert, newGame, assertClose });
 
 require("./memory-test.js")({ G, test, assert });
 
-test("the title artwork includes a description of all seven pilots and three cats in both languages", () => {
+test("the title artwork describes all seven pilots and three cats in all four languages", () => {
   const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
   const image = html.match(/<img\b[^>]*data-i18n-alt="title\.cast"[^>]*>/);
   assert(image && image[0].includes('src="assets/images/title-cast.png"'), "title cast image");
   assert(fs.existsSync(path.join(__dirname, "..", "assets", "images", "title-cast.png")));
   const previous = G.I18n.language;
   try {
-    for (const lang of ["ja", "en"]) {
+    for (const lang of languages) {
       G.I18n.setLanguage(lang);
       const description = G.I18n.t("title.cast");
       for (const id of [...G.PILOT_IDS, ...G.CAT_IDS]) {
@@ -1111,9 +1123,65 @@ test("the title artwork includes a description of all seven pilots and three cat
   }
 });
 
-test("every title and HUD text is present in both languages", () => {
+test("drone names and tactics follow the current language in the catalog", () => {
+  let description;
+  const catalog = vm.runInNewContext(fs.readFileSync(path.join(jsDir, "catalog.js"), "utf8") +
+    "\n({ catalogName, renderCatalog })", {
+    ...G, translated: vm.runInContext("translated", sandbox),
+    CANVAS_HEIGHT: vm.runInContext("CANVAS_HEIGHT", sandbox), BattleArt: makeUniversalMock(),
+    document: {
+      getElementById: () => makeUniversalMock(),
+      createElement: tag => tag === "p" ? (description = {}) : makeUniversalMock(),
+    },
+  });
+  const previous = G.I18n.language;
+  try {
+    for (const id of Object.keys(G.ENEMY_CONFIG)) {
+      const hints = new Set();
+      for (const [index, lang] of languages.entries()) {
+        G.I18n.setLanguage(lang);
+        const name = catalog.catalogName(id);
+        assert(typeof name === "string" && name.trim(), lang + " catalog name " + id);
+        if (id === "scout") assert(name === ["スカウト", "Scout", "Éclaireur", "Explorador"][index], lang + " scout");
+        description = null;
+        catalog.renderCatalog(id);
+        assert(description?.textContent, lang + " catalog tactics " + id);
+        hints.add(description.textContent);
+      }
+      assert(hints.size === languages.length, "missing tactics translation for " + id);
+    }
+  } finally {
+    G.I18n.setLanguage(previous);
+  }
+});
+
+test("switching language updates the document and accessible button labels", () => {
   const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
-  const keys = Array.from(html.matchAll(/data-i18n(?:-alt)?="([^"]+)"/g), match => match[1]);
+  const labels = Array.from(html.matchAll(/data-i18n-aria="([^"]+)"/g), ([, key]) => ({
+    dataset: { i18nAria: key },
+    setAttribute(name, value) { this[name] = value; },
+  }));
+  assert(labels.length > 0, "no translated accessible labels");
+  const document = {
+    documentElement: {},
+    querySelectorAll: selector => selector === "[data-i18n-aria]" ? labels : [],
+  };
+  const source = fs.readFileSync(path.join(jsDir, "i18n.js"), "utf8");
+  const i18n = vm.runInNewContext(source + "\nI18n", { document });
+  for (const lang of languages) {
+    i18n.setLanguage(lang);
+    assert(document.documentElement.lang === lang && document.title === i18n.t("page.title"), lang + " document");
+    for (const label of labels) {
+      const key = label.dataset.i18nAria;
+      assert(label["aria-label"] === i18n.t(key), lang + " " + key);
+    }
+  }
+});
+
+test("all four UI dictionaries cover the title, HUD, accessible labels and interpolation fields", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
+  for (const lang of languages) assert(html.includes('data-language="' + lang + '"'), lang + " language button");
+  const keys = Array.from(html.matchAll(/data-i18n(?:-alt|-aria|-html|-placeholder)?="([^"]+)"/g), match => match[1]);
   keys.push(...["recording", "ready", "playing", "cooldown", "replay", "seconds", "progress"]
     .map(id => "echo." + id));
   keys.push(...Object.keys(G.SPECIAL_ENEMIES).map(id => "enemy." + id));
@@ -1121,9 +1189,28 @@ test("every title and HUD text is present in both languages", () => {
     keys.push("boss." + id + ".hint", ...type.attacks.map(name => "boss." + name));
   }
   keys.push("boss.aim", "boss.down", "boss.open", "boss.shift", "boss.load");
-  const translations = fs.readFileSync(path.join(jsDir, "i18n.js"), "utf8");
-  for (const key of keys) {
-    assert(translations.split('"' + key + '":').length === 3, key + " needs ja and en");
+  const source = fs.readFileSync(path.join(jsDir, "i18n.js"), "utf8");
+  const counts = new Map();
+  for (const [, key] of source.matchAll(/^\s*"([\w.]+)"\s*:/gm)) {
+    counts.set(key, (counts.get(key) || 0) + 1);
+  }
+  const allKeys = new Set([...keys, ...counts.keys()]);
+  for (const key of allKeys) assert(counts.get(key) === languages.length, key + " needs one entry per language");
+  const fields = text => (text.match(/\{\w+\}/g) || []).sort().join();
+  const previous = G.I18n.language;
+  try {
+    const expected = new Map();
+    for (const lang of languages) {
+      G.I18n.setLanguage(lang);
+      for (const key of allKeys) {
+        const value = G.I18n.t(key);
+        assert(typeof value === "string" && value !== key, lang + " missing " + key);
+        if (lang === "ja") expected.set(key, fields(value));
+        else assert(fields(value) === expected.get(key), lang + " placeholders in " + key);
+      }
+    }
+  } finally {
+    G.I18n.setLanguage(previous);
   }
 });
 

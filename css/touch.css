@@ -68,6 +68,12 @@
     color: #101e34;
   }
   .touch-actions button:disabled { opacity: .6; }
+  @media (max-width: 740px) {
+    #trainingBar #trainingTarget:not(:lang(ja)) { max-width: min(50vw, 170px); }
+  }
+  @media (orientation: portrait) and (max-width: 480px) {
+    .touch-actions:not(:lang(ja)) { display: grid; grid-template-columns: 1fr 1fr; }
+  }
   /* 横向きのスマホは左右に操作パネルを置き、中央の16:9を確保する。 */
   /* 縦画面でも再生中の通信と操作ボタンを戦闘枠の高さで切らない。 */
   @media (orientation: portrait) and (max-width: 740px) {
@@ -103,6 +109,7 @@
       user-select: none;
       background: radial-gradient(ellipse at 50% 20%, #102643, #030b18 80%);
     }
+    #gameScreen.active:lang(es) { --rail: clamp(104px, 13vw, 134px); }
     #gameScreen[data-mode="training"] { --drill: 36px; }
     #gameScreen:has(#flightBar:not([hidden]) #bossHud:not([hidden])) { --boss: 25px; }
     #gameScreen .battle-layout, #gameScreen #flightBar:not([hidden]) { display: contents; }
@@ -216,7 +223,7 @@
       padding: 0 2px;
     }
     #gameScreen .core-status h3 { margin: 0 0 3px; font-size: 10px; letter-spacing: 0; }
-    #gameScreen .core-status h3:lang(en) { margin-inline: -2px; letter-spacing: -.05em; }
+    #gameScreen .core-status h3:not(:lang(ja)) { margin-inline: -2px; letter-spacing: -.05em; }
     #gameScreen .core-status .bar-text { margin: 2px 0; font: 11px/1.2 var(--game-font); }
     #gameScreen .core-status .core-bar { height: 7px; }
     #gameScreen #echoButton {
@@ -262,6 +269,7 @@
       box-shadow: 0 0 14px #42c6ff55, inset 0 1px 5px #93e4ff40;
       pointer-events: none;
     }
+    #stickLabel:is(:lang(fr), :lang(es)) { font-size: min(3dvh, var(--pad) / 9); }
     #touchStick.held #stickLabel { color: #00223d; background: #94f5ff; box-shadow: 0 0 17px #7ceaffaa; }
     #gameScreen .touch-actions {
       flex: 1;
@@ -279,6 +287,10 @@
       gap: 2px;
     }
     #gameScreen :is(#touchGravity,#touchDash) svg { width: 18px; height: 18px; }
+    #gameScreen :is(#touchGravity,#touchDash):lang(es) {
+      font-size: min(clamp(10px, 2.95dvh, 13px), (var(--rail) - 10px) / 9.6);
+      letter-spacing: -.035em;
+    }
     #gameScreen #touchMissile {
       grid-column: 1 / -1;
       flex-direction: row;
@@ -296,6 +308,7 @@
       box-shadow: inset 0 0 12px #ffca7a55, 0 0 12px #f3863725;
     }
     #gameScreen #touchFire.held { background: #ffd180; color: #40210d; }
+    #gameScreen #touchFire:lang(es) { font-size: min(4dvh, var(--pad) / 6.5); }
     #touchFire svg { width: 35%; height: 35%; }
     #gameScreen #trainingBar {
       grid-area: 4 / 1 / 5 / -1;
@@ -320,7 +333,7 @@
   }
   @media (orientation: landscape) and (max-height: 355px) {
     #gameScreen .crew, #gameScreen .echo-readout { display: none; }
-    #gameScreen .weapon-bar {
+    #gameScreen .weapon-bar:lang(ja) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-template-rows: repeat(3, minmax(0, 1fr));
       gap: 3px;

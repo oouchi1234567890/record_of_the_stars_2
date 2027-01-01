@@ -4,7 +4,7 @@
 
 **[▶ ブラウザで「星のきろく2」をプレイ](https://oouchi1234567890.github.io/record_of_the_stars_2/)**
 
-**日本語・英語ボイス対応**　タイトル右上で言語を選ぶと、字幕と声が一緒に切り替わります。「はじめから」（New Game）を開き、プロローグの **▶** を押すと、地球のエレメントが話し始めます。[ボイスの聞き方](#ボイスの聞き方)
+**日本語・英語・フランス語・スペイン語に対応**　タイトル画面の上部で言語を選ぶと、画面表示とボイスが一緒に切り替わります。「はじめから」を開き、プロローグの **▶** を押すと、地球のエレメントが話し始めます。[ボイスの聞き方](#ボイスの聞き方)
 
 スマホでは、QRコードを読み取って横向きでプレイできます。
 
@@ -26,7 +26,7 @@
 
 ## タイトル画面
 
-上下キーで選択、Enterで決定。クリックでも操作できます。右上で選んだ言語は次回も引き継ぎます。
+上下キーで選択、Enterで決定。クリックでも操作できます。選んだ言語は次回も引き継ぎます。
 
 - **はじめから**　プロローグ「きみも、聞いたの？」で隊名・難易度・操縦する子・機体を選んで出撃します。最初のウェーブをクリアすると通信が届きます。
 - **エンドレス**　機体を選んで出撃します。最初のウェーブから全6種類の武器を試せます。
@@ -99,8 +99,10 @@
 | --- | --- | --- |
 | 日本語 | **日本語 → はじめから → ▶** | 「ねえ、聞こえる？」 |
 | 英語 | **English → New Game → ▶** | “Can you hear me?” |
+| フランス語 | **Français → Nouvelle partie → ▶** | « Tu m’entends ? » |
+| スペイン語 | **Español → Nueva partida → ▶** | «¿Me oyes?» |
 
-七人のパイロット、地球のエレメント、セナ、幼いカケル、ナレーターの **全11役** に、日本語版と英語版でそれぞれ同じ声を使っています。
+七人のパイロット、地球のエレメント、セナ、幼いカケル、ナレーターの **全11役** で、言語を切り替えてもそれぞれの声は同じです。
 
 プロローグ「となりのブランコ」全21行、通信・中継器の記録（No.001〜018）全68行に加え、両エンディング、七人が順に「ただいま」と言う場面、ミナホの絵日記の台詞も選んだ言語で聞けます。
 
@@ -379,7 +381,13 @@ record_of_the_stars_2/
 │  │  ├─ ja/
 │  │  │  ├─ manifest.json
 │  │  │  └─ *.mp3
-│  │  └─ en/
+│  │  ├─ en/
+│  │  │  ├─ manifest.json
+│  │  │  └─ *.mp3
+│  │  ├─ fr/
+│  │  │  ├─ manifest.json
+│  │  │  └─ *.mp3
+│  │  └─ es/
 │  │     ├─ manifest.json
 │  │     └─ *.mp3
 │  └─ move/
@@ -415,7 +423,7 @@ node tests/logic-test.js
 - タイトルの背景、七人と三匹の集合絵（`title-cast.png`）、`assets/images/orbits/` の戦闘背景6枚は本作向けに生成した画像です。自機、敵、弾、コア、戦闘演出はCanvas APIで描きます。各航路に入ったときにその背景だけを読み込みます。画像の読み込みに失敗しても星空で戦闘を継続できます。
 - ゲーム内の書体は「キウイ丸 Medium」を軽量化した「Hoshi Maru」です。ゲームに同梱しており、外部のフォント配信サービスには接続しません。[書体の利用条件](THIRD_PARTY_NOTICES.md#フォント)
 - ゲーム本体の効果音は、Web Audio API のオシレーターでリアルタイム合成しています。
-- [日本語と英語のボイス](THIRD_PARTY_NOTICES.md#日本語と英語のボイス)はElevenLabsのEleven v4で生成しました。[日本語](assets/voice/ja/manifest.json)と[英語](assets/voice/en/manifest.json)で各109本のMP3を収録しています。`index.html` を直接開く場合もGitHub Pagesで配信する場合も再生できます。
+- [4言語のボイス](THIRD_PARTY_NOTICES.md#4言語のボイス)はElevenLabsのEleven v4で生成しました。[日本語](assets/voice/ja/manifest.json)・[英語](assets/voice/en/manifest.json)・[フランス語](assets/voice/fr/manifest.json)・[スペイン語](assets/voice/es/manifest.json)で各109本のMP3を収録しています。`index.html` を直接開く場合もGitHub Pagesで配信する場合も再生できます。
 - リポジトリに保管している前作の動画 `assets/move/星のきろく_フル.mp4` には、Pixabay Content License の音源を利用しています。ライセンス証明書は `assets/move/*.txt` に保管しています。
 - [七人のテーマ曲](THIRD_PARTY_NOTICES.md#戦闘bgm)はElevenLabs Musicで制作し、`assets/music/` に収録しています。Created in collaboration with ElevenLabs. [ElevenLabs Music Terms](https://elevenlabs.io/music-terms)
 - 外部ライブラリは使用していません。Vanilla JavaScript で実装しています。

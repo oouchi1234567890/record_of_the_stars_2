@@ -307,8 +307,8 @@ html, body {
 }
 
 .combat-stats h3 { letter-spacing: 0; }
-.combat-stats h3:lang(en) { font-size: 11px; letter-spacing: -.02em; }
-#comboText:lang(en) { font-size: 13px; }
+.combat-stats h3:not(:lang(ja)) { font-size: 11px; letter-spacing: -.02em; }
+#comboText:not(:lang(ja)) { font-size: 13px; }
 #comboText { font-size: 15px; line-height: 27px; }
 .mission-panel .mission-block { margin-bottom: 11px; padding-bottom: 10px; }
 .mission-panel .enemy-guide { margin-bottom: 0; padding-bottom: 0; }

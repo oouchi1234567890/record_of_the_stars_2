@@ -420,7 +420,7 @@
 @media (min-width: 821px) {
   #archiveDialog > section { min-height: var(--page-height); }
   #catalogPage { align-content: center; }
-  .family-tile:lang(en) { font-size: clamp(12px, 1.4vw, 14px); }
+  .family-tile:not(:lang(ja)) { font-size: clamp(12px, 1.4vw, 14px); }
 }
 @media (max-width: 820px) {
   #peoplePage { grid-template-columns: 1fr; gap: 16px; }

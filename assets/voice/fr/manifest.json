@@ -1,0 +1,830 @@
+{
+  "language": "fr",
+  "clips": {
+    "pro_01": {
+      "speaker": "element",
+      "fr": "Tu m’entends ? Tu peux garder les yeux fermés. Ouvre les mains, juste un peu.",
+      "file": "assets/voice/fr/pro_01.mp3",
+      "take": "A",
+      "seconds": 4.74
+    },
+    "pro_02": {
+      "speaker": "kakeru",
+      "fr": "C’est drôle… J’ai les yeux fermés, mais je vois une boule de lumière blanche dans mes mains.",
+      "file": "assets/voice/fr/pro_02.mp3",
+      "take": "B",
+      "seconds": 5.622
+    },
+    "pro_03": {
+      "speaker": "element",
+      "fr": "Je suis l’Élément de la Terre. Des gens d’une autre planète veulent m’emmener chez eux.",
+      "file": "assets/voice/fr/pro_03.mp3",
+      "take": "B",
+      "seconds": 4.85
+    },
+    "pro_04": {
+      "speaker": "element",
+      "fr": "Si je pars, la Terre ne tournera plus comme il faut. Aide-moi, s’il te plaît.",
+      "file": "assets/voice/fr/pro_04.mp3",
+      "take": "A",
+      "seconds": 4.83
+    },
+    "pro_05": {
+      "speaker": "kakeru",
+      "fr": "Maman, réveille-toi ! La Terre va se casser en mille morceaux ! …Mais non, c’était pas juste un cauchemar !",
+      "file": "assets/voice/fr/pro_05.mp3",
+      "take": "B",
+      "seconds": 6.72
+    },
+    "pro_06": {
+      "speaker": "scene",
+      "fr": "Au petit déjeuner, Kakeru gardait la tête baissée. Gokuu et Rei se blottirent à ses pieds. Rin posa sa queue toute douce sur ses orteils.",
+      "file": "assets/voice/fr/pro_06.mp3",
+      "take": "A",
+      "seconds": 8.86
+    },
+    "pro_07": {
+      "speaker": "scene",
+      "fr": "À la maison comme à l’école, Kakeru demanda de l’aide aux grands. Personne ne le crut. Bientôt, on ne lui répondit même plus.",
+      "file": "assets/voice/fr/pro_07.mp3",
+      "take": "A",
+      "seconds": 7.91
+    },
+    "pro_08": {
+      "speaker": "scene",
+      "fr": "Après l’école, assis sur une balançoire, il grattait la terre du bout des pieds. Sur la balançoire d’à côté, une petite fille baissait la tête, elle aussi.",
+      "file": "assets/voice/fr/pro_08.mp3",
+      "take": "A",
+      "seconds": 9.13
+    },
+    "pro_09": {
+      "speaker": "kakeru",
+      "fr": "Dis… Il t’est arrivé quelque chose, à toi aussi ?",
+      "file": "assets/voice/fr/pro_09.mp3",
+      "take": "A",
+      "seconds": 3.382
+    },
+    "pro_10": {
+      "speaker": "minaho",
+      "fr": "Dans mon rêve, une boule toute blanche m’a demandé de l’aide. J’ai eu beau le dire aux grands, personne…",
+      "file": "assets/voice/fr/pro_10.mp3",
+      "take": "B",
+      "seconds": 6.4
+    },
+    "pro_11": {
+      "speaker": "kakeru",
+      "fr": "Elle a dit « m’emmener chez eux » ?",
+      "file": "assets/voice/fr/pro_11.mp3",
+      "take": "A",
+      "seconds": 2.092
+    },
+    "pro_12": {
+      "speaker": "minaho",
+      "fr": "Mais… comment tu connais la suite ?",
+      "file": "assets/voice/fr/pro_12.mp3",
+      "take": "B",
+      "seconds": 2.422
+    },
+    "pro_13": {
+      "speaker": "kakeru",
+      "fr": "Je l’ai entendue, moi aussi. Moi, je te crois.",
+      "file": "assets/voice/fr/pro_13.mp3",
+      "take": "A",
+      "seconds": 3.6
+    },
+    "pro_14": {
+      "speaker": "scene",
+      "fr": "Minaho dessina un rond blanc sur du papier noir. Près du toboggan et des barres, cinq enfants relevèrent la tête. Tous avaient entendu la même voix.",
+      "file": "assets/voice/fr/pro_14.mp3",
+      "take": "A",
+      "seconds": 9.36
+    },
+    "pro_15": {
+      "speaker": "sou",
+      "fr": "Moi aussi, je l’ai dit au maître. Il a dit « Ça suffit, maintenant ! » …Alors, on n’a qu’à y aller nous-mêmes !",
+      "file": "assets/voice/fr/pro_15.mp3",
+      "take": "B",
+      "seconds": 6.16
+    },
+    "pro_16": {
+      "speaker": "sora",
+      "fr": "Regardez ! Il y a un trait de lumière qui sort du rond. Il va jusqu’au port spatial !",
+      "file": "assets/voice/fr/pro_16.mp3",
+      "take": "A",
+      "seconds": 4.892
+    },
+    "pro_17": {
+      "speaker": "scene",
+      "fr": "Sept mains se posèrent ensemble sur la lumière. Au port spatial, la porte d’un vaisseau de défense endormi s’ouvrit en glissant.",
+      "file": "assets/voice/fr/pro_17.mp3",
+      "take": "A",
+      "seconds": 8.4
+    },
+    "pro_18": {
+      "speaker": "yumi",
+      "fr": "Ce vaisseau, c’est comme dans notre jeu ! Tu tournes avec le levier de droite, tu appuies là et… zou !",
+      "file": "assets/voice/fr/pro_18.mp3",
+      "take": "A",
+      "seconds": 6.08
+    },
+    "pro_19": {
+      "speaker": "okyou",
+      "fr": "Un siège, deux sièges… sept ! Il y a de la place pour tout le monde !",
+      "file": "assets/voice/fr/pro_19.mp3",
+      "take": "B",
+      "seconds": 4.65
+    },
+    "pro_20": {
+      "speaker": "ayumi",
+      "fr": "On se donne la main pour monter ? …Toute seule, j’ai un peu peur.",
+      "file": "assets/voice/fr/pro_20.mp3",
+      "take": "A",
+      "seconds": 4.24
+    },
+    "pro_21": {
+      "speaker": "kakeru",
+      "fr": "Moi aussi, j’ai peur… Mais on est sept ! Allez, on va défendre la Terre, rien que nous !",
+      "file": "assets/voice/fr/pro_21.mp3",
+      "take": "B",
+      "seconds": 6.0
+    },
+    "001_01": {
+      "speaker": "sou",
+      "fr": "J’ai réussi le virage ! Vous savez combien de fois je me suis écrasé ici dans le jeu avant d’y arriver ?",
+      "file": "assets/voice/fr/001_01.mp3",
+      "take": "B",
+      "seconds": 5.452
+    },
+    "001_02": {
+      "speaker": "sora",
+      "fr": "Avec ce bouton, on peut piloter depuis n’importe lequel des sept sièges. On fait chacun son tour !",
+      "file": "assets/voice/fr/001_02.mp3",
+      "take": "B",
+      "seconds": 5.122
+    },
+    "001_03": {
+      "speaker": "yumi",
+      "fr": "Dis, on a coupé le son. Pourquoi j’entends encore boum, boum ?",
+      "file": "assets/voice/fr/001_03.mp3",
+      "take": "A",
+      "seconds": 4.082
+    },
+    "001_04": {
+      "speaker": "ayumi",
+      "fr": "…C’est mon cœur. Yumi, tu me serres la main trop fort.",
+      "file": "assets/voice/fr/001_04.mp3",
+      "take": "A",
+      "seconds": 4.32
+    },
+    "001_05": {
+      "speaker": "yumi",
+      "fr": "Pardon… Je peux te la tenir encore un peu ?",
+      "file": "assets/voice/fr/001_05.mp3",
+      "take": "A",
+      "seconds": 2.64
+    },
+    "002_01": {
+      "speaker": "minaho",
+      "fr": "Sur l’écran du relais de la Terre, il y a un petit soleil dans un coin. Le jaune va déborder !",
+      "file": "assets/voice/fr/002_01.mp3",
+      "take": "B",
+      "seconds": 5.552
+    },
+    "002_02": {
+      "speaker": "sou",
+      "fr": "Dans le jeu, ça veut dire qu’il a fait le plein de lumière du soleil.",
+      "file": "assets/voice/fr/002_02.mp3",
+      "take": "B",
+      "seconds": 3.59
+    },
+    "002_03": {
+      "speaker": "sora",
+      "fr": "Je vais aussi recopier les chiffres d’à côté sur ma carte. C’est l’heure où ça a fait bip.",
+      "file": "assets/voice/fr/002_03.mp3",
+      "take": "A",
+      "seconds": 4.65
+    },
+    "003_01": {
+      "speaker": "kakeru",
+      "fr": "Là, au milieu, la boule blanche qui brille ! J’ai les mains toutes chaudes, comme dans mon rêve.",
+      "file": "assets/voice/fr/003_01.mp3",
+      "take": "A",
+      "seconds": 5.79
+    },
+    "003_02": {
+      "speaker": "element",
+      "fr": "Je vous entends. Vous êtes venus tous les sept !",
+      "file": "assets/voice/fr/003_02.mp3",
+      "take": "A",
+      "seconds": 3.44
+    },
+    "003_03": {
+      "speaker": "sora",
+      "fr": "Quand la Terre tourne sur elle-même, ça s’appelle la rotation, c’est ça ? Et si on t’emmène, qu’est-ce qui se passe ?",
+      "file": "assets/voice/fr/003_03.mp3",
+      "take": "A",
+      "seconds": 6.24
+    },
+    "003_04": {
+      "speaker": "element",
+      "fr": "La Terre tournera de plus en plus mal. Elle finira par partir en morceaux. La mer, votre école, tout…",
+      "file": "assets/voice/fr/003_04.mp3",
+      "take": "B",
+      "seconds": 6.892
+    },
+    "004_01": {
+      "speaker": "okyou",
+      "fr": "Chut ! Derrière la Lune, il y a quelqu’un qui arrête pas de dire « Allô ? »",
+      "file": "assets/voice/fr/004_01.mp3",
+      "take": "B",
+      "seconds": 4.48
+    },
+    "004_02": {
+      "speaker": "voice",
+      "fr": "Allô ? Moi, c’est Sena, de la planète Lyra. Vous le voyez, le vaisseau qu’on a envoyé ?",
+      "file": "assets/voice/fr/004_02.mp3",
+      "take": "A",
+      "seconds": 5.84
+    },
+    "004_03": {
+      "speaker": "yumi",
+      "fr": "Oui ! Il a passé une corde de lumière autour de notre boule blanche. Enlève-la vite !",
+      "file": "assets/voice/fr/004_03.mp3",
+      "take": "B",
+      "seconds": 4.802
+    },
+    "004_04": {
+      "speaker": "voice",
+      "fr": "Mais sans ça, notre eau…",
+      "file": "assets/voice/fr/004_04.mp3",
+      "take": "A",
+      "seconds": 2.48
+    },
+    "005_01": {
+      "speaker": "ayumi",
+      "fr": "Le trou sous le vaisseau, il était tout rond il y a une seconde. Maintenant, il est carré !",
+      "file": "assets/voice/fr/005_01.mp3",
+      "take": "A",
+      "seconds": 5.492
+    },
+    "005_02": {
+      "speaker": "minaho",
+      "fr": "On dirait de la pâte à modeler. Ça prend la forme de tout ce qu’on met dedans !",
+      "file": "assets/voice/fr/005_02.mp3",
+      "take": "B",
+      "seconds": 4.042
+    },
+    "005_03": {
+      "speaker": "sora",
+      "fr": "Le relais de la Lune a fait bip, lui aussi. Je vais noter l’heure en bleu.",
+      "file": "assets/voice/fr/005_03.mp3",
+      "take": "B",
+      "seconds": 4.322
+    },
+    "006_01": {
+      "speaker": "voice",
+      "fr": "Notre usine qui rend l’eau de mer potable est en panne. On a envoyé le vaisseau chercher de l’énergie pour la remettre en marche.",
+      "file": "assets/voice/fr/006_01.mp3",
+      "take": "A",
+      "seconds": 6.8
+    },
+    "006_02": {
+      "speaker": "kakeru",
+      "fr": "Mais pourquoi il vous faut forcément l’Élément de la Terre ?",
+      "file": "assets/voice/fr/006_02.mp3",
+      "take": "B",
+      "seconds": 3.242
+    },
+    "006_03": {
+      "speaker": "voice",
+      "fr": "L’Élément de n’importe quelle planète irait. Même une autre source d’énergie ! C’est juste que le vôtre était le plus près.",
+      "file": "assets/voice/fr/006_03.mp3",
+      "take": "A",
+      "seconds": 6.692
+    },
+    "006_04": {
+      "speaker": "minaho",
+      "fr": "Si vous le prenez, la Terre va se casser en mille morceaux ! …S’il te plaît, écoute-nous.",
+      "file": "assets/voice/fr/006_04.mp3",
+      "take": "B",
+      "seconds": 5.52
+    },
+    "006_05": {
+      "speaker": "voice",
+      "fr": "…Je vous écoute. Je viens de dire au vaisseau de rentrer.",
+      "file": "assets/voice/fr/006_05.mp3",
+      "take": "A",
+      "seconds": 3.52
+    },
+    "007_01": {
+      "speaker": "voice",
+      "fr": "Le vaisseau a déjà commencé la collecte automatique. Je peux plus l’arrêter d’ici !",
+      "file": "assets/voice/fr/007_01.mp3",
+      "take": "A",
+      "seconds": 4.582
+    },
+    "007_02": {
+      "speaker": "sora",
+      "fr": "La corde de lumière passe près de Mars. On peut peut-être prendre le raccourci que j’ai trouvé dans le jeu.",
+      "file": "assets/voice/fr/007_02.mp3",
+      "take": "B",
+      "seconds": 5.842
+    },
+    "007_03": {
+      "speaker": "ayumi",
+      "fr": "C’est quoi, ce trait rouge ? On n’est jamais passés par là.",
+      "file": "assets/voice/fr/007_03.mp3",
+      "take": "A",
+      "seconds": 3.252
+    },
+    "007_04": {
+      "speaker": "sora",
+      "fr": "C’est le chemin du retour. Si je dessine que l’aller, ça me fait peur.",
+      "file": "assets/voice/fr/007_04.mp3",
+      "take": "B",
+      "seconds": 4.64
+    },
+    "008_01": {
+      "speaker": "sou",
+      "fr": "Le relais de Mars est tout couvert de sable. Je parie qu’il reste plus du tout de lumière dedans.",
+      "file": "assets/voice/fr/008_01.mp3",
+      "take": "B",
+      "seconds": 5.112
+    },
+    "008_02": {
+      "speaker": "yumi",
+      "fr": "Regarde, là où le sable a bougé ! C’est tout plein de jaune !",
+      "file": "assets/voice/fr/008_02.mp3",
+      "take": "A",
+      "seconds": 3.842
+    },
+    "008_03": {
+      "speaker": "okyou",
+      "fr": "Bip ! …Mets sur pause juste au moment du bip. Voilà, je peux lire l’heure !",
+      "file": "assets/voice/fr/008_03.mp3",
+      "take": "B",
+      "seconds": 5.52
+    },
+    "009_01": {
+      "speaker": "minaho",
+      "fr": "Il y a une boule blanche sur Mars aussi. Dis, vous êtes deux ?",
+      "file": "assets/voice/fr/009_01.mp3",
+      "take": "A",
+      "seconds": 3.6
+    },
+    "009_02": {
+      "speaker": "element",
+      "fr": "Je suis près de la Terre. Ce que vous voyez dans les autres cœurs de défense, c’est mon reflet. Le vaisseau me tire avec cette corde de lumière.",
+      "file": "assets/voice/fr/009_02.mp3",
+      "take": "A",
+      "seconds": 8.962
+    },
+    "009_03": {
+      "speaker": "sora",
+      "fr": "La corde part du bord de ma carte, juste là. Il y a écrit « Archives stellaires ».",
+      "file": "assets/voice/fr/009_03.mp3",
+      "take": "A",
+      "seconds": 5.372
+    },
+    "009_04": {
+      "speaker": "yumi",
+      "fr": "Alors on va jusque-là et on la détache ! Sou, refais le virage de tout à l’heure !",
+      "file": "assets/voice/fr/009_04.mp3",
+      "take": "A",
+      "seconds": 4.512
+    },
+    "010_01": {
+      "speaker": "voice",
+      "fr": "Au port, il y a toute une rangée de marmites. Une par famille. La nôtre, c’est la bleue avec une poignée en moins.",
+      "file": "assets/voice/fr/010_01.mp3",
+      "take": "A",
+      "seconds": 7.6
+    },
+    "010_02": {
+      "speaker": "ayumi",
+      "fr": "…Sena, toi aussi, tu attends d’avoir de l’eau ?",
+      "file": "assets/voice/fr/010_02.mp3",
+      "take": "B",
+      "seconds": 3.2
+    },
+    "010_03": {
+      "speaker": "voice",
+      "fr": "Oui. Mais renvoyez le vaisseau. Je veux pas que la Terre se casse.",
+      "file": "assets/voice/fr/010_03.mp3",
+      "take": "A",
+      "seconds": 4.32
+    },
+    "010_04": {
+      "speaker": "ayumi",
+      "fr": "J’ai pas envie de le renvoyer tout vide. On n’aurait pas quelque chose à partager ?",
+      "file": "assets/voice/fr/010_04.mp3",
+      "take": "A",
+      "seconds": 4.16
+    },
+    "011_01": {
+      "speaker": "minaho",
+      "fr": "Sur le relais de Jupiter, il y a un tout petit croissant de lune dans le jaune du soleil.",
+      "file": "assets/voice/fr/011_01.mp3",
+      "take": "A",
+      "seconds": 5.162
+    },
+    "011_02": {
+      "speaker": "sou",
+      "fr": "Dans le jeu, si tu prends de l’énergie en dessous de ce trait, la nuit, les lumières s’éteignent.",
+      "file": "assets/voice/fr/011_02.mp3",
+      "take": "A",
+      "seconds": 5.37
+    },
+    "011_03": {
+      "speaker": "ayumi",
+      "fr": "Alors, on prend juste ce qu’il y a au-dessus de la lune. Et l’heure aussi, s’il te plaît !",
+      "file": "assets/voice/fr/011_03.mp3",
+      "take": "A",
+      "seconds": 4.902
+    },
+    "012_01": {
+      "speaker": "ayumi",
+      "fr": "Si tu donnes tout ton biscuit, après, t’en as plus. Mais si chacun cassait juste un petit bout du sien ?",
+      "file": "assets/voice/fr/012_01.mp3",
+      "take": "A",
+      "seconds": 6.962
+    },
+    "012_02": {
+      "speaker": "minaho",
+      "fr": "C’est ça ! Les six relais gardent la lumière du soleil. On pourrait prendre un peu du surplus de chacun !",
+      "file": "assets/voice/fr/012_02.mp3",
+      "take": "B",
+      "seconds": 5.622
+    },
+    "012_03": {
+      "speaker": "voice",
+      "fr": "Le vaisseau peut tout rassembler dans une seule pile. Il suffit d’ouvrir la vanne une fois. Après, les marées nous donneront de l’électricité.",
+      "file": "assets/voice/fr/012_03.mp3",
+      "take": "A",
+      "seconds": 8.012
+    },
+    "012_04": {
+      "speaker": "kakeru",
+      "fr": "Alors notre Élément, il peut rester ici !",
+      "file": "assets/voice/fr/012_04.mp3",
+      "take": "A",
+      "seconds": 2.592
+    },
+    "013_01": {
+      "speaker": "voice",
+      "fr": "La trappe du vaisseau s’ouvre juste huit secondes à la fois. Il faut que les six lumières entrent pendant ce temps-là.",
+      "file": "assets/voice/fr/013_01.mp3",
+      "take": "A",
+      "seconds": 6.212
+    },
+    "013_02": {
+      "speaker": "yumi",
+      "fr": "Si elles partent toutes ensemble, celles qui viennent de loin arriveront trop tard !",
+      "file": "assets/voice/fr/013_02.mp3",
+      "take": "B",
+      "seconds": 3.952
+    },
+    "013_03": {
+      "speaker": "okyou",
+      "fr": "C’est comme à la corde à sauter ! Tu dis « Vas-y ! » à chacun, en commençant par celui qui est le plus loin.",
+      "file": "assets/voice/fr/013_03.mp3",
+      "take": "A",
+      "seconds": 5.76
+    },
+    "013_04": {
+      "speaker": "sou",
+      "fr": "Les drones spéciaux ont noté à quelle heure le bip est arrivé à chaque relais. On peut savoir combien de retard ils ont !",
+      "file": "assets/voice/fr/013_04.mp3",
+      "take": "A",
+      "seconds": 6.0
+    },
+    "014_01": {
+      "speaker": "okyou",
+      "fr": "Écoute. Là, c’est le bip de la Terre… Et là, celui de Saturne.",
+      "file": "assets/voice/fr/014_01.mp3",
+      "take": "B",
+      "seconds": 4.99
+    },
+    "014_02": {
+      "speaker": "yumi",
+      "fr": "Il faut attendre tout ça ? J’aurais déjà pris mes pieds dans la corde trois fois !",
+      "file": "assets/voice/fr/014_02.mp3",
+      "take": "A",
+      "seconds": 4.122
+    },
+    "014_03": {
+      "speaker": "okyou",
+      "fr": "T’inquiète pas. Je reste à côté de toi et je compte jusqu’à ce que tu arrives à sauter.",
+      "file": "assets/voice/fr/014_03.mp3",
+      "take": "A",
+      "seconds": 4.8
+    },
+    "015_01": {
+      "speaker": "minaho",
+      "fr": "Ce jour-là, j’ai essayé plein de fois de le dire aux grands. Dès que j’ouvrais la bouche, ils regardaient ailleurs.",
+      "file": "assets/voice/fr/015_01.mp3",
+      "take": "B",
+      "seconds": 6.48
+    },
+    "015_02": {
+      "speaker": "minaho",
+      "fr": "Alors, Sena, quand tu as dit « Je vous écoute », ça m’a fait vraiment plaisir.",
+      "file": "assets/voice/fr/015_02.mp3",
+      "take": "B",
+      "seconds": 5.12
+    },
+    "015_03": {
+      "speaker": "voice",
+      "fr": "Moi aussi, ça m’a fait plaisir que tu m’écoutes jusqu’au bout pour ma marmite bleue. …Coupez d’abord la corde de la Terre, d’accord ?",
+      "file": "assets/voice/fr/015_03.mp3",
+      "take": "A",
+      "seconds": 7.28
+    },
+    "015_04": {
+      "speaker": "sora",
+      "fr": "D’accord. Je garde sur ma carte le chemin pour t’envoyer la lumière.",
+      "file": "assets/voice/fr/015_04.mp3",
+      "take": "B",
+      "seconds": 4.122
+    },
+    "016_01": {
+      "speaker": "sora",
+      "fr": "On est aux Archives stellaires ! La corde de lumière sort de ce grand anneau !",
+      "file": "assets/voice/fr/016_01.mp3",
+      "take": "A",
+      "seconds": 4.342
+    },
+    "016_02": {
+      "speaker": "yumi",
+      "fr": "L’anneau s’ouvre ! Je vois un passage à droite !",
+      "file": "assets/voice/fr/016_02.mp3",
+      "take": "A",
+      "seconds": 2.592
+    },
+    "016_03": {
+      "speaker": "sou",
+      "fr": "À gauche, on laisse faire les « nous » d’il y a huit secondes ! On l’a fait dans le jeu. Tous ensemble… ECHO !",
+      "file": "assets/voice/fr/016_03.mp3",
+      "take": "A",
+      "seconds": 5.74
+    },
+    "016_04": {
+      "speaker": "kakeru",
+      "fr": "Encore un petit effort, Élément ! Tu nous entends ?",
+      "file": "assets/voice/fr/016_04.mp3",
+      "take": "B",
+      "seconds": 3.172
+    },
+    "017_01": {
+      "speaker": "sora",
+      "fr": "Voilà l’heure où le bip est arrivé aux Archives… Attendez, juste après, on entend quelqu’un parler.",
+      "file": "assets/voice/fr/017_01.mp3",
+      "take": "A",
+      "seconds": 6.0
+    },
+    "017_02": {
+      "speaker": "element",
+      "fr": "C’est ta voix, le tout premier jour où tu as essayé de voler dans le jeu. J’en ai gardé huit secondes.",
+      "file": "assets/voice/fr/017_02.mp3",
+      "take": "A",
+      "seconds": 5.8
+    },
+    "017_03": {
+      "speaker": "kakeru",
+      "fr": "Moi ? Oh non… Ce jour-là, j’arrivais même pas à décoller. J’ai pleuré.",
+      "file": "assets/voice/fr/017_03.mp3",
+      "take": "A",
+      "seconds": 5.84
+    },
+    "018_01": {
+      "speaker": "kakeJ",
+      "fr": "Allô ? …Il y a quelqu’un qui m’entend ? J’arrive pas à voler tout seul.",
+      "file": "assets/voice/fr/018_01.mp3",
+      "take": "B",
+      "seconds": 8.0
+    },
+    "018_02": {
+      "speaker": "kakeru",
+      "fr": "C’est ma voix quand j’étais petit ! Élément, tu m’écoutais déjà à ce moment-là ?",
+      "file": "assets/voice/fr/018_02.mp3",
+      "take": "A",
+      "seconds": 4.72
+    },
+    "018_03": {
+      "speaker": "element",
+      "fr": "Oui. À l’époque, et aujourd’hui aussi… Oh ! La corde s’est détachée ! La Terre tourne à nouveau comme il faut !",
+      "file": "assets/voice/fr/018_03.mp3",
+      "take": "B",
+      "seconds": 7.68
+    },
+    "018_04": {
+      "speaker": "minaho",
+      "fr": "Et si on répondait au petit Kakeru, nous aussi ? Tous les sept ensemble !",
+      "file": "assets/voice/fr/018_04.mp3",
+      "take": "A",
+      "seconds": 4.16
+    },
+    "common_01": {
+      "speaker": "group",
+      "fr": "Un, deux, trois… « On t’entend ! »",
+      "file": "assets/voice/fr/common_01.mp3",
+      "take": "mix",
+      "performers": [
+        "kakeru",
+        "minaho",
+        "sou",
+        "okyou",
+        "yumi",
+        "ayumi",
+        "sora"
+      ],
+      "sources": [
+        "call_okyou",
+        "reply_kakeru",
+        "reply_minaho",
+        "reply_sou",
+        "reply_okyou",
+        "reply_yumi",
+        "reply_ayumi",
+        "reply_sora"
+      ],
+      "seconds": 3.537
+    },
+    "common_02": {
+      "speaker": "scene",
+      "fr": "Sept voix s’élevèrent ensemble. Une seule finit sa phrase un tout petit peu après les autres.",
+      "file": "assets/voice/fr/common_02.mp3",
+      "take": "A",
+      "seconds": 5.87
+    },
+    "normal_01": {
+      "speaker": "sora",
+      "fr": "Sena, il nous manque encore des heures de passage. Mais j’ai gardé le chemin pour t’envoyer la lumière du soleil.",
+      "file": "assets/voice/fr/normal_01.mp3",
+      "take": "A",
+      "seconds": 6.64
+    },
+    "normal_02": {
+      "speaker": "voice",
+      "fr": "D’accord. Je t’attends ici… Dis, on pourra se reparler ?",
+      "file": "assets/voice/fr/normal_02.mp3",
+      "take": "A",
+      "seconds": 4.4
+    },
+    "normal_03": {
+      "speaker": "minaho",
+      "fr": "Bien sûr ! La prochaine fois, c’est moi qui dirai « Allô ? » en premier.",
+      "file": "assets/voice/fr/normal_03.mp3",
+      "take": "A",
+      "seconds": 4.56
+    },
+    "normal_04": {
+      "speaker": "scene",
+      "fr": "Les sept enfants remirent leur cartable sur le dos. Gokuu et Rei se blottirent à chaque bout de la file. Au milieu, on voyait le dos rayé de Rin.",
+      "file": "assets/voice/fr/normal_04.mp3",
+      "take": "A",
+      "seconds": 9.15
+    },
+    "normal_05": {
+      "speaker": "ayumi",
+      "fr": "On se retrouve aux balançoires après l’école, d’accord ? Cette fois, on va trouver de l’eau pour notre copine !",
+      "file": "assets/voice/fr/normal_05.mp3",
+      "take": "A",
+      "seconds": 5.68
+    },
+    "true_01": {
+      "speaker": "ayumi",
+      "fr": "Oups, c’est moi qui étais en retard ! …Mais on aurait quand même dit qu’on parlait tous ensemble.",
+      "file": "assets/voice/fr/true_01.mp3",
+      "take": "A",
+      "seconds": 5.382
+    },
+    "true_02": {
+      "speaker": "sora",
+      "fr": "J’ai les six heures de passage ! Appelez les relais dans cet ordre, en commençant par le plus loin.",
+      "file": "assets/voice/fr/true_02.mp3",
+      "take": "B",
+      "seconds": 4.882
+    },
+    "true_03": {
+      "speaker": "okyou",
+      "fr": "ECHO, rejoue ces huit secondes ! Je vais battre le rythme sur mes genoux. Un, deux… Allez, vas-y !",
+      "file": "assets/voice/fr/true_03.mp3",
+      "take": "B",
+      "seconds": 6.912
+    },
+    "true_04": {
+      "speaker": "sou",
+      "fr": "On en garde assez pour la nuit. Juste un peu de chaque relais… Regardez ! Elles sont toutes entrées !",
+      "file": "assets/voice/fr/true_04.mp3",
+      "take": "A",
+      "seconds": 5.532
+    },
+    "true_05": {
+      "speaker": "voice",
+      "fr": "Dans la cale, toutes les lumières ont formé une seule pile ! Dès que le vaisseau arrive au port, c’est vous que j’appelle en premier.",
+      "file": "assets/voice/fr/true_05.mp3",
+      "take": "A",
+      "seconds": 6.96
+    },
+    "true_06": {
+      "speaker": "scene",
+      "fr": "Le lendemain matin, avant le départ pour l’école, Gokuu, Rei et Rin se blottirent aux pieds des sept enfants. Un récepteur sonna dans un cartable.",
+      "file": "assets/voice/fr/true_06.mp3",
+      "take": "A",
+      "seconds": 9.2
+    },
+    "true_07": {
+      "speaker": "voice",
+      "fr": "Allô ! La vanne est ouverte ! Les marées de Lyra nous donnent à nouveau de l’électricité ! …Vous devinez ce que c’est, ce bruit ?",
+      "file": "assets/voice/fr/true_07.mp3",
+      "take": "A",
+      "seconds": 7.072
+    },
+    "true_08": {
+      "speaker": "yumi",
+      "fr": "Ploc, ploc… Je sais ! C’est l’eau qui tombe dans ta marmite bleue !",
+      "file": "assets/voice/fr/true_08.mp3",
+      "take": "A",
+      "seconds": 4.242
+    },
+    "true_09": {
+      "speaker": "kakeru",
+      "fr": "Sena, viens faire un enregistrement avec nous ! C’est pas grave si tu commences un tout petit peu en retard.",
+      "file": "assets/voice/fr/true_09.mp3",
+      "take": "B",
+      "seconds": 5.68
+    },
+    "true_final": {
+      "speaker": "group",
+      "fr": "« On t’entend ! » Après les sept voix, une huitième arriva de l’autre côté de la mer. Kakeru appela cet enregistrement « Le Journal des étoiles ».",
+      "file": "assets/voice/fr/true_final.mp3",
+      "utterance": "On t’entend !",
+      "take": "mix",
+      "performers": [
+        "kakeru",
+        "minaho",
+        "sou",
+        "okyou",
+        "yumi",
+        "ayumi",
+        "sora",
+        "voice"
+      ],
+      "sources": [
+        "reply_kakeru",
+        "reply_minaho",
+        "reply_sou",
+        "reply_okyou",
+        "reply_yumi",
+        "reply_ayumi",
+        "reply_sora",
+        "reply_voice"
+      ],
+      "seconds": 2.75
+    },
+    "home": {
+      "speaker": "group",
+      "fr": "La boule blanche a retrouvé la Terre. Dans les sept cockpits, les enfants se sont écriés l’un après l’autre « Me voilà ! »",
+      "file": "assets/voice/fr/home.mp3",
+      "utterance": "Me voilà !",
+      "take": "mix",
+      "performers": [
+        "kakeru",
+        "minaho",
+        "sou",
+        "okyou",
+        "yumi",
+        "ayumi",
+        "sora"
+      ],
+      "sources": [
+        "home_kakeru",
+        "home_minaho",
+        "home_sou",
+        "home_okyou",
+        "home_yumi",
+        "home_ayumi",
+        "home_sora"
+      ],
+      "seconds": 7.65
+    },
+    "diary_01": {
+      "speaker": "kakeru",
+      "fr": "J’ai dessiné au crayon blanc sur du papier blanc. Personne ne voyait rien. Alors j’ai recommencé sur du papier noir. Le garçon à côté de moi a dit « Moi aussi, je l’ai vu ! »",
+      "file": "assets/voice/fr/diary_01.mp3",
+      "utterance": "Moi aussi, je l’ai vu !",
+      "take": "A",
+      "seconds": 2.012
+    },
+    "diary_02": {
+      "speaker": "minaho",
+      "fr": "J’ai oublié de lui demander son nom. J’ai dit « Moi aussi ! » trois fois de suite. — Le journal illustré de Minaho",
+      "file": "assets/voice/fr/diary_02.mp3",
+      "utterance": "Moi aussi !",
+      "repetitions": 3,
+      "take": "A",
+      "seconds": 2.652
+    }
+  }
+}

@@ -17,16 +17,17 @@ module.exports = ({ G, test, assert, newGame, storage }) => {
     assert(G.unlockedEnding(log) === "true");
   });
 
-  test("both endings use the recorded young Kakeru, known speakers, scenes and bilingual text", () => {
+  test("both endings use the recorded young Kakeru, known speakers, scenes and text in all four languages", () => {
     const art = ["sea", "home", "element"];
     for (const { cover, frames, title } of Object.values(G.ENDINGS)) {
-      assert(title.length === 2 && title.every(Boolean));
+      assert(title.length === 4 && title.every(Boolean));
       assert(art.includes(cover) && frames.some(([scene]) => scene === "element"));
       assert(frames[0][1] === "kakeJ" && frames.at(-1)[1] === null);
-      for (const [scene, speaker, ja, en] of frames) {
+      for (const [scene, speaker, ...captions] of frames) {
         assert(art.includes(scene));
         assert(speaker === null || ["voice", "scene", "element"].includes(speaker) || G.FAMILY[speaker]);
-        assert(ja && en && ja !== en);
+        assert(captions.length === 4 && captions.every(text => typeof text === "string" && text.trim()));
+        assert(new Set(captions).size === 4, "missing ending translation");
       }
     }
   });

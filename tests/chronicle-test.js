@@ -5,16 +5,19 @@
 const fs = require("fs");
 const path = require("path");
 
-module.exports = ({ G, test, assert, newGame, startStory, finishWave, storage }) => {
+module.exports = ({ G, test, assert, newGame, startStory, finishWave, storage, languages }) => {
   const pilots = ["kakeru", "minaho", "sou", "okyou", "yumi", "ayumi", "sora"];
   const cats = ["gokuu", "rei", "rin"];
   const cast = [...pilots, ...cats, "kakeJ"];
-  function bilingual([ja, en], label) {
-    assert(typeof ja === "string" && /[ぁ-んァ-ヶ一-龠]/u.test(ja), label + " (ja)");
-    assert(typeof en === "string" && /[a-z]/i.test(en), label + " (en)");
+  function localized(texts, label) {
+    assert(texts.length === languages.length, label);
+    languages.forEach((lang, index) => {
+      const letters = lang === "ja" ? /[ぁ-んァ-ヶ一-龠]/u : /[a-zÀ-ÿ]/i;
+      assert(typeof texts[index] === "string" && letters.test(texts[index]), label + " (" + lang + ")");
+    });
   }
 
-  test("the seven young pilots, three cats and past recording have bilingual profiles and distinct portraits", () => {
+  test("the seven young pilots, three cats and past recording have localized profiles and distinct portraits", () => {
     const files = fs.readdirSync(path.join(__dirname, "..", "assets", "images", "orbits"));
     assert(G.PILOT_IDS.length === pilots.length && pilots.every(id => G.PILOT_IDS.includes(id)));
     assert(G.CAT_IDS.length === cats.length && cats.every(id => G.CAT_IDS.includes(id)));
@@ -27,21 +30,23 @@ module.exports = ({ G, test, assert, newGame, startStory, finishWave, storage })
       assert(file === expected + ".jpeg" && files.includes(file), file);
       const [x, y, size] = member.portrait;
       assert(size > 0 && x >= 0 && y >= 0 && x + size <= 300, id + " portrait");
-      for (const field of ["name", "role", "bio"]) bilingual(member[field], id + "." + field);
+      for (const field of ["name", "role", "bio"]) localized(member[field], id + "." + field);
+      if (pilots.includes(id)) localized(member.theme, id + ".theme");
     }
     assert(G.FAMILY.sora.name[0] === "ソラ");
   });
 
-  test("the prologue and 18 records have bilingual dialogue, narration and familiar voices", () => {
+  test("the prologue and 18 records have dialogue and narration in all four languages", () => {
     const speakers = new Set();
     assert(G.CHRONICLE.length === 18);
     for (const call of [G.PROLOGUE_CALL, ...G.CHRONICLE]) {
-      bilingual(call.title, "title");
+      localized(call.title, "title");
       assert(call.lines.length > 0, call.title[0]);
-      for (const [id, ja, en, photo] of call.lines) {
+      for (const line of call.lines) {
+        const id = line[0], photo = line[5];
         assert(["element", "voice", "scene"].includes(id) || cast.includes(id), "unknown speaker " + id);
         if (id === "scene") assert(cast.includes(photo) || photo === "cats", "unknown photo " + photo);
-        bilingual([ja, en], call.title[0] + " " + id);
+        localized(line.slice(1, 5), call.title[0] + " " + id);
         speakers.add(id);
       }
     }
@@ -49,11 +54,11 @@ module.exports = ({ G, test, assert, newGame, startStory, finishWave, storage })
     assert(speakers.has("voice") && speakers.has("scene") && speakers.has("element"));
   });
 
-  for (const lang of ["ja", "en"]) {
+  for (const [languageIndex, lang] of languages.entries()) {
     const root = path.join(__dirname, "..");
     const folder = "assets/voice/" + lang + "/";
     const { language, clips } = JSON.parse(fs.readFileSync(path.join(root, folder, "manifest.json"), "utf8"));
-    const text = (ja, en) => lang === "ja" ? ja : en;
+    const text = line => line[1 + languageIndex];
     function checkClip(id, caption) {
       const file = folder + id + ".mp3";
       const clip = clips[id];
@@ -66,9 +71,9 @@ module.exports = ({ G, test, assert, newGame, startStory, finishWave, storage })
       assert(language === lang);
       assert(Object.keys(clips).length === 109);
       let count = 0;
-      G.PROLOGUE_CALL.lines.forEach(([speaker, ja, en], index) => {
+      G.PROLOGUE_CALL.lines.forEach((line, index) => {
         const id = "pro_" + String(index + 1).padStart(2, "0");
-        assert(checkClip(id, text(ja, en)).speaker === speaker, id + " speaker");
+        assert(checkClip(id, text(line)).speaker === line[0], id + " speaker");
         count++;
       });
       assert(G.PROLOGUE_CALL.lines.filter(([id]) => id === "scene").length === 5);
@@ -79,9 +84,9 @@ module.exports = ({ G, test, assert, newGame, startStory, finishWave, storage })
       let calls = 0, relays = 0;
       G.CHRONICLE.forEach((record, i) => {
         const prefix = String(i + 1).padStart(3, "0");
-        record.lines.forEach(([speaker, ja, en], j) => {
+        record.lines.forEach((line, j) => {
           const id = prefix + "_" + String(j + 1).padStart(2, "0");
-          assert(checkClip(id, text(ja, en)).speaker === speaker, id + " speaker");
+          assert(checkClip(id, text(line)).speaker === line[0], id + " speaker");
           if ((i + 1) % 3 === 2) relays++;
           else calls++;
         });
@@ -90,9 +95,9 @@ module.exports = ({ G, test, assert, newGame, startStory, finishWave, storage })
       assert(Object.keys(clips).filter(id => /^\d{3}_\d{2}$/.test(id)).length === calls + relays);
       assert(clips["018_01"].seconds === 8);
       for (const ending of Object.values(G.ENDINGS)) {
-        G.CHRONICLE.at(-1).lines.forEach(([speaker, ja, en], i) => {
-          const [, id, endJa, endEn] = ending.frames[i];
-          assert(id === speaker && text(endJa, endEn) === text(ja, en), "shared last transmission " + i);
+        G.CHRONICLE.at(-1).lines.forEach((line, i) => {
+          const endLine = ending.frames[i].slice(1);
+          assert(endLine[0] === line[0] && text(endLine) === text(line), "shared last transmission " + i);
         });
       }
     });
@@ -100,14 +105,15 @@ module.exports = ({ G, test, assert, newGame, startStory, finishWave, storage })
     test(lang + " endings include narration and share the last call", () => {
       const played = new Set();
       for (const [kind, ending] of Object.entries(G.ENDINGS)) {
-        ending.frames.forEach(([, speaker, ja, en], index) => {
+        ending.frames.forEach(([, ...line], index) => {
+          const speaker = line[0];
           const key = G.endingClip(kind, index);
           const lastReply = kind === "true" && index === ending.frames.length - 1;
           if (!lastReply && !speaker) {
             assert(key === null, "closing credits " + kind + index);
             return;
           }
-          const clip = checkClip(key, text(ja, en));
+          const clip = checkClip(key, text(line));
           if (index < 4) assert(key === "018_0" + (index + 1));
           if (index === 4) assert(key === "common_01" && clip.performers.join() === pilots.join());
           else if (lastReply) assert(key === "true_final" && clip.performers.join() === [...pilots, "voice"].join());
@@ -116,13 +122,18 @@ module.exports = ({ G, test, assert, newGame, startStory, finishWave, storage })
         });
       }
       assert(played.size === 21, "four reused lines, two group replies, twelve solo lines and three narration cues");
+      for (const id of ["common_01", "true_final"]) {
+        assert(clips[id][lang].includes(clips.true_final.utterance), id + " shared reply");
+      }
       for (const key of ["common_02", "normal_04", "true_06"]) assert(played.has(key) && clips[key].speaker === "scene");
     });
 
     test(lang + " home greetings and diary quotes match their captions", () => {
       const previous = G.I18n.language;
       try {
-        G.I18n.setLanguage(lang);
+        assert(G.I18n.setLanguage(lang) && G.I18n.languageIndex === languageIndex, lang + " language index");
+        const signal = G.I18n.t("story.signal").slice(1, -1).trim();
+        assert(signal && clips.pro_03[lang].endsWith(signal), lang + " Element quote");
         for (const [id, key] of [["home", "stage.final"], ["diary_01", "archive.sea"], ["diary_02", "archive.sea2"]]) {
           const clip = checkClip(id, G.I18n.t(key));
           assert(clip[lang].includes(clip.utterance), id + " quote");
@@ -146,18 +157,25 @@ module.exports = ({ G, test, assert, newGame, startStory, finishWave, storage })
     assert(voices[0] === "element" && pilots.every(id => voices.includes(id)));
     const previous = G.I18n.language;
     try {
-      for (const lang of ["ja", "en"]) {
+      const themes = {
+        ja: [/夢/, /星.*移/, /大人.*信じ/, /ゲーム/],
+        en: [/dream/i, /(star|planet|world).*(take|move)/i, /(grown-up|adult).*believ/i, /game/i],
+        fr: [/rêv/i, /planète.*emmener/i, /adulte.*cru/i, /jeu/i],
+        es: [/soñ|sueño/i, /planeta.*llevar/i, /adulto.*cre/i, /juego/i],
+      };
+      for (const [index, lang] of languages.entries()) {
         G.I18n.setLanguage(lang);
-        const ja = lang === "ja";
+        const [dream, warning, disbelief, practice] = themes[lang];
         const intro = ["story.body1", "story.signal", "story.objective"].map(key => G.I18n.t(key)).join(" ");
-        assert((ja ? /夢/ : /dream/i).test(intro), lang + " dream");
-        assert((ja ? /星.*移/ : /(star|planet|world).*(take|move)/i).test(G.I18n.t("story.signal")), lang + " warning");
-        assert((ja ? /大人.*信じ/ : /(grown-up|adult).*believ/i).test(intro), lang + " disbelief");
-        assert((ja ? /ゲーム/ : /game/i).test(intro), lang + " practice");
+        assert(dream.test(intro), lang + " dream");
+        assert(warning.test(G.I18n.t("story.signal")), lang + " warning");
+        assert(disbelief.test(intro), lang + " disbelief");
+        assert(practice.test(intro), lang + " practice");
         for (const id of pilots) {
           const child = G.FAMILY[id];
-          const label = G.I18n.t("hangar.pilotName", { name: child.name[ja ? 0 : 1], age: child.age });
-          assert(label.includes(child.name[ja ? 0 : 1]) && label.includes(String(child.age)), id + " pilot label");
+          assert(G.speakerName(id) === child.name[index], lang + " speaker " + id);
+          const label = G.I18n.t("hangar.pilotName", { name: child.name[index], age: child.age });
+          assert(label.includes(child.name[index]) && label.includes(String(child.age)), id + " pilot label");
         }
       }
     } finally {
@@ -165,30 +183,33 @@ module.exports = ({ G, test, assert, newGame, startStory, finishWave, storage })
     }
   });
 
-  test("Gokuu, Rei and Rin stay together and never speak in either language or ending", () => {
+  test("Gokuu, Rei and Rin stay together and never speak in any language or ending", () => {
     const calls = [G.PROLOGUE_CALL, ...G.CHRONICLE].flatMap(call => call.lines);
     const endings = Object.values(G.ENDINGS).map(ending => ending.frames.map(frame => frame.slice(1)));
-    const withCats = ([id, ja, en, photo]) =>
-      id === "scene" && (photo === "cats" || cats.includes(photo) ||
-        /ゴクウさん|レイ|リン/.test(ja) || /\b(Gokuu|Rei|Rin)\b/.test(en));
-    assert(G.PROLOGUE_CALL.lines.some(line => line[3] === "cats"));
-    for (const line of calls.filter(withCats)) assert(line[3] === "cats", "show all three portraits");
+    const withCats = line => line[0] === "scene" && (line[5] === "cats" || cats.includes(line[5]) ||
+      /ゴクウさん|レイ|リン/.test(line[1]) || line.slice(2, 5).some(text => /\b(Gokuu|Rei|Rin)\b/.test(text)));
+    assert(G.PROLOGUE_CALL.lines.some(line => line[5] === "cats"));
+    for (const line of calls.filter(withCats)) assert(line[5] === "cats", "show all three portraits");
     for (const lines of [calls, ...endings]) {
       assert(!lines.some(([id]) => cats.includes(id)), "cats must remain silent");
       assert(lines.some(withCats), "missing scene with the cats");
-      for (const [, ja, en] of lines.filter(withCats)) {
+      for (const line of lines.filter(withCats)) {
         for (const cat of cats) {
-          const [jpName, enName] = G.FAMILY[cat].name;
-          assert(ja.includes(jpName) && en.includes(enName), "missing " + cat);
+          for (const [index, lang] of languages.entries()) {
+            assert(line[index + 1].includes(G.FAMILY[cat].name[index]), lang + " missing " + cat);
+          }
         }
       }
     }
   });
 
-  test("both languages explain the Element, the risk to Earth and Lyra's alternatives without optional fragments", () => {
+  test("all four languages explain the Element, the risk to Earth and Lyra's alternatives without optional fragments", () => {
     const previous = G.I18n.language;
     try {
-      for (const [lang, element, rotation] of [["ja", /エレメント/, /自転/], ["en", /Element/i, /spin|rotat/i]]) {
+      for (const [lang, element, rotation] of [
+        ["ja", /エレメント/, /自転/], ["en", /Element/i, /spin|rotat/i],
+        ["fr", /Élément/i, /rotation|tourne/i], ["es", /Elemento/i, /rotación|gira/i],
+      ]) {
         G.I18n.setLanguage(lang);
         const scene = G.speakerName("scene");
         assert(scene && !/book\.scene|ゴクウ|レイ|リン|Gokuu|\bRei\b|\bRin\b/i.test(scene), lang + " scene label");
@@ -197,20 +218,20 @@ module.exports = ({ G, test, assert, newGame, startStory, finishWave, storage })
         const briefing = ["story.body1", "story.signal", "story.objective", "archive.report", "archive.risk"]
           .map(key => G.I18n.t(key)).join(" ");
         assert(element.test(briefing) && rotation.test(briefing), lang + " mission briefing");
-        assert(!/クリスタル|crystal/i.test(briefing), lang + " outdated briefing");
+        assert(!/クリスタル|crystal|cristal/i.test(briefing), lang + " outdated briefing");
       }
     } finally {
       G.I18n.setLanguage(previous);
     }
     const mainLines = G.CHRONICLE.filter((_, i) => i % 3 !== 1).flatMap(call => call.lines);
-    const explains = (ja, en, speaker) => mainLines.some(([id, jp, us]) =>
-      (!speaker || id === speaker) && ja.test(jp) && en.test(us));
-    assert(explains(/白.*球/, /white.*(sphere|orb|ball)/i), "a white sphere");
-    assert(explains(/崩壊/, /break apart|collapse|fall apart/i), "consequences of losing the Element");
-    assert(explains(/ほかのエネルギー体|他のエネルギー体/, /any.*energy/i, "voice"), "other energy sources");
+    const explains = (patterns, speaker) => mainLines.some(line =>
+      (!speaker || line[0] === speaker) && patterns.every((pattern, i) => pattern.test(line[i + 1])));
+    assert(explains([/白.*球/, /white.*(sphere|orb|ball)/i, /boule blanche/i, /esfera blanca/i]), "a white sphere");
+    assert(explains([/崩壊/, /break apart|collapse|fall apart/i, /morceaux/i, /pedazos/i]), "consequences of losing the Element");
+    assert(explains([/ほかのエネルギー体|他のエネルギー体/, /any.*energy/i, /autre.*énergie/i, /otra.*energía/i], "voice"), "other energy sources");
     assert(G.CHRONICLE.at(-1).lines[0][0] === "kakeJ");
     const narrative = JSON.stringify([G.FAMILY, G.PROLOGUE_CALL, G.CHRONICLE, G.ENDINGS]);
-    assert(!/クリスタル|crystal/i.test(narrative), "outdated narrative");
+    assert(!/クリスタル|crystal|cristal/i.test(narrative), "outdated narrative");
   });
 
   test("each route maps opening, special drone and boss to consecutive records", () => {

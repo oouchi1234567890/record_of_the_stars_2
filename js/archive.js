@@ -127,7 +127,7 @@ const { openArchive, resetStoryVoice, renderTransmission, renderReportMemories, 
     // 導入と資料02は3行目の「ほかの星の人たちが…」からを引用している。
     quote.querySelector(".voice-error")?.remove();
     quote.querySelector("button")?.remove();
-    const offset = I18n.language === "en" ? 1.8 : 2.6;
+    const offset = { ja: 2.6, en: 1.8, fr: 2.1, es: 2.25 }[I18n.language];
     quote.append(dialogueCue(0, 2, quote, { offset }).control);
   }
 
@@ -176,9 +176,9 @@ const { openArchive, resetStoryVoice, renderTransmission, renderReportMemories, 
     return frame;
   }
 
-  function renderLine(row, [id, ja, en, photo]) {
+  function renderLine(row, [id, ja, en, fr, es, photo]) {
     const message = element("div");
-    message.append(element("b", "", speakerName(id)), element("div", "", translated([ja, en])));
+    message.append(element("b", "", speakerName(id)), element("div", "", translated([ja, en, fr, es])));
     const picture = photo === "cats" ? element("span", "cat-group") : portrait(photo || id);
     if (photo === "cats") picture.append(...CAT_IDS.map(id => portrait(id)));
     row.classList.toggle("quiet-scene", id === "scene");

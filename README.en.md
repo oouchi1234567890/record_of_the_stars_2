@@ -4,7 +4,7 @@
 
 **[▶ Play Hoshi no Kiroku 2 in your browser](https://oouchi1234567890.github.io/record_of_the_stars_2/)**
 
-**Japanese and English voices** · Choose a language in the upper right of the title screen to switch both text and voices. Select **English → New Game**, then press **▶** in the prologue to hear Earth’s Element speak. [How to listen](#how-to-listen)
+**Japanese, English, French and Spanish** · Choose a language at the top of the title screen to switch both text and voices. Select **New Game**, then press **▶** in the prologue to hear Earth’s Element speak. [How to listen](#how-to-listen)
 
 Scan the QR code with your phone and turn it sideways to play.
 
@@ -99,8 +99,10 @@ Switch ships or opponents from the battle screen. The drill repeats automaticall
 | --- | --- | --- |
 | English | **English → New Game → ▶** | “Can you hear me?” |
 | Japanese | **日本語 → はじめから → ▶** | 「ねえ、聞こえる？」 |
+| French | **Français → Nouvelle partie → ▶** | « Tu m’entends ? » |
+| Spanish | **Español → Nueva partida → ▶** | «¿Me oyes?» |
 
-All **11 roles** use the same voices in both languages, including the seven pilots, Earth’s Element, Sena, young Kakeru and the narrator.
+All **11 roles** keep their voices across all four languages, including the seven pilots, Earth’s Element, Sena, young Kakeru and the narrator.
 
 The prologue, *The Next Swing*, has 21 voiced lines. Transmissions and relay records (Nos. 001–018) add 68 more. You can also hear both endings, the seven children calling “I’m home!” one by one and the dialogue from Minaho’s picture diary in your chosen language.
 
@@ -379,7 +381,13 @@ record_of_the_stars_2/
 │  │  ├─ ja/
 │  │  │  ├─ manifest.json
 │  │  │  └─ *.mp3
-│  │  └─ en/
+│  │  ├─ en/
+│  │  │  ├─ manifest.json
+│  │  │  └─ *.mp3
+│  │  ├─ fr/
+│  │  │  ├─ manifest.json
+│  │  │  └─ *.mp3
+│  │  └─ es/
 │  │     ├─ manifest.json
 │  │     └─ *.mp3
 │  └─ move/
@@ -414,7 +422,7 @@ The automated tests mock browser APIs such as Canvas and `localStorage` and veri
 
 - The title backdrop, the portrait of all seven children and three cats (`title-cast.png`), and the six battle backdrops in `assets/images/orbits/*.png` use artwork generated for this game. The fighter, enemies, projectiles, core and visual effects are drawn with Canvas. Each backdrop loads upon entering its location. If an image fails to load, combat continues against a star field.
 - In-game sound effects are synthesized in real time with Web Audio API oscillators.
-- The [Japanese and English voices](THIRD_PARTY_NOTICES.en.md#japanese-and-english-voices) were generated with ElevenLabs’ Eleven v4. The game includes 109 MP3s each for [Japanese](assets/voice/ja/manifest.json) and [English](assets/voice/en/manifest.json). Both sets play when you open `index.html` directly or serve the game through GitHub Pages.
+- The [voices in all four languages](THIRD_PARTY_NOTICES.en.md#voices-in-four-languages) were generated with ElevenLabs’ Eleven v4. The game includes 109 MP3s each for [Japanese](assets/voice/ja/manifest.json), [English](assets/voice/en/manifest.json), [French](assets/voice/fr/manifest.json) and [Spanish](assets/voice/es/manifest.json). These files play when you open `index.html` directly or serve the game through GitHub Pages.
 - The game includes Hoshi Maru, a lightweight subset of Kiwi Maru Medium. It loads directly from the game files. See the [font license and usage notes](THIRD_PARTY_NOTICES.en.md#font).
 - The local copy of the original film, `assets/move/星のきろく_フル.mp4`, uses audio provided under the Pixabay Content License. License certificates are stored in `assets/move/*.txt`.
 - The [seven pilot themes](THIRD_PARTY_NOTICES.en.md#battle-music) were created with ElevenLabs Music and are stored in `assets/music/`. Created in collaboration with ElevenLabs. [ElevenLabs Music Terms](https://elevenlabs.io/music-terms)

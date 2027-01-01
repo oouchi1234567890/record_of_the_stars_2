@@ -1,5 +1,10 @@
 # Update Log
 
+## Hoshi no Kiroku 2 · French and Spanish
+
+- The title screen now switches text and voices together in Japanese, English, French and Spanish. Choose **Français → Nouvelle partie** or **Español → Nueva partida** and press **▶** in the prologue to listen.
+- French and Spanish each add 109 MP3s with the same 11 voices as the Japanese and English editions. All four languages share the same playback controls, volume settings and automatic line advancement.
+
 ## Hoshi no Kiroku 2 · Japanese and English voices
 
 - The title screen’s language switch now changes both text and voices. Choose **English → New Game** and press **▶** in the prologue to hear the English dialogue.

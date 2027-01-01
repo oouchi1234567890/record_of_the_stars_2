@@ -1,0 +1,830 @@
+{
+  "language": "es",
+  "clips": {
+    "pro_01": {
+      "speaker": "element",
+      "es": "¿Me oyes? Puedes dejar los ojos cerrados. Abre las manos, solo un poquito.",
+      "file": "assets/voice/es/pro_01.mp3",
+      "take": "A",
+      "seconds": 5.76
+    },
+    "pro_02": {
+      "speaker": "kakeru",
+      "es": "Qué raro… Tengo los ojos cerrados, pero veo una bola de luz blanca en mis manos.",
+      "file": "assets/voice/es/pro_02.mp3",
+      "take": "A",
+      "seconds": 5.932
+    },
+    "pro_03": {
+      "speaker": "element",
+      "es": "Soy el Elemento de la Tierra. Los habitantes de otro planeta quieren llevarme a su mundo.",
+      "file": "assets/voice/es/pro_03.mp3",
+      "take": "B",
+      "seconds": 6.08
+    },
+    "pro_04": {
+      "speaker": "element",
+      "es": "Si me voy, la Tierra ya no podrá girar bien. Por favor, ayúdame.",
+      "file": "assets/voice/es/pro_04.mp3",
+      "take": "A",
+      "seconds": 5.6
+    },
+    "pro_05": {
+      "speaker": "kakeru",
+      "es": "¡Mamá, despierta! ¡La Tierra se va a hacer pedazos! No… Fue más que una pesadilla.",
+      "file": "assets/voice/es/pro_05.mp3",
+      "take": "A",
+      "seconds": 7.28
+    },
+    "pro_06": {
+      "speaker": "scene",
+      "es": "A la hora del desayuno, Kakeru bajó la cabeza. Gokuu y Rei se acurrucaron a sus pies. Rin le cubrió los dedos con su cola esponjosa.",
+      "file": "assets/voice/es/pro_06.mp3",
+      "take": "A",
+      "seconds": 9.51
+    },
+    "pro_07": {
+      "speaker": "scene",
+      "es": "En casa y en la escuela, Kakeru les pidió ayuda a los adultos. Nadie le creyó. Al poco tiempo, ya ni le contestaban.",
+      "file": "assets/voice/es/pro_07.mp3",
+      "take": "A",
+      "seconds": 8.43
+    },
+    "pro_08": {
+      "speaker": "scene",
+      "es": "Al salir de clase, se sentó en un columpio y raspó la tierra con la punta de los zapatos. La niña del columpio de al lado también miraba al suelo.",
+      "file": "assets/voice/es/pro_08.mp3",
+      "take": "A",
+      "seconds": 9.22
+    },
+    "pro_09": {
+      "speaker": "kakeru",
+      "es": "Oye… ¿A ti también te pasó algo?",
+      "file": "assets/voice/es/pro_09.mp3",
+      "take": "A",
+      "seconds": 2.932
+    },
+    "pro_10": {
+      "speaker": "minaho",
+      "es": "Soñé que una bola blanca me pedía ayuda. Se lo conté a los adultos una y otra vez, pero nadie…",
+      "file": "assets/voice/es/pro_10.mp3",
+      "take": "A",
+      "seconds": 7.28
+    },
+    "pro_11": {
+      "speaker": "kakeru",
+      "es": "¿Te dijo eso de «llevarme a su mundo»?",
+      "file": "assets/voice/es/pro_11.mp3",
+      "take": "A",
+      "seconds": 2.892
+    },
+    "pro_12": {
+      "speaker": "minaho",
+      "es": "¿Cómo sabes lo que viene después?",
+      "file": "assets/voice/es/pro_12.mp3",
+      "take": "A",
+      "seconds": 2.06
+    },
+    "pro_13": {
+      "speaker": "kakeru",
+      "es": "Yo también la oí. Yo sí te creo.",
+      "file": "assets/voice/es/pro_13.mp3",
+      "take": "B",
+      "seconds": 3.2
+    },
+    "pro_14": {
+      "speaker": "scene",
+      "es": "Minaho dibujó un círculo blanco en un papel negro. Junto al tobogán y las barras, cinco niños levantaron la cabeza. Todos habían oído la misma voz.",
+      "file": "assets/voice/es/pro_14.mp3",
+      "take": "A",
+      "seconds": 10.48
+    },
+    "pro_15": {
+      "speaker": "sou",
+      "es": "Yo también se lo conté a mi maestro. Me dijo «ya basta con eso»… Pues vamos nosotros.",
+      "file": "assets/voice/es/pro_15.mp3",
+      "take": "B",
+      "seconds": 6.06
+    },
+    "pro_16": {
+      "speaker": "sora",
+      "es": "¡Miren! ¡Del círculo sale un rayo de luz que llega hasta el puerto espacial!",
+      "file": "assets/voice/es/pro_16.mp3",
+      "take": "A",
+      "seconds": 4.48
+    },
+    "pro_17": {
+      "speaker": "scene",
+      "es": "Siete manos tocaron la luz al mismo tiempo. En el puerto espacial, la puerta de una nave de defensa dormida se deslizó sin hacer ruido.",
+      "file": "assets/voice/es/pro_17.mp3",
+      "take": "A",
+      "seconds": 9.69
+    },
+    "pro_18": {
+      "speaker": "yumi",
+      "es": "¡Esta nave es igualita a la del juego! Giras con la palanca derecha, aprietas este botón y… ¡zum!",
+      "file": "assets/voice/es/pro_18.mp3",
+      "take": "B",
+      "seconds": 6.732
+    },
+    "pro_19": {
+      "speaker": "okyou",
+      "es": "Un asiento, dos asientos… ¡Siete! ¡Cabemos todos!",
+      "file": "assets/voice/es/pro_19.mp3",
+      "take": "A",
+      "seconds": 4.492
+    },
+    "pro_20": {
+      "speaker": "ayumi",
+      "es": "¿Subimos de la mano? Es que… me da un poco de miedo subir sola.",
+      "file": "assets/voice/es/pro_20.mp3",
+      "take": "B",
+      "seconds": 5.18
+    },
+    "pro_21": {
+      "speaker": "kakeru",
+      "es": "A mí también me da miedo… ¡Pero somos siete! ¡Vamos a defender la Tierra nosotros solitos!",
+      "file": "assets/voice/es/pro_21.mp3",
+      "take": "A",
+      "seconds": 6.062
+    },
+    "001_01": {
+      "speaker": "sou",
+      "es": "¡Lo logramos! ¿Saben cuántas veces me estrellé aquí en el juego antes de aprender a dar esa vuelta?",
+      "file": "assets/voice/es/001_01.mp3",
+      "take": "B",
+      "seconds": 5.682
+    },
+    "001_02": {
+      "speaker": "sora",
+      "es": "Con ese botón podemos pilotar desde cualquiera de los siete asientos. Vamos por turnos.",
+      "file": "assets/voice/es/001_02.mp3",
+      "take": "A",
+      "seconds": 5.472
+    },
+    "001_03": {
+      "speaker": "yumi",
+      "es": "Oigan, si quité el sonido, ¿por qué sigo oyendo ese pum, pum?",
+      "file": "assets/voice/es/001_03.mp3",
+      "take": "B",
+      "seconds": 4.582
+    },
+    "001_04": {
+      "speaker": "ayumi",
+      "es": "Es mi corazón… Yumi, me estás apretando muy fuerte la mano.",
+      "file": "assets/voice/es/001_04.mp3",
+      "take": "A",
+      "seconds": 5.12
+    },
+    "001_05": {
+      "speaker": "yumi",
+      "es": "Perdón… ¿Me dejas agarrarte la mano un ratito más?",
+      "file": "assets/voice/es/001_05.mp3",
+      "take": "A",
+      "seconds": 3.47
+    },
+    "002_01": {
+      "speaker": "minaho",
+      "es": "Hay un sol en una esquina de la pantalla del repetidor de la Tierra. ¡Casi se sale el amarillo!",
+      "file": "assets/voice/es/002_01.mp3",
+      "take": "A",
+      "seconds": 5.572
+    },
+    "002_02": {
+      "speaker": "sou",
+      "es": "En el juego, eso quiere decir que está lleno de luz del sol.",
+      "file": "assets/voice/es/002_02.mp3",
+      "take": "A",
+      "seconds": 3.9
+    },
+    "002_03": {
+      "speaker": "sora",
+      "es": "Voy a copiar esos números en mi mapa también. Es la hora en que sonó el pitido.",
+      "file": "assets/voice/es/002_03.mp3",
+      "take": "A",
+      "seconds": 4.902
+    },
+    "003_01": {
+      "speaker": "kakeru",
+      "es": "¡Esa esfera blanca que brilla en el centro! Siento las manos calentitas, como en el sueño.",
+      "file": "assets/voice/es/003_01.mp3",
+      "take": "A",
+      "seconds": 6.01
+    },
+    "003_02": {
+      "speaker": "element",
+      "es": "Los oigo. Vinieron los siete.",
+      "file": "assets/voice/es/003_02.mp3",
+      "take": "A",
+      "seconds": 2.8
+    },
+    "003_03": {
+      "speaker": "sora",
+      "es": "Cuando la Tierra gira sobre sí misma, eso se llama rotación, ¿verdad? ¿Qué pasa si te llevan?",
+      "file": "assets/voice/es/003_03.mp3",
+      "take": "A",
+      "seconds": 6.16
+    },
+    "003_04": {
+      "speaker": "element",
+      "es": "La Tierra irá perdiendo el ritmo al girar. Al final, el planeta se hará pedazos. El mar, la escuela de ustedes… Todo.",
+      "file": "assets/voice/es/003_04.mp3",
+      "take": "B",
+      "seconds": 9.09
+    },
+    "004_01": {
+      "speaker": "okyou",
+      "es": "Shhh… Detrás de la Luna hay alguien que no para de decir «hola».",
+      "file": "assets/voice/es/004_01.mp3",
+      "take": "A",
+      "seconds": 4.96
+    },
+    "004_02": {
+      "speaker": "voice",
+      "es": "¿Hola? Soy Sena, de Lyra. ¿Ven la nave que enviamos desde mi planeta?",
+      "file": "assets/voice/es/004_02.mp3",
+      "take": "A",
+      "seconds": 5.28
+    },
+    "004_03": {
+      "speaker": "yumi",
+      "es": "¡Sí! ¡Ató nuestra esfera blanca con una cuerda de luz! ¡Quítasela!",
+      "file": "assets/voice/es/004_03.mp3",
+      "take": "A",
+      "seconds": 4.252
+    },
+    "004_04": {
+      "speaker": "voice",
+      "es": "Pero sin la esfera, el agua de nuestro planeta…",
+      "file": "assets/voice/es/004_04.mp3",
+      "take": "A",
+      "seconds": 3.44
+    },
+    "005_01": {
+      "speaker": "ayumi",
+      "es": "El hueco de abajo de esa nave era redondo hace un momento. ¡Ahora es cuadrado!",
+      "file": "assets/voice/es/005_01.mp3",
+      "take": "A",
+      "seconds": 5.922
+    },
+    "005_02": {
+      "speaker": "minaho",
+      "es": "Es como la plastilina. Le cabe cualquier cosa, tenga la forma que tenga.",
+      "file": "assets/voice/es/005_02.mp3",
+      "take": "A",
+      "seconds": 4.972
+    },
+    "005_03": {
+      "speaker": "sora",
+      "es": "El repetidor de la Luna también sonó. Voy a anotar la hora en azul.",
+      "file": "assets/voice/es/005_03.mp3",
+      "take": "B",
+      "seconds": 4.72
+    },
+    "006_01": {
+      "speaker": "voice",
+      "es": "Se paró la fábrica que convierte el agua del mar en agua para beber. Mandamos la nave a buscar energía para que vuelva a funcionar.",
+      "file": "assets/voice/es/006_01.mp3",
+      "take": "A",
+      "seconds": 7.92
+    },
+    "006_02": {
+      "speaker": "kakeru",
+      "es": "¿Y por qué tiene que ser el Elemento de la Tierra?",
+      "file": "assets/voice/es/006_02.mp3",
+      "take": "B",
+      "seconds": 2.752
+    },
+    "006_03": {
+      "speaker": "voice",
+      "es": "Nos sirve el Elemento de cualquier planeta o cualquier otra fuente de energía. El de la Tierra fue lo más cercano que encontró la nave.",
+      "file": "assets/voice/es/006_03.mp3",
+      "take": "B",
+      "seconds": 8.112
+    },
+    "006_04": {
+      "speaker": "minaho",
+      "es": "¡Si se lo llevan, la Tierra se hará pedazos! Por favor… Escúchanos, por favor.",
+      "file": "assets/voice/es/006_04.mp3",
+      "take": "B",
+      "seconds": 6.28
+    },
+    "006_05": {
+      "speaker": "voice",
+      "es": "Los escucho… Acabo de decirle a la nave que vuelva.",
+      "file": "assets/voice/es/006_05.mp3",
+      "take": "B",
+      "seconds": 3.74
+    },
+    "007_01": {
+      "speaker": "voice",
+      "es": "La nave ya empezó a recoger energía por su cuenta. No puedo detenerla desde aquí.",
+      "file": "assets/voice/es/007_01.mp3",
+      "take": "A",
+      "seconds": 5.28
+    },
+    "007_02": {
+      "speaker": "sora",
+      "es": "Esa cuerda de luz pasa por Marte. A lo mejor podemos tomar el atajo que encontré en el juego.",
+      "file": "assets/voice/es/007_02.mp3",
+      "take": "A",
+      "seconds": 5.7
+    },
+    "007_03": {
+      "speaker": "ayumi",
+      "es": "¿Y esta línea roja? Por ahí no hemos pasado.",
+      "file": "assets/voice/es/007_03.mp3",
+      "take": "A",
+      "seconds": 3.44
+    },
+    "007_04": {
+      "speaker": "sora",
+      "es": "Es el camino de vuelta a casa. Me da miedo dibujar solo el de ida.",
+      "file": "assets/voice/es/007_04.mp3",
+      "take": "B",
+      "seconds": 4.64
+    },
+    "008_01": {
+      "speaker": "sou",
+      "es": "El repetidor de Marte está cubierto de arena. Seguro que ya no le queda nada de luz del sol.",
+      "file": "assets/voice/es/008_01.mp3",
+      "take": "B",
+      "seconds": 6.042
+    },
+    "008_02": {
+      "speaker": "yumi",
+      "es": "¡Miren dónde se movió la arena! ¡Está todo amarillo!",
+      "file": "assets/voice/es/008_02.mp3",
+      "take": "A",
+      "seconds": 3.612
+    },
+    "008_03": {
+      "speaker": "okyou",
+      "es": "¡Pip! Pon pausa justo cuando suena… Ahora sí puedo leer la hora.",
+      "file": "assets/voice/es/008_03.mp3",
+      "take": "B",
+      "seconds": 5.212
+    },
+    "009_01": {
+      "speaker": "minaho",
+      "es": "En Marte también hay una esfera blanca. Oye, ¿son dos?",
+      "file": "assets/voice/es/009_01.mp3",
+      "take": "A",
+      "seconds": 4.21
+    },
+    "009_02": {
+      "speaker": "element",
+      "es": "Estoy junto a la Tierra. Lo que ven en los otros núcleos de defensa es mi reflejo. La nave tira de mí con esa cuerda de luz.",
+      "file": "assets/voice/es/009_02.mp3",
+      "take": "B",
+      "seconds": 8.902
+    },
+    "009_03": {
+      "speaker": "sora",
+      "es": "La cuerda empieza justo al borde de mi mapa. Ahí dice «Archivo Estelar».",
+      "file": "assets/voice/es/009_03.mp3",
+      "take": "A",
+      "seconds": 5.052
+    },
+    "009_04": {
+      "speaker": "yumi",
+      "es": "¡Pues volemos hasta allá y desatemos la cuerda! ¡Sou, haz ese giro otra vez!",
+      "file": "assets/voice/es/009_04.mp3",
+      "take": "A",
+      "seconds": 4.412
+    },
+    "010_01": {
+      "speaker": "voice",
+      "es": "En el puerto hay una fila de ollas. Una por familia. La nuestra es la azul, la que tiene una sola asa.",
+      "file": "assets/voice/es/010_01.mp3",
+      "take": "A",
+      "seconds": 7.6
+    },
+    "010_02": {
+      "speaker": "ayumi",
+      "es": "Sena… ¿Tú también estás esperando que llegue el agua?",
+      "file": "assets/voice/es/010_02.mp3",
+      "take": "A",
+      "seconds": 3.68
+    },
+    "010_03": {
+      "speaker": "voice",
+      "es": "Sí. Pero manden la nave de vuelta. No quiero que la Tierra se rompa.",
+      "file": "assets/voice/es/010_03.mp3",
+      "take": "A",
+      "seconds": 4.882
+    },
+    "010_04": {
+      "speaker": "ayumi",
+      "es": "No quiero que vuelva vacía. ¿No habrá algo que podamos compartir?",
+      "file": "assets/voice/es/010_04.mp3",
+      "take": "A",
+      "seconds": 4.8
+    },
+    "011_01": {
+      "speaker": "minaho",
+      "es": "En el repetidor de Júpiter, dentro del sol amarillo, hay una media luna chiquitita.",
+      "file": "assets/voice/es/011_01.mp3",
+      "take": "A",
+      "seconds": 5.782
+    },
+    "011_02": {
+      "speaker": "sou",
+      "es": "En el juego, si gastas la energía que queda debajo de esa marca, por la noche se apagan las luces.",
+      "file": "assets/voice/es/011_02.mp3",
+      "take": "B",
+      "seconds": 5.96
+    },
+    "011_03": {
+      "speaker": "ayumi",
+      "es": "Entonces tomemos solo lo que hay por encima de la luna. Y la hora también, por favor.",
+      "file": "assets/voice/es/011_03.mp3",
+      "take": "A",
+      "seconds": 5.622
+    },
+    "012_01": {
+      "speaker": "ayumi",
+      "es": "Si uno de nosotros regala su galleta, se queda sin nada. ¿Y si cada uno le quita un pedacito a la suya?",
+      "file": "assets/voice/es/012_01.mp3",
+      "take": "A",
+      "seconds": 7.502
+    },
+    "012_02": {
+      "speaker": "minaho",
+      "es": "¡Eso es! Los seis repetidores guardan luz del sol. ¡Podemos tomar un poquito de la que le sobra a cada uno!",
+      "file": "assets/voice/es/012_02.mp3",
+      "take": "B",
+      "seconds": 6.562
+    },
+    "012_03": {
+      "speaker": "voice",
+      "es": "La nave puede juntar toda esa luz en una sola batería. En cuanto abramos la compuerta, las mareas de Lyra nos darán electricidad.",
+      "file": "assets/voice/es/012_03.mp3",
+      "take": "B",
+      "seconds": 8.702
+    },
+    "012_04": {
+      "speaker": "kakeru",
+      "es": "Entonces nuestro Elemento se puede quedar aquí.",
+      "file": "assets/voice/es/012_04.mp3",
+      "take": "A",
+      "seconds": 2.992
+    },
+    "013_01": {
+      "speaker": "voice",
+      "es": "La puerta de la nave solo se abre ocho segundos cada vez. Las seis luces tienen que entrar en ese ratito.",
+      "file": "assets/voice/es/013_01.mp3",
+      "take": "B",
+      "seconds": 6.902
+    },
+    "013_02": {
+      "speaker": "yumi",
+      "es": "Si salen todas a la vez, las que están lejos van a llegar tarde.",
+      "file": "assets/voice/es/013_02.mp3",
+      "take": "B",
+      "seconds": 3.862
+    },
+    "013_03": {
+      "speaker": "okyou",
+      "es": "¡Como cuando saltamos la cuerda! Le dices «¡ya!» a cada niño, empezando por el que está más lejos.",
+      "file": "assets/voice/es/013_03.mp3",
+      "take": "B",
+      "seconds": 6.3
+    },
+    "013_04": {
+      "speaker": "sou",
+      "es": "Los drones especiales anotaron a qué hora llegó el pitido a cada repetidor. ¡Así sabremos cuánto tarda cada uno!",
+      "file": "assets/voice/es/013_04.mp3",
+      "take": "A",
+      "seconds": 6.822
+    },
+    "014_01": {
+      "speaker": "okyou",
+      "es": "Escuchen. Este es el pitido de la Tierra… Y ese es el de Saturno.",
+      "file": "assets/voice/es/014_01.mp3",
+      "take": "B",
+      "seconds": 5.48
+    },
+    "014_02": {
+      "speaker": "yumi",
+      "es": "¿Tanto hay que esperar? ¡Ya me habría tropezado tres veces con la cuerda!",
+      "file": "assets/voice/es/014_02.mp3",
+      "take": "A",
+      "seconds": 4.03
+    },
+    "014_03": {
+      "speaker": "okyou",
+      "es": "No te preocupes. Me quedo a tu lado contando hasta que entres a saltar.",
+      "file": "assets/voice/es/014_03.mp3",
+      "take": "B",
+      "seconds": 4.492
+    },
+    "015_01": {
+      "speaker": "minaho",
+      "es": "Ese día intenté contárselo a los adultos una y otra vez. En cuanto empezaba a hablar, miraban para otro lado.",
+      "file": "assets/voice/es/015_01.mp3",
+      "take": "B",
+      "seconds": 7.5
+    },
+    "015_02": {
+      "speaker": "minaho",
+      "es": "Por eso, Sena, cuando dijiste «los escucho», me puse muy contenta.",
+      "file": "assets/voice/es/015_02.mp3",
+      "take": "B",
+      "seconds": 5.24
+    },
+    "015_03": {
+      "speaker": "voice",
+      "es": "A mí también me alegró que me dejaran terminar la historia de mi olla azul… Primero corten la cuerda de la Tierra, ¿sí?",
+      "file": "assets/voice/es/015_03.mp3",
+      "take": "A",
+      "seconds": 7.28
+    },
+    "015_04": {
+      "speaker": "sora",
+      "es": "Sí. Voy a dejar en mi mapa el camino para mandarte la luz.",
+      "file": "assets/voice/es/015_04.mp3",
+      "take": "A",
+      "seconds": 3.882
+    },
+    "016_01": {
+      "speaker": "sora",
+      "es": "¡Llegamos al Archivo Estelar! ¡La cuerda de luz sale de ese aro enorme!",
+      "file": "assets/voice/es/016_01.mp3",
+      "take": "B",
+      "seconds": 4.722
+    },
+    "016_02": {
+      "speaker": "yumi",
+      "es": "¡Se está abriendo el aro! ¡Veo un hueco a la derecha!",
+      "file": "assets/voice/es/016_02.mp3",
+      "take": "A",
+      "seconds": 2.962
+    },
+    "016_03": {
+      "speaker": "sou",
+      "es": "¡Que se ocupen de la izquierda los de hace ocho segundos! Somos nosotros mismos, como en el juego. ¿Listos? ¡ECHO!",
+      "file": "assets/voice/es/016_03.mp3",
+      "take": "B",
+      "seconds": 7.15
+    },
+    "016_04": {
+      "speaker": "kakeru",
+      "es": "Ya casi llegamos, Elemento. ¿Nos oyes?",
+      "file": "assets/voice/es/016_04.mp3",
+      "take": "A",
+      "seconds": 2.892
+    },
+    "017_01": {
+      "speaker": "sora",
+      "es": "Aquí está la hora en que llegó el pitido al Archivo… Un momento. Justo después se oye una voz.",
+      "file": "assets/voice/es/017_01.mp3",
+      "take": "A",
+      "seconds": 6.172
+    },
+    "017_02": {
+      "speaker": "element",
+      "es": "Es tu voz del primer día que intentaste volar en el juego. Guardé ocho segundos de esa grabación.",
+      "file": "assets/voice/es/017_02.mp3",
+      "take": "B",
+      "seconds": 6.33
+    },
+    "017_03": {
+      "speaker": "kakeru",
+      "es": "¿Yo? ¡Ay, no! Ese día ni siquiera logré despegar. Me puse a llorar.",
+      "file": "assets/voice/es/017_03.mp3",
+      "take": "A",
+      "seconds": 6.022
+    },
+    "018_01": {
+      "speaker": "kakeJ",
+      "es": "¿Hola?… ¿Alguien me oye? Yo solito no puedo volar.",
+      "file": "assets/voice/es/018_01.mp3",
+      "take": "A",
+      "seconds": 8.0
+    },
+    "018_02": {
+      "speaker": "kakeru",
+      "es": "¡Soy yo de chiquito! Elemento, ¿ya me escuchabas en ese entonces?",
+      "file": "assets/voice/es/018_02.mp3",
+      "take": "B",
+      "seconds": 4.812
+    },
+    "018_03": {
+      "speaker": "element",
+      "es": "Sí. Entonces y ahora… ¡Ah! ¡Se soltó la cuerda! ¡La Tierra vuelve a girar bien!",
+      "file": "assets/voice/es/018_03.mp3",
+      "take": "A",
+      "seconds": 6.892
+    },
+    "018_04": {
+      "speaker": "minaho",
+      "es": "Vamos a contestarle al pequeño Kakeru. Los siete juntos.",
+      "file": "assets/voice/es/018_04.mp3",
+      "take": "A",
+      "seconds": 3.75
+    },
+    "common_01": {
+      "speaker": "group",
+      "es": "Uno, dos, tres… «¡Te oímos!»",
+      "file": "assets/voice/es/common_01.mp3",
+      "take": "mix",
+      "performers": [
+        "kakeru",
+        "minaho",
+        "sou",
+        "okyou",
+        "yumi",
+        "ayumi",
+        "sora"
+      ],
+      "sources": [
+        "call_okyou",
+        "reply_kakeru",
+        "reply_minaho",
+        "reply_sou",
+        "reply_okyou",
+        "reply_yumi",
+        "reply_ayumi",
+        "reply_sora"
+      ],
+      "seconds": 3.894
+    },
+    "common_02": {
+      "speaker": "scene",
+      "es": "Las siete voces sonaron al unísono. Solo una se retrasó un poquito en la última sílaba.",
+      "file": "assets/voice/es/common_02.mp3",
+      "take": "A",
+      "seconds": 6.572
+    },
+    "normal_01": {
+      "speaker": "sora",
+      "es": "Sena, todavía nos faltan algunas horas de los repetidores. Pero guardé el camino para mandarte luz del sol.",
+      "file": "assets/voice/es/normal_01.mp3",
+      "take": "B",
+      "seconds": 7.04
+    },
+    "normal_02": {
+      "speaker": "voice",
+      "es": "Está bien. Aquí espero… Oye, ¿crees que podamos volver a hablar?",
+      "file": "assets/voice/es/normal_02.mp3",
+      "take": "A",
+      "seconds": 5.76
+    },
+    "normal_03": {
+      "speaker": "minaho",
+      "es": "¡Claro! La próxima vez, yo voy a decir «hola» primero.",
+      "file": "assets/voice/es/normal_03.mp3",
+      "take": "A",
+      "seconds": 4.112
+    },
+    "normal_04": {
+      "speaker": "scene",
+      "es": "Los siete niños volvieron a colgarse las mochilas. Gokuu y Rei se acomodaron en los extremos de la fila. En el centro asomaba el lomo rayado de Rin.",
+      "file": "assets/voice/es/normal_04.mp3",
+      "take": "A",
+      "seconds": 10.19
+    },
+    "normal_05": {
+      "speaker": "ayumi",
+      "es": "¿Nos vemos hoy en los columpios al salir de clase? Ahora toca conseguirle agua a nuestra amiga.",
+      "file": "assets/voice/es/normal_05.mp3",
+      "take": "A",
+      "seconds": 5.76
+    },
+    "true_01": {
+      "speaker": "ayumi",
+      "es": "¡Uy, fui yo! Pero… sonó como si lo hubiéramos dicho todos a la vez.",
+      "file": "assets/voice/es/true_01.mp3",
+      "take": "A",
+      "seconds": 5.462
+    },
+    "true_02": {
+      "speaker": "sora",
+      "es": "¡Ya tengo las seis horas! Avísales en este orden, empezando por el que está más lejos.",
+      "file": "assets/voice/es/true_02.mp3",
+      "take": "A",
+      "seconds": 5.542
+    },
+    "true_03": {
+      "speaker": "okyou",
+      "es": "ECHO, repite esos ocho segundos. Yo marco el ritmo en mis rodillas. Uno, dos… ¡Ahora, salta!",
+      "file": "assets/voice/es/true_03.mp3",
+      "take": "A",
+      "seconds": 7.252
+    },
+    "true_04": {
+      "speaker": "sou",
+      "es": "Dejen suficiente para la noche. Un poquito de cada uno… ¡Miren! ¡Entraron todas!",
+      "file": "assets/voice/es/true_04.mp3",
+      "take": "A",
+      "seconds": 5.502
+    },
+    "true_05": {
+      "speaker": "voice",
+      "es": "Las luces se juntaron en una sola batería dentro de la nave. Cuando llegue al puerto, los voy a llamar a ustedes primero.",
+      "file": "assets/voice/es/true_05.mp3",
+      "take": "B",
+      "seconds": 7.162
+    },
+    "true_06": {
+      "speaker": "scene",
+      "es": "A la mañana siguiente, antes de ir a la escuela, Gokuu, Rei y Rin se acurrucaron a los pies de los niños. Sonó un receptor dentro de una mochila.",
+      "file": "assets/voice/es/true_06.mp3",
+      "take": "A",
+      "seconds": 10.12
+    },
+    "true_07": {
+      "speaker": "voice",
+      "es": "¡Hola! ¡Se abrió la compuerta! Las mareas ya nos dan electricidad otra vez… ¿Adivinan qué es ese ruido?",
+      "file": "assets/voice/es/true_07.mp3",
+      "take": "A",
+      "seconds": 7.062
+    },
+    "true_08": {
+      "speaker": "yumi",
+      "es": "Clin, clin… ¡Ya sé! ¡Es el agua que cae en tu olla azul!",
+      "file": "assets/voice/es/true_08.mp3",
+      "take": "A",
+      "seconds": 4.172
+    },
+    "true_09": {
+      "speaker": "kakeru",
+      "es": "Sena, graba con nosotros. No pasa nada si entras un poquito tarde.",
+      "file": "assets/voice/es/true_09.mp3",
+      "take": "A",
+      "seconds": 4.692
+    },
+    "true_final": {
+      "speaker": "group",
+      "es": "«¡Te oímos!» Tras las siete voces llegó una octava desde el otro lado del mar. Kakeru llamó a la grabación «Crónica de las estrellas».",
+      "file": "assets/voice/es/true_final.mp3",
+      "utterance": "¡Te oímos!",
+      "take": "mix",
+      "performers": [
+        "kakeru",
+        "minaho",
+        "sou",
+        "okyou",
+        "yumi",
+        "ayumi",
+        "sora",
+        "voice"
+      ],
+      "sources": [
+        "reply_kakeru",
+        "reply_minaho",
+        "reply_sou",
+        "reply_okyou",
+        "reply_yumi",
+        "reply_ayumi",
+        "reply_sora",
+        "reply_voice"
+      ],
+      "seconds": 2.95
+    },
+    "home": {
+      "speaker": "group",
+      "es": "La esfera blanca volvió a la Tierra. Una tras otra, siete voces dijeron «¡Ya llegué!»",
+      "file": "assets/voice/es/home.mp3",
+      "utterance": "¡Ya llegué!",
+      "take": "mix",
+      "performers": [
+        "kakeru",
+        "minaho",
+        "sou",
+        "okyou",
+        "yumi",
+        "ayumi",
+        "sora"
+      ],
+      "sources": [
+        "home_kakeru",
+        "home_minaho",
+        "home_sou",
+        "home_okyou",
+        "home_yumi",
+        "home_ayumi",
+        "home_sora"
+      ],
+      "seconds": 7.65
+    },
+    "diary_01": {
+      "speaker": "kakeru",
+      "es": "La dibujé con un crayón blanco en un papel blanco. Nadie la veía. Así que la dibujé en un papel negro. Entonces el niño de al lado dijo «¡Yo también la vi!»",
+      "file": "assets/voice/es/diary_01.mp3",
+      "utterance": "¡Yo también la vi!",
+      "take": "A",
+      "seconds": 1.572
+    },
+    "diary_02": {
+      "speaker": "minaho",
+      "es": "Se me olvidó preguntarle cómo se llamaba. Yo solo decía «¡Yo también!». Creo que lo dije tres veces. — Diario ilustrado de Minaho",
+      "file": "assets/voice/es/diary_02.mp3",
+      "utterance": "¡Yo también!",
+      "repetitions": 3,
+      "take": "A",
+      "seconds": 3.412
+    }
+  }
+}

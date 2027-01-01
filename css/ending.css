@@ -78,7 +78,7 @@
   font: 500 clamp(16px, min(1.62vw, 3svh), 22px)/1.75 var(--game-font);
   letter-spacing: .04em;
 }
-#endingText:lang(en) { letter-spacing: .015em; }
+#endingText:not(:lang(ja)) { letter-spacing: .015em; }
 #endingDialog footer { bottom: 0; padding: 0 8% 22px; }
 #endingTrack { flex: 1; height: 2px; background: #bde2ff45; }
 #endingTrack > div { height: 100%; background: var(--gold); box-shadow: 0 0 6px #ffe2af; }
@@ -125,6 +125,12 @@
   #endingsPage button { padding-bottom: 12px; }
   .book-nav button { letter-spacing: 0; font-size: 12px; }
   #endingDialog header { position: static; align-items: center; }
+}
+/* 長い言語でも図鑑のタブをすべて表示する。 */
+@media (max-width: 410px) {
+  .book-nav:is(:lang(fr), :lang(es)) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .book-nav:is(:lang(fr), :lang(es)) button { grid-column: span 2; }
+  .book-nav:is(:lang(fr), :lang(es)) button:nth-child(-n+2) { grid-column: span 3; }
 }
 @media (max-height: 510px) and (orientation: landscape) {
   #endingDialog header { position: absolute; }

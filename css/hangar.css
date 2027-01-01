@@ -232,8 +232,8 @@
   letter-spacing: .04em;
   gap: 4px;
 }
-html[lang="en"] #gameScreen .pilot-heading { letter-spacing: 0; font-size: 13px; }
-html[lang="en"] #pilotDisplay { font-size: 12px; }
+html:not(:lang(ja)) #gameScreen .pilot-heading { letter-spacing: 0; font-size: 13px; }
+html:not(:lang(ja)) #pilotDisplay { font-size: 12px; }
 #shipDisplay { font: 700 12px var(--game-font); }
 #supportStatus { margin: -4px 0 10px; font-size: 12px; color: #a1bcdd; }
 #supportStatus.support-on { color: #84ffda; font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -298,7 +298,7 @@ html[lang="en"] #pilotDisplay { font-size: 12px; }
   #pilotChoices button[aria-pressed="true"]::after { width: 15px; font: bold 11px/15px sans-serif; top: 2px; right: 2px; }
   #pilotRole { display: none; }
   .pilot-music { font-size: 13px; }
-  .pilot-music .title-audio { width: auto; flex: 1 0 180px; }
+  .pilot-music .title-audio { width: auto; flex: 1 0 220px; }
   #pilotTitle { font-size: 17px; letter-spacing: .02em; }
 }
 @media (max-width: 620px) and (orientation: portrait), (max-width: 479px) {
