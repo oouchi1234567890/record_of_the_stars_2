@@ -1,7 +1,7 @@
 // 星のきろく2 — 通信再生と記録図鑑
 // Copyright (c) 2026 Shinsuke Oouchi. See ../LICENSE.md.
 
-const { openArchive, renderTransmission, renderReportMemories, portrait, clipCue, addInlineVoice } = (() => {
+const { openArchive, resetStoryVoice, renderTransmission, renderReportMemories, portrait, clipCue, addInlineVoice } = (() => {
   const dialog = document.getElementById("archiveDialog");
   const sheet = document.getElementById("sheetDialog");
   const tabs = dialog.querySelectorAll("[data-book]");
@@ -39,10 +39,27 @@ const { openArchive, renderTransmission, renderReportMemories, portrait, clipCue
     if (control.classList.contains("voice-all")) control.textContent = label;
   }
 
+  // 画面切替で現在の音を止めても、プレイヤーが選んだ読み上げ状態は保つ。
+  let followVoice = false;
+  function setStoryVoice(control) {
+    followVoice = Boolean(control && DialogueVoice.getVolume());
+    for (const key of document.querySelectorAll(".story-voice")) markVoice(key, followVoice && key === control);
+  }
+
+  function resetStoryVoice() {
+    DialogueVoice.stop();
+    setStoryVoice(null);
+  }
+
   function voiceControl(label, play, all = false) {
     const control = button(all ? "voice-key voice-all" : "voice-key", "", () => {
       const playing = control.getAttribute("aria-pressed") === "true";
       DialogueVoice.stop();
+      if (control.classList.contains("story-voice")) {
+        setStoryVoice(playing ? null : control);
+      } else if (control.closest("#titleDialog .signal-quote")) {
+        setStoryVoice(playing ? null : document.querySelector("#prologueCall .story-voice"));
+      }
       if (!playing) play();
     });
     control.dataset.label = label;
@@ -52,25 +69,27 @@ const { openArchive, renderTransmission, renderReportMemories, portrait, clipCue
   }
 
   // 後半は地の文も含む台本の行番号。file:// でも再生できるよう相対パスにする。
-  function dialogueCue(id, index, row, offset = 0) {
+  function dialogueCue(id, index, row, options) {
     const scene = id ? CHRONICLE[id - 1] : PROLOGUE_CALL;
     const speaker = scene.lines[index][0];
-    if (speaker === "scene") return null;
     const prefix = id ? String(id).padStart(3, "0") : "pro";
     const key = prefix + "_" + String(index + 1).padStart(2, "0");
-    return clipCue(key, speakerName(speaker), row, offset);
+    return clipCue(key, speakerName(speaker), row, options);
   }
 
-  function clipCue(key, name, row, offset = 0) {
+  function clipCue(key, name, row, { offset = 0, story = false } = {}) {
     const file = "assets/voice/ja/" + key + ".mp3";
     const control = voiceControl(t("playVoice", { name }), () => play());
+    if (story) control.classList.add("story-voice");
     function play(done) {
       if (control.disabled) return;
       row.querySelector(".voice-error")?.remove();
       markVoice(control, true);
       row.classList.add("voice-playing");
       DialogueVoice.play(file, (ended, failed) => {
-        markVoice(control, false);
+        if (failed && story) setStoryVoice(null);
+        // 自然に読み終わった後も、次の台詞に進む前に停止できる。
+        markVoice(control, story && followVoice);
         row.classList.remove("voice-playing");
         if (failed) {
           const note = element("small", "voice-error", t("voiceError"));
@@ -80,13 +99,19 @@ const { openArchive, renderTransmission, renderReportMemories, portrait, clipCue
         if (done) done(ended);
       }, offset);
     }
-    return { row, control, play };
+    function playIfEnabled() {
+      if (story && followVoice) {
+        setStoryVoice(control);
+        play();
+      }
+    }
+    return { row, control, play, playIfEnabled };
   }
 
-  function addInlineVoice(row, key, name) {
+  function addInlineVoice(row, key, name, options) {
     row.querySelector(".voice-error")?.remove();
     row.querySelector(".voice-key")?.remove();
-    const cue = clipCue(key, name, row);
+    const cue = clipCue(key, name, row, options);
     row.append(cue.control);
     return cue;
   }
@@ -95,7 +120,7 @@ const { openArchive, renderTransmission, renderReportMemories, portrait, clipCue
     // 導入と資料02は3行目の「ほかの星の人たちが…」からを引用している。
     quote.querySelector(".voice-error")?.remove();
     quote.querySelector("button")?.remove();
-    quote.append(dialogueCue(0, 2, quote, 2.6).control);
+    quote.append(dialogueCue(0, 2, quote, { offset: 2.6 }).control);
   }
 
   function playAllControl(cues) {
@@ -158,7 +183,8 @@ const { openArchive, renderTransmission, renderReportMemories, portrait, clipCue
     const count = element("span");
     const voice = element("span", "voice-slot");
     if (scene === PROLOGUE_CALL) {
-      addQuoteControl(el.parentElement.querySelector(".signal-quote"));
+      const quote = el.parentElement.querySelector(".signal-quote");
+      if (quote) addQuoteControl(quote);
     }
     controls.append(voice, previous, count, next);
     el.append(heading, body, controls);
@@ -170,12 +196,9 @@ const { openArchive, renderTransmission, renderReportMemories, portrait, clipCue
       count.textContent = (index + 1) + " / " + scene.lines.length;
       previous.disabled = index === 0;
       next.disabled = index === scene.lines.length - 1;
-      const cue = dialogueCue(id, index, body);
-      voice.replaceChildren();
-      if (cue) {
-        voice.append(cue.control);
-        if (play) cue.play();
-      }
+      const cue = dialogueCue(id, index, body, { story: true });
+      voice.replaceChildren(cue.control);
+      if (play) cue.playIfEnabled();
     }
     showLine(0, playFirst);
   }
@@ -257,10 +280,8 @@ const { openArchive, renderTransmission, renderReportMemories, portrait, clipCue
       const row = element("div", "log-line");
       renderLine(row, line);
       const cue = dialogueCue(id, index, row);
-      if (cue) {
-        cues.push(cue);
-        row.append(cue.control);
-      }
+      cues.push(cue);
+      row.append(cue.control);
       detail.append(row);
     }
     if (cues.length) heading.append(playAllControl(cues));
@@ -392,5 +413,5 @@ const { openArchive, renderTransmission, renderReportMemories, portrait, clipCue
     updateProgress();
   });
 
-  return { openArchive, renderTransmission, renderReportMemories, portrait, clipCue, addInlineVoice };
+  return { openArchive, resetStoryVoice, renderTransmission, renderReportMemories, portrait, clipCue, addInlineVoice };
 })();

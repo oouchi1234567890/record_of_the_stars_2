@@ -17,10 +17,11 @@ function endingClip(kind, index) {
   const count = CHRONICLE.at(-1).lines.length;
   if (index < count) return String(CHRONICLE.length).padStart(3, "0") + "_" + String(index + 1).padStart(2, "0");
   if (index === count) return "common_01";
+  if (index === count + 1) return "common_02";
   const { frames } = ENDINGS[kind];
   if (kind === "true" && index === frames.length - 1) return "true_final";
   const speaker = frames[index][1];
-  if (!speaker || speaker === "scene") return null;
+  if (!speaker) return null;
   return kind + "_" + String(index - LAST_REPLY.length + 1).padStart(2, "0");
 }
 

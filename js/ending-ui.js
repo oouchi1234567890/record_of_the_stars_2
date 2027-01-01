@@ -43,9 +43,9 @@ const { showEnding, endingOpen, renderEndingGallery } = (() => {
     const key = endingClip(dialog.dataset.ending, n);
     if (key) {
       const name = key === "common_01" ? t("reply") : key === "true_final" ? t("eight") : speakerName(id);
-      const cue = clipCue(key, name, script);
+      const cue = clipCue(key, name, script, { story: true });
       el("endingSpeaker").append(cue.control);
-      cue.play();
+      cue.playIfEnabled();
     }
     el("endingCount").textContent = (index + 1) + " / " + frames.length;
     el("endingTrack").firstElementChild.style.width = (index + 1) * 100 / frames.length + "%";

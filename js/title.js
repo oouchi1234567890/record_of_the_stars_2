@@ -17,6 +17,8 @@ function createTitleScreen({ start, resume, load }) {
   const replace = document.getElementById("replaceSave");
   const warning = document.getElementById("saveWarning");
   const resumeEndless = document.getElementById("resumeEndless");
+  const loadPrologue = document.getElementById("loadPrologue");
+  const loadButton = document.getElementById("loadButton");
   let selected = document.getElementById("newGameButton");
   let suspended = false;
   let record = null;
@@ -49,6 +51,7 @@ function createTitleScreen({ start, resume, load }) {
   }
 
   function show(score, pausedMode) {
+    resetStoryVoice();
     suspended = pausedMode;
     document.getElementById("titleHighScore").textContent = String(score).padStart(6, "0");
     refresh();
@@ -108,8 +111,17 @@ function createTitleScreen({ start, resume, load }) {
   }
 
   continueButton.addEventListener("click", () => {
+    resetStoryVoice();
     refresh();
-    if (suspended === "story" || (suspended && !record)) {
+    if (suspended === "story") {
+      // 同じページで中断した戦闘は、保存地点を読み直さずその瞬間から再開する。
+      renderTransmission(loadPrologue, PROLOGUE_CALL);
+      loadButton.textContent = I18n.t("action.resume");
+      resumeEndless.hidden = true;
+      openPanel("resume", "STORY  /  PAUSE", "menu.resume");
+      return;
+    }
+    if (suspended && !record) {
       resume();
       return;
     }
@@ -118,6 +130,7 @@ function createTitleScreen({ start, resume, load }) {
 
   function showLoad() {
     renderLoadRecord(record);
+    renderTransmission(loadPrologue, record.complete ? null : PROLOGUE_CALL, 0, false);
     resumeEndless.hidden = !suspended;
     if (suspended) resumeEndless.textContent = I18n.t("menu.suspended", {
       mode: I18n.t("menu." + suspended),
@@ -125,7 +138,12 @@ function createTitleScreen({ start, resume, load }) {
     openPanel("load", record.complete ? "ALL STAGES CLEAR" : "STORY  /  AUTO SAVE",
       record.complete ? "save.results" : "menu.resume");
   }
-  document.getElementById("loadButton").addEventListener("click", () => {
+  loadButton.addEventListener("click", () => {
+    if (dialog.dataset.view === "resume") {
+      dialog.close();
+      resume();
+      return;
+    }
     if (!syncSlot() || !record) return;
     dialog.close();
     if (!record.complete) {
@@ -141,6 +159,7 @@ function createTitleScreen({ start, resume, load }) {
     resume();
   });
   document.getElementById("newGameButton").addEventListener("click", () => {
+    resetStoryVoice();
     openPanel("mission", "PROLOGUE   /   2188", "story.heading");
   });
   document.getElementById("endlessButton").addEventListener("click", () => {
@@ -181,7 +200,7 @@ function createTitleScreen({ start, resume, load }) {
   dialog.addEventListener("close", () => {
     // 出撃直後にも close が届く。タイトルに戻ったときだけ試聴を終了する。
     if (!root.classList.contains("active") || dialog.open || endingOpen()) return;
-    DialogueVoice.stop();
+    resetStoryVoice();
     BackgroundMusic.stop();
     refresh();
   });
@@ -189,7 +208,7 @@ function createTitleScreen({ start, resume, load }) {
     if (event.key === "Enter" && event.target.id === "panelTitle" && !event.repeat) {
       event.preventDefault();
       if (modes.includes(dialog.dataset.view)) form.requestSubmit();
-      if (dialog.dataset.view === "load") document.getElementById("loadButton").click();
+      if (["load", "resume"].includes(dialog.dataset.view)) loadButton.click();
     }
   });
 

@@ -106,6 +106,22 @@
   border-color: #ffda93;
   color: #ffe7b1;
 }
+.voice-key.story-voice:enabled[aria-pressed="false"] {
+  box-shadow: 0 0 0 1px white, 0 0 12px 2px #ffffff94, inset 0 0 8px #ffffff52;
+}
+.voice-key.story-voice:enabled[aria-pressed="false"]::before { border-left-color: white; }
+@keyframes voice-invite {
+  50% { box-shadow: 0 -2px 0 1px white, 0 -2px 16px 3px #ffffffbf, inset 0 0 10px #ffffff70; }
+}
+@keyframes voice-lift { 50% { translate: 0 -2px; } }
+@media (prefers-reduced-motion: no-preference) {
+  body:not(:has(#reducedEffects:checked)) .voice-key.story-voice:enabled[aria-pressed="false"] {
+    animation: voice-invite 2.4s ease-in-out infinite;
+  }
+  body:not(:has(#reducedEffects:checked)) .voice-key.story-voice:enabled[aria-pressed="false"]::before {
+    animation: voice-lift 2.4s ease-in-out infinite;
+  }
+}
 #archiveDialog .voice-key:disabled, #titleScreen .signal-quote .voice-key:disabled { cursor: default; opacity: .45; }
 .voice-error { display: block; color: #ffd69b; font: 12px/1.5 var(--game-font); }
 .record-banner:has(.voice-all) { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
@@ -123,7 +139,7 @@
 .log-line.voice-playing { background: #17365980; box-shadow: 0 0 0 6px #17365980; }
 .radio-body.voice-playing b, .log-line.voice-playing b { color: #ffdfa0; }
 .transmission .radio-controls button,
-#prologueCall .radio-controls button, .recovered button {
+:is(#prologueCall, #loadPrologue) .radio-controls button, .recovered button {
   background: #153557;
   padding: 5px 10px;
   border: 1px solid #6ca9da91;
@@ -132,11 +148,11 @@
   color: #d4eeff;
   cursor: pointer;
 }
-.transmission .radio-controls button:disabled, #prologueCall button:disabled {
+.transmission .radio-controls button:disabled, :is(#prologueCall, #loadPrologue) button:disabled {
   cursor: default;
   opacity: .45;
 }
-.transmission .radio-controls button:enabled:hover, #prologueCall button:enabled:hover,
+.transmission .radio-controls button:enabled:hover, :is(#prologueCall, #loadPrologue) button:enabled:hover,
 .recovered button:hover { background: #245480; color: white; }
 .recovered button { margin: 4px; color: #ffdfa0; padding: 7px 15px; }
 #waveClearScreen .transmission { width: min(94%, 600px); }
@@ -439,6 +455,7 @@
   .profile-text p { font-size: 13px; }
   .transmission { grid-template-columns: auto; padding: 8px 10px; }
   .radio-controls { justify-content: end; margin-top: 4px; }
+  #titleDialog .transmission .radio-body { grid-row: 3; }
   .radio-body { font-size: 13px; gap: 10px; --face: 54px; }
   .report h2 { font-size: 21px; }
 }

@@ -230,10 +230,11 @@
         screens[state].querySelector("#nextStageButton, .report-home").focus({ preventScroll: true });
         if (state === GameState.STORY_CLEAR) {
           document.getElementById("playEnding").textContent = I18n.t("ending.replay");
-          const home = addInlineVoice(document.getElementById("homeVoices"), "home", I18n.t("ending.home"));
+          const home = addInlineVoice(document.getElementById("homeVoices"), "home", I18n.t("ending.home"),
+            { story: true });
           // 最終戦の直後だけ、結末を閉じて結果に戻ったときに七人の声を流す。
           showEnding(unlockedEnding(), () => {
-            if (game.state === GameState.STORY_CLEAR && !archive.open) home.play();
+            if (game.state === GameState.STORY_CLEAR && !archive.open) home.playIfEnabled();
           });
         }
         break;

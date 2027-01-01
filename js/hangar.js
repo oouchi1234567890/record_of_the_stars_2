@@ -40,7 +40,7 @@ function createHangar() {
     return el;
   }
 
-  function selectPilot(id) {
+  function selectPilot(id, preview = true) {
     pilot = id;
     for (const button of pilots.children) {
       const selected = button.dataset.pilot === id;
@@ -51,7 +51,7 @@ function createHangar() {
     document.getElementById("pilotRole").textContent = translated(FAMILY[id].role);
     document.getElementById("pilotTheme").textContent = translated(FAMILY[id].theme);
     document.getElementById("launchPilot").replaceChildren(portrait(id), translated(FAMILY[id].name));
-    BackgroundMusic.play(id);
+    if (preview) BackgroundMusic.play(id);
   }
 
   function select(id) {
@@ -84,7 +84,7 @@ function createHangar() {
       button.addEventListener("click", () => selectPilot(id));
       pilots.append(button);
     }
-    selectPilot(PILOT_IDS.includes(savedPilot) ? savedPilot : PILOT_IDS[0]);
+    selectPilot(PILOT_IDS.includes(savedPilot) ? savedPilot : PILOT_IDS[0], !story);
 
     const saved = readSetting(SHIP_KEY);
     choices.replaceChildren();

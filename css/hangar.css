@@ -290,6 +290,10 @@ html[lang="en"] #pilotDisplay { font-size: 12px; }
   #gameScreen .weapon-label { display: none; }
 }
 @media (max-width: 620px) {
+  /* 縦長のメニューでも、最初にプロローグの再生ボタンが見えるようにする。 */
+  #titleDialog[data-view="mission"] #titleForm > :is(#panelKicker, #panelTitle, #titleRoute, .mission-story) {
+    order: -2;
+  }
   #pilotChoices button { font-size: 12px; }
   #pilotChoices button[aria-pressed="true"]::after { width: 15px; font: bold 11px/15px sans-serif; top: 2px; right: 2px; }
   #pilotRole { display: none; }
@@ -315,6 +319,12 @@ html[lang="en"] #pilotDisplay { font-size: 12px; }
   #titleDialog #titleForm #shipSpecial { min-height: 5.1em; }
 }
 @media (max-height: 860px) {
+  #titleDialog[data-view="load"] #titleForm { padding-block: 18px; }
+  #titleDialog[data-view="load"] #panelTitle { margin-bottom: .2em; }
+  #titleDialog[data-view="load"] #titleRoute { margin-block: 8px 12px; }
+  #titleDialog[data-view="load"] .flight-record { padding-block: 10px; gap: 6px; }
+  #titleDialog[data-view="load"] p { margin-block: 7px; }
+  #titleDialog #loadPrologue { margin-bottom: 0; }
   #gameScreen .crew { margin-bottom: 7px; }
   #pilotPanel { row-gap: 5px; padding-bottom: 4px; margin-bottom: 8px; }
   #shipChoices { margin-top: 7px; }

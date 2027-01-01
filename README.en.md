@@ -40,7 +40,7 @@ Choose Kakeru (7), Minaho (6), Sou (7), Okyou (6), Yumi (7), Ayumi (6) or Sora (
 
 Click or tap a portrait at the top of the launch screen, or use the left and right arrow keys. A gold frame and check mark show your choice. On narrow screens the Launch button also shows the selected pilot’s face and name.
 
-In every mode, the launch screen plays the selected pilot’s theme and shows its title. The music changes when you switch pilots and keeps playing when you change ships or launch into battle. **Continue** plays the saved pilot’s theme. The **BGM** slider on the launch screen shares its setting with the battle screen and **Settings**.
+**New Game** opens quietly. Select a pilot to preview their theme. In the other modes, the theme starts on the launch screen. Changing ships keeps the same music. The selected pilot’s theme plays in battle. **Continue** uses the saved pilot’s theme. The **BGM** slider on the launch screen shares its setting with the battle screen and **Settings**.
 
 ![Launch screen with Sora selected from seven portraits and AQUA-01 selected as her ship](docs/screenshots/en/pilots-panel.jpg)
 
@@ -91,9 +91,9 @@ Switch ships or opponents from the battle screen. The drill repeats automaticall
 
 ## Crew transmissions and the Archive
 
-The prologue, *The Next Swing*, has 16 spoken lines. Transmissions and relay records (Nos. 001–018) add 68 more. You can hear the seven children, Earth’s Element, Sena from Lyra and young Kakeru in Japanese with either Japanese or English text. The five narration lines in the prologue are silent, as are the three cats. The music automatically gets quieter during dialogue.
+The prologue, *The Next Swing*, has 21 voiced lines. Transmissions and relay records (Nos. 001–018) add 68 more. The narrator has five lines in the prologue and three across the endings, one shared and one per branch. You can listen in Japanese with either Japanese or English text. The music automatically gets quieter during dialogue.
 
-- **New Game and Story transmissions** play each line as it appears. You can stop or replay a line. Selecting **Previous** or **Next**, launching, choosing an upgrade or leaving the screen stops the current line.
+- **New Game and Continue** open Story with voices off each time you enter from the title. Select the glowing **▶** to hear the current line. Voices then follow **Previous** and **Next**, later transmissions and the ending. Press **■** during a line or after it ends to keep subsequent screens quiet. Press **■** then **▶** to hear the same line again. If voice volume is 0%, raise it in **Settings** first.
 - **Archive → Records** lets you play individual lines or listen to one entry from start to finish. You can replay the prologue and any unlocked entry, including relay records recovered from special drones.
 - **Earth’s Element** speaks the opening quote when you select the play button beside it in **New Game** or **Archive → Files → 02**.
 - **Minaho’s picture diary** has two play buttons in **Archive → Files → 01**. Hear Kakeru say he saw it too, then listen to Minaho repeat “Me too!” three times.
@@ -116,7 +116,7 @@ If records seem to be missing, keep your site data intact and check that you are
 
 After the last Story battle, the game plays the ending determined by your collection. Both endings open with the four lines from transmission No. 018, followed by Okyou’s cue and the seven children’s reply. The dialogue in both branches has Japanese audio. Autoplay waits for each line to finish.
 
-Close the ending after the last battle to hear all seven children call “I’m home!” one by one. Replay their greetings on the results screen, from the completed save on the title screen, or in **Archive → Endings**.
+With voices on, close the ending after the last battle to hear all seven children call “I’m home!” one by one. Replay their greetings on the results screen, from the completed save on the title screen, or in **Archive → Endings**.
 
 | Ending | How to unlock it |
 | --- | --- |

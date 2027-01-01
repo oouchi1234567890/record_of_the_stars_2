@@ -36,6 +36,27 @@
       "file": "assets/voice/ja/pro_05.mp3",
       "seconds": 6.72
     },
+    "pro_06": {
+      "speaker": "scene",
+      "take": "A",
+      "ja": "朝ごはんの席で、カケルはうつむいた。足もとにゴクウさんとレイが寄り添い、リンがふさふさのしっぽをそっと重ねた。",
+      "file": "assets/voice/ja/pro_06.mp3",
+      "seconds": 9.92
+    },
+    "pro_07": {
+      "speaker": "scene",
+      "take": "A",
+      "ja": "家でも、学校でも、カケルは大人に助けを求めた。誰も信じなかった。そのうち、返事さえしてくれなくなった。",
+      "file": "assets/voice/ja/pro_07.mp3",
+      "seconds": 9.76
+    },
+    "pro_08": {
+      "speaker": "scene",
+      "take": "A",
+      "ja": "放課後。ブランコに座って、くつの先で土をけずった。となりにも、同じようにうつむいている子がいた。",
+      "file": "assets/voice/ja/pro_08.mp3",
+      "seconds": 8.88
+    },
     "pro_09": {
       "speaker": "kakeru",
       "take": "A",
@@ -71,6 +92,13 @@
       "file": "assets/voice/ja/pro_13.mp3",
       "seconds": 4.08
     },
+    "pro_14": {
+      "speaker": "scene",
+      "take": "A",
+      "ja": "ミナホが黒い紙に白い丸を描くと、すべり台や鉄棒のそばでうつむいていた五人が顔を上げた。みんな、同じ声を聞いていた。",
+      "file": "assets/voice/ja/pro_14.mp3",
+      "seconds": 10.08
+    },
     "pro_15": {
       "speaker": "sou",
       "take": "A",
@@ -84,6 +112,13 @@
       "ja": "見て。白い丸から出た光、宇宙港までつづいてる！",
       "file": "assets/voice/ja/pro_16.mp3",
       "seconds": 4.48
+    },
+    "pro_17": {
+      "speaker": "scene",
+      "take": "A",
+      "ja": "七人が光に手を重ねた。宇宙港で眠っていた防衛船のとびらが、すうっと開いた。",
+      "file": "assets/voice/ja/pro_17.mp3",
+      "seconds": 8
     },
     "pro_18": {
       "speaker": "yumi",
@@ -615,6 +650,13 @@
         "reply_sora"
       ]
     },
+    "common_02": {
+      "speaker": "scene",
+      "take": "A",
+      "ja": "七つの声が重なった。最後の「よ」だけ、ひとり、少し遅れた。",
+      "file": "assets/voice/ja/common_02.mp3",
+      "seconds": 6.8
+    },
     "normal_01": {
       "speaker": "sora",
       "take": "A",
@@ -635,6 +677,13 @@
       "ja": "もちろん。今度はわたしから、もしもしって言うね。",
       "file": "assets/voice/ja/normal_03.mp3",
       "seconds": 3.84
+    },
+    "normal_04": {
+      "speaker": "scene",
+      "take": "A",
+      "ja": "七人はランドセルを背負い直した。列の両はしにはゴクウさんとレイ。まん中には、リンのしましまの背中。",
+      "file": "assets/voice/ja/normal_04.mp3",
+      "seconds": 9.44
     },
     "normal_05": {
       "speaker": "ayumi",
@@ -677,6 +726,13 @@
       "ja": "船のおなかで、光が一つになったよ。港についたら、いちばんに、みんなを呼ぶね。",
       "file": "assets/voice/ja/true_05.mp3",
       "seconds": 6.56
+    },
+    "true_06": {
+      "speaker": "scene",
+      "take": "A",
+      "ja": "次の朝。登校前の七人の足もとに、ゴクウさん、レイ、リンが寄り添った。ランドセルの中で受信機が鳴った。",
+      "file": "assets/voice/ja/true_06.mp3",
+      "seconds": 10.48
     },
     "true_07": {
       "speaker": "voice",

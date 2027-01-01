@@ -17,11 +17,12 @@ Copyright 2020 The Kiwi Maru Project Authors (https://github.com/Kiwi-KawagotoKa
 
 ## Japanese voices
 
-ElevenLabs’ **Eleven v4** text-to-speech model generated the Japanese dialogue for the prologue, transmissions, relay records, both endings, homecoming and diary quotes. The game uses 101 MP3s in `assets/voice/ja/`, edited from 114 source clips including individual voices for the group replies. Both endings reuse the audio from transmission No. 018.
+ElevenLabs’ **Eleven v4** text-to-speech model generated the Japanese voices and narration for the prologue, transmissions, relay records, both endings, homecoming and diary quotes. The game uses 109 MP3s in `assets/voice/ja/`, edited from 122 source clips including individual voices for the group replies. Both endings reuse the audio from transmission No. 018.
 
 | Character | ElevenLabs voice |
 | --- | --- |
 | Earth’s Element | Izayoi - Serene & Soft & Whispery |
+| Narrator | Sakura - 日本語ナレーション / Japanese Narration |
 | Kakeru | Nana Hanabusa - Dynamic Character |
 | Minaho | Koto - Anime Cute Voice |
 | Sou | chinyaku – Cute Japanese Voice Actress |

@@ -17,11 +17,12 @@ Copyright 2020 The Kiwi Maru Project Authors (https://github.com/Kiwi-KawagotoKa
 
 ## 日本語ボイス
 
-プロローグ、通信、中継器の記録、両エンディング、帰還時の声と絵日記の引用には、ElevenLabsの音声合成モデル **Eleven v4** で生成した日本語音声を使用しています。114本の素材から、個別の台詞や複数人の返事など101本のMP3を制作し、`assets/voice/ja/` に収録しています。両エンディングの冒頭では通信 No.018 の音声を再使用しています。
+プロローグ、通信、中継器の記録、両エンディング、帰還時の声と絵日記の引用には、ElevenLabsの音声合成モデル **Eleven v4** で生成した日本語音声を使用しています。「星のきろく」のナレーションを含む122本の素材から、個別の台詞や複数人の返事など109本のMP3を制作し、`assets/voice/ja/` に収録しています。両エンディングの冒頭では通信 No.018 の音声を再使用しています。
 
 | 登場人物 | ElevenLabsのボイス名 |
 | --- | --- |
 | 地球のエレメント | Izayoi - Serene & Soft & Whispery |
+| 星のきろく（ナレーション） | Sakura - 日本語ナレーション / Japanese Narration |
 | カケル | Nana Hanabusa - Dynamic Character |
 | ミナホ | Koto - Anime Cute Voice |
 | ソウ | chinyaku – Cute Japanese Voice Actress |

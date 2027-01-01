@@ -43,7 +43,7 @@ function renderLoadRecord(record) {
     stageText(stage, "brief");
   const brief = document.getElementById("loadBrief");
   brief.classList.toggle("inline-voice", record.complete);
-  if (record.complete) addInlineVoice(brief, "home", I18n.t("ending.home"));
+  if (record.complete) addInlineVoice(brief, "home", I18n.t("ending.home"), { story: true });
   document.getElementById("loadNote").textContent =
     record.complete ? "" : I18n.t("save.restartNote");
   document.getElementById("loadButton").textContent =
