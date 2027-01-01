@@ -1,5 +1,12 @@
 # Update Log
 
+## Hoshi no Kiroku 2 · Japanese and English voices
+
+- The title screen’s language switch now changes both text and voices. Choose **English → New Game** and press **▶** in the prologue to hear the English dialogue.
+- Added 109 English voice clips with the same 11 voices as the Japanese edition. They cover the prologue, all 18 transmissions and relay records, both endings, the homecoming greetings and Minaho’s diary quotes.
+- Re-recorded three English lines. Sou’s line in relay record No. 011 has less low-frequency noise, Kakeru’s line in the true ending has a quieter pause, and Okyou now says “Beep!” aloud in relay record No. 008.
+- The automated tests check both languages’ audio files, captions and speakers, including the eight-second recording and the group replies.
+
 ## Hoshi no Kiroku 2 · Gameplay videos and livestreams
 
 - License 1.1 explicitly welcomes livestreams, edited videos and archived gameplay, with or without commentary. Creators may monetize their own gameplay without requesting separate permission from the game’s copyright holder.

@@ -50,6 +50,7 @@ const { openArchive, resetStoryVoice, renderTransmission, renderReportMemories, 
     DialogueVoice.stop();
     setStoryVoice(null);
   }
+  window.addEventListener("hoshiLanguageChange", resetStoryVoice);
 
   function voiceControl(label, play, all = false) {
     const control = button(all ? "voice-key voice-all" : "voice-key", "", () => {
@@ -82,7 +83,6 @@ const { openArchive, resetStoryVoice, renderTransmission, renderReportMemories, 
   }
 
   function clipCue(key, name, row, { offset = 0, story = false, onStart, onFinish } = {}) {
-    const file = "assets/voice/ja/" + key + ".mp3";
     const control = voiceControl(t(onFinish ? "playFrom" : "playVoice", { name }), play);
     const cue = { row, name, control, play, playIfEnabled, onStart, onFinish };
     if (story) control.classList.add("story-voice");
@@ -92,6 +92,7 @@ const { openArchive, resetStoryVoice, renderTransmission, renderReportMemories, 
       markVoice(control, true);
       row.classList.add("voice-playing");
       cue.onStart?.();
+      const file = "assets/voice/" + I18n.language + "/" + key + ".mp3";
       DialogueVoice.play(file, (ended, failed) => {
         if (failed && story) setStoryVoice(null);
         // 自然に読み終わった後も、次の台詞に進む前に停止できる。
@@ -126,7 +127,8 @@ const { openArchive, resetStoryVoice, renderTransmission, renderReportMemories, 
     // 導入と資料02は3行目の「ほかの星の人たちが…」からを引用している。
     quote.querySelector(".voice-error")?.remove();
     quote.querySelector("button")?.remove();
-    quote.append(dialogueCue(0, 2, quote, { offset: 2.6 }).control);
+    const offset = I18n.language === "en" ? 1.8 : 2.6;
+    quote.append(dialogueCue(0, 2, quote, { offset }).control);
   }
 
   // 図鑑や絵日記の途中から再生しても、同じ記録の末尾まで順に読む。

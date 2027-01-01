@@ -1,4 +1,4 @@
-// 星のきろく2 — 日本語の台詞は常に1本だけ再生する。
+// 星のきろく2 — 選択した言語の台詞を常に1本だけ再生する。
 // Copyright (c) 2026 Shinsuke Oouchi. See ../LICENSE.md.
 
 const DialogueVoice = (() => {

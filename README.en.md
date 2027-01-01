@@ -4,6 +4,8 @@
 
 **[▶ Play Hoshi no Kiroku 2 in your browser](https://oouchi1234567890.github.io/record_of_the_stars_2/)**
 
+**Japanese and English voices** · Choose a language in the upper right of the title screen to switch both text and voices. Select **English → New Game**, then press **▶** in the prologue to hear Earth’s Element speak. [How to listen](#how-to-listen)
+
 Scan the QR code with your phone and turn it sideways to play.
 
 [<img src="docs/play-qr.png" width="180" height="180" alt="QR code to play Hoshi no Kiroku 2 in your browser">](https://oouchi1234567890.github.io/record_of_the_stars_2/)
@@ -24,7 +26,7 @@ Seven children, ages six and seven, gather around a drawing of a white circle. T
 
 ## Title menu
 
-Use the up and down arrows and Enter, or click an item. Switch between Japanese and English in the upper right.
+Use the up and down arrows and Enter, or click an item. The game remembers your language choice the next time you play.
 
 - **New Game** opens the prologue, You Heard It Too? Choose a team name, difficulty, pilot and ship. Clear the first wave to receive a transmission.
 - **Endless** lets you choose a ship and try all six weapons from the first wave.
@@ -91,13 +93,26 @@ Switch ships or opponents from the battle screen. The drill repeats automaticall
 
 ## Crew transmissions and the Archive
 
-The prologue, *The Next Swing*, has 21 voiced lines. Transmissions and relay records (Nos. 001–018) add 68 more. The narrator has five lines in the prologue and three across the endings, one shared and one per branch. You can listen in Japanese with either Japanese or English text. The music automatically gets quieter during dialogue.
+### How to listen
+
+| Language | From the title screen | The Element’s first words |
+| --- | --- | --- |
+| English | **English → New Game → ▶** | “Can you hear me?” |
+| Japanese | **日本語 → はじめから → ▶** | 「ねえ、聞こえる？」 |
+
+All **11 roles** use the same voices in both languages, including the seven pilots, Earth’s Element, Sena, young Kakeru and the narrator.
+
+The prologue, *The Next Swing*, has 21 voiced lines. Transmissions and relay records (Nos. 001–018) add 68 more. You can also hear both endings, the seven children calling “I’m home!” one by one and the dialogue from Minaho’s picture diary in your chosen language.
+
+The narrator has five lines in the prologue and three across the endings, one shared and one per branch. The music automatically gets quieter during dialogue.
 
 - **Continuous playback** starts when you select the glowing **▶**. Both **New Game** and **Continue** open the prologue with voices off. In the prologue, transmissions and endings, each line finishes playing before the next one appears. Use **Previous** or **Next** to continue from a different line. Playback stops at the end of each scene.
 - **Stop and restart** with **■** and **▶**. Stopping turns off both voices and automatic advancement. Changing lines or screens stays silent until you press **▶** to restart the displayed line from the beginning. If voice volume is 0%, raise it in **Settings** first.
 - **Archive → Records** lets you play the prologue, transmissions and relay records. Select **▶** beside any line to listen from there, or **Play all** to start at the beginning. Playback stops at the end of the selected entry. Press **■** beside the current line or in the heading to stop early.
 - **Earth’s Element** speaks the opening quote when you select the play button beside it in **New Game** or **Archive → Files → 02**.
 - **Minaho’s picture diary** in **Archive → Files → 01** plays Kakeru’s line and Minaho’s reply in sequence. You can also start at Minaho’s reply.
+
+### Exploring the Archive
 
 Open the Archive from the title menu to explore five tabs. You can also check the collection from the pause screen during battle.
 
@@ -360,9 +375,13 @@ record_of_the_stars_2/
 │  │  └─ OFL.txt
 │  ├─ music/
 │  │  └─ *.mp3
-│  ├─ voice/ja/
-│  │  ├─ manifest.json
-│  │  └─ *.mp3
+│  ├─ voice/
+│  │  ├─ ja/
+│  │  │  ├─ manifest.json
+│  │  │  └─ *.mp3
+│  │  └─ en/
+│  │     ├─ manifest.json
+│  │     └─ *.mp3
 │  └─ move/
 │     ├─ 星のきろく_フル.mp4
 │     ├─ bokutachi-no-kido.mp3
@@ -395,7 +414,7 @@ The automated tests mock browser APIs such as Canvas and `localStorage` and veri
 
 - The title backdrop, the portrait of all seven children and three cats (`title-cast.png`), and the six battle backdrops in `assets/images/orbits/*.png` use artwork generated for this game. The fighter, enemies, projectiles, core and visual effects are drawn with Canvas. Each backdrop loads upon entering its location. If an image fails to load, combat continues against a star field.
 - In-game sound effects are synthesized in real time with Web Audio API oscillators.
-- The [Japanese voices](THIRD_PARTY_NOTICES.en.md#japanese-voices) were generated with ElevenLabs’ Eleven v4. The game plays the files in `assets/voice/ja/` whether you open `index.html` directly or serve the game through GitHub Pages.
+- The [Japanese and English voices](THIRD_PARTY_NOTICES.en.md#japanese-and-english-voices) were generated with ElevenLabs’ Eleven v4. The game includes 109 MP3s each for [Japanese](assets/voice/ja/manifest.json) and [English](assets/voice/en/manifest.json). Both sets play when you open `index.html` directly or serve the game through GitHub Pages.
 - The game includes Hoshi Maru, a lightweight subset of Kiwi Maru Medium. It loads directly from the game files. See the [font license and usage notes](THIRD_PARTY_NOTICES.en.md#font).
 - The local copy of the original film, `assets/move/星のきろく_フル.mp4`, uses audio provided under the Pixabay Content License. License certificates are stored in `assets/move/*.txt`.
 - The [seven pilot themes](THIRD_PARTY_NOTICES.en.md#battle-music) were created with ElevenLabs Music and are stored in `assets/music/`. Created in collaboration with ElevenLabs. [ElevenLabs Music Terms](https://elevenlabs.io/music-terms)

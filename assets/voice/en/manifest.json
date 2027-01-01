@@ -1,0 +1,834 @@
+{
+  "language": "en",
+  "clips": {
+    "pro_01": {
+      "speaker": "element",
+      "en": "Can you hear me? You can keep your eyes closed. Open your hands, just a little.",
+      "file": "assets/voice/en/pro_01.mp3",
+      "take": "A",
+      "seconds": 5.61
+    },
+    "pro_02": {
+      "speaker": "kakeru",
+      "en": "…That’s funny. My eyes are shut, but I can see a ball of white light in my hands.",
+      "file": "assets/voice/en/pro_02.mp3",
+      "take": "B",
+      "seconds": 5.91
+    },
+    "pro_03": {
+      "speaker": "element",
+      "en": "I’m Earth’s Element. People from another planet are trying to take me away to their world.",
+      "file": "assets/voice/en/pro_03.mp3",
+      "take": "A",
+      "seconds": 5.76
+    },
+    "pro_04": {
+      "speaker": "element",
+      "en": "If I leave, Earth won’t turn the way it should. Please help me.",
+      "file": "assets/voice/en/pro_04.mp3",
+      "take": "B",
+      "seconds": 4.43
+    },
+    "pro_05": {
+      "speaker": "kakeru",
+      "en": "Mom, wake up. Earth’s going to break apart. …No, it was more than a bad dream.",
+      "file": "assets/voice/en/pro_05.mp3",
+      "take": "B",
+      "seconds": 6.51
+    },
+    "pro_06": {
+      "speaker": "scene",
+      "en": "At breakfast Kakeru hung his head. Gokuu and Rei nestled against his feet. Rin laid a fluffy tail across his toes.",
+      "file": "assets/voice/en/pro_06.mp3",
+      "take": "A",
+      "seconds": 8.82
+    },
+    "pro_07": {
+      "speaker": "scene",
+      "en": "At home and at school, Kakeru asked grown-ups for help. Nobody believed him. Soon they stopped answering him at all.",
+      "file": "assets/voice/en/pro_07.mp3",
+      "take": "B",
+      "seconds": 7.8
+    },
+    "pro_08": {
+      "speaker": "scene",
+      "en": "After school he sat on a swing, scraping the dirt with his shoes. The girl on the next swing had her head down too.",
+      "file": "assets/voice/en/pro_08.mp3",
+      "take": "A",
+      "seconds": 7.64
+    },
+    "pro_09": {
+      "speaker": "kakeru",
+      "en": "Hey… did something happen to you too?",
+      "file": "assets/voice/en/pro_09.mp3",
+      "take": "A",
+      "seconds": 3.12
+    },
+    "pro_10": {
+      "speaker": "minaho",
+      "en": "A white ball asked me for help in a dream. I kept telling the grown-ups, but nobody…",
+      "file": "assets/voice/en/pro_10.mp3",
+      "take": "A",
+      "seconds": 6.32
+    },
+    "pro_11": {
+      "speaker": "kakeru",
+      "en": "Did it say, ‘Take me away to their world’?",
+      "file": "assets/voice/en/pro_11.mp3",
+      "take": "B",
+      "seconds": 3.2
+    },
+    "pro_12": {
+      "speaker": "minaho",
+      "en": "…How do you know the next part?",
+      "file": "assets/voice/en/pro_12.mp3",
+      "take": "A",
+      "seconds": 1.97
+    },
+    "pro_13": {
+      "speaker": "kakeru",
+      "en": "I heard it too. I believe you.",
+      "file": "assets/voice/en/pro_13.mp3",
+      "take": "B",
+      "seconds": 2.72
+    },
+    "pro_14": {
+      "speaker": "scene",
+      "en": "Minaho drew a white circle on black paper. Five kids by the slide and the bars looked up from the ground. All of them had heard the same voice.",
+      "file": "assets/voice/en/pro_14.mp3",
+      "take": "A",
+      "seconds": 9.68
+    },
+    "pro_15": {
+      "speaker": "sou",
+      "en": "I told my teacher too. ‘Enough of that,’ he said. …Then let’s go ourselves.",
+      "file": "assets/voice/en/pro_15.mp3",
+      "take": "A",
+      "seconds": 5.39
+    },
+    "pro_16": {
+      "speaker": "sora",
+      "en": "Look! There’s a line of light coming out of the circle. It goes all the way to the spaceport!",
+      "file": "assets/voice/en/pro_16.mp3",
+      "take": "A",
+      "seconds": 5.68
+    },
+    "pro_17": {
+      "speaker": "scene",
+      "en": "Seven hands touched the light together. A door slid open on a defense ship sleeping in the spaceport.",
+      "file": "assets/voice/en/pro_17.mp3",
+      "take": "A",
+      "seconds": 7.01
+    },
+    "pro_18": {
+      "speaker": "yumi",
+      "en": "This ship is just like our game. You turn with the right stick, then hit this button and… zoom!",
+      "file": "assets/voice/en/pro_18.mp3",
+      "take": "B",
+      "seconds": 5.76
+    },
+    "pro_19": {
+      "speaker": "okyou",
+      "en": "One seat, two seats… seven! There’s room for everybody.",
+      "file": "assets/voice/en/pro_19.mp3",
+      "take": "B",
+      "seconds": 4.56
+    },
+    "pro_20": {
+      "speaker": "ayumi",
+      "en": "Can we hold hands getting in? …I’m a little scared on my own.",
+      "file": "assets/voice/en/pro_20.mp3",
+      "take": "B",
+      "seconds": 4.56
+    },
+    "pro_21": {
+      "speaker": "kakeru",
+      "en": "I’m scared too. …But there are seven of us. Let’s go defend Earth, just us kids!",
+      "file": "assets/voice/en/pro_21.mp3",
+      "take": "A",
+      "seconds": 6.1
+    },
+    "001_01": {
+      "speaker": "sou",
+      "en": "We made the turn! You know how many times I crashed here in the game before I learned that?",
+      "file": "assets/voice/en/001_01.mp3",
+      "take": "B",
+      "seconds": 5.04
+    },
+    "001_02": {
+      "speaker": "sora",
+      "en": "That switch lets us fly from any of the seven seats. Let’s take turns.",
+      "file": "assets/voice/en/001_02.mp3",
+      "take": "A",
+      "seconds": 4.58
+    },
+    "001_03": {
+      "speaker": "yumi",
+      "en": "Hey, the sound’s off. Why can I still hear that thumping?",
+      "file": "assets/voice/en/001_03.mp3",
+      "take": "B",
+      "seconds": 4.0
+    },
+    "001_04": {
+      "speaker": "ayumi",
+      "en": "…That’s my heart. Yumi, you’re squeezing my hand really hard.",
+      "file": "assets/voice/en/001_04.mp3",
+      "take": "A",
+      "seconds": 5.44
+    },
+    "001_05": {
+      "speaker": "yumi",
+      "en": "Sorry. …Can I hold on a little longer?",
+      "file": "assets/voice/en/001_05.mp3",
+      "take": "A",
+      "seconds": 3.2
+    },
+    "002_01": {
+      "speaker": "minaho",
+      "en": "There’s a sun in the corner of the Earth relay screen. The yellow’s almost spilling out.",
+      "file": "assets/voice/en/002_01.mp3",
+      "take": "A",
+      "seconds": 5.04
+    },
+    "002_02": {
+      "speaker": "sou",
+      "en": "In the game that means it’s full of sunlight.",
+      "file": "assets/voice/en/002_02.mp3",
+      "take": "A",
+      "seconds": 3.2
+    },
+    "002_03": {
+      "speaker": "sora",
+      "en": "I’ll put those numbers on my map too. That’s when it beeped.",
+      "file": "assets/voice/en/002_03.mp3",
+      "take": "A",
+      "seconds": 3.61
+    },
+    "003_01": {
+      "speaker": "kakeru",
+      "en": "That glowing white sphere in the middle! My hands feel warm, just like in the dream.",
+      "file": "assets/voice/en/003_01.mp3",
+      "take": "A",
+      "seconds": 6.0
+    },
+    "003_02": {
+      "speaker": "element",
+      "en": "I can hear you. All seven of you came.",
+      "file": "assets/voice/en/003_02.mp3",
+      "take": "A",
+      "seconds": 3.4
+    },
+    "003_03": {
+      "speaker": "sora",
+      "en": "Earth turning around is called its spin, right? What happens if they take you?",
+      "file": "assets/voice/en/003_03.mp3",
+      "take": "A",
+      "seconds": 4.72
+    },
+    "003_04": {
+      "speaker": "element",
+      "en": "Earth’s spin will grow unsteady. In the end the planet will break apart. The sea, your school, everything.",
+      "file": "assets/voice/en/003_04.mp3",
+      "take": "A",
+      "seconds": 7.84
+    },
+    "004_01": {
+      "speaker": "okyou",
+      "en": "Shh. Someone behind the Moon keeps saying hello.",
+      "file": "assets/voice/en/004_01.mp3",
+      "take": "A",
+      "seconds": 3.55
+    },
+    "004_02": {
+      "speaker": "voice",
+      "en": "Hello? I’m Sena from Lyra. Can you see the ship our planet sent?",
+      "file": "assets/voice/en/004_02.mp3",
+      "take": "A",
+      "seconds": 5.04
+    },
+    "004_03": {
+      "speaker": "yumi",
+      "en": "Yes! It’s got a rope of light around our white sphere. Take it off!",
+      "file": "assets/voice/en/004_03.mp3",
+      "take": "B",
+      "seconds": 4.64
+    },
+    "004_04": {
+      "speaker": "voice",
+      "en": "But without it, our water…",
+      "file": "assets/voice/en/004_04.mp3",
+      "take": "A",
+      "seconds": 2.56
+    },
+    "005_01": {
+      "speaker": "ayumi",
+      "en": "The hole under that ship was round a second ago. Now it’s square.",
+      "file": "assets/voice/en/005_01.mp3",
+      "take": "A",
+      "seconds": 4.64
+    },
+    "005_02": {
+      "speaker": "minaho",
+      "en": "Like modeling clay. It can fit any shape.",
+      "file": "assets/voice/en/005_02.mp3",
+      "take": "A",
+      "seconds": 3.11
+    },
+    "005_03": {
+      "speaker": "sora",
+      "en": "The Moon relay beeped too. I’ll mark its time in blue.",
+      "file": "assets/voice/en/005_03.mp3",
+      "take": "A",
+      "seconds": 3.84
+    },
+    "006_01": {
+      "speaker": "voice",
+      "en": "Our plant that makes seawater safe to drink stopped. We sent the ship to find power to start it again.",
+      "file": "assets/voice/en/006_01.mp3",
+      "take": "A",
+      "seconds": 6.64
+    },
+    "006_02": {
+      "speaker": "kakeru",
+      "en": "Why does it have to be Earth’s Element?",
+      "file": "assets/voice/en/006_02.mp3",
+      "take": "A",
+      "seconds": 2.47
+    },
+    "006_03": {
+      "speaker": "voice",
+      "en": "Any planet’s Element or any other energy source would work. Yours was the closest one the ship found.",
+      "file": "assets/voice/en/006_03.mp3",
+      "take": "A",
+      "seconds": 6.4
+    },
+    "006_04": {
+      "speaker": "minaho",
+      "en": "If you take it, Earth will break apart. …Please. Please listen to us.",
+      "file": "assets/voice/en/006_04.mp3",
+      "take": "A",
+      "seconds": 5.53
+    },
+    "006_05": {
+      "speaker": "voice",
+      "en": "…I’m listening. I just told the ship to come back.",
+      "file": "assets/voice/en/006_05.mp3",
+      "take": "A",
+      "seconds": 3.44
+    },
+    "007_01": {
+      "speaker": "voice",
+      "en": "The ship already switched to automatic collection. I can’t stop it from here.",
+      "file": "assets/voice/en/007_01.mp3",
+      "take": "A",
+      "seconds": 4.8
+    },
+    "007_02": {
+      "speaker": "sora",
+      "en": "That rope of light runs past Mars. Maybe we can take the shortcut I found in the game.",
+      "file": "assets/voice/en/007_02.mp3",
+      "take": "A",
+      "seconds": 5.36
+    },
+    "007_03": {
+      "speaker": "ayumi",
+      "en": "What’s this red line? We haven’t been that way.",
+      "file": "assets/voice/en/007_03.mp3",
+      "take": "A",
+      "seconds": 3.28
+    },
+    "007_04": {
+      "speaker": "sora",
+      "en": "Our way home. I get scared if I only draw the way out.",
+      "file": "assets/voice/en/007_04.mp3",
+      "take": "B",
+      "seconds": 4.18
+    },
+    "008_01": {
+      "speaker": "sou",
+      "en": "The Mars relay’s covered in sand. I bet there’s no sunlight left inside.",
+      "file": "assets/voice/en/008_01.mp3",
+      "take": "A",
+      "seconds": 4.72
+    },
+    "008_02": {
+      "speaker": "yumi",
+      "en": "Look where the sand moved! It’s full of yellow.",
+      "file": "assets/voice/en/008_02.mp3",
+      "take": "A",
+      "seconds": 3.36
+    },
+    "008_03": {
+      "speaker": "okyou",
+      "en": "Beep! …Pause it right on the sound. Now I can read the time.",
+      "file": "assets/voice/en/008_03.mp3",
+      "take": "C",
+      "seconds": 4.88
+    },
+    "009_01": {
+      "speaker": "minaho",
+      "en": "There’s a white sphere on Mars too. Are there two of you?",
+      "file": "assets/voice/en/009_01.mp3",
+      "take": "A",
+      "seconds": 3.76
+    },
+    "009_02": {
+      "speaker": "element",
+      "en": "I’m by Earth. You see my reflection in the other defense cores. The ship is pulling me along that light.",
+      "file": "assets/voice/en/009_02.mp3",
+      "take": "A",
+      "seconds": 6.92
+    },
+    "009_03": {
+      "speaker": "sora",
+      "en": "The line starts right at the edge of my map. It says ‘Stellar Archive.’",
+      "file": "assets/voice/en/009_03.mp3",
+      "take": "A",
+      "seconds": 4.96
+    },
+    "009_04": {
+      "speaker": "yumi",
+      "en": "Then let’s fly there and untie it. Sou, do that turn again!",
+      "file": "assets/voice/en/009_04.mp3",
+      "take": "A",
+      "seconds": 4.08
+    },
+    "010_01": {
+      "speaker": "voice",
+      "en": "There’s a line of pots at the harbor. One per family. Ours is the blue one with a handle missing.",
+      "file": "assets/voice/en/010_01.mp3",
+      "take": "A",
+      "seconds": 7.12
+    },
+    "010_02": {
+      "speaker": "ayumi",
+      "en": "…Sena, are you waiting for water too?",
+      "file": "assets/voice/en/010_02.mp3",
+      "take": "A",
+      "seconds": 3.04
+    },
+    "010_03": {
+      "speaker": "voice",
+      "en": "Yes. But send the ship back. I don’t want Earth to break.",
+      "file": "assets/voice/en/010_03.mp3",
+      "take": "A",
+      "seconds": 4.61
+    },
+    "010_04": {
+      "speaker": "ayumi",
+      "en": "I don’t want to send it back empty. Isn’t there something we could share?",
+      "file": "assets/voice/en/010_04.mp3",
+      "take": "A",
+      "seconds": 4.56
+    },
+    "011_01": {
+      "speaker": "minaho",
+      "en": "There’s a tiny crescent moon inside the yellow sun on the Jupiter relay.",
+      "file": "assets/voice/en/011_01.mp3",
+      "take": "A",
+      "seconds": 4.56
+    },
+    "011_02": {
+      "speaker": "sou",
+      "en": "In the game, if you use the power below that mark, the lights go out at night.",
+      "file": "assets/voice/en/011_02.mp3",
+      "take": "D",
+      "seconds": 4.72
+    },
+    "011_03": {
+      "speaker": "ayumi",
+      "en": "Then let’s take just what’s above the moon. And the time too, please.",
+      "file": "assets/voice/en/011_03.mp3",
+      "take": "B",
+      "seconds": 4.56
+    },
+    "012_01": {
+      "speaker": "ayumi",
+      "en": "If one of us gives away a biscuit, they won’t have one. What if everybody breaks off a little piece?",
+      "file": "assets/voice/en/012_01.mp3",
+      "take": "A",
+      "seconds": 6.32
+    },
+    "012_02": {
+      "speaker": "minaho",
+      "en": "That’s it! The six relays store sunlight. We could take a little spare light from each one!",
+      "file": "assets/voice/en/012_02.mp3",
+      "take": "A",
+      "seconds": 5.76
+    },
+    "012_03": {
+      "speaker": "voice",
+      "en": "The ship can pack it into one energy cell. Once we open the gate, our own tides can make electricity.",
+      "file": "assets/voice/en/012_03.mp3",
+      "take": "A",
+      "seconds": 6.72
+    },
+    "012_04": {
+      "speaker": "kakeru",
+      "en": "Then our Element gets to stay right here.",
+      "file": "assets/voice/en/012_04.mp3",
+      "take": "A",
+      "seconds": 2.72
+    },
+    "013_01": {
+      "speaker": "voice",
+      "en": "The hatch only opens for eight seconds at a time. All six lights have to arrive while it’s open.",
+      "file": "assets/voice/en/013_01.mp3",
+      "take": "A",
+      "seconds": 6.4
+    },
+    "013_02": {
+      "speaker": "yumi",
+      "en": "If they start together, the faraway ones will be late.",
+      "file": "assets/voice/en/013_02.mp3",
+      "take": "A",
+      "seconds": 3.4
+    },
+    "013_03": {
+      "speaker": "okyou",
+      "en": "Just like jump rope! You call ‘Now!’ for each kid, starting with the one farthest away.",
+      "file": "assets/voice/en/013_03.mp3",
+      "take": "A",
+      "seconds": 5.68
+    },
+    "013_04": {
+      "speaker": "sou",
+      "en": "The special drones logged when the beep reached each relay. That tells us how late each one is!",
+      "file": "assets/voice/en/013_04.mp3",
+      "take": "B",
+      "seconds": 5.31
+    },
+    "014_01": {
+      "speaker": "okyou",
+      "en": "Listen. Here’s the beep from Earth. …And there’s Saturn’s.",
+      "file": "assets/voice/en/014_01.mp3",
+      "take": "A",
+      "seconds": 4.57
+    },
+    "014_02": {
+      "speaker": "yumi",
+      "en": "That long? I’d have tripped over the rope three times by now.",
+      "file": "assets/voice/en/014_02.mp3",
+      "take": "A",
+      "seconds": 3.92
+    },
+    "014_03": {
+      "speaker": "okyou",
+      "en": "It’s okay. I’ll stay beside you and count till you’re in.",
+      "file": "assets/voice/en/014_03.mp3",
+      "take": "A",
+      "seconds": 3.84
+    },
+    "015_01": {
+      "speaker": "minaho",
+      "en": "That day I tried to tell the grown-ups over and over. As soon as I started talking, they’d look away.",
+      "file": "assets/voice/en/015_01.mp3",
+      "take": "A",
+      "seconds": 7.06
+    },
+    "015_02": {
+      "speaker": "minaho",
+      "en": "So when you said ‘I’m listening,’ Sena, I was really happy.",
+      "file": "assets/voice/en/015_02.mp3",
+      "take": "A",
+      "seconds": 4.62
+    },
+    "015_03": {
+      "speaker": "voice",
+      "en": "I was happy you let me finish telling you about my blue pot. …Cut Earth’s rope first, okay?",
+      "file": "assets/voice/en/015_03.mp3",
+      "take": "A",
+      "seconds": 6.16
+    },
+    "015_04": {
+      "speaker": "sora",
+      "en": "We will. I’ll keep the path for sending you light on my map.",
+      "file": "assets/voice/en/015_04.mp3",
+      "take": "B",
+      "seconds": 3.94
+    },
+    "016_01": {
+      "speaker": "sora",
+      "en": "We made it to the Stellar Archive. The rope of light comes out of that big ring!",
+      "file": "assets/voice/en/016_01.mp3",
+      "take": "A",
+      "seconds": 4.72
+    },
+    "016_02": {
+      "speaker": "yumi",
+      "en": "The ring’s opening. I can see a gap on the right!",
+      "file": "assets/voice/en/016_02.mp3",
+      "take": "A",
+      "seconds": 3.2
+    },
+    "016_03": {
+      "speaker": "sou",
+      "en": "Leave the left side to us from eight seconds ago. We practiced this in the game. Ready… ECHO!",
+      "file": "assets/voice/en/016_03.mp3",
+      "take": "A",
+      "seconds": 5.84
+    },
+    "016_04": {
+      "speaker": "kakeru",
+      "en": "Almost there, Element. Can you hear us?",
+      "file": "assets/voice/en/016_04.mp3",
+      "take": "A",
+      "seconds": 2.76
+    },
+    "017_01": {
+      "speaker": "sora",
+      "en": "Here’s when the beep reached the Archive. …Wait. Somebody’s talking right after it.",
+      "file": "assets/voice/en/017_01.mp3",
+      "take": "A",
+      "seconds": 5.48
+    },
+    "017_02": {
+      "speaker": "element",
+      "en": "It’s your voice from the very first day you tried to fly in the game. I kept eight seconds of it.",
+      "file": "assets/voice/en/017_02.mp3",
+      "take": "A",
+      "seconds": 5.95
+    },
+    "017_03": {
+      "speaker": "kakeru",
+      "en": "Me? Oh no. I couldn’t even get off the ground that day. I cried.",
+      "file": "assets/voice/en/017_03.mp3",
+      "take": "A",
+      "seconds": 5.82
+    },
+    "018_01": {
+      "speaker": "kakeJ",
+      "en": "Hello? …Can anybody hear me? I can’t fly all by myself.",
+      "file": "assets/voice/en/018_01.mp3",
+      "take": "B",
+      "seconds": 8.0
+    },
+    "018_02": {
+      "speaker": "kakeru",
+      "en": "That’s me when I was little. Element, were you listening back then?",
+      "file": "assets/voice/en/018_02.mp3",
+      "take": "A",
+      "seconds": 4.64
+    },
+    "018_03": {
+      "speaker": "element",
+      "en": "Yes. Then and now. …Oh! The rope came loose. Earth’s turning just right again!",
+      "file": "assets/voice/en/018_03.mp3",
+      "take": "A",
+      "seconds": 6.96
+    },
+    "018_04": {
+      "speaker": "minaho",
+      "en": "Let’s answer little Kakeru too. All seven of us together.",
+      "file": "assets/voice/en/018_04.mp3",
+      "take": "A",
+      "seconds": 3.81
+    },
+    "common_01": {
+      "speaker": "group",
+      "en": "One, two, three… “We hear you!”",
+      "file": "assets/voice/en/common_01.mp3",
+      "take": "mix",
+      "performers": [
+        "kakeru",
+        "minaho",
+        "sou",
+        "okyou",
+        "yumi",
+        "ayumi",
+        "sora"
+      ],
+      "sources": [
+        "call_okyou",
+        "reply_kakeru",
+        "reply_minaho",
+        "reply_sou",
+        "reply_okyou",
+        "reply_yumi",
+        "reply_ayumi",
+        "reply_sora"
+      ],
+      "seconds": 3.834
+    },
+    "common_02": {
+      "speaker": "scene",
+      "en": "Seven voices rang out together. One last “you” came a little late.",
+      "file": "assets/voice/en/common_02.mp3",
+      "take": "A",
+      "seconds": 5.54
+    },
+    "normal_01": {
+      "speaker": "sora",
+      "en": "Sena, we’re still missing some times. But I kept the path for sending you sunlight.",
+      "file": "assets/voice/en/normal_01.mp3",
+      "take": "A",
+      "seconds": 5.82
+    },
+    "normal_02": {
+      "speaker": "voice",
+      "en": "Okay. I’ll wait here. …Do you think we could talk again?",
+      "file": "assets/voice/en/normal_02.mp3",
+      "take": "A",
+      "seconds": 4.88
+    },
+    "normal_03": {
+      "speaker": "minaho",
+      "en": "Of course. I’ll be the one to say hello next time.",
+      "file": "assets/voice/en/normal_03.mp3",
+      "take": "A",
+      "seconds": 3.29
+    },
+    "normal_04": {
+      "speaker": "scene",
+      "en": "The seven children slipped their schoolbags back on. Gokuu and Rei nestled at either end of the line, with Rin’s striped back in the middle.",
+      "file": "assets/voice/en/normal_04.mp3",
+      "take": "A",
+      "seconds": 8.24
+    },
+    "normal_05": {
+      "speaker": "ayumi",
+      "en": "Swings after school today, okay? It’s time to get our friend some water.",
+      "file": "assets/voice/en/normal_05.mp3",
+      "take": "A",
+      "seconds": 4.32
+    },
+    "true_01": {
+      "speaker": "ayumi",
+      "en": "Oops, that was me. …But we still sounded like we were together.",
+      "file": "assets/voice/en/true_01.mp3",
+      "take": "A",
+      "seconds": 4.8
+    },
+    "true_02": {
+      "speaker": "sora",
+      "en": "I have all six times! Call them in this order, farthest first.",
+      "file": "assets/voice/en/true_02.mp3",
+      "take": "A",
+      "seconds": 4.48
+    },
+    "true_03": {
+      "speaker": "okyou",
+      "en": "ECHO, play those eight seconds again. I’ll tap the beat on my knees. One, two… jump in now!",
+      "file": "assets/voice/en/true_03.mp3",
+      "sources": [
+        "cue_echo",
+        "true_03_body"
+      ],
+      "take": "mix",
+      "seconds": 7.16
+    },
+    "true_04": {
+      "speaker": "sou",
+      "en": "Save enough for the night. Just a little from each one… Look! They all made it!",
+      "file": "assets/voice/en/true_04.mp3",
+      "take": "A",
+      "seconds": 5.12
+    },
+    "true_05": {
+      "speaker": "voice",
+      "en": "The lights made one energy cell in the hold. You’ll be the first ones I call when it gets to the harbor.",
+      "file": "assets/voice/en/true_05.mp3",
+      "take": "A",
+      "seconds": 5.84
+    },
+    "true_06": {
+      "speaker": "scene",
+      "en": "The next morning, Gokuu, Rei and Rin nestled against the children’s feet before school. A receiver rang inside a schoolbag.",
+      "file": "assets/voice/en/true_06.mp3",
+      "take": "A",
+      "seconds": 8.49
+    },
+    "true_07": {
+      "speaker": "voice",
+      "en": "Hello! The gate’s open! Our tides are making power again. …Can you guess what that sound is?",
+      "file": "assets/voice/en/true_07.mp3",
+      "take": "A",
+      "seconds": 6.24
+    },
+    "true_08": {
+      "speaker": "yumi",
+      "en": "Plink, plink… I know! That’s water falling into your blue pot!",
+      "file": "assets/voice/en/true_08.mp3",
+      "take": "A",
+      "seconds": 4.8
+    },
+    "true_09": {
+      "speaker": "kakeru",
+      "en": "Sena, make a recording with us. It’s okay if you come in a little late.",
+      "file": "assets/voice/en/true_09.mp3",
+      "take": "C",
+      "seconds": 4.61
+    },
+    "true_final": {
+      "speaker": "group",
+      "en": "“We hear you!” Seven voices, then an eighth from across the sea. Kakeru named the recording A Record of the Stars.",
+      "file": "assets/voice/en/true_final.mp3",
+      "utterance": "We hear you!",
+      "take": "mix",
+      "performers": [
+        "kakeru",
+        "minaho",
+        "sou",
+        "okyou",
+        "yumi",
+        "ayumi",
+        "sora",
+        "voice"
+      ],
+      "sources": [
+        "reply_kakeru",
+        "reply_minaho",
+        "reply_sou",
+        "reply_okyou",
+        "reply_yumi",
+        "reply_ayumi",
+        "reply_sora",
+        "reply_voice"
+      ],
+      "seconds": 2.94
+    },
+    "home": {
+      "speaker": "group",
+      "en": "The white sphere is back with Earth. One by one, seven voices called out, “I’m home!”",
+      "file": "assets/voice/en/home.mp3",
+      "utterance": "I’m home!",
+      "take": "mix",
+      "performers": [
+        "kakeru",
+        "minaho",
+        "sou",
+        "okyou",
+        "yumi",
+        "ayumi",
+        "sora"
+      ],
+      "sources": [
+        "home_kakeru",
+        "home_minaho",
+        "home_sou",
+        "home_okyou",
+        "home_yumi",
+        "home_ayumi",
+        "home_sora"
+      ],
+      "seconds": 7.53
+    },
+    "diary_01": {
+      "speaker": "kakeru",
+      "en": "I drew it in white crayon on white paper. Nobody could see it. So I drew it on black paper. That’s when the boy next to me said, “I saw it too!”",
+      "file": "assets/voice/en/diary_01.mp3",
+      "utterance": "I saw it too!",
+      "take": "A",
+      "seconds": 1.49
+    },
+    "diary_02": {
+      "speaker": "minaho",
+      "en": "I forgot to ask him his name. I kept saying “Me too!” I must have said it three times.　— Minaho’s picture diary",
+      "file": "assets/voice/en/diary_02.mp3",
+      "utterance": "Me too!",
+      "repetitions": 3,
+      "take": "A",
+      "seconds": 3.12
+    }
+  }
+}
