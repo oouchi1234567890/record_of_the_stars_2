@@ -1,6 +1,6 @@
 # Hoshi no Kiroku 2 — Earth’s Young Defenders
 
-[日本語](README.md) | **English**
+[日本語](README.md) | **English** | [Français](README.fr.md) | [Español](README.es.md)
 
 **[▶ Play Hoshi no Kiroku 2 in your browser](https://oouchi1234567890.github.io/record_of_the_stars_2/)**
 
@@ -14,7 +14,10 @@ Scan the QR code with your phone and turn it sideways to play.
 
 Seven first graders defend the glowing Element that keeps Earth spinning in this browser shoot ’em up. Play with a keyboard or turn your phone sideways for touch controls.
 
-[How to run](#how-to-run) · [Controls](#controls) · [Battle visuals](#battle-visuals) · [Boss battles](#boss-battles) · **[Stream the game](#streaming-and-gameplay-videos)** · [License](#license)
+[How to run](#how-to-run) · [Controls](#controls) · [Battle visuals](#battle-visuals) · [Boss battles](#boss-battles) · [License](#license)
+
+> **YouTube streams and gameplay videos are welcome!**<br>
+> The characters are inspired by my family. Before you stream or post, please read [a note from the creator](#streaming-and-gameplay-videos).
 
 In 2188, a first grader named Kakeru dreams of a glowing white sphere resting in his hands.
 
@@ -346,10 +349,13 @@ record_of_the_stars_2/
 │  ├─ voice.js
 │  └─ config.js
 ├─ docs/
+│  ├─ play-qr.png
 │  └─ screenshots/
 │     ├─ *.jpg
 │     ├─ ja/
-│     └─ en/
+│     ├─ en/
+│     ├─ fr/
+│     └─ es/
 ├─ assets/
 │  ├─ images/
 │  │  ├─ earth-orbit-2188.png
@@ -407,6 +413,8 @@ record_of_the_stars_2/
 │  └─ chronicle-test.js
 ├─ README.md
 ├─ README.en.md
+├─ README.fr.md
+├─ README.es.md
 └─ UPDATE_LOG.md
 ```
 
@@ -440,18 +448,26 @@ I am very grateful to my wife, miho, for the design, and to my son, kakeru, for 
 
 **Thank you for playing Hoshi no Kiroku 2!**
 
-We’d love to see which pilot you chose and how you defended Earth.
+I’d love to see which pilot you chose and how you defended Earth.
 
-You’re welcome to livestream or post your gameplay on YouTube and other platforms, with or without commentary. **You can monetize your streams and videos without contacting us or asking for separate permission.** Feel free to edit your footage into highlights or keep a replay of your stream online.
+You’re welcome to livestream or post your gameplay on YouTube and other platforms, with or without commentary. **You can monetize your streams and videos without contacting me or asking for separate permission.** Feel free to edit your footage into highlights or keep a replay of your stream online.
+
+I based the characters on members of my immediate and extended family. Gokuu, Rei and Rin were inspired by our own cats. I welcome honest feedback about the game.
+
+### A note from the creator
+
+- Please follow [YouTube’s Community Guidelines](https://support.google.com/youtube/answer/9288567?hl=en) and the rules of each streaming platform you use.
+
+### Audio settings and permissions
 
 - To record sound effects only, open **Settings** on the title screen, set both music and voice volume to **0%** and adjust **SFX** to taste.
-- [Section 3 of the license](LICENSE.en.md#streaming-and-gameplay-videos) explains the rights we grant. Please also check the [terms for music and other materials](THIRD_PARTY_NOTICES.en.md#battle-music) and your platform’s rules, including [YouTube’s monetization guidelines](https://support.google.com/youtube/answer/138161?hl=en).
+- [Section 3 of the license](LICENSE.en.md#streaming-and-gameplay-videos) explains what this permission covers. Please also check the [terms for music and other materials](THIRD_PARTY_NOTICES.en.md#battle-music) and your platform’s rules, including [YouTube’s monetization guidelines](https://support.google.com/youtube/answer/138161?hl=en).
 
 ## License
 
 Copyright (c) 2026 Shinsuke Oouchi. All rights reserved.
 
-The human and feline characters in this game were designed with the help of Google Gemini and modeled on the creator’s family and beloved cats.
+The creator used Google Gemini to design the characters, drawing inspiration from close and extended family members and the family’s cats.
 
 This game is not open-source software. In addition to streams and gameplay videos, the license allows the following uses.
 
