@@ -93,10 +93,11 @@ Switch ships or opponents from the battle screen. The drill repeats automaticall
 
 The prologue, *The Next Swing*, has 21 voiced lines. Transmissions and relay records (Nos. 001–018) add 68 more. The narrator has five lines in the prologue and three across the endings, one shared and one per branch. You can listen in Japanese with either Japanese or English text. The music automatically gets quieter during dialogue.
 
-- **New Game and Continue** open Story with voices off each time you enter from the title. Select the glowing **▶** to hear the current line. Voices then follow **Previous** and **Next**, later transmissions and the ending. Press **■** during a line or after it ends to keep subsequent screens quiet. Press **■** then **▶** to hear the same line again. If voice volume is 0%, raise it in **Settings** first.
-- **Archive → Records** lets you play individual lines or listen to one entry from start to finish. You can replay the prologue and any unlocked entry, including relay records recovered from special drones.
+- **Continuous playback** starts when you select the glowing **▶**. Both **New Game** and **Continue** open the prologue with voices off. In the prologue, transmissions and endings, each line finishes playing before the next one appears. Use **Previous** or **Next** to continue from a different line. Playback stops at the end of each scene.
+- **Stop and restart** with **■** and **▶**. Stopping turns off both voices and automatic advancement. Changing lines or screens stays silent until you press **▶** to restart the displayed line from the beginning. If voice volume is 0%, raise it in **Settings** first.
+- **Archive → Records** lets you play the prologue, transmissions and relay records. Select **▶** beside any line to listen from there, or **Play all** to start at the beginning. Playback stops at the end of the selected entry. Press **■** beside the current line or in the heading to stop early.
 - **Earth’s Element** speaks the opening quote when you select the play button beside it in **New Game** or **Archive → Files → 02**.
-- **Minaho’s picture diary** has two play buttons in **Archive → Files → 01**. Hear Kakeru say he saw it too, then listen to Minaho repeat “Me too!” three times.
+- **Minaho’s picture diary** in **Archive → Files → 01** plays Kakeru’s line and Minaho’s reply in sequence. You can also start at Minaho’s reply.
 
 Open the Archive from the title menu to explore five tabs. You can also check the collection from the pause screen during battle.
 
@@ -114,7 +115,7 @@ If records seem to be missing, keep your site data intact and check that you are
 
 ## Two endings
 
-After the last Story battle, the game plays the ending determined by your collection. Both endings open with the four lines from transmission No. 018, followed by Okyou’s cue and the seven children’s reply. The dialogue in both branches has Japanese audio. Autoplay waits for each line to finish.
+After the last Story battle, the game plays the ending determined by your collection. Both endings open with the four lines from transmission No. 018, followed by Okyou’s cue and the seven children’s reply. **Auto-play** and the **▶** beside the speaker work together. Either **■** stops both the voice and automatic advancement. At 0% voice volume, **Auto-play** advances the captions silently every six seconds. Select **Close** to leave the final scene.
 
 With voices on, close the ending after the last battle to hear all seven children call “I’m home!” one by one. Replay their greetings on the results screen, from the completed save on the title screen, or in **Archive → Endings**.
 

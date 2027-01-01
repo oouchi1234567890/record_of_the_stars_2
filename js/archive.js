@@ -55,12 +55,16 @@ const { openArchive, resetStoryVoice, renderTransmission, renderReportMemories, 
     const control = button(all ? "voice-key voice-all" : "voice-key", "", () => {
       const playing = control.getAttribute("aria-pressed") === "true";
       DialogueVoice.stop();
-      if (control.classList.contains("story-voice")) {
-        setStoryVoice(playing ? null : control);
-      } else if (control.closest("#titleDialog .signal-quote")) {
-        setStoryVoice(playing ? null : document.querySelector("#prologueCall .story-voice"));
+      if (playing) {
+        setStoryVoice(null);
+        return;
       }
-      if (!playing) play();
+      if (control.classList.contains("story-voice")) {
+        setStoryVoice(control);
+      } else if (control.closest("#titleDialog .signal-quote")) {
+        setStoryVoice(document.querySelector("#prologueCall .story-voice"));
+      }
+      play();
     });
     control.dataset.label = label;
     control.disabled = !DialogueVoice.getVolume();
@@ -77,15 +81,17 @@ const { openArchive, resetStoryVoice, renderTransmission, renderReportMemories, 
     return clipCue(key, speakerName(speaker), row, options);
   }
 
-  function clipCue(key, name, row, { offset = 0, story = false } = {}) {
+  function clipCue(key, name, row, { offset = 0, story = false, onStart, onFinish } = {}) {
     const file = "assets/voice/ja/" + key + ".mp3";
-    const control = voiceControl(t("playVoice", { name }), () => play());
+    const control = voiceControl(t(onFinish ? "playFrom" : "playVoice", { name }), play);
+    const cue = { row, name, control, play, playIfEnabled, onStart, onFinish };
     if (story) control.classList.add("story-voice");
-    function play(done) {
+    function play() {
       if (control.disabled) return;
       row.querySelector(".voice-error")?.remove();
       markVoice(control, true);
       row.classList.add("voice-playing");
+      cue.onStart?.();
       DialogueVoice.play(file, (ended, failed) => {
         if (failed && story) setStoryVoice(null);
         // 自然に読み終わった後も、次の台詞に進む前に停止できる。
@@ -96,7 +102,7 @@ const { openArchive, resetStoryVoice, renderTransmission, renderReportMemories, 
           note.setAttribute("role", "status");
           (row.querySelector(":scope > div, :scope > [data-i18n]") || row).append(note);
         }
-        if (done) done(ended);
+        cue.onFinish?.(ended);
       }, offset);
     }
     function playIfEnabled() {
@@ -105,7 +111,7 @@ const { openArchive, resetStoryVoice, renderTransmission, renderReportMemories, 
         play();
       }
     }
-    return { row, control, play, playIfEnabled };
+    return cue;
   }
 
   function addInlineVoice(row, key, name, options) {
@@ -123,19 +129,29 @@ const { openArchive, resetStoryVoice, renderTransmission, renderReportMemories, 
     quote.append(dialogueCue(0, 2, quote, { offset: 2.6 }).control);
   }
 
-  function playAllControl(cues) {
-    const control = voiceControl(t("playAll"), () => {
-      markVoice(control, true);
-      function next(index) {
-        const cue = cues[index];
-        cue.row.scrollIntoView({ block: "nearest" });
-        cue.play(ended => {
-          if (ended && index + 1 < cues.length) next(index + 1);
-          else markVoice(control, false);
-        });
+  // 図鑑や絵日記の途中から再生しても、同じ記録の末尾まで順に読む。
+  function linkVoices(cues, playAll = false) {
+    const control = playAll ? voiceControl(t("playAll"), cues[0].play, true) : null;
+    cues.forEach((cue, index) => {
+      if (index + 1 < cues.length) {
+        cue.control.dataset.label = t("playFrom", { name: cue.name });
+        markVoice(cue.control, false);
       }
-      next(0);
-    }, true);
+      cue.onStart = () => {
+        if (control) markVoice(control, true);
+        cue.row.scrollIntoView({ block: "nearest" });
+      };
+      cue.onFinish = ended => {
+        const next = cues[index + 1];
+        if (!ended || !next || !dialog.open || !next.row.isConnected ||
+            next.row.closest("[hidden], details:not([open])")) {
+          if (control) markVoice(control, false);
+          return;
+        }
+        if (document.activeElement === cue.control) next.control.focus({ preventScroll: true });
+        next.play();
+      };
+    });
     return control;
   }
 
@@ -189,6 +205,12 @@ const { openArchive, resetStoryVoice, renderTransmission, renderReportMemories, 
     controls.append(voice, previous, count, next);
     el.append(heading, body, controls);
 
+    function advanceLine(ended) {
+      // 自然に読み終わったときだけ進める。停止・手動送り・画面を閉じたときは進めない。
+      if (!ended || !followVoice || next.disabled || !voice.isConnected) return;
+      if (!voice.closest("[hidden], dialog:not([open])")) showLine(index + 1);
+    }
+
     function showLine(n, play = true) {
       DialogueVoice.stop();
       index = n;
@@ -196,9 +218,11 @@ const { openArchive, resetStoryVoice, renderTransmission, renderReportMemories, 
       count.textContent = (index + 1) + " / " + scene.lines.length;
       previous.disabled = index === 0;
       next.disabled = index === scene.lines.length - 1;
-      const cue = dialogueCue(id, index, body, { story: true });
+      const keepFocus = voice.contains(document.activeElement);
+      const cue = dialogueCue(id, index, body, { story: true, onFinish: advanceLine });
       voice.replaceChildren(cue.control);
       if (play) cue.playIfEnabled();
+      if (keepFocus) cue.control.focus({ preventScroll: true });
     }
     showLine(0, playFirst);
   }
@@ -284,7 +308,7 @@ const { openArchive, resetStoryVoice, renderTransmission, renderReportMemories, 
       row.append(cue.control);
       detail.append(row);
     }
-    if (cues.length) heading.append(playAllControl(cues));
+    if (cues.length) heading.append(linkVoices(cues, true));
     if (!id) detail.append(element("p", "record-hint", t("help")));
   }
 
@@ -370,8 +394,10 @@ const { openArchive, resetStoryVoice, renderTransmission, renderReportMemories, 
     if (book === "endings") renderEndingGallery();
     if (book === "files") {
       addQuoteControl(quote);
-      addInlineVoice(document.getElementById("diaryBoy"), "diary_01", speakerName("kakeru"));
-      addInlineVoice(document.getElementById("diaryMinaho"), "diary_02", speakerName("minaho"));
+      linkVoices([
+        addInlineVoice(document.getElementById("diaryBoy"), "diary_01", speakerName("kakeru")),
+        addInlineVoice(document.getElementById("diaryMinaho"), "diary_02", speakerName("minaho")),
+      ]);
     }
     dialog.scrollTop = 0;
   }

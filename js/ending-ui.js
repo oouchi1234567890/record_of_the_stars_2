@@ -23,6 +23,8 @@ const { showEnding, endingOpen, renderEndingGallery } = (() => {
   }
 
   function displayFrame(n) {
+    const speaker = el("endingSpeaker");
+    const keepFocus = speaker.contains(document.activeElement);
     DialogueVoice.stop();
     index = n;
     started = clock;
@@ -37,15 +39,25 @@ const { showEnding, endingOpen, renderEndingGallery } = (() => {
     if (!last) next.textContent = I18n.t("book.next") + "　›";
     if (last) setAuto(false);
     auto.hidden = last;
-    el("endingSpeaker").textContent = last ? "FIN　·　© 2026 Shinsuke Oouchi" :
+    speaker.textContent = last ? "FIN　·　© 2026 Shinsuke Oouchi" :
       speakerName(id);
     el("endingText").textContent = translated(line);
     const key = endingClip(dialog.dataset.ending, n);
     if (key) {
       const name = key === "common_01" ? t("reply") : key === "true_final" ? t("eight") : speakerName(id);
-      const cue = clipCue(key, name, script, { story: true });
-      el("endingSpeaker").append(cue.control);
+      const cue = clipCue(key, name, script, {
+        story: true,
+        onStart: () => setAuto(!last),
+        onFinish(ended) {
+          if (ended && autoplay && !last && dialog.open) displayFrame(n + 1);
+          else setAuto(false);
+        },
+      });
+      speaker.append(cue.control);
       cue.playIfEnabled();
+      if (keepFocus) cue.control.focus({ preventScroll: true });
+    } else if (keepFocus) {
+      next.focus({ preventScroll: true });
     }
     el("endingCount").textContent = (index + 1) + " / " + frames.length;
     el("endingTrack").firstElementChild.style.width = (index + 1) * 100 / frames.length + "%";
@@ -56,8 +68,8 @@ const { showEnding, endingOpen, renderEndingGallery } = (() => {
     if (!dialog.open) return;
     clock += clamp((now - previous) / 1000, 0, 0.1);
     previous = now;
-    // 幼いカケルの8秒の声などを自動送りで途中で切らない。
-    if (autoplay && clock - started >= 6 && !script.classList.contains("voice-playing")) displayFrame(index + 1);
+    // ボイスが0%のときだけ、音声の終了を待たずに字幕を6秒ごとに送る。
+    if (autoplay && !DialogueVoice.getVolume() && clock - started >= 6) displayFrame(index + 1);
     else if (!reduced) drawEndingArt(ctx, frames[index][0], clock, false);
     animation = requestAnimationFrame(animate);
   }
@@ -85,7 +97,11 @@ const { showEnding, endingOpen, renderEndingGallery } = (() => {
     if (index === frames.length - 1) dialog.close();
     else displayFrame(index + 1);
   });
-  auto.addEventListener("click", () => setAuto(!autoplay));
+  auto.addEventListener("click", () => {
+    const voice = el("endingSpeaker").querySelector(".voice-key");
+    if (voice && !voice.disabled) voice.click();
+    else setAuto(!autoplay);
+  });
   el("endingClose").addEventListener("click", () => dialog.close());
   dialog.addEventListener("close", () => {
     if (dialog.open) return;
